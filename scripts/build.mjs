@@ -14,6 +14,7 @@ import {
 } from '../src/pages/pricing.mjs';
 import { renderArticlePage } from '../src/pages/articles.mjs';
 import { getShellPages } from '../src/pages/silo-shells.mjs';
+import { renderContactPage } from '../src/pages/contact.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -131,13 +132,16 @@ function build() {
     { path: '/bang-gia-geo/', render: renderPricingHubPage },
     { path: '/bang-gia-geo/audit-ai-visibility/', render: renderAuditPricingPage },
     { path: '/bang-gia-geo/goi-geo-tron-goi/', render: renderFullPackagePricingPage },
+    { path: '/lien-he/', render: renderContactPage },
     ...ARTICLES.map((article) => ({
       path: article.href,
       render: () => renderArticlePage(article),
     })),
   ];
 
-  const shellPages = getShellPages();
+  // Trang co ban rieng (vd. /lien-he/) thay cho ban khung trong silo-shells
+  const corePaths = new Set(corePages.map((p) => p.path));
+  const shellPages = getShellPages().filter((p) => !corePaths.has(p.path));
   const allPages = [...corePages, ...shellPages];
   const renderedRoutes = [];
 

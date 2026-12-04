@@ -252,6 +252,8 @@ export function renderLayout({
   showBreadcrumbOnHome = false,
   schemas = [],
   content = '',
+  head = '',
+  scripts = '',
 }) {
   const canonicalUrl = absoluteUrl(canonicalPath);
   const ogImageUrl = absoluteUrl(ogImage);
@@ -289,7 +291,7 @@ export function renderLayout({
   <meta name="twitter:description" content="${escapeHtml(description)}">
   <meta name="twitter:image" content="${escapeHtml(ogImageUrl)}">
   <script>document.documentElement.classList.add('js-motion');</script>
-  <link rel="stylesheet" href="/assets/styles.css">
+  <link rel="stylesheet" href="/assets/styles.css">${head}
   ${schemaTags}
 </head>
 <body>
@@ -300,7 +302,7 @@ export function renderLayout({
     ${content}
   </main>
   ${renderFooter()}
-  <script src="/assets/main.js" defer></script>
+  <script src="/assets/main.js" defer></script>${scripts}
 </body>
 </html>
 `;
