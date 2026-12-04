@@ -118,7 +118,7 @@ function run() {
   const servicesHtml = fs.readFileSync(path.join(DIST, 'dich-vu-geo', 'index.html'), 'utf8');
   const auditHtml = fs.readFileSync(path.join(DIST, 'dich-vu-geo', 'audit-ai-visibility', 'index.html'), 'utf8');
 
-  for (const group of SILO_GROUPS.filter((g) => isLiveHref(g.href))) {
+  for (const group of SILO_GROUPS) {
     assert.ok(homeHtml.includes(group.label), `Home missing group ${group.label}`);
     assert.ok(servicesHtml.includes(group.label), `/dich-vu-geo/ missing group ${group.label}`);
   }
@@ -145,8 +145,24 @@ function run() {
   assert.ok(css.includes('--bg-page: #ffffff'), 'CSS missing white background token');
   assert.ok(css.includes('--blue-brand: #0b57d0'), 'CSS missing blue brand token');
 
-  // Verify pricing cards on Home (cac trang bang gia rieng chua phat hanh)
-  assert.ok(homeHtml.includes('12.000.000₫') && homeHtml.includes('28.000.000₫'), 'Home missing pricing cards');
+  // Distinct search intent: brand homepage vs commercial service collection.
+  assert.ok(!homeHtml.includes('12.000.000₫'), 'Home must not repeat service pricing');
+  assert.ok(servicesHtml.includes('data-filter="ky-thuat"'), 'Service catalog missing technical filter');
+  const titleOf = html => /<title>(.*?)<\/title>/.exec(html)[1];
+  const h1Of = html => /<h1[^>]*>([\s\S]*?)<\/h1>/.exec(html)[1];
+  assert.notEqual(titleOf(homeHtml), titleOf(servicesHtml), 'Home and services need distinct titles');
+  assert.notEqual(h1Of(homeHtml), h1Of(servicesHtml), 'Home and services need distinct H1s');
+  assert.ok(homeHtml.includes('"@type":"WebSite"'), 'Home missing website identity');
+  assert.ok(servicesHtml.includes('"@type":"CollectionPage"'), 'Services missing collection schema');
+  assert.ok(homeHtml.includes('data-journey="compare"'), 'Home missing customer journey interaction');
+  assert.ok(servicesHtml.includes('id="chon-pham-vi"'), 'Services missing scope selection guidance');
+  const visuals = fs.readFileSync(path.resolve(DIST, '..', 'src', 'components', 'geo-visuals.mjs'), 'utf8');
+  const motion = fs.readFileSync(path.join(DIST, 'assets', 'geo-motion.js'), 'utf8');
+  for (const route of ['geo-route-tech', 'geo-route-content', 'geo-route-trust', 'geo-route-output']) {
+    assert.ok(visuals.includes(`id="${route}"`) && visuals.includes(`data-route="${route}"`), `Missing route/particle pair: ${route}`);
+  }
+  assert.ok(motion.includes('getPointAtLength'), 'Flow particles must follow SVG paths');
+  assert.ok(!homeHtml.includes('Sắp có') && !servicesHtml.includes('Sắp có'), 'Unexpected coming soon label');
 
   console.log(
     `Verification passed: ${htmlFiles.length} HTML pages, ${checkedLinks} internal links, ${checkedImages} images, ${checkedSchemas} JSON-LD schemas valid.`

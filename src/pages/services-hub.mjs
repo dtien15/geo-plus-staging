@@ -1,326 +1,39 @@
-import { SITE, GEO_SERVICES, isLiveHref } from '../data/site.mjs';
-import { PRICING_PACKAGES, SPECIALIZED_SERVICE_PRICING } from '../data/pricing.mjs';
-import {
-  renderLayout,
-  escapeHtml,
-  absoluteUrl,
-  buildFaqSchema,
-} from '../components/layout.mjs';
-import { TIEN_SPRITE } from './tien-assets.mjs';
+import { pipelineVisual, motionScripts } from '../components/geo-visuals.mjs';
+import { GEO_SERVICES } from '../data/site.mjs';
+import { renderLayout, escapeHtml, absoluteUrl, buildFaqSchema } from '../components/layout.mjs';
 
-/* Trang /dich-vu-geo/: cung giao dien voi trang Audit / Lien he (audit.css + site.css).
-   #audit-ai-visibility la loi vao Audit duoc Trang chu tro toi. */
-
-const brand = SITE.brandName;
-const AUDIT = GEO_SERVICES.find((s) => s.slug === 'audit-ai-visibility');
-const FULL = GEO_SERVICES.find((s) => s.slug === 'goi-geo-tron-goi');
-const SPECIALIZED = GEO_SERVICES.filter((s) => !s.hasSeparatePricePage);
-const AUDIT_PKG = PRICING_PACKAGES.find((p) => p.id === 'audit-ai-visibility');
-const FULL_PKG = PRICING_PACKAGES.find((p) => p.id === 'goi-geo-tron-goi');
-
-const SERVICE_ICON = {
-  'audit-ai-visibility': 'i-chat',
-  'goi-geo-tron-goi': 'i-layers',
-  'toi-uu-noi-dung-cho-ai': 'i-doc',
-  'schema-entity': 'i-code',
-  'llms-txt-crawl-ai': 'i-bot',
-  'digital-pr-brand-mentions': 'i-net',
-  'theo-doi-trich-dan-ai': 'i-radar',
-};
-
-const SHORT_SERVICE_DESC = {
-  'audit-ai-visibility': 'Đo tỷ lệ AI nhắc tên thương hiệu, tìm rào cản crawl, schema và nội dung, kèm lộ trình sửa.',
-  'goi-geo-tron-goi': 'Triển khai trọn bộ kỹ thuật cho AI crawler, cấu trúc nội dung, schema và entity, nội dung trích dẫn trong 90 ngày.',
-  'toi-uu-noi-dung-cho-ai': 'Viết lại trang chính theo kiểu trả lời thẳng câu hỏi 40–60 từ, thêm bảng dữ liệu, nguồn và tác giả.',
-  'schema-entity': 'Chuẩn hóa JSON-LD và thông tin thực thể để AI nhận diện đúng thương hiệu, dịch vụ và bảng giá.',
-  'llms-txt-crawl-ai': 'Thiết lập llms.txt, robots.txt và HTML sạch để GPTBot, PerplexityBot đọc trọn nội dung.',
-  'digital-pr-brand-mentions': 'Tăng số nguồn uy tín như báo ngành, thư mục doanh nghiệp nhắc tên thương hiệu.',
-  'theo-doi-trich-dan-ai': 'Đo tỷ lệ được nhắc tên trên ChatGPT, Perplexity, AI Overviews mỗi tháng và đề xuất điều chỉnh.',
-};
-
-/* Bang goi y: van de khach gap -> dich vu phu hop */
-const NEEDS = [
-  ['Chưa biết AI có nhắc đến thương hiệu không', 'audit-ai-visibility'],
-  ['Muốn triển khai GEO đầy đủ, có người làm thay', 'goi-geo-tron-goi'],
-  ['AI crawler bị chặn hoặc không đọc được website', 'llms-txt-crawl-ai'],
-  ['Có nhiều bài viết nhưng AI không trích dẫn', 'toi-uu-noi-dung-cho-ai'],
-  ['AI nói sai tên, dịch vụ hoặc giá của bạn', 'schema-entity'],
-  ['Đối thủ được báo chí, diễn đàn nhắc nhiều hơn', 'digital-pr-brand-mentions'],
-  ['Cần số liệu để biết GEO có hiệu quả không', 'theo-doi-trich-dan-ai'],
+const modules = [
+  ['noi-dung','Tối ưu nội dung cho AI','Nội dung nhiều, câu trả lời còn thiếu.','Rà soát chủ đề, cấu trúc lại các trang trọng tâm và bổ sung thông tin người đọc cần để so sánh, lựa chọn.','Bản đồ câu hỏi; đề cương và nội dung trang ưu tiên.','Đội marketing đã có website và cần nâng chất lượng nội dung.'],
+  ['ky-thuat','Schema & Entity','Đồng nhất cách thương hiệu được mô tả.','Chuẩn hóa dữ liệu có cấu trúc và mối liên hệ giữa doanh nghiệp, dịch vụ, chuyên gia và nguồn xác thực.','Sơ đồ thực thể; cấu hình JSON-LD và biên bản kiểm tra.','Thông tin thương hiệu phân tán hoặc các trang chưa liên kết rõ thực thể.'],
+  ['ky-thuat','llms.txt & crawl AI','Giải quyết rào cản tiếp cận thông tin.','Rà soát khả năng truy cập nội dung, quy tắc crawler, HTML và các tệp hướng dẫn phù hợp với nền tảng website.','Danh sách lỗi truy cập; đề xuất cấu hình và kiểm tra sau chỉnh sửa.','Website có hạn chế thu thập dữ liệu hoặc phụ thuộc nhiều vào JavaScript.'],
+  ['uy-tin','Digital PR & brand mentions','Mở rộng nguồn tham chiếu về doanh nghiệp.','Xây dựng chủ đề chuyên gia, tài sản nội dung gốc và kế hoạch xuất hiện trên nguồn phù hợp với ngành.','Kế hoạch nguồn; tuyến nội dung và tiêu chí đánh giá chất lượng nhắc tên.','Doanh nghiệp có chuyên môn nhưng ít nguồn độc lập nhắc đến.'],
+  ['do-luong','Theo dõi trích dẫn AI','Theo dõi thay đổi trên cùng một cơ sở.','Thiết lập nhóm câu hỏi và kỳ đo nhất quán để theo dõi thương hiệu, trang được dẫn nguồn và biến động theo thời gian.','Bộ câu hỏi theo dõi; nhật ký trích dẫn và báo cáo định kỳ.','Đội ngũ đang triển khai và cần dữ liệu để điều chỉnh ưu tiên.'],
 ];
-
-const SERVICES_HUB_FAQS = [
-  {
-    question: 'Nên chọn Audit AI Visibility hay Gói GEO trọn gói trước?',
-    answer:
-      'Nên bắt đầu với Audit AI Visibility để đo hiện trạng hiển thị và phát hiện lỗi crawl AI, schema trước khi triển khai Gói GEO trọn gói. Gói trọn gói đã bao gồm một lượt audit đầu kỳ.',
-  },
-  {
-    question: 'Có thể thuê lẻ từng hạng mục không?',
-    answer:
-      'Có. Nếu đã có đội nội dung hoặc kỹ thuật, bạn có thể thuê riêng tối ưu nội dung cho AI, schema và entity, llms.txt và crawl AI, digital PR hoặc theo dõi trích dẫn AI với mức phí cố định.',
-  },
-  {
-    question: 'Gói GEO trọn gói gồm những gì?',
-    answer: `${FULL_PKG.whatWeDo.join('. ')}.`,
-  },
-  {
-    question: 'Bao lâu thì thấy kết quả?',
-    answer:
-      'Cải thiện crawl AI thường ghi nhận sau 2–4 tuần; tần suất trích dẫn thương hiệu ổn định sau 60–90 ngày.',
-  },
+const faqs = [
+  {question:'Nên thuê từng hạng mục hay triển khai tổng thể?',answer:'Thuê từng hạng mục khi đội ngũ đã xác định rõ vấn đề và có người phối hợp triển khai. Phạm vi tổng thể phù hợp khi các phần kỹ thuật, nội dung và thông tin thương hiệu cần được xử lý đồng bộ. Nếu chưa rõ hiện trạng, có thể bắt đầu bằng một đợt audit riêng.'},
+  {question:'Đội ngũ nội bộ cần chuẩn bị những gì?',answer:'Website, mục tiêu kinh doanh, nhóm sản phẩm hoặc dịch vụ ưu tiên, thị trường và đầu mối phụ trách. Quyền truy cập kỹ thuật chỉ được thống nhất khi hạng mục thực tế yêu cầu.'},
+  {question:'Chi phí được xác định theo yếu tố nào?',answer:'Phạm vi URL, nền tảng kỹ thuật, khối lượng nội dung, thị trường và cách phối hợp triển khai. Đề xuất cần tách rõ hạng mục, đầu ra, tiến độ và trách nhiệm trước khi chốt chi phí.'},
+  {question:'Có cam kết luôn được AI nhắc tên không?',answer:'Không thể bảo đảm một vị trí hoặc lần xuất hiện cố định trong câu trả lời AI. Phạm vi triển khai và tiêu chí nghiệm thu cần gắn với công việc có thể kiểm chứng; mức độ hiển thị được theo dõi theo bộ câu hỏi và thời điểm đo.'},
 ];
-
-const CHECK = '<svg aria-hidden="true"><use href="#i-check"/></svg>';
-const ARROW = '<svg aria-hidden="true"><use href="#i-arrow"/></svg>';
-
-function checkList(items) {
-  return `<ul class="svc-list">${items.map((t) => `<li>${CHECK}<span>${escapeHtml(t)}</span></li>`).join('')}</ul>`;
-}
-
-function serviceName(service) {
-  return isLiveHref(service.href)
-    ? `<a href="${escapeHtml(service.href)}">${escapeHtml(service.name)}</a>`
-    : escapeHtml(service.name);
-}
-
-function renderServiceCard(service, { feat = false, from = false, price, unit, list }) {
-  const live = isLiveHref(service.href);
-  return `
-        <article class="svc${feat ? ' feat' : ''}${live ? ' link' : ''} reveal">
-          <div class="svc-top"><span class="svc-ic"><svg aria-hidden="true"><use href="#${SERVICE_ICON[service.slug]}"/></svg></span><span class="svc-tag">${escapeHtml(service.priorityTag)}</span></div>
-          <h3>${serviceName(service)}</h3>
-          <p>${escapeHtml(SHORT_SERVICE_DESC[service.slug] || service.shortDesc)}</p>
-          ${list ? checkList(list) : ''}
-          <div class="svc-foot"><span>${from ? '<small>Từ</small> ' : ''}<b>${escapeHtml(price)}</b> <small>${escapeHtml(unit)}</small></span>${live ? `<span class="svc-go">Xem dịch vụ ${ARROW}</span>` : ''}</div>
-        </article>`;
-}
-
+const filters = [['all','Tất cả hạng mục'],['noi-dung','Nội dung'],['ky-thuat','Kỹ thuật'],['uy-tin','Uy tín'],['do-luong','Đo lường']];
 export function renderServicesHubPage() {
-  const auditLive = isLiveHref(AUDIT.href);
-
-  const mainCardsHtml = [
-    renderServiceCard(AUDIT, { feat: true, price: AUDIT_PKG.price, unit: AUDIT_PKG.unit, list: AUDIT_PKG.outcomes.slice(0, 3) }),
-    renderServiceCard(FULL, { feat: false, price: FULL_PKG.price, unit: FULL_PKG.unit, list: FULL_PKG.outcomes.slice(0, 3) }),
-  ].join('');
-
-  const specializedCardsHtml = SPECIALIZED.map((service) => {
-    const info = SPECIALIZED_SERVICE_PRICING[service.slug] || {};
-    return renderServiceCard(service, { from: true, price: info.price, unit: info.unit });
-  }).join('');
-
-  const roadSteps = [
-    ['audit-ai-visibility', 'Tuần 1', 100, 'done'],
-    ['llms-txt-crawl-ai', 'Tuần 2', 100, 'done'],
-    ['schema-entity', 'Tuần 3–4', 70, 'run'],
-    ['toi-uu-noi-dung-cho-ai', 'Tuần 4–10', 40, ''],
-    ['digital-pr-brand-mentions', 'Tuần 6–12', 15, ''],
-    ['theo-doi-trich-dan-ai', 'Hằng tháng', 8, ''],
-  ]
-    .map(([slug, when, pct, state]) => {
-      const service = GEO_SERVICES.find((s) => s.slug === slug);
-      return `<li class="${state}"><span class="dot">${state === 'done' ? '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' : ''}</span><div><b>${escapeHtml(service.name)}</b><small>${when}</small></div><span class="rm-bar"><i style="--v:${pct}%"></i></span></li>`;
-    })
-    .join('\n            ');
-
-  const needsHtml = NEEDS.map(([need, slug]) => {
-    const service = GEO_SERVICES.find((s) => s.slug === slug);
-    return `<tr><th scope="row">${escapeHtml(need)}</th><td class="hi">${serviceName(service)}</td></tr>`;
-  }).join('\n              ');
-
-  const faqHtml = SERVICES_HUB_FAQS.map(
-    (item, i) => `
-        <details class="reveal"${i === 0 ? ' open' : ''}>
-          <summary>${escapeHtml(item.question)}</summary>
-          <div class="a">${escapeHtml(item.answer)}</div>
-        </details>`
-  ).join('');
-
-  const content = `<div class="tp">
-${TIEN_SPRITE}
-
-  <!-- ============ HERO ============ -->
-  <section class="thero compact" aria-labelledby="h1">
-    <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
-    <div class="wrap">
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <span class="tag"><i></i>${GEO_SERVICES.length} hạng mục · ${escapeHtml(brand)}</span>
-          <h1 id="h1">Dịch vụ GEO <span class="hl">cho doanh nghiệp<svg viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14C90 4 260 2 396 10"/></svg></span></h1>
-          <p class="sub">Từ kiểm tra hiện trạng, mở đường cho AI crawler, chuẩn hóa schema và entity, viết nội dung dễ trích dẫn đến theo dõi kết quả: mọi việc để ChatGPT, Google AI Overviews, Perplexity và Gemini nhắc tên bạn.</p>
-          <div class="hero-actions">
-            <a class="tbtn" href="/lien-he/">Nhận tư vấn / báo giá ${ARROW}</a>
-            <a class="tbtn line" href="#audit-ai-visibility">Bắt đầu với Audit</a>
-          </div>
-        </div>
-
-        <div class="rmap" aria-hidden="true">
-          <div class="rm-top"><div><b>Lộ trình GEO</b><small>vidu.com · 90 ngày</small></div><span class="rp-badge">MẪU</span></div>
-          <ol class="rm-steps">
-            ${roadSteps}
-          </ol>
-          <div class="rm-foot"><span>Tỉ lệ được AI nhắc tên</span><b>31% → 46%</b></div>
-          <div class="rm-float"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>GPTBot đã đọc được website</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ LỐI VÀO AUDIT ============ -->
-  <section class="summary" id="audit-ai-visibility" aria-labelledby="h-audit">
-    <div class="wrap">
-      <div class="spot reveal">
-        <div class="spot-main">
-          <span class="answer-label"><i></i>Bắt đầu từ đây</span>
-          <h2 id="h-audit">Audit AI Visibility</h2>
-          <p>Trước khi đầu tư GEO, hãy biết thương hiệu đang được AI nhắc ở đâu và vì sao chưa. Audit kiểm tra sáu nhóm yếu tố:</p>
-          ${checkList([
-            'Hiện diện trên ChatGPT, AI Overviews, Perplexity, Gemini',
-            'Khả năng crawl của AI (robots.txt, llms.txt)',
-            'Nội dung dễ được trích dẫn',
-            'Schema và entity',
-            'Brand mention bên ngoài',
-            'So sánh với đối thủ',
-          ])}
-          <div class="spot-acts">
-            ${auditLive ? `<a class="tbtn" href="${escapeHtml(AUDIT.href)}">Xem dịch vụ Audit ${ARROW}</a>` : ''}
-            <a class="tbtn line" href="/lien-he/">Nhận báo giá audit</a>
-          </div>
-        </div>
-        <div class="spot-side">
-          <div class="spot-price"><small>Chi phí</small><b>${escapeHtml(AUDIT_PKG.price)}</b><span>${escapeHtml(AUDIT_PKG.unit)}</span></div>
-          <small>Bạn nhận được</small>
-          <ol>
-            <li>Báo cáo AI Visibility trên 4 nền tảng</li>
-            <li>Danh sách vấn đề theo mức ưu tiên</li>
-            <li>Lộ trình hành động 30–90 ngày</li>
-          </ol>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ DANH MỤC ============ -->
-  <section class="sec" id="danh-muc" aria-labelledby="h-danh-muc">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <div>
-          <span class="kicker"><b>Danh mục</b>${GEO_SERVICES.length} dịch vụ GEO</span>
-          <h2 id="h-danh-muc">2 gói trọng tâm và <em>${SPECIALIZED.length} dịch vụ chuyên sâu</em></h2>
-        </div>
-        <p>Chọn gói để có người làm trọn bộ, hoặc thuê riêng hạng mục bạn còn thiếu. Giá dưới đây là mức khởi điểm.</p>
-      </div>
-      <div class="svc-grid two">
-        ${mainCardsHtml}
-      </div>
-      <div class="svc-grid">
-        ${specializedCardsHtml}
-        <article class="svc ask-card reveal">
-          <h3>Chưa biết chọn hạng mục nào?</h3>
-          <p>Gửi website, chúng tôi gợi ý hạng mục nên làm trước dựa trên hiện trạng của bạn.</p>
-          <a class="tbtn line" href="/lien-he/">Nhận tư vấn ${ARROW}</a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ GỢI Ý THEO NHU CẦU ============ -->
-  <section class="sec tint" aria-labelledby="h-chon">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <div>
-          <span class="kicker"><b>Gợi ý</b>Chọn theo nhu cầu</span>
-          <h2 id="h-chon">Nên chọn <em>dịch vụ GEO nào?</em></h2>
-        </div>
-        <p>Đối chiếu vấn đề bạn đang gặp với dịch vụ phù hợp. Nếu gặp nhiều vấn đề cùng lúc, gói trọn gói thường tiết kiệm hơn.</p>
-      </div>
-      <div class="cmp-wrap reveal">
-        <table class="cmp">
-          <thead><tr><th scope="col">Bạn đang gặp</th><th scope="col" class="hi">Dịch vụ phù hợp</th></tr></thead>
-          <tbody>
-              ${needsHtml}
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ FAQ ============ -->
-  <section class="sec" id="cau-hoi" aria-labelledby="h-faq">
-    <div class="wrap faq-grid">
-      <div class="faq-side reveal">
-        <span class="kicker"><b>FAQ</b>Câu hỏi thường gặp</span>
-        <h2 id="h-faq">Hỏi nhanh về dịch vụ GEO</h2>
-        <p>Những câu khách hay hỏi trước khi chọn dịch vụ.</p>
-        <div class="ask">
-          <b>Chưa thấy câu hỏi của bạn?</b>
-          <p>Gửi câu hỏi cho chúng tôi, người phụ trách tư vấn sẽ trả lời trực tiếp.</p>
-          <a class="tbtn light" href="/lien-he/">Đặt câu hỏi ${ARROW}</a>
-        </div>
-      </div>
-      <div class="faq">${faqHtml}</div>
-    </div>
-  </section>
-
-  <!-- ============ CTA ============ -->
-  <section class="sec" style="padding-top:0" aria-labelledby="h-cta">
-    <div class="wrap">
-      <div class="cta reveal">
-        <span class="cites-float cf1" aria-hidden="true">[1] website-cua-ban.vn</span>
-        <span class="cites-float cf2" aria-hidden="true">✓ Được nhắc tên</span>
-        <span class="cites-float cf3" aria-hidden="true">[2] báo ngành</span>
-        <span class="cites-float cf4" aria-hidden="true">4/4 nền tảng</span>
-        <span class="kicker"><b>Bắt đầu</b>Tư vấn và báo giá</span>
-        <h2 id="h-cta">Chưa biết bắt đầu từ đâu? <span>Bắt đầu với một lượt audit</span></h2>
-        <p>Nhập website để bắt đầu. Ở bước sau bạn để lại tên và email hoặc số điện thoại, chúng tôi sẽ liên hệ lại để tư vấn và báo giá.</p>
-        <form class="cta-form" action="/lien-he/" method="get">
-          <label class="sr-only" for="cta-site">Website của bạn</label>
-          <div class="cta-input">
-            <span aria-hidden="true">https://</span>
-            <input id="cta-site" name="website" type="text" inputmode="url" autocomplete="url" placeholder="website-cua-ban.vn">
-            <button class="tbtn" type="submit">Nhận tư vấn / báo giá ${ARROW}</button>
-          </div>
-        </form>
-      </div>
-    </div>
-  </section>
-
+  const content = `<div class="tp gp gx gp-services">
+  <section class="gx-service-hero"><div class="gp-shell gx-hero-grid"><div class="gx-hero-copy"><span class="gx-badge">Dịch vụ GEO · Giải pháp triển khai</span><h1 id="h1">Dịch vụ GEO.<br><em>Kết nối đúng việc.<br>Tạo nền tảng vững.</em></h1><p>Từ kỹ thuật đến nội dung và uy tín. Chọn phần việc phù hợp với giai đoạn của doanh nghiệp.</p><div class="gp-actions"><a class="gp-button" href="#danh-muc">Khám phá các hạng mục</a><a class="gp-text-link" href="#audit-ai-visibility">Bắt đầu từ Audit</a></div></div>${pipelineVisual()}</div><nav class="gp-shell gp-service-index" aria-label="Nội dung dịch vụ"><a href="#audit-ai-visibility">Kiểm tra hiện trạng</a><a href="#danh-muc">Hạng mục triển khai</a><a href="#phoi-hop">Cách phối hợp</a><a href="#cau-hoi">Câu hỏi thường gặp</a></nav></section>
+  <section class="gp-section gx-definition" aria-labelledby="services-definition"><div class="gp-shell gx-section-intro"><div><p class="gp-eyebrow">HIỂU ĐÚNG PHẠM VI</p><h2 id="services-definition">Dịch vụ GEO làm gì<br>cho website doanh nghiệp?</h2></div><div><p>Dịch vụ GEO là tập hợp công việc giúp nội dung doanh nghiệp có thể được tiếp cận, hiểu và tham chiếu trong môi trường tìm kiếm tạo sinh. Công việc trải từ kỹ thuật website, dữ liệu thực thể đến nội dung và nguồn nhắc tên thương hiệu.</p><p>Phạm vi triển khai cần dựa trên hiện trạng. Một website có nền tảng SEO tốt vẫn có thể thiếu câu trả lời chuyên sâu, thông tin nhất quán hoặc nguồn xác thực cho các tuyên bố quan trọng.</p></div></div></section>
+  <section class="gp-section" id="audit-ai-visibility" aria-labelledby="services-audit"><div class="gp-shell"><div class="gp-audit-entry"><div class="gp-audit-label"><div class="gx-radar"><i></i><i></i><i></i><span></span><b>◎</b></div><small>AI VISIBILITY AUDIT</small></div><div><p class="gp-eyebrow">KHI BẠN CHƯA RÕ CẦN LÀM GÌ TRƯỚC</p><h2 id="services-audit">Đo hiện trạng trước.<br>Chọn phạm vi sau.</h2><p>Chưa rõ website cần cải thiện gì? Một đợt kiểm tra riêng giúp xác định điểm bắt đầu và thứ tự ưu tiên.</p><a class="gp-button" href="/dich-vu-geo/audit-ai-visibility/">Xem dịch vụ Audit AI Visibility</a></div></div></div></section>
+  <section class="gp-section gp-soft" id="danh-muc" aria-labelledby="services-catalog"><div class="gp-shell"><div class="gp-section-head"><div><p class="gp-eyebrow">DANH MỤC TRIỂN KHAI</p><h2 id="services-catalog">Chọn nhu cầu.<br>Khám phá giải pháp.</h2></div><p>Kết hợp các hạng mục khi cần xử lý đồng bộ, hoặc chọn riêng phần việc đội ngũ đang thiếu.</p></div>
+    <article class="gp-integrated"><div><span class="gp-chip">GIẢI PHÁP ĐỒNG BỘ</span><h3>Gói GEO trọn gói</h3><p>Kết nối kỹ thuật, nội dung và nguồn tham chiếu trong một kế hoạch. Phạm vi được chọn theo điểm nghẽn thực tế, thay vì áp dụng cùng một danh sách cho mọi website.</p><a class="gp-text-link" href="/lien-he/">Trao đổi phạm vi tổng thể</a></div><div class="gx-package-map"><div><span>Khảo sát</span><b>Chọn ưu tiên</b></div><div><span>Triển khai</span><b>Kết nối hạng mục</b></div><div><span>Đánh giá</span><b>Điều chỉnh kế hoạch</b></div><small>Mỗi giai đoạn có đầu ra và người phụ trách.</small></div></article>
+    <div class="gp-filter" role="group" aria-label="Lọc hạng mục theo nhu cầu">${filters.map(([id,label])=>`<button type="button" data-filter="${id}" aria-pressed="${id==='all'}">${label}</button>`).join('')}</div><p class="gp-filter-result" id="catalog-status" role="status">5 hạng mục chuyên sâu</p>
+    <div class="gp-module-grid">${modules.map(([category,title,tag,description,output,fit],i)=>`<article class="gp-module" data-category="${category}"><div class="gp-module-top"><span class="gp-module-icon" aria-hidden="true">${['▤','◇','⌘','◎','▥'][i]}</span><span>${filters.find(x=>x[0]===category)[1]}</span></div><h3>${title}</h3><p class="gp-module-tag">${tag}</p><details class="gx-module-detail"><summary>Phạm vi & đầu ra</summary><p>${description}</p><dl><div><dt>Bạn nhận được</dt><dd>${output}</dd></div><div><dt>Phù hợp khi</dt><dd>${fit}</dd></div></dl></details><a href="/lien-he/">Tư vấn hạng mục này</a></article>`).join('')}</div>
+    <p class="gp-catalog-note">Phạm vi và đầu ra trên đây là định hướng để trao đổi; đề xuất cụ thể được thống nhất theo website của bạn.</p>
+  </div></section>
+  <section class="gp-section" id="chon-pham-vi" aria-labelledby="services-choice"><div class="gp-shell"><div class="gx-section-intro"><div><p class="gp-eyebrow">CHỌN PHẠM VI ĐẦU TƯ</p><h2 id="services-choice">Bắt đầu từ vấn đề.<br>Chọn đúng phần việc.</h2></div><p>Bảng định hướng giúp bạn trao đổi nhu cầu. Phương án cuối cùng cần đối chiếu với dữ liệu và nguồn lực của website.</p></div><div class="gx-choice-table"><div class="gx-choice-head"><span>Hiện trạng của bạn</span><span>Hướng ưu tiên</span><span>Bước tiếp theo</span></div><div class="gx-choice-row"><div><b>Chưa có cơ sở đánh giá</b><p>Không rõ thương hiệu được AI mô tả thế nào hoặc đang gặp rào cản gì.</p></div><div>Kiểm tra hiện trạng trước khi chốt khối lượng triển khai.</div><a href="/dich-vu-geo/audit-ai-visibility/">Xem Audit AI Visibility</a></div><div class="gx-choice-row"><div><b>Đã biết điểm nghẽn cụ thể</b><p>Ví dụ: trang quan trọng khó truy cập hoặc thiếu dữ liệu thực thể.</p></div><div>Chọn hạng mục chuyên sâu, có người nội bộ phối hợp.</div><a href="#danh-muc">Xem các hạng mục</a></div><div class="gx-choice-row"><div><b>Nhiều phần cần xử lý cùng lúc</b><p>Kỹ thuật, nội dung và thông tin thương hiệu chưa có kế hoạch chung.</p></div><div>Thiết kế phạm vi tổng thể, chia thành các ưu tiên có thể nghiệm thu.</div><a href="/lien-he/">Trao đổi gói tổng thể</a></div><div class="gx-choice-row"><div><b>Đã triển khai, cần theo dõi</b><p>Muốn biết thay đổi diễn ra ở câu hỏi, nguồn hoặc trang nào.</p></div><div>Chuẩn hóa bộ câu hỏi, lưu kết quả và theo dõi định kỳ.</div><a href="#danh-muc">Xem nhóm đo lường</a></div></div></div></section>
+<section class="gp-section gp-soft" aria-labelledby="services-deliverables"><div class="gp-shell gx-deliverables"><div><p class="gp-eyebrow">TÀI LIỆU ĐỂ ĐỘI NGŨ SỬ DỤNG</p><h2 id="services-deliverables">Bàn giao rõ.<br>Tiếp tục làm được.</h2><p>Tùy hạng mục đã chốt, bộ tài liệu cần giúp người phụ trách biết đã làm gì, kiểm tra ra sao và cần tiếp tục việc nào.</p><ul class="gx-delivery-list"><li><b>Kế hoạch ưu tiên</b><span>Vấn đề, lý do chọn và người phụ trách.</span></li><li><b>Tài sản triển khai</b><span>Nội dung, cấu hình hoặc hướng dẫn tương ứng phạm vi.</span></li><li><b>Biên bản kiểm tra</b><span>URL, hạng mục đã xác minh và điểm còn tồn tại.</span></li></ul></div><div class="gx-delivery-board"><div class="gx-board-title"><b>Bảng theo dõi công việc</b><span>MẪU CẤU TRÚC</span></div><div class="gx-task"><span class="gx-task-icon">▤</span><div><b>Trang dịch vụ trọng tâm</b><small>Bổ sung câu trả lời và nguồn thông tin</small></div><span class="gx-task-tag">Nội dung</span></div><div class="gx-task"><span class="gx-task-icon">◇</span><div><b>Hồ sơ doanh nghiệp</b><small>Đồng nhất thông tin thực thể</small></div><span class="gx-task-tag">Dữ liệu</span></div><div class="gx-task"><span class="gx-task-icon">⌘</span><div><b>Khả năng tiếp cận trang</b><small>Kiểm tra và ghi nhận kết quả cấu hình</small></div><span class="gx-task-tag">Kỹ thuật</span></div><div class="gx-board-foot">Mỗi việc gắn với URL, đầu ra, người phụ trách và tiêu chí kiểm tra.</div></div></div></section>
+<section class="gp-section" aria-labelledby="services-measure"><div class="gp-shell"><div class="gx-section-intro"><div><p class="gp-eyebrow">ĐÁNH GIÁ CÓ BỐI CẢNH</p><h2 id="services-measure">Đo điều gì.<br>Hiểu kết quả thế nào.</h2></div><p>Giữ bộ câu hỏi và phương pháp đo nhất quán để nhận biết thay đổi. Một câu trả lời riêng lẻ không đại diện cho toàn bộ mức độ hiện diện của thương hiệu.</p></div><div class="gx-measure-grid"><article><span>HIỂN THỊ</span><h3>Thương hiệu có được nhắc?</h3><p>Ghi nhận sự xuất hiện trên nhóm câu hỏi đã chọn, kèm nền tảng và thời điểm.</p><div class="gx-measure-visual"><i></i><b>Câu hỏi</b><i></i><b>Thương hiệu</b></div></article><article><span>THAM CHIẾU</span><h3>Nguồn nào được sử dụng?</h3><p>Đối chiếu URL được dẫn, loại trang và nội dung thực tế được tham khảo.</p><div class="gx-measure-visual"><b>URL</b><span class="gx-connector"></span><b>Nội dung</b></div></article><article><span>GIÁ TRỊ KINH DOANH</span><h3>Có tạo tương tác hữu ích?</h3><p>Khi có dữ liệu phù hợp, đối chiếu lượt truy cập giới thiệu và hành động trên website.</p><div class="gx-measure-visual"><b>Truy cập</b><span class="gx-connector"></span><b>Yêu cầu</b></div></article></div></div></section>
+<section class="gp-section gx-cost-section" aria-labelledby="services-cost"><div class="gp-shell gx-cost-grid"><div><p class="gp-eyebrow">XÂY DỰNG ĐỀ XUẤT</p><h2 id="services-cost">Chi phí theo phạm vi.<br>Không theo lời hứa thứ hạng.</h2><p>Đề xuất nên mô tả rõ công việc và tiêu chí bàn giao. Những đầu vào dưới đây giúp xác định khối lượng và cách phối hợp.</p><a class="gp-button" href="/lien-he/">Nhận tư vấn / báo giá</a></div><div class="gx-cost-factors"><article><b>Quy mô website</b><span>Số URL ưu tiên, cấu trúc trang và nền tảng kỹ thuật.</span></article><article><b>Độ sâu nội dung</b><span>Khối lượng biên tập, dữ liệu gốc và mức độ tham gia của chuyên gia.</span></article><article><b>Thị trường triển khai</b><span>Ngôn ngữ, nhóm khách hàng và phạm vi chủ đề cần bao phủ.</span></article><article><b>Nguồn lực phối hợp</b><span>Phần đội ngũ nội bộ thực hiện, lịch duyệt và trách nhiệm từng bên.</span></article></div></div></section>
+  <section class="gp-section" id="phoi-hop"><div class="gp-shell"><div class="gx-heading"><p class="gp-eyebrow">TỪ ĐỀ XUẤT ĐẾN TRIỂN KHAI</p><h2>Rõ đầu việc. Dễ phối hợp.</h2></div><div class="gx-workflow"><article><span>Trao đổi</span><div class="gx-work-icon">◎</div><h3>Hiểu nhu cầu</h3><p>Website, mục tiêu và nguồn lực hiện có.</p></article><article><span>Thống nhất</span><div class="gx-work-icon">◇</div><h3>Chốt phạm vi</h3><p>Hạng mục, đầu ra và người phụ trách.</p></article><article><span>Thực hiện</span><div class="gx-work-icon">✓</div><h3>Cùng đánh giá</h3><p>Kiểm tra công việc theo tiêu chí đã thống nhất.</p></article></div></div></section>
+  <section class="gp-section gp-soft" id="cau-hoi" aria-labelledby="services-faq"><div class="gp-shell gp-service-faq"><div><p class="gp-eyebrow">TRƯỚC KHI BẮT ĐẦU</p><h2 id="services-faq">Những điều cần<br>thống nhất trước.</h2></div><div>${faqs.map(f=>`<details><summary>${escapeHtml(f.question)}</summary><p>${escapeHtml(f.answer)}</p></details>`).join('')}</div></div></section>
+  <section class="gp-section"><div class="gp-shell gp-service-close"><div><p class="gp-eyebrow">THIẾT KẾ PHẠM VI CHO WEBSITE CỦA BẠN</p><h2>Bắt đầu từ nhu cầu thực tế.</h2><p>Gửi website và thông tin liên hệ để trao đổi hạng mục phù hợp.</p></div><a class="gp-button" href="/lien-he/">Nhận tư vấn / báo giá</a></div></section>
 </div>`;
-
-  const collectionSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'CollectionPage',
-    name: `Dịch vụ GEO — ${brand}`,
-    url: absoluteUrl('/dich-vu-geo/'),
-    image: absoluteUrl('/assets/images/audit-ai.jpg'),
-    description:
-      '7 dịch vụ GEO từ Audit AI Visibility, Gói GEO trọn gói đến tối ưu nội dung, Schema & Entity, llms.txt, Digital PR và theo dõi trích dẫn AI.',
-    mainEntity: {
-      '@type': 'ItemList',
-      itemListElement: GEO_SERVICES.map((service, index) => ({
-        '@type': 'ListItem',
-        position: index + 1,
-        name: service.name,
-        // Chi gan URL khi trang dich vu da phat hanh
-        ...(isLiveHref(service.href) ? { url: absoluteUrl(service.href) } : {}),
-      })),
-    },
-  };
-
-  return renderLayout({
-    title: `Dịch vụ GEO cho doanh nghiệp | Audit AI Visibility & Gói GEO - ${brand}`,
-    description:
-      'Danh mục dịch vụ GEO: Audit AI Visibility, Gói GEO trọn gói và 5 hạng mục chuyên sâu giúp thương hiệu được ChatGPT, AI Overviews, Perplexity, Gemini nhắc tên.',
-    canonicalPath: '/dich-vu-geo/',
-    activePath: '/dich-vu-geo/',
-    ogImage: '/assets/images/audit-ai.jpg',
-    breadcrumbs: [
-      { label: 'Trang chủ', href: '/' },
-      { label: 'Dịch vụ GEO', href: '/dich-vu-geo/' },
-    ],
-    schemas: [collectionSchema, buildFaqSchema(SERVICES_HUB_FAQS)],
-    content,
-    scripts: `
-  <script src="/assets/tien/audit-motion.js" defer></script>`,
-  });
+  return renderLayout({title:'Dịch vụ GEO cho doanh nghiệp | Giải pháp & triển khai - GEO PLUS',description:'Chọn dịch vụ GEO theo nhu cầu: nội dung cho AI, Schema & Entity, crawl AI, Digital PR và theo dõi trích dẫn. Tìm phạm vi triển khai phù hợp với website.',canonicalPath:'/dich-vu-geo/',breadcrumbs:[{label:'Trang chủ',href:'/'},{label:'Dịch vụ GEO',href:'/dich-vu-geo/'}],head:'<link rel="stylesheet" href="/assets/geo-pages.css"><link rel="stylesheet" href="/assets/geo-motion.css">',scripts:motionScripts+'<script src="/assets/geo-services.js" defer></script>',content,schemas:[{'@context':'https://schema.org','@type':'CollectionPage',name:'Dịch vụ GEO cho doanh nghiệp',url:absoluteUrl('/dich-vu-geo/'),mainEntity:{'@type':'ItemList',itemListElement:GEO_SERVICES.map((s,i)=>({'@type':'ListItem',position:i+1,name:s.name,...(s.isAuditEntry?{url:absoluteUrl(s.href)}:{})}))}},buildFaqSchema(faqs)]});
 }

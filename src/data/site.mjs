@@ -4,7 +4,7 @@
  */
 
 export const SITE = {
-  brandName: 'Zafago GEO',
+  brandName: 'GEO PLUS',
   legalName: 'Zafago Digital',
   tagline: 'Dịch vụ Tối ưu hóa Công cụ Tạo sinh (GEO)',
   domain: process.env.SITE_URL || 'https://zafago.vn',

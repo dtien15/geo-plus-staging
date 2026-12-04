@@ -80,7 +80,7 @@ export function renderContactPage() {
 
           <div class="form-ok" id="form-ok" role="status">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg>
-            <div>Cảm ơn bạn. Yêu cầu đã được ghi nhận, chúng tôi sẽ liên hệ lại sớm.</div>
+            <div>Đã kiểm tra thông tin hợp lệ. Đây là bản thử nội bộ; yêu cầu chưa được gửi tới bộ phận tư vấn.</div>
           </div>
 
           <p class="privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Bản demo nội bộ: form chưa gửi dữ liệu đi đâu.</p>

@@ -86,8 +86,8 @@ function buildLlmsTxt() {
     `> ${SITE.tagline}. Website xây dựng theo cấu trúc 6 Silo chuẩn GEO giúp các mô hình ngôn ngữ lớn (ChatGPT, Perplexity, Google AI Overviews, Gemini) đọc hiểu và trích dẫn chính xác dịch vụ, bảng giá và kiến thức.`,
     '',
     '## Trang trọng tâm',
-    `- [Trang chủ — Dịch vụ GEO](${absoluteUrl('/')}): Tổng quan dịch vụ GEO, 6 nhóm nội dung và lối vào Audit AI Visibility.`,
-    `- [Dịch vụ GEO (Hub Silo 1)](${absoluteUrl('/dich-vu-geo/')}): Danh mục 7 dịch vụ GEO và lối vào trang Audit AI Visibility.`,
+    `- [GEO PLUS — Trang chủ](${absoluteUrl('/')}): Giới thiệu GEO PLUS, góc nhìn thương hiệu và cách tiếp cận hiện diện trong tìm kiếm AI.`,
+    `- [Dịch vụ GEO (Hub Silo 1)](${absoluteUrl('/dich-vu-geo/')}): Danh mục giải pháp GEO, phạm vi từng hạng mục, cách phối hợp và lối vào Audit AI Visibility.`,
     `- [Audit AI Visibility](${absoluteUrl('/dich-vu-geo/audit-ai-visibility/')}): Kiểm toán mức độ hiển thị thương hiệu trên AI Search, kiểm tra crawl AI, Schema & Entity.`,
     '',
   ];

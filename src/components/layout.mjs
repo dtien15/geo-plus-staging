@@ -1,7 +1,7 @@
 import { SITE, SILO_GROUPS as ALL_SILO_GROUPS, SUPPORT_PAGES as ALL_SUPPORT_PAGES, isLiveHref } from '../data/site.mjs';
 import { TIEN_HEAD, LOGO_SVG } from '../pages/tien-assets.mjs';
 
-// Menu va footer hien du 6 nhom; trang chua phat hanh (ngoai LIVE_ROUTES) hien dang chu "Sap co", khong co link.
+// Menu va footer hien du 6 nhom; trang chua phat hanh hien ten binh thuong, khong dan toi trang 404.
 
 export function escapeHtml(value = '') {
   return String(value)
@@ -101,7 +101,6 @@ export function renderBreadcrumb(breadcrumbs = [], { showOnHome = false } = {}) 
 }
 
 const CONTACT_HREF = '/lien-he/';
-const SOON_TITLE = 'Trang đang được hoàn thiện';
 const CHEVRON =
   '<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
@@ -110,7 +109,7 @@ function isCurrentGroup(group, currentPath) {
 }
 
 /**
- * Mot muc trong menu con: trang dang co thi la link, trang chua co thi hien chu kem nhan "Sap co".
+ * Mot muc trong menu con: trang dang co thi la link, trang chua co thi hien ten binh thuong.
  */
 function renderDropItem(item, currentPath, { hub = false, description = '' } = {}) {
   const cls = hub ? 'nav-hub' : 'nav-sub';
@@ -118,7 +117,7 @@ function renderDropItem(item, currentPath, { hub = false, description = '' } = {
     ? `<b>${escapeHtml(item.label)}</b>${description ? `<small>${escapeHtml(description)}</small>` : ''}`
     : escapeHtml(item.label);
   if (!isLiveHref(item.href)) {
-    return `<span class="${cls} soon" title="${SOON_TITLE}">${inner}<em>Sắp có</em></span>`;
+    return `<span class="${cls}">${inner}</span>`;
   }
   const current = item.href === currentPath ? ' aria-current="page"' : '';
   return `<a class="${cls}" href="${escapeHtml(item.href)}"${current}>${inner}</a>`;
@@ -148,7 +147,7 @@ export function renderHeader(currentPath = '/') {
     <a class="skip-link" href="#main-content">Chuyển đến nội dung chính</a>
     <header class="tp th">
       <div class="wrap">
-        <a class="logo" href="/" aria-label="${escapeHtml(SITE.brandName)}, về trang chủ">${LOGO_SVG}<span>Zafago <b>GEO</b></span></a>
+        <a class="logo" href="/" aria-label="${escapeHtml(SITE.brandName)}, về trang chủ">${LOGO_SVG}<span>GEO <b>PLUS</b></span></a>
         <nav class="nav" id="site-nav" aria-label="Menu chính">
         <a class="nav-home" href="/"${currentPath === '/' ? ' aria-current="page"' : ''}>Trang chủ</a>${groupsHtml}
         <a class="nav-cta" href="${CONTACT_HREF}"${currentPath === CONTACT_HREF ? ' aria-current="page"' : ''}>Liên hệ</a>
@@ -162,7 +161,7 @@ export function renderHeader(currentPath = '/') {
 /** Muc trong footer: link neu trang dang co, chu mo neu trang chua co. */
 function renderFootItem(item) {
   if (!isLiveHref(item.href)) {
-    return `<li><span class="soon" title="${SOON_TITLE}">${escapeHtml(item.label)}</span></li>`;
+    return `<li><span>${escapeHtml(item.label)}</span></li>`;
   }
   return `<li><a href="${escapeHtml(item.href)}">${escapeHtml(item.label)}</a></li>`;
 }
@@ -182,7 +181,7 @@ export function renderFooter() {
   const supportHtml = ALL_SUPPORT_PAGES.map((page) =>
     isLiveHref(page.href)
       ? `<a href="${escapeHtml(page.href)}">${escapeHtml(page.label)}</a>`
-      : `<span class="soon" title="${SOON_TITLE}">${escapeHtml(page.label)}</span>`
+      : `<span>${escapeHtml(page.label)}</span>`
   ).join('');
 
   return `
@@ -190,7 +189,7 @@ export function renderFooter() {
       <div class="wrap">
         <div class="foot-top">
           <div class="foot-brand">
-            <a class="logo" href="/" aria-label="${escapeHtml(SITE.brandName)}, về trang chủ">${LOGO_SVG}<span>Zafago <b>GEO</b></span></a>
+            <a class="logo" href="/" aria-label="${escapeHtml(SITE.brandName)}, về trang chủ">${LOGO_SVG}<span>GEO <b>PLUS</b></span></a>
             <p>Dịch vụ GEO giúp thương hiệu được ChatGPT, Google AI Overviews, Perplexity và Gemini nhắc tên và trích dẫn.</p>
           </div>
           <div class="foot-reach">
