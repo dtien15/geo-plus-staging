@@ -1,6 +1,10 @@
 import { SITE, SILO_GROUPS } from '../data/site.mjs';
 import { ARTICLES } from '../data/articles.mjs';
-import { renderHeroMotionScene } from '../components/motion-scenes.mjs';
+import {
+  renderHeroMotionScene,
+  renderSiloFlowMotionScene,
+  renderComparisonMotionScene,
+} from '../components/motion-scenes.mjs';
 import {
   renderLayout,
   escapeHtml,
@@ -138,33 +142,34 @@ export function renderHomePage() {
       </div>
     </section>
 
-    <div class="marquee-strip" aria-label="Các chuẩn tối ưu GEO">
+    <div class="marquee-strip" aria-label="Nền tảng AI Search tối ưu">
       <div class="marquee-track">
-        <span class="marquee-item"><span class="marquee-dot" aria-hidden="true"></span>ChatGPT Citation</span>
-        <span class="marquee-item"><span class="marquee-dot" aria-hidden="true"></span>Perplexity AI Source</span>
-        <span class="marquee-item"><span class="marquee-dot" aria-hidden="true"></span>Google AI Overviews</span>
-        <span class="marquee-item"><span class="marquee-dot" aria-hidden="true"></span>Audit AI Visibility</span>
-        <span class="marquee-item"><span class="marquee-dot" aria-hidden="true"></span>llms.txt &amp; GPTBot</span>
-        <span class="marquee-item"><span class="marquee-dot" aria-hidden="true"></span>Schema &amp; Entity Graph</span>
-        <span class="marquee-item"><span class="marquee-dot" aria-hidden="true"></span>Cấu trúc Silo 3 cấp</span>
-        <span class="marquee-item" aria-hidden="true"><span class="marquee-dot"></span>ChatGPT Citation</span>
-        <span class="marquee-item" aria-hidden="true"><span class="marquee-dot"></span>Perplexity AI Source</span>
-        <span class="marquee-item" aria-hidden="true"><span class="marquee-dot"></span>Google AI Overviews</span>
-        <span class="marquee-item" aria-hidden="true"><span class="marquee-dot"></span>Audit AI Visibility</span>
-        <span class="marquee-item" aria-hidden="true"><span class="marquee-dot"></span>llms.txt &amp; GPTBot</span>
-        <span class="marquee-item" aria-hidden="true"><span class="marquee-dot"></span>Schema &amp; Entity Graph</span>
-        <span class="marquee-item" aria-hidden="true"><span class="marquee-dot"></span>Cấu trúc Silo 3 cấp</span>
+        <span class="marquee-item"><span class="marquee-dot" aria-hidden="true"></span>ChatGPT</span>
+        <span class="marquee-item"><span class="marquee-dot" aria-hidden="true"></span>Perplexity</span>
+        <span class="marquee-item"><span class="marquee-dot" aria-hidden="true"></span>Google AI</span>
+        <span class="marquee-item"><span class="marquee-dot" aria-hidden="true"></span>Gemini</span>
+        <span class="marquee-item" aria-hidden="true"><span class="marquee-dot"></span>ChatGPT</span>
+        <span class="marquee-item" aria-hidden="true"><span class="marquee-dot"></span>Perplexity</span>
+        <span class="marquee-item" aria-hidden="true"><span class="marquee-dot"></span>Google AI</span>
+        <span class="marquee-item" aria-hidden="true"><span class="marquee-dot"></span>Gemini</span>
+        <span class="marquee-item" aria-hidden="true"><span class="marquee-dot"></span>ChatGPT</span>
+        <span class="marquee-item" aria-hidden="true"><span class="marquee-dot"></span>Perplexity</span>
+        <span class="marquee-item" aria-hidden="true"><span class="marquee-dot"></span>Google AI</span>
+        <span class="marquee-item" aria-hidden="true"><span class="marquee-dot"></span>Gemini</span>
       </div>
     </div>
 
     <section class="section section--tint" aria-labelledby="silo-heading">
       <div class="container">
-        <div class="section__header" data-reveal>
+        <div class="silo-showcase" data-reveal>
           <div>
-            <span class="eyebrow">Cấu trúc 6 nhóm Silo</span>
+            <span class="eyebrow"><span class="live-dot" aria-hidden="true"></span> Cấu trúc 6 nhóm Silo</span>
             <h2 id="silo-heading">Kiến trúc nội dung chuẩn GEO</h2>
+            <p class="card__desc">6 cụm nội dung liên kết chặt về Hub giúp Google và AI đọc trọn vẹn website.</p>
           </div>
-          <p>Điều hướng nhanh tới đúng giải pháp.</p>
+          <div>
+            ${renderSiloFlowMotionScene()}
+          </div>
         </div>
         <div class="grid-3">
           ${siloCardsHtml}
@@ -197,33 +202,38 @@ export function renderHomePage() {
           <a class="card__more" href="/kien-thuc/geo-co-ban/geo-la-gi/">GEO là gì? →</a>
         </div>
 
-        <div class="table-wrap" data-reveal data-delay="60">
-          <table class="geo-table">
-            <thead>
-              <tr>
-                <th scope="col">Tiêu chí</th>
-                <th scope="col">SEO truyền thống</th>
-                <th scope="col">GEO (AI Search)</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">Mục tiêu</th>
-                <td>Xếp hạng liên kết tìm kiếm</td>
-                <td>Được AI trực tiếp trích dẫn thương hiệu</td>
-              </tr>
-              <tr>
-                <th scope="row">Nội dung</th>
-                <td>Tối ưu mật độ từ khóa</td>
-                <td>Trả lời trực diện 40–60 từ &amp; bảng dữ liệu</td>
-              </tr>
-              <tr>
-                <th scope="row">Kỹ thuật</th>
-                <td><code>robots.txt</code>, <code>sitemap.xml</code></td>
-                <td><code>llms.txt</code>, đồ thị Entity &amp; mở khóa AI bot</td>
-              </tr>
-            </tbody>
-          </table>
+        <div class="compare-grid" data-reveal data-delay="60">
+          <div class="table-wrap">
+            <table class="geo-table">
+              <thead>
+                <tr>
+                  <th scope="col">Tiêu chí</th>
+                  <th scope="col">SEO truyền thống</th>
+                  <th scope="col">GEO (AI Search)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Mục tiêu</th>
+                  <td>Xếp hạng liên kết tìm kiếm</td>
+                  <td>Được AI trực tiếp trích dẫn thương hiệu</td>
+                </tr>
+                <tr>
+                  <th scope="row">Nội dung</th>
+                  <td>Tối ưu mật độ từ khóa</td>
+                  <td>Trả lời trực diện 40–60 từ &amp; bảng dữ liệu</td>
+                </tr>
+                <tr>
+                  <th scope="row">Kỹ thuật</th>
+                  <td><code>robots.txt</code>, <code>sitemap.xml</code></td>
+                  <td><code>llms.txt</code>, đồ thị Entity &amp; mở khóa AI bot</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div>
+            ${renderComparisonMotionScene()}
+          </div>
         </div>
       </div>
     </section>

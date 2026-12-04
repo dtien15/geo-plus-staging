@@ -1,6 +1,10 @@
 import { GEO_SERVICES } from '../data/site.mjs';
 import { ARTICLES } from '../data/articles.mjs';
-import { renderAuditMotionScene } from '../components/motion-scenes.mjs';
+import {
+  renderAuditMotionScene,
+  renderSiloFlowMotionScene,
+  renderMiniMotionIcon,
+} from '../components/motion-scenes.mjs';
 import {
   renderLayout,
   escapeHtml,
@@ -40,7 +44,10 @@ export function renderServicesHubPage() {
       (service, idx) => `
       <article class="card${service.isAuditEntry ? ' card--highlight' : ''}" data-reveal data-delay="${idx * 70}">
         <div>
-          <span class="card__tag">${escapeHtml(service.priorityTag)}</span>
+          <div class="card__top-row">
+            <span class="card__tag">${escapeHtml(service.priorityTag)}</span>
+            ${renderMiniMotionIcon(service.isAuditEntry ? 'radar' : 'orbit')}
+          </div>
           <h3 style="margin-top:8px"><a href="${escapeHtml(service.href)}">${escapeHtml(service.name)}</a></h3>
           <p class="card__desc">${escapeHtml(SHORT_SERVICE_DESC[service.slug] || service.shortDesc)}</p>
         </div>
@@ -106,15 +113,20 @@ export function renderServicesHubPage() {
 
   const content = `
     <section class="hero hero--compact" aria-labelledby="services-hub-title">
-      <div class="container" data-hero-step="1">
-        <span class="eyebrow"><span class="live-dot" aria-hidden="true"></span> Silo 1 · Dịch vụ GEO</span>
-        <h1 id="services-hub-title">Dịch vụ GEO cho doanh nghiệp</h1>
-        <p class="hero__summary">
-          7 hạng mục tối ưu từ Audit AI Visibility, <code>llms.txt</code>, Schema &amp; Entity đến nội dung chuẩn trích dẫn trên AI Search.
-        </p>
-        <div class="btn-group">
-          <a class="btn btn--primary" href="/dich-vu-geo/audit-ai-visibility/">Mở Audit AI Visibility</a>
-          <a class="btn btn--outline" href="/bang-gia-geo/">Xem Bảng giá GEO</a>
+      <div class="container hero__grid">
+        <div data-hero-step="1">
+          <span class="eyebrow"><span class="live-dot" aria-hidden="true"></span> Silo 1 · Dịch vụ GEO</span>
+          <h1 id="services-hub-title">Dịch vụ GEO cho doanh nghiệp</h1>
+          <p class="hero__summary">
+            7 hạng mục tối ưu từ Audit AI Visibility, <code>llms.txt</code>, Schema &amp; Entity đến nội dung chuẩn trích dẫn trên AI Search.
+          </p>
+          <div class="btn-group">
+            <a class="btn btn--primary" href="/dich-vu-geo/audit-ai-visibility/">Mở Audit AI Visibility</a>
+            <a class="btn btn--outline" href="/bang-gia-geo/">Xem Bảng giá GEO</a>
+          </div>
+        </div>
+        <div data-hero-step="2">
+          ${renderSiloFlowMotionScene()}
         </div>
       </div>
     </section>
