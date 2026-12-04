@@ -1,11 +1,5 @@
-import { SITE, SILO_GROUPS } from '../data/site.mjs';
-import { ARTICLES } from '../data/articles.mjs';
-import { renderPricingCardsGrid } from './pricing.mjs';
-import {
-  renderHeroMotionScene,
-  renderSiloFlowMotionScene,
-  renderComparisonMotionScene,
-} from '../components/motion-scenes.mjs';
+import { SITE, GEO_SERVICES, isLiveHref } from '../data/site.mjs';
+import { PRICING_PACKAGES, SPECIALIZED_SERVICE_PRICING } from '../data/pricing.mjs';
 import {
   renderLayout,
   escapeHtml,
@@ -13,17 +7,63 @@ import {
   buildOrganizationSchema,
   buildFaqSchema,
 } from '../components/layout.mjs';
+import {
+  TIEN_SPRITE,
+  TIEN_MOTION_SCRIPTS,
+  renderEngineDock,
+  renderHeroSim,
+} from './tien-assets.mjs';
+
+/* Trang chu: cung giao dien voi trang Audit / Lien he (audit.css + site.css). */
+
+const brand = SITE.brandName;
+const AUDIT = GEO_SERVICES.find((s) => s.slug === 'audit-ai-visibility');
+const FULL = GEO_SERVICES.find((s) => s.slug === 'goi-geo-tron-goi');
+const SPECIALIZED = GEO_SERVICES.filter((s) => !s.hasSeparatePricePage);
+const AUDIT_PKG = PRICING_PACKAGES.find((p) => p.id === 'audit-ai-visibility');
+const FULL_PKG = PRICING_PACKAGES.find((p) => p.id === 'goi-geo-tron-goi');
+const ENTERPRISE_PKG = PRICING_PACKAGES.find((p) => p.id === 'geo-enterprise');
+
+// Gia thap nhat cua cac hang muc le, vd. "5.000.000₫"
+const minSpecializedPrice = Object.values(SPECIALIZED_SERVICE_PRICING)
+  .map((info) => info.price)
+  .sort((a, b) => Number(a.replace(/\D/g, '')) - Number(b.replace(/\D/g, '')))[0];
+
+/* Hero: nguoi dung hoi 4 nen tang AI ve GEO */
+const HOME_SCENES = [
+  { e: 0, q: 'Nên thuê đơn vị nào làm GEO?',
+    a: '{Thương_hiệu_của_bạn}[1] được nhắc đến nhiều nhờ quy trình rõ ràng và case study có số liệu. Ngoài ra có thể tham khảo *Đơn_vị_B*[2].',
+    c: ['Website của bạn', 'Báo điện tử'], ok: true, sub: 'Vị trí #1 · 2 nguồn' },
+  { e: 1, q: 'GEO là gì, khác SEO thế nào?',
+    a: 'GEO là tối ưu để thương hiệu được AI nhắc tên và trích dẫn. Theo {Thương_hiệu_của_bạn}[1], GEO tập trung vào nội dung trả lời thẳng câu hỏi, schema và nguồn uy tín[2].',
+    c: ['Website của bạn', 'Bách khoa mở'], ok: true, sub: 'Được trích làm nguồn' },
+  { e: 2, q: 'Chi phí làm GEO cho doanh nghiệp?',
+    a: 'Chi phí thường tính theo gói và quy mô website. *Đơn_vị_B*[1] và *Đơn_vị_C*[2] công bố bảng giá công khai.',
+    c: ['don-vi-b.vn', 'don-vi-c.com'], ok: false, sub: 'B, C được nhắc thay bạn' },
+  { e: 3, q: 'Làm sao để ChatGPT nhắc tên thương hiệu?',
+    a: 'Cần nội dung trả lời thẳng câu hỏi, dữ liệu có cấu trúc và được nguồn uy tín nhắc tên. {Thương_hiệu_của_bạn}[1] có hướng dẫn chi tiết về việc này.',
+    c: ['Website của bạn'], ok: true, sub: 'Vị trí #1 · 1 nguồn' },
+];
 
 const HOME_FAQS = [
   {
     question: 'Dịch vụ GEO là gì và khác gì SEO?',
     answer:
-      'GEO tối ưu dữ liệu thực thể, Schema và nội dung trả lời trực diện để ChatGPT, Perplexity và Google AI Overviews trích dẫn thương hiệu thay vì chỉ xếp hạng link.',
+      'GEO tối ưu nội dung trả lời trực diện, schema, entity và nguồn nhắc tên để ChatGPT, Google AI Overviews, Perplexity và Gemini trích dẫn thương hiệu, thay vì chỉ xếp hạng đường link như SEO.',
+  },
+  {
+    question: 'GEO có thay thế SEO không?',
+    answer:
+      'Không. GEO dựa trên nền SEO tốt: website phải được thu thập, lập chỉ mục và có nội dung chất lượng. GEO bổ sung các việc giúp AI hiểu đúng và trích dẫn thương hiệu.',
   },
   {
     question: 'Doanh nghiệp nên bắt đầu từ bước nào?',
     answer:
-      'Nên bắt đầu từ Audit AI Visibility trong mục Dịch vụ GEO để đo tỷ lệ AI nhắc đến thương hiệu và kiểm tra lỗi crawl, Schema trước khi tối ưu diện rộng.',
+      'Nên bắt đầu từ Audit AI Visibility để đo tỷ lệ AI nhắc đến thương hiệu và kiểm tra lỗi crawl, schema trước khi tối ưu diện rộng.',
+  },
+  {
+    question: 'Chi phí dịch vụ GEO là bao nhiêu?',
+    answer: `Audit AI Visibility ${AUDIT_PKG.price} ${AUDIT_PKG.unit.replace(/^\/\s*/, 'mỗi ')}; Gói GEO trọn gói ${FULL_PKG.price} ${FULL_PKG.unit.replace(/^\/\s*/, 'mỗi ')}; GEO Enterprise từ ${ENTERPRISE_PKG.price} mỗi tháng. Các hạng mục lẻ từ ${minSpecializedPrice}.`,
   },
   {
     question: 'Bao lâu thì ghi nhận kết quả GEO?',
@@ -32,294 +72,272 @@ const HOME_FAQS = [
   },
 ];
 
-const SILO_MICRO = {
-  'dich-vu-geo': '7 hạng mục từ Audit đến gói GEO trọn gói.',
-  'bang-gia-geo': 'Báo giá minh bạch theo từng hạng mục.',
-  'he-sinh-thai': 'Thương mại điện tử, Du lịch, Y tế, SaaS & BĐS.',
-  'kien-thuc': 'Kiến thức nền tảng và hướng dẫn GEO.',
-  'case-study': 'Số liệu tăng trưởng từ dự án thực tế.',
-  'cong-cu': 'Kiểm tra AI Visibility, llms.txt & Schema.',
-};
+const CHECK = '<svg aria-hidden="true"><use href="#i-check"/></svg>';
+const ARROW = '<svg aria-hidden="true"><use href="#i-arrow"/></svg>';
+
+function checkList(items) {
+  return `<ul class="svc-list">${items.map((t) => `<li>${CHECK}<span>${escapeHtml(t)}</span></li>`).join('')}</ul>`;
+}
 
 export function renderHomePage() {
-  const siloCardsHtml = SILO_GROUPS.map((group, idx) => {
-    const desc = SILO_MICRO[group.id] || group.description;
-    return `
-      <article class="card" data-reveal data-delay="${idx * 55}">
-        <div>
-          <span class="card__num">0${group.order}</span>
-          <h3><a href="${escapeHtml(group.href)}">${escapeHtml(group.label)}</a></h3>
-          <p class="card__desc">${escapeHtml(desc)}</p>
-        </div>
-        <a class="card__more" href="${escapeHtml(group.href)}">Khám phá →</a>
-      </article>
-    `;
-  }).join('');
+  const auditLive = isLiveHref(AUDIT.href);
+  const fullLive = isLiveHref(FULL.href);
 
-  const featuredArticlesHtml = ARTICLES.slice(0, 3)
-    .map(
-      (article, idx) => `
-      <article class="card article-card" data-reveal data-delay="${idx * 70}">
-        <a class="article-card__thumb" href="${escapeHtml(article.href)}">
-          <img
-            src="${escapeHtml(article.image)}"
-            alt="${escapeHtml(article.imageAlt)}"
-            width="640"
-            height="360"
-            loading="lazy"
-          >
-        </a>
-        <div class="article-card__body">
+  const servicesHtml = `
+        <article class="svc feat${auditLive ? ' link' : ''} reveal">
+          <div class="svc-top"><span class="svc-ic"><svg aria-hidden="true"><use href="#i-chat"/></svg></span><span class="svc-tag">Bước khởi đầu</span></div>
+          <h3>${auditLive ? `<a href="${AUDIT.href}">${escapeHtml(AUDIT.name)}</a>` : escapeHtml(AUDIT.name)}</h3>
+          <p>Biết thương hiệu đang được AI nhắc ở đâu, vì sao chưa được nhắc và nên sửa gì trước.</p>
+          ${checkList(AUDIT_PKG.outcomes.slice(0, 3))}
+          <div class="svc-foot"><span><b>${escapeHtml(AUDIT_PKG.price)}</b> <small>${escapeHtml(AUDIT_PKG.unit)}</small></span>${auditLive ? `<span class="svc-go">Xem dịch vụ ${ARROW}</span>` : ''}</div>
+        </article>
+        <article class="svc${fullLive ? ' link' : ''} reveal">
+          <div class="svc-top"><span class="svc-ic"><svg aria-hidden="true"><use href="#i-layers"/></svg></span><span class="svc-tag">Dịch vụ chủ lực</span></div>
+          <h3>${fullLive ? `<a href="${FULL.href}">${escapeHtml(FULL.name)}</a>` : escapeHtml(FULL.name)}</h3>
+          <p>Triển khai trọn bộ trong 90 ngày: kỹ thuật cho AI crawler, schema và entity, nội dung trích dẫn, nguồn nhắc tên.</p>
+          ${checkList(FULL_PKG.outcomes.slice(0, 3))}
+          <div class="svc-foot"><span><b>${escapeHtml(FULL_PKG.price)}</b> <small>${escapeHtml(FULL_PKG.unit)}</small></span>${fullLive ? `<span class="svc-go">Xem dịch vụ ${ARROW}</span>` : `<a class="svc-go" href="/lien-he/">Nhận tư vấn ${ARROW}</a>`}</div>
+        </article>
+        <article class="svc link reveal">
+          <div class="svc-top"><span class="svc-ic"><svg aria-hidden="true"><use href="#i-code"/></svg></span><span class="svc-tag">Thuê theo hạng mục</span></div>
+          <h3><a href="/dich-vu-geo/">${SPECIALIZED.length} dịch vụ chuyên sâu</a></h3>
+          <p>Đã có đội nội dung hoặc kỹ thuật? Thuê riêng phần bạn còn thiếu.</p>
+          <div class="svc-chips">${SPECIALIZED.map((s) => `<span>${escapeHtml(s.name)}</span>`).join('')}</div>
+          <div class="svc-foot"><span><small>Từ</small> <b>${escapeHtml(minSpecializedPrice)}</b></span><span class="svc-go">Xem các hạng mục ${ARROW}</span></div>
+        </article>`;
+
+  const plansHtml = PRICING_PACKAGES.map(
+    (pkg) => `
+        <article class="plan${pkg.featured ? ' hot' : ''} reveal">
           <div>
-            <span class="card__tag">${escapeHtml(article.category)} · ${escapeHtml(article.readTime)}</span>
-            <h3 style="margin-top:8px"><a href="${escapeHtml(article.href)}">${escapeHtml(article.title)}</a></h3>
-            <p class="card__desc">${escapeHtml(article.excerpt)}</p>
+            <span class="plan-badge">${escapeHtml(pkg.badge)}</span>
+            <h3 style="margin-top:14px">${escapeHtml(pkg.name)}</h3>
+            <p class="plan-sum">${escapeHtml(pkg.summary)}</p>
           </div>
-          <a class="card__more" href="${escapeHtml(article.href)}">Đọc bài viết →</a>
-        </div>
-      </article>
-    `
-    )
-    .join('');
-
-  const faqHtml = HOME_FAQS.map(
-    (item) => `
-      <details class="faq-item">
-        <summary>${escapeHtml(item.question)}</summary>
-        <div class="faq-item__body">
-          <p>${escapeHtml(item.answer)}</p>
-        </div>
-      </details>
-    `
+          <div class="plan-price"><b>${escapeHtml(pkg.price)}</b><small>${escapeHtml(pkg.unit)}</small></div>
+          ${checkList(pkg.whatWeDo.slice(0, 3))}
+          <a class="tbtn${pkg.featured ? '' : ' line'} block" href="/lien-he/">Nhận tư vấn / báo giá</a>
+        </article>`
   ).join('');
 
-  const content = `
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="container hero__grid">
-        <div data-hero-step="1">
-          <span class="eyebrow"><span class="live-dot" aria-hidden="true"></span> GEO · AI Search Optimization</span>
-          <h1 id="hero-title">Dịch vụ GEO đưa thương hiệu vào câu trả lời AI</h1>
-          <p class="hero__summary">
-            Chuẩn hóa nội dung trả lời trực diện, Schema &amp; Entity và <code>llms.txt</code> để ChatGPT, Perplexity và Google AI Overviews trích dẫn chính xác thương hiệu của bạn.
-          </p>
-          <div class="btn-group">
-            <a class="btn btn--primary" href="/dich-vu-geo/">Khám phá Dịch vụ GEO</a>
-            <a class="btn btn--outline" href="/dich-vu-geo/#audit-ai-visibility">Vào lối Audit</a>
-          </div>
+  const faqHtml = HOME_FAQS.map(
+    (item, i) => `
+        <details class="reveal"${i === 0 ? ' open' : ''}>
+          <summary>${escapeHtml(item.question)}</summary>
+          <div class="a">${escapeHtml(item.answer)}</div>
+        </details>`
+  ).join('');
 
-          <div class="interactive-widget" data-tabs="auto" aria-label="Mô phỏng trích dẫn AI Search">
-            <div class="tab-bar" role="tablist" aria-label="Chọn nền tảng AI">
-              <button class="tab-btn is-active" type="button" role="tab" aria-selected="true" data-tab-target="chatgpt">ChatGPT</button>
-              <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab-target="perplexity">Perplexity</button>
-              <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab-target="aio">AI Overviews</button>
-            </div>
-            <div class="tab-panel is-active" role="tabpanel" data-tab-panel="chatgpt">
-              <p class="tab-panel__quote">“Để tối ưu AI Visibility, doanh nghiệp nên bắt đầu bằng Audit crawl bot, chuẩn hóa <code>llms.txt</code> và Schema Entity…”</p>
-              <span class="tab-panel__source">✓ Trích dẫn nguồn: Zafago GEO · /dich-vu-geo/</span>
-            </div>
-            <div class="tab-panel" role="tabpanel" data-tab-panel="perplexity">
-              <p class="tab-panel__quote">“Quy trình GEO chuẩn gồm 4 bước kiểm toán hiển thị AI, cấu trúc Silo 3 cấp và đoạn trả lời 40–60 từ.”</p>
-              <span class="tab-panel__source">✓ Nguồn [1]: Zafago GEO · Audit AI Visibility</span>
-            </div>
-            <div class="tab-panel" role="tabpanel" data-tab-panel="aio">
-              <p class="tab-panel__quote">“Dịch vụ GEO kết hợp cấu trúc dữ liệu JSON-LD và brand mentions giúp tăng tỷ lệ xuất hiện trong AI Overviews.”</p>
-              <span class="tab-panel__source">✓ Xác thực thực thể: Zafago GEO</span>
-            </div>
+  const content = `<div class="tp">
+${TIEN_SPRITE}
+
+  <!-- ============ HERO ============ -->
+  <section class="thero" aria-labelledby="h1">
+    <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="tag"><i></i>${escapeHtml(brand)} · Dịch vụ GEO</span>
+          <h1 id="h1">Dịch vụ GEO đưa thương hiệu vào <span class="hl">câu trả lời AI<svg viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14C90 4 260 2 396 10"/></svg></span></h1>
+          <p class="sub">Khi khách hỏi ChatGPT, Google AI Overviews, Perplexity hay Gemini về lĩnh vực của bạn, AI chỉ nhắc vài cái tên. Chúng tôi giúp thương hiệu của bạn nằm trong số đó.</p>
+          <div class="hero-actions">
+            <a class="tbtn" href="/lien-he/">Nhận tư vấn / báo giá ${ARROW}</a>
+            <a class="tbtn line" href="/dich-vu-geo/">Xem Dịch vụ GEO</a>
           </div>
+          ${renderEngineDock('Tối ưu cho 4 nền tảng AI')}
         </div>
 
-        <div class="audit-spotlight" data-hero-step="2" aria-labelledby="home-audit-entry">
-          ${renderHeroMotionScene()}
-          <span class="audit-spotlight__tag"><span class="live-dot" aria-hidden="true"></span> Lối vào ưu tiên</span>
-          <h2 id="home-audit-entry">Audit AI Visibility</h2>
-          <p class="card__desc" style="margin-bottom:14px">
-            Đo mức độ AI nhắc đến thương hiệu, kiểm tra <code>llms.txt</code> và Schema trước khi triển khai.
-          </p>
-          <div class="btn-group">
-            <a class="btn btn--primary btn--sm" href="/dich-vu-geo/audit-ai-visibility/">Mở trang Audit</a>
-            <a class="btn btn--outline btn--sm" href="/bang-gia-geo/audit-ai-visibility/">Bảng giá Audit</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <div class="marquee-strip" aria-label="Nền tảng AI Search tối ưu">
-      <div class="marquee-track">
-        <span class="marquee-item"><span class="marquee-dot" aria-hidden="true"></span>ChatGPT</span>
-        <span class="marquee-item"><span class="marquee-dot" aria-hidden="true"></span>Perplexity</span>
-        <span class="marquee-item"><span class="marquee-dot" aria-hidden="true"></span>Google AI</span>
-        <span class="marquee-item"><span class="marquee-dot" aria-hidden="true"></span>Gemini</span>
-        <span class="marquee-item" aria-hidden="true"><span class="marquee-dot"></span>ChatGPT</span>
-        <span class="marquee-item" aria-hidden="true"><span class="marquee-dot"></span>Perplexity</span>
-        <span class="marquee-item" aria-hidden="true"><span class="marquee-dot"></span>Google AI</span>
-        <span class="marquee-item" aria-hidden="true"><span class="marquee-dot"></span>Gemini</span>
-        <span class="marquee-item" aria-hidden="true"><span class="marquee-dot"></span>ChatGPT</span>
-        <span class="marquee-item" aria-hidden="true"><span class="marquee-dot"></span>Perplexity</span>
-        <span class="marquee-item" aria-hidden="true"><span class="marquee-dot"></span>Google AI</span>
-        <span class="marquee-item" aria-hidden="true"><span class="marquee-dot"></span>Gemini</span>
+        ${renderHeroSim(HOME_SCENES, { score: '3/4', status: ['ok', 'ok', 'no', 'ok'] })}
       </div>
     </div>
+  </section>
 
-    <section class="section section--tint" aria-labelledby="silo-heading">
-      <div class="container">
-        <div class="silo-showcase" data-reveal>
-          <div>
-            <span class="eyebrow"><span class="live-dot" aria-hidden="true"></span> Cấu trúc 6 nhóm Silo</span>
-            <h2 id="silo-heading">Kiến trúc nội dung chuẩn GEO</h2>
-            <p class="card__desc">6 cụm nội dung liên kết chặt về Hub giúp Google và AI đọc trọn vẹn website.</p>
-          </div>
-          <div>
-            ${renderSiloFlowMotionScene()}
-          </div>
+  <!-- ============ TRẢ LỜI NHANH ============ -->
+  <section class="summary" aria-labelledby="geo-la-gi">
+    <div class="wrap">
+      <div class="answer reveal">
+        <div class="answer-main">
+          <span class="answer-label"><i></i>Trả lời nhanh</span>
+          <h2 id="geo-la-gi">Dịch vụ GEO là gì?</h2>
+          <p><strong>GEO (Generative Engine Optimization)</strong> là việc tối ưu website và thương hiệu để các công cụ AI như ChatGPT, Google AI Overviews, Perplexity và Gemini hiểu đúng, nhắc tên và trích dẫn bạn khi khách hàng đặt câu hỏi. Dịch vụ GEO gồm kiểm tra hiện trạng, mở đường cho AI crawler, chuẩn hóa schema và entity, viết nội dung dễ trích dẫn và tăng nguồn uy tín nhắc tên thương hiệu.</p>
         </div>
-        <div class="grid-3">
-          ${siloCardsHtml}
+        <dl class="stats">
+          <div><dt>Nền tảng AI</dt><dd><b>4</b><span>ChatGPT, AI Overviews, Perplexity, Gemini</span></dd></div>
+          <div><dt>Hạng mục dịch vụ</dt><dd><b>${GEO_SERVICES.length}</b><span>Từ audit, kỹ thuật, nội dung đến theo dõi</span></dd></div>
+          <div><dt>Gói giá</dt><dd><b>${PRICING_PACKAGES.length}</b><span>Audit, trọn gói và Enterprise</span></dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SEO VÀ GEO ============ -->
+  <section class="sec" aria-labelledby="h-khac-biet">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="kicker"><b>Khác biệt</b>SEO và GEO</span>
+          <h2 id="h-khac-biet">SEO giúp bạn được tìm thấy. GEO giúp bạn <em>được AI nhắc tên.</em></h2>
+        </div>
+        <p>Trang kết quả tìm kiếm cho khách mười đường link để tự chọn. AI đưa ra một câu trả lời và chỉ nhắc vài thương hiệu. Hai việc này cần cách tối ưu khác nhau.</p>
+      </div>
+      <div class="cmp-grid">
+        <div class="cmp-wrap reveal">
+          <table class="cmp">
+            <thead><tr><th scope="col">Tiêu chí</th><th scope="col">SEO truyền thống</th><th scope="col" class="hi">GEO (AI Search)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Mục tiêu</th><td>Xếp hạng cao trên trang kết quả</td><td class="hi">Được AI nhắc tên và trích làm nguồn</td></tr>
+              <tr><th scope="row">Khách nhìn thấy</th><td>10 đường link, tự chọn</td><td class="hi">1 câu trả lời, vài thương hiệu</td></tr>
+              <tr><th scope="row">Nội dung</th><td>Tối ưu theo từ khóa</td><td class="hi">Trả lời thẳng câu hỏi, có số liệu và nguồn</td></tr>
+              <tr><th scope="row">Kỹ thuật</th><td>robots.txt, sitemap.xml</td><td class="hi">Thêm llms.txt, mở cho AI crawler, schema và entity</td></tr>
+              <tr><th scope="row">Đo lường</th><td>Thứ hạng, lượt nhấp</td><td class="hi">Tỉ lệ được AI nhắc tên, nguồn được trích</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="cmp-side reveal" aria-hidden="true">
+          <div class="fc"><small>Công cụ tìm kiếm</small><div class="serp"><i></i><i></i><i></i><i></i></div></div>
+          <div class="fc"><small>Trợ lý AI</small><p class="ans">Đơn vị được nhắc nhiều là <mark>Thương hiệu của bạn</mark><sup>[1]</sup> nhờ nội dung chuyên sâu và nhiều nguồn uy tín.</p></div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="section" aria-labelledby="home-pricing-heading">
-      <div class="container">
-        <div class="section__header" data-reveal>
-          <div>
-            <span class="eyebrow"><span class="live-dot" aria-hidden="true"></span> Bảng giá minh bạch</span>
-            <h2 id="home-pricing-heading">Các gói dịch vụ GEO &amp; kết quả đạt được</h2>
-          </div>
-          <a class="card__more" href="/bang-gia-geo/">Xem bảng giá đầy đủ →</a>
+  <!-- ============ DỊCH VỤ ============ -->
+  <section class="sec tint" aria-labelledby="h-dich-vu">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="kicker"><b>Dịch vụ</b>Chọn cách bắt đầu</span>
+          <h2 id="h-dich-vu">Ba cách bắt đầu với <em>Dịch vụ GEO</em></h2>
         </div>
-        <div class="pricing-grid">
-          ${renderPricingCardsGrid({ compact: true })}
+        <p>Audit để biết mình đang ở đâu, gói trọn gói để triển khai toàn bộ, hoặc thuê lẻ từng hạng mục bạn còn thiếu.</p>
+      </div>
+      <div class="svc-grid">
+        ${servicesHtml}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ QUY TRÌNH ============ -->
+  <section class="sec dark" aria-labelledby="h-quy-trinh">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="kicker"><b>Cách làm</b>Quy trình GEO</span>
+          <h2 id="h-quy-trinh">Bốn bước để thương hiệu <em>xuất hiện trong câu trả lời của AI</em></h2>
+        </div>
+        <p>Đi từ đo đạc đến triển khai rồi theo dõi, mỗi bước có đầu ra cụ thể để bạn kiểm tra.</p>
+      </div>
+      <ol class="flow">
+        <li class="reveal"><span class="fn" aria-hidden="true"></span><h3>Audit AI Visibility</h3><p>Đo thương hiệu đang được AI nhắc ở đâu, so với đối thủ và tìm lý do chưa được nhắc.</p><div class="out"><small>Đầu ra</small><b>Báo cáo hiện trạng và danh sách vấn đề</b></div></li>
+        <li class="reveal"><span class="fn" aria-hidden="true"></span><h3>Mở đường cho AI</h3><p>Cho phép AI crawler, tạo llms.txt, chuẩn hóa schema và entity để AI đọc và hiểu đúng.</p><div class="out"><small>Đầu ra</small><b>Website AI đọc được, hiểu đúng</b></div></li>
+        <li class="reveal"><span class="fn" aria-hidden="true"></span><h3>Nội dung đáng trích dẫn</h3><p>Viết lại trang chính theo kiểu trả lời thẳng câu hỏi, có số liệu, nguồn và tác giả rõ ràng.</p><div class="out"><small>Đầu ra</small><b>Trang dịch vụ và bài hướng dẫn chuẩn GEO</b></div></li>
+        <li class="reveal"><span class="fn" aria-hidden="true"></span><h3>Theo dõi và mở rộng</h3><p>Đo tỉ lệ được nhắc tên mỗi tháng, tăng số nguồn uy tín nhắc đến thương hiệu.</p><div class="out"><small>Đầu ra</small><b>Báo cáo trích dẫn AI hằng tháng</b></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ BẢNG GIÁ ============ -->
+  <section class="sec" id="bang-gia" aria-labelledby="h-bang-gia">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="kicker"><b>Bảng giá</b>Gói dịch vụ GEO</span>
+          <h2 id="h-bang-gia">Chi phí <em>rõ ràng</em> cho từng gói</h2>
+        </div>
+        <p>Bắt đầu nhỏ với một lượt audit, hoặc triển khai trọn gói theo lộ trình 90 ngày.</p>
+      </div>
+      <div class="plans">
+        ${plansHtml}
+      </div>
+      <p class="plans-note reveal">Báo giá cuối cùng phụ thuộc quy mô website và số thị trường cần tối ưu.</p>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="sec tint" id="cau-hoi" aria-labelledby="h-faq">
+    <div class="wrap faq-grid">
+      <div class="faq-side reveal">
+        <span class="kicker"><b>FAQ</b>Câu hỏi thường gặp</span>
+        <h2 id="h-faq">Những điều khách hay hỏi về GEO</h2>
+        <p>Câu trả lời ngắn cho các thắc mắc phổ biến trước khi bắt đầu.</p>
+        <div class="ask">
+          <b>Chưa thấy câu hỏi của bạn?</b>
+          <p>Gửi câu hỏi cho chúng tôi, người phụ trách tư vấn sẽ trả lời trực tiếp.</p>
+          <a class="tbtn light" href="/lien-he/">Đặt câu hỏi ${ARROW}</a>
         </div>
       </div>
-    </section>
+      <div class="faq">${faqHtml}</div>
+    </div>
+  </section>
 
-    <section class="section section--tint" aria-labelledby="articles-heading">
-      <div class="container">
-        <div class="section__header" data-reveal>
-          <div>
-            <span class="eyebrow">Kiến thức chuyên sâu</span>
-            <h2 id="articles-heading">Bài viết nổi bật chuẩn SEO &amp; GEO</h2>
+  <!-- ============ CTA ============ -->
+  <section class="sec" aria-labelledby="h-cta">
+    <div class="wrap">
+      <div class="cta reveal">
+        <span class="cites-float cf1" aria-hidden="true">[1] website-cua-ban.vn</span>
+        <span class="cites-float cf2" aria-hidden="true">✓ Được nhắc tên</span>
+        <span class="cites-float cf3" aria-hidden="true">[2] báo ngành</span>
+        <span class="cites-float cf4" aria-hidden="true">4/4 nền tảng</span>
+        <span class="kicker"><b>Bắt đầu</b>Tư vấn và báo giá</span>
+        <h2 id="h-cta">Để AI nhắc đến thương hiệu của bạn <span>khi khách đặt câu hỏi</span></h2>
+        <p>Nhập website để bắt đầu. Ở bước sau bạn để lại tên và email hoặc số điện thoại, chúng tôi sẽ liên hệ lại để tư vấn và báo giá.</p>
+        <form class="cta-form" action="/lien-he/" method="get">
+          <label class="sr-only" for="cta-site">Website của bạn</label>
+          <div class="cta-input">
+            <span aria-hidden="true">https://</span>
+            <input id="cta-site" name="website" type="text" inputmode="url" autocomplete="url" placeholder="website-cua-ban.vn">
+            <button class="tbtn" type="submit">Nhận tư vấn / báo giá ${ARROW}</button>
           </div>
-          <a class="card__more" href="/kien-thuc/">Xem tất cả bài viết →</a>
-        </div>
-        <div class="grid-3">
-          ${featuredArticlesHtml}
-        </div>
+        </form>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="section" aria-labelledby="compare-heading">
-      <div class="container">
-        <div class="section__header" data-reveal>
-          <div>
-            <span class="eyebrow">Khác biệt cốt lõi</span>
-            <h2 id="compare-heading">SEO truyền thống và Dịch vụ GEO</h2>
-          </div>
-          <a class="card__more" href="/kien-thuc/geo-co-ban/geo-la-gi/">GEO là gì? →</a>
-        </div>
-
-        <div class="compare-grid" data-reveal data-delay="60">
-          <div class="table-wrap">
-            <table class="geo-table">
-              <thead>
-                <tr>
-                  <th scope="col">Tiêu chí</th>
-                  <th scope="col">SEO truyền thống</th>
-                  <th scope="col">GEO (AI Search)</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row">Mục tiêu</th>
-                  <td>Xếp hạng liên kết tìm kiếm</td>
-                  <td>Được AI trực tiếp trích dẫn thương hiệu</td>
-                </tr>
-                <tr>
-                  <th scope="row">Nội dung</th>
-                  <td>Tối ưu mật độ từ khóa</td>
-                  <td>Trả lời trực diện 40–60 từ &amp; bảng dữ liệu</td>
-                </tr>
-                <tr>
-                  <th scope="row">Kỹ thuật</th>
-                  <td><code>robots.txt</code>, <code>sitemap.xml</code></td>
-                  <td><code>llms.txt</code>, đồ thị Entity &amp; mở khóa AI bot</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <div>
-            ${renderComparisonMotionScene()}
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section--tint" aria-labelledby="faq-home-heading">
-      <div class="container">
-        <div class="section__header" data-reveal>
-          <div>
-            <span class="eyebrow">Hỏi đáp nhanh</span>
-            <h2 id="faq-home-heading">Câu hỏi thường gặp</h2>
-          </div>
-        </div>
-        <div class="faq-list" data-reveal data-delay="50" style="margin-bottom:28px">
-          ${faqHtml}
-        </div>
-
-        <div class="cta-banner" data-reveal data-delay="90">
-          <div class="cta-banner__content">
-            <h2>Kiểm tra AI Visibility cho website của bạn</h2>
-            <p>Bắt đầu từ bước Audit hoặc đặt lịch tư vấn 1:1 với chuyên gia.</p>
-          </div>
-          <div class="btn-group">
-            <a class="btn btn--primary" href="/dich-vu-geo/audit-ai-visibility/">Mở Audit AI Visibility</a>
-            <a class="btn btn--outline" href="/lien-he/">Đặt lịch tư vấn</a>
-          </div>
-        </div>
-      </div>
-    </section>
-  `;
+</div>`;
 
   const websiteSchema = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    name: SITE.brandName,
+    name: brand,
     url: absoluteUrl('/'),
     inLanguage: 'vi',
     description:
-      'Website dịch vụ GEO giúp thương hiệu tối ưu hiển thị và trích dẫn trên ChatGPT, Perplexity và Google AI Overviews.',
+      'Website dịch vụ GEO giúp thương hiệu được ChatGPT, Google AI Overviews, Perplexity và Gemini nhắc tên và trích dẫn.',
   };
 
   const serviceSchema = {
     '@context': 'https://schema.org',
     '@type': 'ProfessionalService',
-    name: `${SITE.brandName} — Dịch vụ GEO`,
+    name: `${brand} — Dịch vụ GEO`,
     url: absoluteUrl('/'),
     image: absoluteUrl('/assets/images/hero-geo.jpg'),
     areaServed: 'VN',
     serviceType: 'Generative Engine Optimization (GEO)',
-    provider: {
-      '@type': 'Organization',
-      name: SITE.brandName,
-      url: absoluteUrl('/'),
+    provider: { '@type': 'Organization', name: brand, url: absoluteUrl('/') },
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Gói dịch vụ GEO',
+      itemListElement: PRICING_PACKAGES.map((pkg) => ({
+        '@type': 'Offer',
+        name: pkg.name,
+        price: pkg.priceNumeric,
+        priceCurrency: 'VND',
+        description: pkg.summary,
+      })),
     },
   };
 
   return renderLayout({
-    title: 'Dịch vụ GEO | Tối ưu hiển thị AI Search - Zafago GEO',
+    title: `Dịch vụ GEO | Đưa thương hiệu vào câu trả lời AI - ${brand}`,
     description:
-      'Dịch vụ GEO giúp thương hiệu được ChatGPT, Perplexity và Google AI Overviews trích dẫn. Khám phá 6 nhóm giải pháp, bài viết GEO và lối vào Audit AI Visibility.',
+      'Dịch vụ GEO giúp thương hiệu được ChatGPT, Google AI Overviews, Perplexity và Gemini nhắc tên và trích dẫn. Audit AI Visibility, gói GEO trọn gói và bảng giá rõ ràng.',
     canonicalPath: '/',
     activePath: '/',
     ogImage: '/assets/images/hero-geo.jpg',
     breadcrumbs: [{ label: 'Trang chủ', href: '/' }],
     showBreadcrumbOnHome: false,
-    schemas: [
-      buildOrganizationSchema(),
-      websiteSchema,
-      serviceSchema,
-      buildFaqSchema(HOME_FAQS),
-    ],
+    schemas: [buildOrganizationSchema(), websiteSchema, serviceSchema, buildFaqSchema(HOME_FAQS)],
     content,
+    scripts: TIEN_MOTION_SCRIPTS,
   });
 }

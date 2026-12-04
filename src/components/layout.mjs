@@ -1,11 +1,7 @@
 import { SITE, SILO_GROUPS as ALL_SILO_GROUPS, SUPPORT_PAGES as ALL_SUPPORT_PAGES, isLiveHref } from '../data/site.mjs';
+import { TIEN_HEAD, LOGO_SVG } from '../pages/tien-assets.mjs';
 
-// Menu va footer chi hien muc co trang dang phat hanh (xem LIVE_ROUTES)
-const SILO_GROUPS = ALL_SILO_GROUPS.map((group) => ({
-  ...group,
-  children: group.children.filter((child) => isLiveHref(child.href)),
-})).filter((group) => isLiveHref(group.href) || group.children.length);
-const SUPPORT_PAGES = ALL_SUPPORT_PAGES.filter((page) => isLiveHref(page.href));
+// Menu va footer hien du 6 nhom; trang chua phat hanh (ngoai LIVE_ROUTES) hien dang chu "Sap co", khong co link.
 
 export function escapeHtml(value = '') {
   return String(value)
@@ -104,145 +100,113 @@ export function renderBreadcrumb(breadcrumbs = [], { showOnHome = false } = {}) 
   `;
 }
 
+const CONTACT_HREF = '/lien-he/';
+const SOON_TITLE = 'Trang đang được hoàn thiện';
+const CHEVRON =
+  '<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+function isCurrentGroup(group, currentPath) {
+  return group.href === currentPath || group.children.some((child) => child.href === currentPath);
+}
+
 /**
- * Header dung chung voi menu 6 nhom silo da thong nhat + CTA dat lich tu van.
+ * Mot muc trong menu con: trang dang co thi la link, trang chua co thi hien chu kem nhan "Sap co".
  */
-export function renderHeader(activePath = '/') {
-  const navItemsHtml = SILO_GROUPS.map((group) => {
-    const isActive =
-      activePath === group.href ||
-      (group.href !== '/' && activePath.startsWith(group.href));
+function renderDropItem(item, currentPath, { hub = false, description = '' } = {}) {
+  const cls = hub ? 'nav-hub' : 'nav-sub';
+  const inner = hub
+    ? `<b>${escapeHtml(item.label)}</b>${description ? `<small>${escapeHtml(description)}</small>` : ''}`
+    : escapeHtml(item.label);
+  if (!isLiveHref(item.href)) {
+    return `<span class="${cls} soon" title="${SOON_TITLE}">${inner}<em>Sắp có</em></span>`;
+  }
+  const current = item.href === currentPath ? ' aria-current="page"' : '';
+  return `<a class="${cls}" href="${escapeHtml(item.href)}"${current}>${inner}</a>`;
+}
 
-    const childrenHtml = group.children
-      .map((child) => {
-        const badge = child.badge
-          ? `<span class="nav-dropdown__badge">${escapeHtml(child.badge)}</span>`
-          : '';
-        return `
-          <li>
-            <a class="nav-dropdown__link${child.featured ? ' is-featured' : ''}" href="${escapeHtml(child.href)}">
-              <span>${escapeHtml(child.label)}</span>
-              ${badge}
-            </a>
-          </li>
-        `;
-      })
+/**
+ * Header dung chung (giao dien ban Audit): logo, du 6 nhom menu (moi nhom co menu con), nut Lien he.
+ * Tren man hinh hep menu thu vao nut "Menu"; cac nhom mo/dong bang assets/tien/site.js.
+ */
+export function renderHeader(currentPath = '/') {
+  const groupsHtml = ALL_SILO_GROUPS.map((group) => {
+    const id = `nav-${group.id}`;
+    const children = group.children
+      .map((child) => `<li>${renderDropItem(child, currentPath)}</li>`)
       .join('');
-
     return `
-      <li class="nav__item has-dropdown${isActive ? ' is-active' : ''}">
-        <div class="nav__trigger-wrap">
-          <a class="nav__link" href="${escapeHtml(group.href)}"${isActive ? ' aria-current="page"' : ''}>
-            ${escapeHtml(group.label)}
-          </a>
-          <button
-            class="nav__submenu-toggle"
-            type="button"
-            aria-expanded="false"
-            aria-label="Mở menu con ${escapeHtml(group.label)}"
-          >
-            <span aria-hidden="true">▾</span>
-          </button>
-        </div>
-        <ul class="nav-dropdown" aria-label="Danh mục ${escapeHtml(group.label)}">
-          ${childrenHtml}
-        </ul>
-      </li>
-    `;
+        <div class="nav-item${isCurrentGroup(group, currentPath) ? ' is-current' : ''}">
+          <button class="nav-top" type="button" aria-expanded="false" aria-controls="${id}">${escapeHtml(group.label)}${CHEVRON}</button>
+          <div class="nav-drop" id="${id}">
+            ${renderDropItem(group, currentPath, { hub: true, description: group.description })}
+            <ul>${children}</ul>
+          </div>
+        </div>`;
   }).join('');
 
   return `
     <a class="skip-link" href="#main-content">Chuyển đến nội dung chính</a>
-    <header class="site-header">
-      <div class="container site-header__inner">
-        <a class="brand" href="/" aria-label="${escapeHtml(SITE.brandName)} - Trang chủ">
-          <span class="brand__mark" aria-hidden="true">GEO</span>
-          <strong class="brand__name">${escapeHtml(SITE.brandName)}</strong>
-        </a>
-
-        <button
-          class="menu-toggle"
-          type="button"
-          aria-expanded="false"
-          aria-controls="primary-navigation"
-          aria-label="Mở hoặc đóng menu điều hướng"
-        >
-          Menu
-        </button>
-
-        <nav id="primary-navigation" class="primary-nav" aria-label="Menu chính 6 nhóm GEO">
-          <ul class="nav__list">
-            ${navItemsHtml}
-          </ul>
-          <div class="site-header__actions">
-            <a class="btn btn--primary btn--sm" href="/lien-he/">Đặt lịch tư vấn</a>
-          </div>
+    <header class="tp th">
+      <div class="wrap">
+        <a class="logo" href="/" aria-label="${escapeHtml(SITE.brandName)}, về trang chủ">${LOGO_SVG}<span>Zafago <b>GEO</b></span></a>
+        <nav class="nav" id="site-nav" aria-label="Menu chính">
+        <a class="nav-home" href="/"${currentPath === '/' ? ' aria-current="page"' : ''}>Trang chủ</a>${groupsHtml}
+        <a class="nav-cta" href="${CONTACT_HREF}"${currentPath === CONTACT_HREF ? ' aria-current="page"' : ''}>Liên hệ</a>
         </nav>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><i aria-hidden="true"></i>Menu</button>
       </div>
     </header>
   `;
 }
 
+/** Muc trong footer: link neu trang dang co, chu mo neu trang chua co. */
+function renderFootItem(item) {
+  if (!isLiveHref(item.href)) {
+    return `<li><span class="soon" title="${SOON_TITLE}">${escapeHtml(item.label)}</span></li>`;
+  }
+  return `<li><a href="${escapeHtml(item.href)}">${escapeHtml(item.label)}</a></li>`;
+}
+
 /**
- * Footer dung chung gom 6 nhom silo, trang ho tro va thong tin NAP dong bo.
+ * Footer dung chung (giao dien ban Audit): thuong hieu, lien he, du 6 nhom trang va trang ho tro.
  */
 export function renderFooter() {
-  const groupsHtml = SILO_GROUPS.map((group) => {
-    const linksHtml = group.children
-      .slice(0, 3)
-      .map(
-        (child) =>
-          `<li><a href="${escapeHtml(child.href)}">${escapeHtml(child.label)}</a></li>`
-      )
-      .join('');
+  const groupsHtml = ALL_SILO_GROUPS.map(
+    (group) => `
+          <div>
+            <p class="fh">${escapeHtml(group.label)}</p>
+            <ul>${[{ label: `Tổng quan ${group.label}`, href: group.href }, ...group.children].map(renderFootItem).join('')}</ul>
+          </div>`
+  ).join('');
 
-    return `
-      <div class="footer-col">
-        <h3 class="footer-col__title">
-          <a href="${escapeHtml(group.href)}">${escapeHtml(group.order)}. ${escapeHtml(group.label)}</a>
-        </h3>
-        <ul class="footer-col__list">
-          ${linksHtml}
-        </ul>
-      </div>
-    `;
-  }).join('');
-
-  const supportHtml = SUPPORT_PAGES.map(
-    (page) => `<li><a href="${escapeHtml(page.href)}">${escapeHtml(page.label)}</a></li>`
+  const supportHtml = ALL_SUPPORT_PAGES.map((page) =>
+    isLiveHref(page.href)
+      ? `<a href="${escapeHtml(page.href)}">${escapeHtml(page.label)}</a>`
+      : `<span class="soon" title="${SOON_TITLE}">${escapeHtml(page.label)}</span>`
   ).join('');
 
   return `
-    <footer class="site-footer">
-      <div class="container">
-        <div class="site-footer__top">
-          <div class="footer-brand">
-            <a class="brand" href="/">
-              <span class="brand__mark" aria-hidden="true">GEO</span>
-              <strong class="brand__name">${escapeHtml(SITE.brandName)}</strong>
-            </a>
-            <p class="footer-brand__desc">
-              Giải pháp tối ưu hiển thị và trích dẫn thương hiệu trên ChatGPT, Perplexity &amp; Google AI Overviews.
-            </p>
-            <p class="footer-contact">
-              <a href="mailto:${escapeHtml(SITE.email)}">${escapeHtml(SITE.email)}</a> ·
-              <a href="${escapeHtml(SITE.phoneHref)}">${escapeHtml(SITE.phone)}</a> ·
-              ${escapeHtml(SITE.address)}
-            </p>
+    <footer class="tp tf">
+      <div class="wrap">
+        <div class="foot-top">
+          <div class="foot-brand">
+            <a class="logo" href="/" aria-label="${escapeHtml(SITE.brandName)}, về trang chủ">${LOGO_SVG}<span>Zafago <b>GEO</b></span></a>
+            <p>Dịch vụ GEO giúp thương hiệu được ChatGPT, Google AI Overviews, Perplexity và Gemini nhắc tên và trích dẫn.</p>
           </div>
-
-          <div class="footer-grid" aria-label="Sơ đồ 6 nhóm nội dung website">
-            ${groupsHtml}
+          <div class="foot-reach">
+            <ul class="foot-contact">
+              <li><a href="mailto:${escapeHtml(SITE.email)}">${escapeHtml(SITE.email)}</a></li>
+              <li><a href="${escapeHtml(SITE.phoneHref)}">${escapeHtml(SITE.phone)}</a></li>
+              <li>${escapeHtml(SITE.address)}</li>
+            </ul>
+            <a class="tbtn light" href="${CONTACT_HREF}">Nhận tư vấn / báo giá</a>
           </div>
         </div>
-
-        <div class="site-footer__bottom">
-          <p class="site-footer__copy">© 2026 ${escapeHtml(SITE.brandName)}. Bảo lưu mọi quyền.</p>
-          <ul class="footer-support-links" aria-label="Trang hỗ trợ">
-            ${supportHtml}
-            <li><a href="/llms.txt">llms.txt</a></li>
-            <li><a href="/sitemap.xml">Sitemap</a></li>
-          </ul>
+        <nav class="foot-links" aria-label="Danh mục trang">${groupsHtml}
+        </nav>
+        <div class="foot-bottom">
+          <span>© 2026 ${escapeHtml(SITE.brandName)}. Bảo lưu mọi quyền.</span>
+          <nav aria-label="Liên kết phụ">${supportHtml}<a href="/llms.txt">llms.txt</a><a href="/sitemap.xml">Sitemap</a></nav>
         </div>
       </div>
     </footer>
@@ -298,18 +262,19 @@ export function renderLayout({
   <meta name="twitter:description" content="${escapeHtml(description)}">
   <meta name="twitter:image" content="${escapeHtml(ogImageUrl)}">
   <script>document.documentElement.classList.add('js-motion');</script>
-  <link rel="stylesheet" href="/assets/styles.css">${head}
+  <link rel="stylesheet" href="/assets/styles.css">${TIEN_HEAD}${head}
   ${schemaTags}
 </head>
 <body>
   <div class="scroll-progress" aria-hidden="true"></div>
-  ${renderHeader(activePath)}
+  ${renderHeader(canonicalPath)}
   ${renderBreadcrumb(breadcrumbs, { showOnHome: showBreadcrumbOnHome })}
   <main id="main-content">
     ${content}
   </main>
   ${renderFooter()}
-  <script src="/assets/main.js" defer></script>${scripts}
+  <script src="/assets/main.js" defer></script>
+  <script src="/assets/tien/site.js" defer></script>${scripts}
 </body>
 </html>
 `;

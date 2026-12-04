@@ -1,6 +1,5 @@
 import { SITE } from '../data/site.mjs';
 import { renderLayout, escapeHtml, absoluteUrl } from '../components/layout.mjs';
-import { TIEN_HEAD } from './tien-assets.mjs';
 
 /* Trang /lien-he/ (phan cua Tien): form tu van lay ten, website, email hoac so dien thoai.
    Ban demo: chi kiem tra phia trinh duyet, chua gui du lieu di dau. */
@@ -110,7 +109,6 @@ export function renderContactPage() {
       { label: 'Liên hệ & đặt lịch', href: '/lien-he/' },
     ],
     schemas: [contactSchema],
-    head: TIEN_HEAD,
     scripts: `
   <script src="/assets/tien/contact-form.js" defer></script>`,
     content,

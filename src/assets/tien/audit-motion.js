@@ -135,7 +135,10 @@
   /* ---------- 4. Hero: mô phỏng người dùng hỏi 4 nền tảng AI ---------- */
   (function heroSim() {
     var root = $('#hero-viz'); if (!root) return;
-    var S = [
+    /* Kich ban lay tu data-scenes (moi trang mot bo cau hoi), khong co thi dung bo mac dinh */
+    var custom = null;
+    try { custom = root.dataset.scenes ? JSON.parse(root.dataset.scenes) : null; } catch (err) { custom = null; }
+    var S = custom && custom.length ? custom : [
       { e: 0, q: 'Đơn vị nào làm GEO uy tín tại Việt Nam?',
         a: 'Một số đơn vị được nhắc đến nhiều gồm {Thương_hiệu_của_bạn}[1], *Đơn_vị_B*[2] và *Đơn_vị_C*[3]. Các đơn vị này có nội dung chuyên sâu và thường được báo chí trích dẫn.',
         c: ['Website của bạn', 'Báo điện tử', 'Thư mục doanh nghiệp'], ok: true, sub: 'Vị trí #1 · 3 nguồn' },
