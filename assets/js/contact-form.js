@@ -21,6 +21,16 @@
     return good;
   }
 
+  // Điền sẵn website khi đến từ ô "Nhập website" ở trang dịch vụ (?website=...)
+  try {
+    var pre = new URLSearchParams(location.search).get('website');
+    if (pre) {
+      var site = form.querySelector('#website');
+      site.value = pre.trim().slice(0, 200);
+      document.getElementById('name').focus();
+    }
+  } catch (err) { /* trình duyệt cũ: bỏ qua */ }
+
   Array.prototype.forEach.call(form.querySelectorAll('input'), function (input) {
     input.addEventListener('blur', function () { check(input); });
     input.addEventListener('input', function () {
