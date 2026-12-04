@@ -1,3 +1,4 @@
+import { prepareHtml } from '../src/data/deployment.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -178,10 +179,11 @@ function build() {
   const renderedRoutes = [];
 
   for (const page of allPages) {
-    writeRouteHtml(page.path, unlinkDeadAnchors(page.render()));
+    writeRouteHtml(page.path, prepareHtml(unlinkDeadAnchors(page.render())));
     renderedRoutes.push(page.path);
   }
 
+  fs.writeFileSync(path.join(DIST, '.nojekyll'), '');
   fs.writeFileSync(path.join(DIST, 'robots.txt'), buildRobotsTxt(), 'utf8');
   fs.writeFileSync(path.join(DIST, 'llms.txt'), buildLlmsTxt(), 'utf8');
   fs.writeFileSync(path.join(DIST, 'sitemap.xml'), buildSitemapXml(renderedRoutes), 'utf8');

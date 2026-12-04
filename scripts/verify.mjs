@@ -1,3 +1,4 @@
+import { BASE_PATH, publicPath, routePath } from '../src/data/deployment.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
@@ -86,7 +87,7 @@ function run() {
       const altMatch = /alt="([^"]*)"/i.exec(tag);
       assert.ok(srcMatch, `<img> missing src in ${file}`);
       assert.ok(altMatch && altMatch[1].trim().length > 0, `<img> missing descriptive alt in ${file}`);
-      const imgPath = path.join(DIST, srcMatch[1].replace(/^\/+/, ''));
+      const imgPath = path.join(DIST, routePath(srcMatch[1]).replace(/^\/+/, ''));
       assert.ok(fs.existsSync(imgPath), `Missing image asset ${srcMatch[1]} referenced in ${file}`);
       checkedImages += 1;
     }
@@ -100,11 +101,22 @@ function run() {
       checkedSchemas += 1;
     }
 
+    // Assets and form actions must also stay inside the deployed repository path.
+    for (const [, , href] of html.matchAll(/\b(src|action)="(\/(?!\/)[^"]*)"/g)) {
+      const local = routePath(href.split(/[?#]/)[0]);
+      const target = local.endsWith('/') ? path.join(DIST, local.slice(1), 'index.html') : path.join(DIST, local.slice(1));
+      assert.ok(fs.existsSync(target), `Broken asset/form target ${href} in ${file}`);
+    }
+    if (BASE_PATH) {
+      const canonical = /<link rel="canonical" href="([^"]+)"/.exec(html)[1];
+      assert.ok(canonical.startsWith(SITE.domain.replace(/\/+$/, '') + '/'), `Incorrect deployed canonical: ${canonical}`);
+    }
+
     // Internal links resolve in dist/
     const hrefRegex = /href="(\/[^"#?]*)(#[^"]*)?"/g;
     let hrefMatch;
     while ((hrefMatch = hrefRegex.exec(html)) !== null) {
-      const targetPath = hrefMatch[1];
+      const targetPath = routePath(hrefMatch[1]);
       checkedLinks += 1;
       const diskTarget = targetPath.endsWith('/')
         ? path.join(DIST, targetPath.slice(1), 'index.html')
@@ -124,17 +136,17 @@ function run() {
   }
 
   // Verify Homepage -> /dich-vu-geo/ & Audit entry links
-  assert.ok(homeHtml.includes('href="/dich-vu-geo/"'), 'Home missing link to /dich-vu-geo/');
+  assert.ok(homeHtml.includes(`href="${publicPath('/dich-vu-geo/')}"`), 'Home missing link to /dich-vu-geo/');
   assert.ok(
-    homeHtml.includes('href="/dich-vu-geo/#audit-ai-visibility"') ||
-      homeHtml.includes('href="/dich-vu-geo/audit-ai-visibility/"'),
+    homeHtml.includes(`href="${publicPath('/dich-vu-geo/#audit-ai-visibility')}"`) ||
+      homeHtml.includes(`href="${publicPath('/dich-vu-geo/audit-ai-visibility/')}"`),
     'Home missing entry link to Audit'
   );
 
   // Verify /dich-vu-geo/ has shared breadcrumb and Audit entry spotlight
   assert.ok(servicesHtml.includes('aria-label="Breadcrumb"'), '/dich-vu-geo/ missing shared Breadcrumb');
   assert.ok(servicesHtml.includes('id="audit-ai-visibility"'), '/dich-vu-geo/ missing #audit-ai-visibility entry section');
-  assert.ok(servicesHtml.includes('href="/dich-vu-geo/audit-ai-visibility/"'), '/dich-vu-geo/ missing link to Audit page');
+  assert.ok(servicesHtml.includes(`href="${publicPath('/dich-vu-geo/audit-ai-visibility/')}"`), '/dich-vu-geo/ missing link to Audit page');
 
   // Verify Audit page has 3-level breadcrumb
   assert.ok(auditHtml.includes('aria-label="Breadcrumb"'), 'Audit page missing shared Breadcrumb');

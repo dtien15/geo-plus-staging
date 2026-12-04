@@ -59,3 +59,10 @@ Trang chủ có 10 section: hero, nền tảng giá trị, ví dụ hành trình
 Dịch vụ GEO có 11 section: hero, giải thích phạm vi, lối vào Audit, danh mục, chọn phạm vi, tài liệu bàn giao, đo lường, yếu tố chi phí, phối hợp, FAQ và liên hệ.
 Chấm luồng dữ liệu lấy vị trí trực tiếp trên đường SVG bằng `getPointAtLength`, không dùng phép dịch ngang. Cảnh Three.js chỉ còn quỹ đạo và điểm thưa; bỏ lưới tam giác và dây chéo dày.
 Khối gói tổng thể chuyển sang nền sáng và sơ đồ giai đoạn. Ví dụ hội thoại có câu trả lời đọc được thay cho thanh skeleton. Số section là thông tin kiểm tra cấu trúc, không phải thước đo hay cam kết thứ hạng SEO.
+
+## GitHub Pages
+
+Chọn Settings → Pages → Source: GitHub Actions. Workflow `.github/workflows/pages.yml` tự build, kiểm tra và deploy `dist` mỗi lần push `main`; có thể chạy lại bằng workflow_dispatch.
+Workflow lấy `SITE_URL` và `BASE_PATH` trực tiếp từ cấu hình Pages để canonical, sitemap, CSS/JS, liên kết và form hoạt động cả dưới `/geo-plus-staging/` lẫn domain riêng sau này.
+`dist` vẫn là đầu ra build, không commit. Không cần cài dependency npm vì build dùng thư viện chuẩn Node. `.nojekyll` được tạo trong đầu ra.
+GitHub Pages chỉ phục vụ website tĩnh; form hiện vẫn là demo, chưa có dịch vụ tiếp nhận dữ liệu.
