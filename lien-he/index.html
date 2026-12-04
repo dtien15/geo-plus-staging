@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Liên hệ &amp; đặt lịch tư vấn | GEO Plus</title>
+<meta name="description" content="Để lại tên, website và email hoặc số điện thoại để nhận tư vấn và báo giá dịch vụ GEO.">
+<link rel="stylesheet" href="/assets/css/tien.css">
+</head>
+<body>
+
+<!-- Header/footer tạm: thay bằng layout dùng chung của Hiếu khi có -->
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/">GEO <span>Plus</span></a>
+    <nav class="nav" aria-label="Menu chính">
+      <a href="/dich-vu-geo/">Dịch vụ GEO</a>
+      <a href="/bang-gia-geo/">Bảng giá GEO</a>
+      <a href="/giai-phap/">Giải pháp</a>
+      <a href="/kien-thuc/">Kiến thức</a>
+      <a href="/case-study/">Case study</a>
+      <a href="/cong-cu/">Công cụ</a>
+      <a href="/lien-he/" aria-current="page">Liên hệ</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Trang chủ</a></li>
+        <li aria-current="page">Liên hệ</li>
+      </ol>
+    </nav>
+
+    <div class="contact">
+      <div>
+        <h1>Nhận tư vấn / báo giá</h1>
+        <p class="intro">Để lại thông tin, chúng tôi sẽ liên hệ lại để trao đổi nhu cầu và gửi báo giá phù hợp.</p>
+        <ul>
+          <li>Chỉ cần ba thông tin: tên, website, cách liên hệ.</li>
+          <li>Bạn có thể để email hoặc số điện thoại, một trong hai là đủ.</li>
+        </ul>
+      </div>
+
+      <form class="lead-form" id="lead-form" novalidate>
+        <div class="field">
+          <label for="name">Họ và tên</label>
+          <input id="name" name="name" type="text" autocomplete="name" required>
+          <div class="error">Vui lòng nhập họ và tên.</div>
+        </div>
+        <div class="field">
+          <label for="website">Website</label>
+          <input id="website" name="website" type="text" inputmode="url" autocomplete="url" placeholder="vidu.com" required>
+          <div class="error">Vui lòng nhập địa chỉ website hợp lệ, ví dụ vidu.com.</div>
+        </div>
+        <div class="field">
+          <label for="contact">Email hoặc số điện thoại</label>
+          <input id="contact" name="contact" type="text" autocomplete="email" required>
+          <div class="hint">Nhập một trong hai.</div>
+          <div class="error">Vui lòng nhập email hoặc số điện thoại hợp lệ.</div>
+        </div>
+        <button class="btn" type="submit">Gửi yêu cầu tư vấn</button>
+        <div class="form-ok" id="form-ok" role="status">Cảm ơn bạn. Yêu cầu đã được ghi nhận, chúng tôi sẽ liên hệ lại sớm.</div>
+        <p class="demo-note">Bản demo nội bộ: form chưa gửi dữ liệu đi đâu.</p>
+      </form>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">© GEO Plus · <a href="/ve-chung-toi/">Về chúng tôi</a> · <a href="/lien-he/">Liên hệ</a> · <a href="/chinh-sach/">Chính sách &amp; điều khoản</a></div>
+</footer>
+
+<script src="/assets/js/contact-form.js"></script>
+</body>
+</html>
