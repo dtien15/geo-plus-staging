@@ -288,10 +288,12 @@ export function renderLayout({
   <meta name="twitter:title" content="${escapeHtml(title)}">
   <meta name="twitter:description" content="${escapeHtml(description)}">
   <meta name="twitter:image" content="${escapeHtml(ogImageUrl)}">
+  <script>document.documentElement.classList.add('js-motion');</script>
   <link rel="stylesheet" href="/assets/styles.css">
   ${schemaTags}
 </head>
 <body>
+  <div class="scroll-progress" aria-hidden="true"></div>
   ${renderHeader(activePath)}
   ${renderBreadcrumb(breadcrumbs, { showOnHome: showBreadcrumbOnHome })}
   <main id="main-content">

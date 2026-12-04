@@ -59,7 +59,7 @@ export function renderArticlePage(article) {
     <article class="article-page">
       <header class="hero hero--compact">
         <div class="container hero__grid">
-          <div>
+          <div data-hero-step="1">
             <span class="eyebrow">${escapeHtml(article.category)} · ${escapeHtml(article.readTime)}</span>
             <h1>${escapeHtml(article.title)}</h1>
             <p class="article-meta">
@@ -71,7 +71,7 @@ export function renderArticlePage(article) {
               <p>${escapeHtml(article.directAnswer)}</p>
             </div>
           </div>
-          <figure class="visual-frame">
+          <figure class="visual-frame visual-frame--float" data-hero-step="2">
             <img
               src="${escapeHtml(article.image)}"
               alt="${escapeHtml(article.imageAlt)}"
@@ -88,7 +88,7 @@ export function renderArticlePage(article) {
           <div class="article-body">
             ${sectionsHtml}
 
-            <div class="cta-banner" style="margin-top:28px">
+            <div class="cta-banner" data-reveal style="margin-top:28px">
               <div class="cta-banner__content">
                 <h2>Áp dụng ngay cho website của bạn</h2>
                 <p>Xem chi tiết <a href="${escapeHtml(article.targetServiceHref)}">${escapeHtml(article.targetServiceLabel)}</a> hoặc kiểm tra hiện trạng qua Audit AI Visibility.</p>
@@ -115,7 +115,7 @@ export function renderArticlePage(article) {
 
       <section class="section section--tint" aria-labelledby="related-articles-title">
         <div class="container">
-          <div class="section__header">
+          <div class="section__header" data-reveal>
             <div>
               <span class="eyebrow">Bài viết cùng cụm</span>
               <h2 id="related-articles-title">Đọc thêm về GEO</h2>

@@ -36,8 +36,8 @@ export function renderServicesHubPage() {
 
   const pairedCardsHtml = pairedServices
     .map(
-      (service) => `
-      <article class="card${service.isAuditEntry ? ' card--highlight' : ''}">
+      (service, idx) => `
+      <article class="card${service.isAuditEntry ? ' card--highlight' : ''}" data-reveal data-delay="${idx * 70}">
         <div>
           <span class="card__tag">${escapeHtml(service.priorityTag)}</span>
           <h3 style="margin-top:8px"><a href="${escapeHtml(service.href)}">${escapeHtml(service.name)}</a></h3>
@@ -54,8 +54,8 @@ export function renderServicesHubPage() {
 
   const specializedCardsHtml = specializedServices
     .map(
-      (service) => `
-      <article class="service-row">
+      (service, idx) => `
+      <article class="service-row" data-reveal data-delay="${idx * 55}">
         <div>
           <span class="card__tag">${escapeHtml(service.priorityTag)}</span>
           <h3 style="margin-top:8px"><a href="${escapeHtml(service.href)}">${escapeHtml(service.name)}</a></h3>
@@ -69,8 +69,8 @@ export function renderServicesHubPage() {
 
   const guideArticlesHtml = ARTICLES.slice(1, 4)
     .map(
-      (article) => `
-      <article class="card article-card">
+      (article, idx) => `
+      <article class="card article-card" data-reveal data-delay="${idx * 70}">
         <a class="article-card__thumb" href="${escapeHtml(article.href)}">
           <img
             src="${escapeHtml(article.image)}"
@@ -105,8 +105,8 @@ export function renderServicesHubPage() {
 
   const content = `
     <section class="hero hero--compact" aria-labelledby="services-hub-title">
-      <div class="container">
-        <span class="eyebrow">Silo 1 · Dịch vụ GEO</span>
+      <div class="container" data-hero-step="1">
+        <span class="eyebrow"><span class="live-dot" aria-hidden="true"></span> Silo 1 · Dịch vụ GEO</span>
         <h1 id="services-hub-title">Dịch vụ GEO cho doanh nghiệp</h1>
         <p class="hero__summary">
           7 hạng mục tối ưu từ Audit AI Visibility, <code>llms.txt</code>, Schema &amp; Entity đến nội dung chuẩn trích dẫn trên AI Search.
@@ -120,19 +120,41 @@ export function renderServicesHubPage() {
 
     <section id="audit-ai-visibility" class="section section--tint" aria-labelledby="audit-entry-title">
       <div class="container">
-        <div class="audit-spotlight hero__grid">
+        <div class="audit-spotlight hero__grid" data-hero-step="2">
           <div>
-            <span class="audit-spotlight__tag">Lối vào Audit · Bấm từ Trang chủ</span>
+            <span class="audit-spotlight__tag"><span class="live-dot" aria-hidden="true"></span> Lối vào Audit · Bấm từ Trang chủ</span>
             <h2 id="audit-entry-title">Audit AI Visibility</h2>
-            <p class="card__desc" style="margin-bottom:18px">
+            <p class="card__desc" style="margin-bottom:14px">
               Đo tỷ lệ thương hiệu xuất hiện trên ChatGPT, Perplexity, AI Overviews và phát hiện lỗi crawl AI trước khi triển khai gói trọn gói.
             </p>
+
+            <div class="interactive-widget" data-tabs style="margin-top:0;margin-bottom:16px" aria-label="4 trụ cột Audit">
+              <div class="tab-bar" role="tablist">
+                <button class="tab-btn is-active" type="button" role="tab" aria-selected="true" data-tab-target="a1">1. Visibility</button>
+                <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab-target="a2">2. Crawl</button>
+                <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab-target="a3">3. Schema</button>
+                <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab-target="a4">4. Silo</button>
+              </div>
+              <div class="tab-panel is-active" role="tabpanel" data-tab-panel="a1">
+                <p class="tab-panel__quote">Chấm điểm Share of Voice trên ChatGPT, Perplexity &amp; AI Overviews theo bộ prompt ngành.</p>
+              </div>
+              <div class="tab-panel" role="tabpanel" data-tab-panel="a2">
+                <p class="tab-panel__quote">Rà soát <code>robots.txt</code>, <code>llms.txt</code> và khả năng đọc HTML tĩnh của AI crawler.</p>
+              </div>
+              <div class="tab-panel" role="tabpanel" data-tab-panel="a3">
+                <p class="tab-panel__quote">Kiểm định JSON-LD (Organization, Service, FAQPage, BreadcrumbList) &amp; Entity.</p>
+              </div>
+              <div class="tab-panel" role="tabpanel" data-tab-panel="a4">
+                <p class="tab-panel__quote">Đánh giá cấu trúc Silo 3 cấp, đoạn trả lời ngắn và lộ trình tối ưu 30–90 ngày.</p>
+              </div>
+            </div>
+
             <div class="btn-group">
               <a class="btn btn--primary" href="/dich-vu-geo/audit-ai-visibility/">Vào trang Audit</a>
               <a class="btn btn--outline" href="/bang-gia-geo/audit-ai-visibility/">Xem bảng giá audit</a>
             </div>
           </div>
-          <figure class="visual-frame">
+          <figure class="visual-frame visual-frame--float">
             <img
               src="/assets/images/audit-ai.jpg"
               alt="Minh họa đo lường và kiểm toán Audit AI Visibility trên các nền tảng tìm kiếm AI"
@@ -147,7 +169,7 @@ export function renderServicesHubPage() {
 
     <section class="section" aria-labelledby="catalog-title">
       <div class="container">
-        <div class="section__header">
+        <div class="section__header" data-reveal>
           <div>
             <span class="eyebrow">Danh mục dịch vụ</span>
             <h2 id="catalog-title">2 gói trọng tâm &amp; 5 dịch vụ chuyên sâu</h2>
@@ -167,7 +189,7 @@ export function renderServicesHubPage() {
 
     <section class="section section--tint" aria-labelledby="services-articles-title">
       <div class="container">
-        <div class="section__header">
+        <div class="section__header" data-reveal>
           <div>
             <span class="eyebrow">Tài liệu hỗ trợ</span>
             <h2 id="services-articles-title">Bài viết hướng dẫn nên đọc</h2>
@@ -182,18 +204,18 @@ export function renderServicesHubPage() {
 
     <section class="section" aria-labelledby="services-faq-title">
       <div class="container">
-        <div class="section__header">
+        <div class="section__header" data-reveal>
           <div>
             <span class="eyebrow">Hỏi đáp</span>
             <h2 id="services-faq-title">Câu hỏi thường gặp</h2>
           </div>
           <a class="card__more" href="/kien-thuc/geo-co-ban/geo-la-gi/">GEO là gì? →</a>
         </div>
-        <div class="faq-list" style="margin-bottom:28px">
+        <div class="faq-list" data-reveal data-delay="50" style="margin-bottom:28px">
           ${faqHtml}
         </div>
 
-        <div class="cta-banner">
+        <div class="cta-banner" data-reveal data-delay="90">
           <div class="cta-banner__content">
             <h2>Bắt đầu từ bước Audit AI Visibility</h2>
             <p>Đánh giá nhanh hiện trạng website và nhận lộ trình tối ưu phù hợp.</p>

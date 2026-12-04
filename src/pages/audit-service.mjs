@@ -42,8 +42,8 @@ export function renderAuditServicePage() {
   const content = `
     <section class="hero" aria-labelledby="audit-page-title">
       <div class="container hero__grid">
-        <div>
-          <span class="eyebrow">Dịch vụ GEO · Khởi điểm</span>
+        <div data-hero-step="1">
+          <span class="eyebrow"><span class="live-dot" aria-hidden="true"></span> Dịch vụ GEO · Khởi điểm</span>
           <h1 id="audit-page-title">Audit AI Visibility</h1>
           <p class="hero__summary">
             Đo mức độ thương hiệu được AI Search nhắc tên và phát hiện lỗi <code>robots.txt</code>, <code>llms.txt</code>, Schema &amp; Entity khiến website chưa được trích dẫn.
@@ -54,8 +54,8 @@ export function renderAuditServicePage() {
           </div>
         </div>
 
-        <aside class="audit-spotlight" aria-labelledby="audit-deliverables-title">
-          <figure class="visual-frame" style="margin-bottom:14px;padding:8px">
+        <aside class="audit-spotlight" data-hero-step="2" aria-labelledby="audit-deliverables-title">
+          <figure class="visual-frame visual-frame--float" style="margin-bottom:14px;padding:8px">
             <img
               src="/assets/images/audit-ai.jpg"
               alt="Biểu đồ đo lường Audit AI Visibility và trích dẫn thương hiệu trên AI Search"
@@ -79,14 +79,14 @@ export function renderAuditServicePage() {
 
     <section class="section section--tint" aria-labelledby="audit-scope-title">
       <div class="container">
-        <div class="section__header">
+        <div class="section__header" data-reveal>
           <div>
             <span class="eyebrow">Phạm vi kiểm tra</span>
             <h2 id="audit-scope-title">4 lớp đánh giá chuẩn GEO</h2>
           </div>
         </div>
 
-        <div class="table-wrap">
+        <div class="table-wrap" data-reveal data-delay="60">
           <table class="geo-table">
             <thead>
               <tr>
@@ -124,7 +124,7 @@ export function renderAuditServicePage() {
 
     <section class="section" aria-labelledby="audit-next-title">
       <div class="container grid-2">
-        <article class="card">
+        <article class="card" data-reveal>
           <div>
             <span class="eyebrow">Tìm hiểu thêm</span>
             <h2 id="audit-next-title">Hướng dẫn liên quan</h2>
@@ -135,7 +135,7 @@ export function renderAuditServicePage() {
           <a class="card__more" href="/kien-thuc/geo-co-ban/geo-la-gi/">GEO là gì? →</a>
         </article>
 
-        <article class="card">
+        <article class="card" data-reveal data-delay="70">
           <div>
             <span class="eyebrow">Hỏi đáp nhanh</span>
             <h2>Câu hỏi về Audit</h2>

@@ -36,10 +36,10 @@ const SILO_MICRO = {
 };
 
 export function renderHomePage() {
-  const siloCardsHtml = SILO_GROUPS.map((group) => {
+  const siloCardsHtml = SILO_GROUPS.map((group, idx) => {
     const desc = SILO_MICRO[group.id] || group.description;
     return `
-      <article class="card">
+      <article class="card" data-reveal data-delay="${idx * 55}">
         <div>
           <span class="card__num">0${group.order}</span>
           <h3><a href="${escapeHtml(group.href)}">${escapeHtml(group.label)}</a></h3>
@@ -52,8 +52,8 @@ export function renderHomePage() {
 
   const featuredArticlesHtml = ARTICLES.slice(0, 3)
     .map(
-      (article) => `
-      <article class="card article-card">
+      (article, idx) => `
+      <article class="card article-card" data-reveal data-delay="${idx * 70}">
         <a class="article-card__thumb" href="${escapeHtml(article.href)}">
           <img
             src="${escapeHtml(article.image)}"
@@ -90,8 +90,8 @@ export function renderHomePage() {
   const content = `
     <section class="hero" aria-labelledby="hero-title">
       <div class="container hero__grid">
-        <div>
-          <span class="eyebrow">GEO · AI Search Optimization</span>
+        <div data-hero-step="1">
+          <span class="eyebrow"><span class="live-dot" aria-hidden="true"></span> GEO · AI Search Optimization</span>
           <h1 id="hero-title">Dịch vụ GEO đưa thương hiệu vào câu trả lời AI</h1>
           <p class="hero__summary">
             Chuẩn hóa nội dung trả lời trực diện, Schema &amp; Entity và <code>llms.txt</code> để ChatGPT, Perplexity và Google AI Overviews trích dẫn chính xác thương hiệu của bạn.
@@ -100,10 +100,30 @@ export function renderHomePage() {
             <a class="btn btn--primary" href="/dich-vu-geo/">Khám phá Dịch vụ GEO</a>
             <a class="btn btn--outline" href="/dich-vu-geo/#audit-ai-visibility">Vào lối Audit</a>
           </div>
+
+          <div class="interactive-widget" data-tabs aria-label="Mô phỏng trích dẫn AI Search">
+            <div class="tab-bar" role="tablist" aria-label="Chọn nền tảng AI">
+              <button class="tab-btn is-active" type="button" role="tab" aria-selected="true" data-tab-target="chatgpt">ChatGPT</button>
+              <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab-target="perplexity">Perplexity</button>
+              <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab-target="aio">AI Overviews</button>
+            </div>
+            <div class="tab-panel is-active" role="tabpanel" data-tab-panel="chatgpt">
+              <p class="tab-panel__quote">“Để tối ưu AI Visibility, doanh nghiệp nên bắt đầu bằng Audit crawl bot, chuẩn hóa <code>llms.txt</code> và Schema Entity…”</p>
+              <span class="tab-panel__source">✓ Trích dẫn nguồn: Zafago GEO · /dich-vu-geo/</span>
+            </div>
+            <div class="tab-panel" role="tabpanel" data-tab-panel="perplexity">
+              <p class="tab-panel__quote">“Quy trình GEO chuẩn gồm 4 bước kiểm toán hiển thị AI, cấu trúc Silo 3 cấp và đoạn trả lời 40–60 từ.”</p>
+              <span class="tab-panel__source">✓ Nguồn [1]: Zafago GEO · Audit AI Visibility</span>
+            </div>
+            <div class="tab-panel" role="tabpanel" data-tab-panel="aio">
+              <p class="tab-panel__quote">“Dịch vụ GEO kết hợp cấu trúc dữ liệu JSON-LD và brand mentions giúp tăng tỷ lệ xuất hiện trong AI Overviews.”</p>
+              <span class="tab-panel__source">✓ Xác thực thực thể: Zafago GEO</span>
+            </div>
+          </div>
         </div>
 
-        <div class="audit-spotlight" aria-labelledby="home-audit-entry">
-          <figure class="visual-frame" style="margin-bottom:14px;padding:8px">
+        <div class="audit-spotlight" data-hero-step="2" aria-labelledby="home-audit-entry">
+          <figure class="visual-frame visual-frame--float" style="margin-bottom:14px;padding:8px">
             <img
               src="/assets/images/hero-geo.jpg"
               alt="Minh họa thương hiệu được AI Search xác thực và trích dẫn nguồn chuẩn GEO"
@@ -112,7 +132,7 @@ export function renderHomePage() {
               fetchpriority="high"
             >
           </figure>
-          <span class="audit-spotlight__tag">Lối vào ưu tiên</span>
+          <span class="audit-spotlight__tag"><span class="live-dot" aria-hidden="true"></span> Lối vào ưu tiên</span>
           <h2 id="home-audit-entry">Audit AI Visibility</h2>
           <p class="card__desc" style="margin-bottom:14px">
             Đo mức độ AI nhắc đến thương hiệu, kiểm tra <code>llms.txt</code> và Schema trước khi triển khai.
@@ -127,7 +147,7 @@ export function renderHomePage() {
 
     <section class="section section--tint" aria-labelledby="silo-heading">
       <div class="container">
-        <div class="section__header">
+        <div class="section__header" data-reveal>
           <div>
             <span class="eyebrow">Cấu trúc 6 nhóm Silo</span>
             <h2 id="silo-heading">Kiến trúc nội dung chuẩn GEO</h2>
@@ -142,7 +162,7 @@ export function renderHomePage() {
 
     <section class="section" aria-labelledby="articles-heading">
       <div class="container">
-        <div class="section__header">
+        <div class="section__header" data-reveal>
           <div>
             <span class="eyebrow">Kiến thức chuyên sâu</span>
             <h2 id="articles-heading">Bài viết nổi bật chuẩn SEO &amp; GEO</h2>
@@ -157,7 +177,7 @@ export function renderHomePage() {
 
     <section class="section section--tint" aria-labelledby="compare-heading">
       <div class="container">
-        <div class="section__header">
+        <div class="section__header" data-reveal>
           <div>
             <span class="eyebrow">Khác biệt cốt lõi</span>
             <h2 id="compare-heading">SEO truyền thống và Dịch vụ GEO</h2>
@@ -165,7 +185,7 @@ export function renderHomePage() {
           <a class="card__more" href="/kien-thuc/geo-co-ban/geo-la-gi/">GEO là gì? →</a>
         </div>
 
-        <div class="table-wrap">
+        <div class="table-wrap" data-reveal data-delay="60">
           <table class="geo-table">
             <thead>
               <tr>
@@ -198,17 +218,17 @@ export function renderHomePage() {
 
     <section class="section" aria-labelledby="faq-home-heading">
       <div class="container">
-        <div class="section__header">
+        <div class="section__header" data-reveal>
           <div>
             <span class="eyebrow">Hỏi đáp nhanh</span>
             <h2 id="faq-home-heading">Câu hỏi thường gặp</h2>
           </div>
         </div>
-        <div class="faq-list" style="margin-bottom:28px">
+        <div class="faq-list" data-reveal data-delay="50" style="margin-bottom:28px">
           ${faqHtml}
         </div>
 
-        <div class="cta-banner">
+        <div class="cta-banner" data-reveal data-delay="90">
           <div class="cta-banner__content">
             <h2>Kiểm tra AI Visibility cho website của bạn</h2>
             <p>Bắt đầu từ bước Audit hoặc đặt lịch tư vấn 1:1 với chuyên gia.</p>

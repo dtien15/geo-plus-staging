@@ -1,4 +1,5 @@
 (() => {
+  // 1. Mobile navigation & dropdowns
   const menuToggle = document.querySelector('.menu-toggle');
   const primaryNav = document.querySelector('#primary-navigation');
 
@@ -9,8 +10,7 @@
     });
   }
 
-  const submenuToggles = document.querySelectorAll('.nav__submenu-toggle');
-  submenuToggles.forEach((btn) => {
+  document.querySelectorAll('.nav__submenu-toggle').forEach((btn) => {
     btn.addEventListener('click', (event) => {
       event.preventDefault();
       const item = btn.closest('.nav__item');
@@ -40,5 +40,83 @@
         if (toggle) toggle.setAttribute('aria-expanded', 'false');
       });
     }
+  });
+
+  // 2. Sticky header elevation & scroll progress bar
+  const header = document.querySelector('.site-header');
+  const progressBar = document.querySelector('.scroll-progress');
+  let ticking = false;
+
+  const updateScrollUI = () => {
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    if (header) {
+      header.classList.toggle('is-scrolled', scrollTop > 12);
+    }
+    if (progressBar) {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, scrollTop / maxScroll)) : 0;
+      progressBar.style.transform = `scaleX(${ratio})`;
+    }
+    ticking = false;
+  };
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!ticking) {
+        window.requestAnimationFrame(updateScrollUI);
+        ticking = true;
+      }
+    },
+    { passive: true }
+  );
+  updateScrollUI();
+
+  // 3. Smooth Scroll Reveal with grid stagger
+  const revealItems = Array.from(document.querySelectorAll('[data-reveal]'));
+  if (revealItems.length) {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion || !('IntersectionObserver' in window)) {
+      revealItems.forEach((el) => el.classList.add('is-visible'));
+    } else {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            const delay = el.getAttribute('data-delay');
+            if (delay) {
+              el.style.transitionDelay = `${delay}ms`;
+            }
+            el.classList.add('is-visible');
+            observer.unobserve(el);
+          });
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+      );
+
+      revealItems.forEach((el) => observer.observe(el));
+    }
+  }
+
+  // 4. Interactive Tabs (AI Search preview & Audit pillars)
+  document.querySelectorAll('[data-tabs]').forEach((widget) => {
+    const buttons = Array.from(widget.querySelectorAll('[data-tab-target]'));
+    const panels = Array.from(widget.querySelectorAll('[data-tab-panel]'));
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.getAttribute('data-tab-target');
+        buttons.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+        panels.forEach((panel) => {
+          const active = panel.getAttribute('data-tab-panel') === targetId;
+          panel.classList.toggle('is-active', active);
+        });
+      });
+    });
   });
 })();
