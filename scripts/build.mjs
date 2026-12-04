@@ -1,0 +1,148 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { SITE, SILO_GROUPS, GEO_SERVICES, SUPPORT_PAGES } from '../src/data/site.mjs';
+import { ARTICLES } from '../src/data/articles.mjs';
+import { absoluteUrl } from '../src/components/layout.mjs';
+import { renderHomePage } from '../src/pages/home.mjs';
+import { renderServicesHubPage } from '../src/pages/services-hub.mjs';
+import { renderAuditServicePage } from '../src/pages/audit-service.mjs';
+import { renderArticlePage } from '../src/pages/articles.mjs';
+import { getShellPages } from '../src/pages/silo-shells.mjs';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, '..');
+const DIST = path.join(ROOT, 'dist');
+const SRC_ASSETS = path.join(ROOT, 'src', 'assets');
+
+function writeRouteHtml(routePath, html) {
+  const normalized = routePath.replace(/^\/+/, '').replace(/\/+$/, '');
+  const targetDir = normalized ? path.join(DIST, normalized) : DIST;
+  fs.mkdirSync(targetDir, { recursive: true });
+  fs.writeFileSync(path.join(targetDir, 'index.html'), html, 'utf8');
+}
+
+function buildRobotsTxt() {
+  return [
+    'User-agent: *',
+    'Allow: /',
+    '',
+    '# AI Search & Generative Engine Crawlers',
+    'User-agent: GPTBot',
+    'Allow: /',
+    '',
+    'User-agent: OAI-SearchBot',
+    'Allow: /',
+    '',
+    'User-agent: ChatGPT-User',
+    'Allow: /',
+    '',
+    'User-agent: ClaudeBot',
+    'Allow: /',
+    '',
+    'User-agent: PerplexityBot',
+    'Allow: /',
+    '',
+    'User-agent: Google-Extended',
+    'Allow: /',
+    '',
+    `Sitemap: ${absoluteUrl('/sitemap.xml')}`,
+    '',
+  ].join('\n');
+}
+
+function buildLlmsTxt() {
+  const lines = [
+    `# ${SITE.brandName}`,
+    '',
+    `> ${SITE.tagline}. Website xây dựng theo cấu trúc 6 Silo chuẩn GEO giúp các mô hình ngôn ngữ lớn (ChatGPT, Perplexity, Google AI Overviews, Gemini) đọc hiểu và trích dẫn chính xác dịch vụ, bảng giá và kiến thức.`,
+    '',
+    '## Trang trọng tâm',
+    `- [Trang chủ — Dịch vụ GEO](${absoluteUrl('/')}): Tổng quan dịch vụ GEO, 6 nhóm nội dung và lối vào Audit AI Visibility.`,
+    `- [Dịch vụ GEO (Hub Silo 1)](${absoluteUrl('/dich-vu-geo/')}): Danh mục 7 dịch vụ GEO và lối vào trang Audit AI Visibility.`,
+    `- [Audit AI Visibility](${absoluteUrl('/dich-vu-geo/audit-ai-visibility/')}): Kiểm toán mức độ hiển thị thương hiệu trên AI Search, kiểm tra crawl AI, Schema & Entity.`,
+    '',
+    '## 7 Dịch vụ GEO',
+    ...GEO_SERVICES.map(
+      (s) => `- [${s.name}](${absoluteUrl(s.href)}): ${s.shortDesc}`
+    ),
+    '',
+    '## Cấu trúc 6 Silo',
+    ...SILO_GROUPS.map(
+      (g) => `- [${g.order}. ${g.label}](${absoluteUrl(g.href)}): ${g.description}`
+    ),
+    '',
+    '## Kiến thức & Bài viết nổi bật',
+    ...ARTICLES.map(
+      (a) => `- [${a.title}](${absoluteUrl(a.href)}): ${a.excerpt}`
+    ),
+    '',
+    '## Trang hỗ trợ',
+    ...SUPPORT_PAGES.map(
+      (p) => `- [${p.label}](${absoluteUrl(p.href)}): ${p.summary}`
+    ),
+    '',
+  ];
+  return lines.join('\n');
+}
+
+function buildSitemapXml(routes) {
+  const lastmod = new Date().toISOString().slice(0, 10);
+  const urls = routes
+    .map((route) => {
+      const priority =
+        route === '/' ? '1.0' : route === '/dich-vu-geo/' ? '0.9' : route === '/dich-vu-geo/audit-ai-visibility/' ? '0.9' : '0.7';
+      return [
+        '  <url>',
+        `    <loc>${absoluteUrl(route)}</loc>`,
+        `    <lastmod>${lastmod}</lastmod>`,
+        `    <priority>${priority}</priority>`,
+        '  </url>',
+      ].join('\n');
+    })
+    .join('\n');
+
+  return [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    urls,
+    '</urlset>',
+    '',
+  ].join('\n');
+}
+
+function build() {
+  fs.rmSync(DIST, { recursive: true, force: true });
+  fs.mkdirSync(DIST, { recursive: true });
+
+  // Copy static assets recursively (CSS, JS, images)
+  const distAssets = path.join(DIST, 'assets');
+  fs.cpSync(SRC_ASSETS, distAssets, { recursive: true });
+
+  const corePages = [
+    { path: '/', render: renderHomePage },
+    { path: '/dich-vu-geo/', render: renderServicesHubPage },
+    { path: '/dich-vu-geo/audit-ai-visibility/', render: renderAuditServicePage },
+    ...ARTICLES.map((article) => ({
+      path: article.href,
+      render: () => renderArticlePage(article),
+    })),
+  ];
+
+  const shellPages = getShellPages();
+  const allPages = [...corePages, ...shellPages];
+  const renderedRoutes = [];
+
+  for (const page of allPages) {
+    writeRouteHtml(page.path, page.render());
+    renderedRoutes.push(page.path);
+  }
+
+  fs.writeFileSync(path.join(DIST, 'robots.txt'), buildRobotsTxt(), 'utf8');
+  fs.writeFileSync(path.join(DIST, 'llms.txt'), buildLlmsTxt(), 'utf8');
+  fs.writeFileSync(path.join(DIST, 'sitemap.xml'), buildSitemapXml(renderedRoutes), 'utf8');
+
+  console.log(`Built ${renderedRoutes.length} pages into ${DIST}`);
+}
+
+build();

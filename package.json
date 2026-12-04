@@ -1,0 +1,13 @@
+{
+  "name": "web-geo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Website dich vu GEO (Generative Engine Optimization) chuan cau truc silo, header/footer 6 nhom, breadcrumb dung chung va toi uu AI crawler.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/server.mjs",
+    "dev": "node scripts/build.mjs && node scripts/server.mjs",
+    "test": "node scripts/verify.mjs"
+  }
+}
