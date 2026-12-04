@@ -1,5 +1,6 @@
 import { SITE, SILO_GROUPS } from '../data/site.mjs';
 import { ARTICLES } from '../data/articles.mjs';
+import { renderPricingCardsGrid } from './pricing.mjs';
 import {
   renderHeroMotionScene,
   renderSiloFlowMotionScene,
@@ -34,7 +35,7 @@ const HOME_FAQS = [
 const SILO_MICRO = {
   'dich-vu-geo': '7 hạng mục từ Audit đến gói GEO trọn gói.',
   'bang-gia-geo': 'Báo giá minh bạch theo từng hạng mục.',
-  'he-sinh-thai': 'AI Search, Entity Graph, Silo & mạng lưới PR.',
+  'he-sinh-thai': 'Thương mại điện tử, Du lịch, Y tế, SaaS & BĐS.',
   'kien-thuc': 'Kiến thức nền tảng và hướng dẫn GEO.',
   'case-study': 'Số liệu tăng trưởng từ dự án thực tế.',
   'cong-cu': 'Kiểm tra AI Visibility, llms.txt & Schema.',
@@ -177,7 +178,22 @@ export function renderHomePage() {
       </div>
     </section>
 
-    <section class="section" aria-labelledby="articles-heading">
+    <section class="section" aria-labelledby="home-pricing-heading">
+      <div class="container">
+        <div class="section__header" data-reveal>
+          <div>
+            <span class="eyebrow"><span class="live-dot" aria-hidden="true"></span> Bảng giá minh bạch</span>
+            <h2 id="home-pricing-heading">Các gói dịch vụ GEO &amp; kết quả đạt được</h2>
+          </div>
+          <a class="card__more" href="/bang-gia-geo/">Xem bảng giá đầy đủ →</a>
+        </div>
+        <div class="pricing-grid">
+          ${renderPricingCardsGrid({ compact: true })}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint" aria-labelledby="articles-heading">
       <div class="container">
         <div class="section__header" data-reveal>
           <div>
@@ -192,7 +208,7 @@ export function renderHomePage() {
       </div>
     </section>
 
-    <section class="section section--tint" aria-labelledby="compare-heading">
+    <section class="section" aria-labelledby="compare-heading">
       <div class="container">
         <div class="section__header" data-reveal>
           <div>
@@ -238,7 +254,7 @@ export function renderHomePage() {
       </div>
     </section>
 
-    <section class="section" aria-labelledby="faq-home-heading">
+    <section class="section section--tint" aria-labelledby="faq-home-heading">
       <div class="container">
         <div class="section__header" data-reveal>
           <div>

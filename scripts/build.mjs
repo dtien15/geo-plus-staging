@@ -7,6 +7,11 @@ import { absoluteUrl } from '../src/components/layout.mjs';
 import { renderHomePage } from '../src/pages/home.mjs';
 import { renderServicesHubPage } from '../src/pages/services-hub.mjs';
 import { renderAuditServicePage } from '../src/pages/audit-service.mjs';
+import {
+  renderPricingHubPage,
+  renderAuditPricingPage,
+  renderFullPackagePricingPage,
+} from '../src/pages/pricing.mjs';
 import { renderArticlePage } from '../src/pages/articles.mjs';
 import { getShellPages } from '../src/pages/silo-shells.mjs';
 
@@ -123,6 +128,9 @@ function build() {
     { path: '/', render: renderHomePage },
     { path: '/dich-vu-geo/', render: renderServicesHubPage },
     { path: '/dich-vu-geo/audit-ai-visibility/', render: renderAuditServicePage },
+    { path: '/bang-gia-geo/', render: renderPricingHubPage },
+    { path: '/bang-gia-geo/audit-ai-visibility/', render: renderAuditPricingPage },
+    { path: '/bang-gia-geo/goi-geo-tron-goi/', render: renderFullPackagePricingPage },
     ...ARTICLES.map((article) => ({
       path: article.href,
       render: () => renderArticlePage(article),

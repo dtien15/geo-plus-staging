@@ -1,23 +1,31 @@
 import { SITE, SILO_GROUPS, GEO_SERVICES, SUPPORT_PAGES } from '../data/site.mjs';
 import { ARTICLES } from '../data/articles.mjs';
+import {
+  SPECIALIZED_SERVICE_PRICING,
+  ECOSYSTEM_INDUSTRIES,
+} from '../data/pricing.mjs';
 import { renderLayout, escapeHtml, absoluteUrl } from '../components/layout.mjs';
 
 /**
- * Tao danh sach cac trang khung/hub/chi tiet con lai (bao gom He sinh thai, Kien thuc GEO va cac trang ho tro).
+ * Tao cac trang con lai: He sinh thai (5 nganh theo hinh), 5 dich vu chuyen sau co bang gia tich hop, Kien thuc, Case study, Cong cu va trang ho tro.
  */
 export function getShellPages() {
   const pages = [];
   const articleHrefSet = new Set(ARTICLES.map((a) => a.href));
+  const customPaths = new Set([
+    '/bang-gia-geo/',
+    '/bang-gia-geo/audit-ai-visibility/',
+    '/bang-gia-geo/goi-geo-tron-goi/',
+  ]);
 
-  // 1. Cac hub cua 5 silo con lai (nhom 2 -> 6)
+  // 1. Hub cua cac silo con lai (nhom 3, 4, 5, 6; nhom 2 da co pricing.mjs rieng)
   for (const group of SILO_GROUPS) {
-    if (group.id === 'dich-vu-geo') continue;
+    if (group.id === 'dich-vu-geo' || group.id === 'bang-gia-geo') continue;
 
-    // Hub Kien thuc GEO (/kien-thuc/) hien thi cac bai viet noi bat co hinh anh & meta chuan
     if (group.id === 'kien-thuc') {
       const articlesGridHtml = ARTICLES.map(
-        (article) => `
-          <article class="card article-card">
+        (article, idx) => `
+          <article class="card article-card" data-reveal data-delay="${idx * 65}">
             <a class="article-card__thumb" href="${escapeHtml(article.href)}">
               <img
                 src="${escapeHtml(article.image)}"
@@ -62,7 +70,7 @@ export function getShellPages() {
             ],
             content: `
               <section class="hero hero--compact">
-                <div class="container">
+                <div class="container" data-hero-step="1">
                   <span class="eyebrow">Nhóm ${group.order} · ${escapeHtml(group.hubKeyword)}</span>
                   <h1>${escapeHtml(group.label)}</h1>
                   <p class="hero__summary">${escapeHtml(group.description)}</p>
@@ -74,7 +82,7 @@ export function getShellPages() {
               </section>
               <section class="section section--tint">
                 <div class="container">
-                  <div class="section__header">
+                  <div class="section__header" data-reveal>
                     <div>
                       <span class="eyebrow">Bài viết chuẩn GEO</span>
                       <h2>Tài liệu nền tảng &amp; hướng dẫn thực hành</h2>
@@ -90,17 +98,22 @@ export function getShellPages() {
       });
     } else {
       const childrenCards = group.children
-        .map(
-          (child) => `
-            <article class="card">
+        .map((child, idx) => {
+          const industry = ECOSYSTEM_INDUSTRIES[child.href];
+          const desc = industry
+            ? industry.summary
+            : `Thành phần thuộc nhóm ${group.label} trong cấu trúc Silo chuẩn GEO.`;
+          return `
+            <article class="card" data-reveal data-delay="${idx * 60}">
               <div>
-                <h3><a href="${escapeHtml(child.href)}">${escapeHtml(child.label)}</a></h3>
-                <p class="card__desc">Thành phần thuộc nhóm <strong>${escapeHtml(group.label)}</strong> trong cấu trúc Silo chuẩn GEO.</p>
+                <span class="card__tag">${escapeHtml(group.label)}</span>
+                <h3 style="margin-top:8px"><a href="${escapeHtml(child.href)}">${escapeHtml(child.label)}</a></h3>
+                <p class="card__desc">${escapeHtml(desc)}</p>
               </div>
               <a class="card__more" href="${escapeHtml(child.href)}">Xem chi tiết →</a>
             </article>
-          `
-        )
+          `;
+        })
         .join('');
 
       pages.push({
@@ -126,19 +139,19 @@ export function getShellPages() {
             ],
             content: `
               <section class="hero hero--compact">
-                <div class="container">
+                <div class="container" data-hero-step="1">
                   <span class="eyebrow">Nhóm ${group.order} · ${escapeHtml(group.hubKeyword)}</span>
                   <h1>${escapeHtml(group.label)}</h1>
                   <p class="hero__summary">${escapeHtml(group.description)}</p>
                   <div class="btn-group">
                     <a class="btn btn--primary" href="/dich-vu-geo/audit-ai-visibility/">Mở Audit AI Visibility</a>
-                    <a class="btn btn--outline" href="/dich-vu-geo/">Xem Dịch vụ GEO</a>
+                    <a class="btn btn--outline" href="/bang-gia-geo/">Xem Bảng giá GEO</a>
                   </div>
                 </div>
               </section>
               <section class="section section--tint">
                 <div class="container">
-                  <div class="section__header">
+                  <div class="section__header" data-reveal>
                     <h2>Các mục trong ${escapeHtml(group.label)}</h2>
                   </div>
                   <div class="grid-3">
@@ -152,25 +165,73 @@ export function getShellPages() {
     }
 
     for (const child of group.children) {
-      if (articleHrefSet.has(child.href)) continue;
+      if (articleHrefSet.has(child.href) || customPaths.has(child.href)) continue;
+
+      const industry = ECOSYSTEM_INDUSTRIES[child.href];
+      if (industry) {
+        pages.push({
+          path: child.href,
+          render: () =>
+            renderLayout({
+              title: `${industry.name} | Hệ sinh thái GEO - ${SITE.brandName}`,
+              description: industry.summary,
+              canonicalPath: child.href,
+              activePath: group.href,
+              breadcrumbs: [
+                { label: 'Trang chủ', href: '/' },
+                { label: group.label, href: group.href },
+                { label: industry.name, href: child.href },
+              ],
+              content: `
+                <section class="hero hero--compact">
+                  <div class="container" data-hero-step="1">
+                    <span class="eyebrow">Hệ sinh thái · ${escapeHtml(industry.name)}</span>
+                    <h1>${escapeHtml(industry.headline)}</h1>
+                    <p class="hero__summary">${escapeHtml(industry.summary)}</p>
+                    <div class="btn-group">
+                      <a class="btn btn--primary" href="${escapeHtml(industry.recommendedServiceHref)}">Xem dịch vụ phù hợp</a>
+                      <a class="btn btn--outline" href="${escapeHtml(industry.recommendedPriceHref)}">Xem bảng giá</a>
+                    </div>
+                  </div>
+                </section>
+                <section class="section section--tint">
+                  <div class="container grid-2">
+                    <article class="card" data-reveal>
+                      <div>
+                        <span class="card__tag">Doanh nghiệp được làm gì</span>
+                        <h2 style="margin-top:10px">Hạng mục triển khai theo ngành</h2>
+                        <ul class="check-list">
+                          ${industry.whatWeDo.map((w) => `<li>${escapeHtml(w)}</li>`).join('')}
+                        </ul>
+                      </div>
+                      <a class="card__more" href="${escapeHtml(industry.recommendedServiceHref)}">Chi tiết dịch vụ phù hợp ngành này →</a>
+                    </article>
+
+                    <article class="card" data-reveal data-delay="70">
+                      <div>
+                        <span class="card__tag">Khách hàng đạt được</span>
+                        <h2 style="margin-top:10px">Giá trị đầu ra thực tế</h2>
+                        <ul class="outcome-list" style="margin-top:12px">
+                          ${industry.outcomes.map((o) => `<li>${escapeHtml(o)}</li>`).join('')}
+                        </ul>
+                      </div>
+                      <div class="card__actions" style="margin-top:14px">
+                        <a class="btn btn--primary btn--sm" href="/lien-he/">Đặt lịch tư vấn</a>
+                        <a class="btn btn--outline btn--sm" href="/he-sinh-thai/">Về Hệ sinh thái</a>
+                      </div>
+                    </article>
+                  </div>
+                </section>
+              `,
+            }),
+        });
+        continue;
+      }
 
       pages.push({
         path: child.href,
-        render: () => {
-          const isPricingAudit = child.href === '/bang-gia-geo/audit-ai-visibility/';
-          const isPricingFull = child.href === '/bang-gia-geo/goi-geo-tron-goi/';
-          const pairedServiceHref = isPricingAudit
-            ? '/dich-vu-geo/audit-ai-visibility/'
-            : isPricingFull
-              ? '/dich-vu-geo/goi-geo-tron-goi/'
-              : '/dich-vu-geo/';
-          const pairedServiceLabel = isPricingAudit
-            ? 'Chi tiết dịch vụ Audit AI Visibility'
-            : isPricingFull
-              ? 'Chi tiết dịch vụ Gói GEO trọn gói'
-              : 'Xem Dịch vụ GEO';
-
-          return renderLayout({
+        render: () =>
+          renderLayout({
             title: `${child.label} | ${group.label} - ${SITE.brandName}`,
             description: `${child.label} thuộc nhóm ${group.label} trên hệ thống ${SITE.brandName}.`,
             canonicalPath: child.href,
@@ -182,7 +243,7 @@ export function getShellPages() {
             ],
             content: `
               <section class="hero hero--compact">
-                <div class="container">
+                <div class="container" data-hero-step="1">
                   <span class="eyebrow">${escapeHtml(group.label)}</span>
                   <h1>${escapeHtml(child.label)}</h1>
                   <p class="hero__summary">
@@ -190,19 +251,17 @@ export function getShellPages() {
                   </p>
                   <div class="btn-group">
                     <a class="btn btn--primary" href="/lien-he/">Đặt lịch tư vấn</a>
-                    <a class="btn btn--outline" href="${escapeHtml(pairedServiceHref)}">${escapeHtml(pairedServiceLabel)}</a>
                     <a class="btn btn--outline" href="${escapeHtml(group.href)}">Về ${escapeHtml(group.label)}</a>
                   </div>
                 </div>
               </section>
             `,
-          });
-        },
+          }),
       });
     }
   }
 
-  // 2. Cac trang dich vu con lai trong Silo 1
+  // 2. Cac trang dich vu con lai trong Silo 1 (gom Goi tron goi + 5 dich vu co bang gia tich hop)
   for (const service of GEO_SERVICES) {
     if (service.slug === 'audit-ai-visibility') continue;
 
@@ -211,6 +270,8 @@ export function getShellPages() {
         (c) => `<li><a href="${escapeHtml(c.href)}">${escapeHtml(c.title)}</a></li>`
       )
       .join('');
+
+    const inlinePrice = SPECIALIZED_SERVICE_PRICING[service.slug];
 
     pages.push({
       path: service.href,
@@ -242,7 +303,7 @@ export function getShellPages() {
           ],
           content: `
             <section class="hero hero--compact">
-              <div class="container">
+              <div class="container" data-hero-step="1">
                 <span class="eyebrow">Dịch vụ GEO · ${escapeHtml(service.priorityTag)}</span>
                 <h1>${escapeHtml(service.name)}</h1>
                 <p class="hero__summary">${escapeHtml(service.shortDesc)}</p>
@@ -254,26 +315,45 @@ export function getShellPages() {
                   ${
                     service.hasSeparatePricePage
                       ? `<a class="btn btn--outline" href="${escapeHtml(service.priceHref)}">${escapeHtml(service.priceLabel)}</a>`
-                      : `<a class="btn btn--outline" href="#bang-gia">Xem bảng giá</a>`
+                      : `<a class="btn btn--outline" href="#bang-gia">Xem bảng giá trong trang</a>`
                   }
                   <a class="btn btn--outline" href="/dich-vu-geo/audit-ai-visibility/">Mở Audit AI Visibility</a>
                 </div>
               </div>
             </section>
             ${
-              service.hasSeparatePricePage
+              service.hasSeparatePricePage || !inlinePrice
                 ? ''
                 : `
             <section id="bang-gia" class="section section--tint">
               <div class="container">
-                <div class="card">
+                <div class="pricing-card is-featured" data-reveal>
                   <div>
-                    <span class="eyebrow">Bảng giá tích hợp</span>
-                    <h2>Chi phí triển khai ${escapeHtml(service.name)}</h2>
-                    <p class="card__desc">Báo giá theo quy mô website và số lượng trang cần tối ưu sau bước <a href="/dich-vu-geo/audit-ai-visibility/">Audit AI Visibility</a>.</p>
+                    <div class="pricing-card__head">
+                      <span class="card__tag">Bảng giá tích hợp</span>
+                      <h2>Chi phí triển khai ${escapeHtml(service.name)}</h2>
+                      <div class="pricing-card__price">
+                        <strong>${escapeHtml(inlinePrice.price)}</strong>
+                        <span>${escapeHtml(inlinePrice.unit)}</span>
+                      </div>
+                    </div>
+                    <div class="grid-2">
+                      <div class="pricing-card__group">
+                        <span class="pricing-card__label">Doanh nghiệp được làm gì</span>
+                        <ul class="check-list">
+                          ${inlinePrice.whatWeDo.map((w) => `<li>${escapeHtml(w)}</li>`).join('')}
+                        </ul>
+                      </div>
+                      <div class="pricing-card__group pricing-card__group--outcome">
+                        <span class="pricing-card__label">Khách hàng đạt được</span>
+                        <ul class="outcome-list">
+                          ${inlinePrice.outcomes.map((o) => `<li>${escapeHtml(o)}</li>`).join('')}
+                        </ul>
+                      </div>
+                    </div>
                   </div>
                   <div class="card__actions">
-                    <a class="btn btn--primary btn--sm" href="/lien-he/">Nhận báo giá</a>
+                    <a class="btn btn--primary btn--sm" href="/lien-he/">Nhận báo giá chi tiết</a>
                     <a class="btn btn--outline btn--sm" href="/case-study/">Xem kết quả thực tế</a>
                   </div>
                 </div>
@@ -283,7 +363,7 @@ export function getShellPages() {
             }
             <section class="section">
               <div class="container">
-                <div class="card">
+                <div class="card" data-reveal>
                   <div>
                     <h2>Bài viết liên quan</h2>
                     <ul class="card__links">
@@ -314,7 +394,7 @@ export function getShellPages() {
             ],
             content: `
               <section class="hero hero--compact">
-                <div class="container">
+                <div class="container" data-hero-step="1">
                   <span class="eyebrow">Hướng dẫn GEO</span>
                   <h1>${escapeHtml(cluster.title)}</h1>
                   <p class="hero__summary">
@@ -351,7 +431,7 @@ export function getShellPages() {
           ],
           content: `
             <section class="hero hero--compact">
-              <div class="container">
+              <div class="container" data-hero-step="1">
                 <span class="eyebrow">Hướng dẫn · Audit AI Visibility</span>
                 <h1>${escapeHtml(cluster.title)}</h1>
                 <p class="hero__summary">
@@ -384,7 +464,7 @@ export function getShellPages() {
           ],
           content: `
             <section class="hero hero--compact">
-              <div class="container">
+              <div class="container" data-hero-step="1">
                 <span class="eyebrow">Thông tin doanh nghiệp</span>
                 <h1>${escapeHtml(support.label)}</h1>
                 <p class="hero__summary">
@@ -392,7 +472,7 @@ export function getShellPages() {
                 </p>
                 <div class="btn-group">
                   <a class="btn btn--primary" href="/dich-vu-geo/audit-ai-visibility/">Đặt lịch Audit AI Visibility</a>
-                  <a class="btn btn--outline" href="/dich-vu-geo/">Xem Dịch vụ GEO</a>
+                  <a class="btn btn--outline" href="/bang-gia-geo/">Xem Bảng giá GEO</a>
                 </div>
               </div>
             </section>

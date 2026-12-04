@@ -34,6 +34,14 @@ function run() {
     path.join('assets', 'images', 'audit-ai.jpg'),
     path.join('assets', 'images', 'geo-knowledge.jpg'),
     path.join('he-sinh-thai', 'index.html'),
+    path.join('giai-phap', 'thuong-mai-dien-tu', 'index.html'),
+    path.join('giai-phap', 'du-lich-khach-san', 'index.html'),
+    path.join('giai-phap', 'giao-duc-y-te', 'index.html'),
+    path.join('giai-phap', 'b2b-saas', 'index.html'),
+    path.join('giai-phap', 'bat-dong-san-tai-chinh', 'index.html'),
+    path.join('bang-gia-geo', 'index.html'),
+    path.join('bang-gia-geo', 'audit-ai-visibility', 'index.html'),
+    path.join('bang-gia-geo', 'goi-geo-tron-goi', 'index.html'),
     path.join('kien-thuc', 'geo-co-ban', 'geo-la-gi', 'index.html'),
     path.join('kien-thuc', 'huong-dan', 'ai-visibility-la-gi', 'index.html'),
     path.join('kien-thuc', 'huong-dan', 'checklist-audit-geo', 'index.html'),
@@ -134,6 +142,13 @@ function run() {
   const css = fs.readFileSync(path.join(DIST, 'assets', 'styles.css'), 'utf8');
   assert.ok(css.includes('--bg-page: #ffffff'), 'CSS missing white background token');
   assert.ok(css.includes('--blue-brand: #0b57d0'), 'CSS missing blue brand token');
+
+  // Verify pricing pages & Offer schema
+  const pricingHtml = fs.readFileSync(path.join(DIST, 'bang-gia-geo', 'index.html'), 'utf8');
+  assert.ok(pricingHtml.includes('12.000.000₫'), 'Pricing hub missing 12.000.000₫');
+  assert.ok(pricingHtml.includes('28.000.000₫'), 'Pricing hub missing 28.000.000₫');
+  assert.ok(pricingHtml.includes('"@type":"Offer"'), 'Pricing hub missing Offer schema');
+  assert.ok(homeHtml.includes('12.000.000₫') && homeHtml.includes('28.000.000₫'), 'Home missing pricing cards');
 
   console.log(
     `Verification passed: ${htmlFiles.length} HTML pages, ${checkedLinks} internal links, ${checkedImages} images, ${checkedSchemas} JSON-LD schemas valid.`

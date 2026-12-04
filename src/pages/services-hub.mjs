@@ -1,5 +1,6 @@
 import { GEO_SERVICES } from '../data/site.mjs';
 import { ARTICLES } from '../data/articles.mjs';
+import { PRICING_PACKAGES, SPECIALIZED_SERVICE_PRICING } from '../data/pricing.mjs';
 import {
   renderAuditMotionScene,
   renderSiloFlowMotionScene,
@@ -40,8 +41,9 @@ export function renderServicesHubPage() {
   const specializedServices = GEO_SERVICES.filter((s) => !s.hasSeparatePricePage);
 
   const pairedCardsHtml = pairedServices
-    .map(
-      (service, idx) => `
+    .map((service, idx) => {
+      const pkg = PRICING_PACKAGES.find((p) => p.id === service.slug);
+      return `
       <article class="card${service.isAuditEntry ? ' card--highlight' : ''}" data-reveal data-delay="${idx * 70}">
         <div>
           <div class="card__top-row">
@@ -49,6 +51,11 @@ export function renderServicesHubPage() {
             ${renderMiniMotionIcon(service.isAuditEntry ? 'radar' : 'orbit')}
           </div>
           <h3 style="margin-top:8px"><a href="${escapeHtml(service.href)}">${escapeHtml(service.name)}</a></h3>
+          ${
+            pkg
+              ? `<div class="pricing-card__price" style="margin-top:6px"><strong>${escapeHtml(pkg.price)}</strong><span>${escapeHtml(pkg.unit)}</span></div>`
+              : ''
+          }
           <p class="card__desc">${escapeHtml(SHORT_SERVICE_DESC[service.slug] || service.shortDesc)}</p>
         </div>
         <div class="card__actions">
@@ -56,23 +63,27 @@ export function renderServicesHubPage() {
           <a class="btn btn--outline btn--sm" href="${escapeHtml(service.priceHref)}">Bảng giá</a>
         </div>
       </article>
-    `
-    )
+    `;
+    })
     .join('');
 
   const specializedCardsHtml = specializedServices
-    .map(
-      (service, idx) => `
+    .map((service, idx) => {
+      const info = SPECIALIZED_SERVICE_PRICING[service.slug];
+      return `
       <article class="service-row" data-reveal data-delay="${idx * 55}">
         <div>
-          <span class="card__tag">${escapeHtml(service.priorityTag)}</span>
+          <div class="card__top-row">
+            <span class="card__tag">${escapeHtml(service.priorityTag)}</span>
+            ${info ? `<strong style="font-size:0.88rem;color:var(--blue-brand)">Từ ${escapeHtml(info.price)}</strong>` : ''}
+          </div>
           <h3 style="margin-top:8px"><a href="${escapeHtml(service.href)}">${escapeHtml(service.name)}</a></h3>
           <p class="card__desc">${escapeHtml(SHORT_SERVICE_DESC[service.slug] || service.shortDesc)}</p>
         </div>
-        <a class="card__more" href="${escapeHtml(service.href)}">Chi tiết &amp; giá →</a>
+        <a class="card__more" href="${escapeHtml(service.href)}">Chi tiết &amp; bảng giá →</a>
       </article>
-    `
-    )
+    `;
+    })
     .join('');
 
   const guideArticlesHtml = ARTICLES.slice(1, 4)
