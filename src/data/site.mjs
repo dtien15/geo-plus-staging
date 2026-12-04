@@ -16,6 +16,26 @@ export const SITE = {
   language: 'vi',
 };
 
+/**
+ * Cac trang dang phat hanh. Khi build chi xuat cac trang nay; menu, footer va
+ * link trong noi dung tro toi trang chua co se duoc an hoac thanh chu thuong.
+ * Them duong dan vao day khi trang moi san sang.
+ */
+export const LIVE_ROUTES = [
+  '/',
+  '/dich-vu-geo/',
+  '/dich-vu-geo/audit-ai-visibility/',
+  '/lien-he/',
+];
+
+/** Link noi bo co dan toi trang dang phat hanh (hoac tep tinh nhu /llms.txt) khong. */
+export function isLiveHref(href = '') {
+  if (!href.startsWith('/')) return true;
+  const pathOnly = href.replace(/[?#].*$/, '');
+  if (/\.[a-z0-9]+$/i.test(pathOnly)) return true;
+  return LIVE_ROUTES.includes(pathOnly);
+}
+
 export const SUPPORT_PAGES = [
   { label: 'Về chúng tôi', href: '/ve-chung-toi/', summary: 'Đội ngũ chuyên gia SEO, Schema và GEO.' },
   { label: 'Liên hệ & đặt lịch', href: '/lien-he/', summary: 'Đặt lịch tư vấn 1:1 và nhận đề xuất lộ trình GEO.' },

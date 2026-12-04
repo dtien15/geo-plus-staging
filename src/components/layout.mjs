@@ -1,4 +1,11 @@
-import { SITE, SILO_GROUPS, SUPPORT_PAGES } from '../data/site.mjs';
+import { SITE, SILO_GROUPS as ALL_SILO_GROUPS, SUPPORT_PAGES as ALL_SUPPORT_PAGES, isLiveHref } from '../data/site.mjs';
+
+// Menu va footer chi hien muc co trang dang phat hanh (xem LIVE_ROUTES)
+const SILO_GROUPS = ALL_SILO_GROUPS.map((group) => ({
+  ...group,
+  children: group.children.filter((child) => isLiveHref(child.href)),
+})).filter((group) => isLiveHref(group.href) || group.children.length);
+const SUPPORT_PAGES = ALL_SUPPORT_PAGES.filter((page) => isLiveHref(page.href));
 
 export function escapeHtml(value = '') {
   return String(value)

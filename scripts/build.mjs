@@ -1,7 +1,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SITE, SILO_GROUPS, GEO_SERVICES, SUPPORT_PAGES } from '../src/data/site.mjs';
+import {
+  SITE,
+  SILO_GROUPS,
+  GEO_SERVICES,
+  SUPPORT_PAGES,
+  LIVE_ROUTES,
+  isLiveHref,
+} from '../src/data/site.mjs';
 import { ARTICLES } from '../src/data/articles.mjs';
 import { absoluteUrl } from '../src/components/layout.mjs';
 import { renderHomePage } from '../src/pages/home.mjs';
@@ -15,6 +22,21 @@ import {
 import { renderArticlePage } from '../src/pages/articles.mjs';
 import { getShellPages } from '../src/pages/silo-shells.mjs';
 import { renderContactPage } from '../src/pages/contact.mjs';
+
+// Nut va link "xem them" tro toi trang chua co thi bo han; link trong cau van thanh chu thuong.
+const CTA_LINK_CLASS = /\b(btn|tbtn|card__more)\b/;
+
+function unlinkDeadAnchors(html) {
+  return html.replace(
+    /<a\b([^>]*?)\s+href="(\/[^"]*)"([^>]*)>([\s\S]*?)<\/a>/g,
+    (match, before, href, after, inner) => {
+      if (isLiveHref(href)) return match;
+      const attrs = `${before}${after}`;
+      if (CTA_LINK_CLASS.test(attrs)) return '';
+      return `<span${attrs}>${inner}</span>`;
+    }
+  );
+}
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -68,27 +90,36 @@ function buildLlmsTxt() {
     `- [Dịch vụ GEO (Hub Silo 1)](${absoluteUrl('/dich-vu-geo/')}): Danh mục 7 dịch vụ GEO và lối vào trang Audit AI Visibility.`,
     `- [Audit AI Visibility](${absoluteUrl('/dich-vu-geo/audit-ai-visibility/')}): Kiểm toán mức độ hiển thị thương hiệu trên AI Search, kiểm tra crawl AI, Schema & Entity.`,
     '',
-    '## 7 Dịch vụ GEO',
-    ...GEO_SERVICES.map(
-      (s) => `- [${s.name}](${absoluteUrl(s.href)}): ${s.shortDesc}`
-    ),
-    '',
-    '## Cấu trúc 6 Silo',
-    ...SILO_GROUPS.map(
-      (g) => `- [${g.order}. ${g.label}](${absoluteUrl(g.href)}): ${g.description}`
-    ),
-    '',
-    '## Kiến thức & Bài viết nổi bật',
-    ...ARTICLES.map(
-      (a) => `- [${a.title}](${absoluteUrl(a.href)}): ${a.excerpt}`
-    ),
-    '',
-    '## Trang hỗ trợ',
-    ...SUPPORT_PAGES.map(
-      (p) => `- [${p.label}](${absoluteUrl(p.href)}): ${p.summary}`
-    ),
-    '',
   ];
+
+  // Chi liet ke trang dang phat hanh; bo nhom khong con muc nao
+  const section = (heading, items) => (items.length ? [heading, ...items, ''] : []);
+  lines.push(
+    ...section(
+      '## Dịch vụ GEO',
+      GEO_SERVICES.filter((s) => isLiveHref(s.href)).map(
+        (s) => `- [${s.name}](${absoluteUrl(s.href)}): ${s.shortDesc}`
+      )
+    ),
+    ...section(
+      '## Nhóm nội dung',
+      SILO_GROUPS.filter((g) => isLiveHref(g.href)).map(
+        (g) => `- [${g.label}](${absoluteUrl(g.href)}): ${g.description}`
+      )
+    ),
+    ...section(
+      '## Kiến thức & Bài viết nổi bật',
+      ARTICLES.filter((a) => isLiveHref(a.href)).map(
+        (a) => `- [${a.title}](${absoluteUrl(a.href)}): ${a.excerpt}`
+      )
+    ),
+    ...section(
+      '## Trang hỗ trợ',
+      SUPPORT_PAGES.filter((p) => isLiveHref(p.href)).map(
+        (p) => `- [${p.label}](${absoluteUrl(p.href)}): ${p.summary}`
+      )
+    )
+  );
   return lines.join('\n');
 }
 
@@ -142,11 +173,12 @@ function build() {
   // Trang co ban rieng (vd. /lien-he/) thay cho ban khung trong silo-shells
   const corePaths = new Set(corePages.map((p) => p.path));
   const shellPages = getShellPages().filter((p) => !corePaths.has(p.path));
-  const allPages = [...corePages, ...shellPages];
+  // Chi xuat cac trang trong LIVE_ROUTES (src/data/site.mjs)
+  const allPages = [...corePages, ...shellPages].filter((p) => LIVE_ROUTES.includes(p.path));
   const renderedRoutes = [];
 
   for (const page of allPages) {
-    writeRouteHtml(page.path, page.render());
+    writeRouteHtml(page.path, unlinkDeadAnchors(page.render()));
     renderedRoutes.push(page.path);
   }
 

@@ -1,4 +1,4 @@
-import { SITE, GEO_SERVICES } from '../data/site.mjs';
+import { SITE, GEO_SERVICES, isLiveHref } from '../data/site.mjs';
 import { renderLayout, escapeHtml, absoluteUrl, buildFaqSchema } from '../components/layout.mjs';
 import { TIEN_HEAD } from './tien-assets.mjs';
 
@@ -7,6 +7,8 @@ import { TIEN_HEAD } from './tien-assets.mjs';
    FAQ hien thi va FAQPage schema cung sinh tu AUDIT_FAQS nen luon khop nhau. */
 
 const brand = SITE.brandName;
+const AUDIT_SERVICE = GEO_SERVICES.find((s) => s.slug === 'audit-ai-visibility');
+const AUDIT_PRICE_HREF = AUDIT_SERVICE.priceHref;
 
 const AUDIT_FAQS = [
   {
@@ -27,8 +29,15 @@ const AUDIT_FAQS = [
   },
   {
     question: 'Chi phí audit AI visibility là bao nhiêu?',
-    answer: 'Chi phí phụ thuộc quy mô website và số thị trường cần kiểm tra. Bạn có thể xem trang bảng giá audit AI visibility hoặc để lại thông tin để nhận báo giá.',
-    answerHtml: 'Chi phí phụ thuộc quy mô website và số thị trường cần kiểm tra. Bạn có thể xem trang <a href="/bang-gia-geo/audit-ai-visibility/">bảng giá audit AI visibility</a> hoặc <a href="/lien-he/">để lại thông tin</a> để nhận báo giá.',
+    ...(isLiveHref(AUDIT_PRICE_HREF)
+      ? {
+          answer: 'Chi phí phụ thuộc quy mô website và số thị trường cần kiểm tra. Bạn có thể xem trang bảng giá audit AI visibility hoặc để lại thông tin để nhận báo giá.',
+          answerHtml: `Chi phí phụ thuộc quy mô website và số thị trường cần kiểm tra. Bạn có thể xem trang <a href="${AUDIT_PRICE_HREF}">bảng giá audit AI visibility</a> hoặc <a href="/lien-he/">để lại thông tin</a> để nhận báo giá.`,
+        }
+      : {
+          answer: 'Chi phí phụ thuộc quy mô website và số thị trường cần kiểm tra. Bạn để lại tên, website và email hoặc số điện thoại, chúng tôi sẽ gửi báo giá riêng cho website của bạn.',
+          answerHtml: 'Chi phí phụ thuộc quy mô website và số thị trường cần kiểm tra. Bạn <a href="/lien-he/">để lại tên, website và email hoặc số điện thoại</a>, chúng tôi sẽ gửi báo giá riêng cho website của bạn.',
+        }),
   },
   {
     question: `Sau khi audit, ${brand} có hỗ trợ triển khai không?`,
@@ -47,7 +56,18 @@ const SCOPE_ITEMS = [
 ];
 
 export function renderAuditServicePage() {
-  const auditService = GEO_SERVICES.find((s) => s.slug === 'audit-ai-visibility');
+  const auditService = AUDIT_SERVICE;
+  const priceLive = isLiveHref(AUDIT_PRICE_HREF);
+  // Phan "Đọc thêm" chi hien khi it nhat mot bai huong dan da co trang
+  const showLearn = [
+    '/kien-thuc/huong-dan/ai-visibility-la-gi/',
+    '/kien-thuc/huong-dan/kiem-tra-thuong-hieu-tren-chatgpt/',
+    '/kien-thuc/huong-dan/checklist-audit-geo/',
+    '/kien-thuc/huong-dan/vi-sao-khong-duoc-ai-nhac-den/',
+  ].some((href) => isLiveHref(href));
+  const priceBandText = priceLive
+    ? `Phụ thuộc quy mô website và số thị trường cần kiểm tra. Xem <a href="${AUDIT_PRICE_HREF}">bảng giá audit AI visibility</a> hoặc để lại thông tin để nhận báo giá riêng.`
+    : 'Phụ thuộc quy mô website và số thị trường cần kiểm tra. Để lại thông tin, chúng tôi gửi báo giá riêng cho website của bạn.';
 
   const faqHtml = AUDIT_FAQS.map(
     (item, i) => `
@@ -399,7 +419,7 @@ export function renderAuditServicePage() {
       <div class="price-band reveal">
         <div>
           <h3>Chi phí audit cho website của bạn?</h3>
-          <p>Phụ thuộc quy mô website và số thị trường cần kiểm tra. Xem <a href="/bang-gia-geo/audit-ai-visibility/">bảng giá audit AI visibility</a> hoặc để lại thông tin để nhận báo giá riêng.</p>
+          <p>${priceBandText}</p>
         </div>
         <div class="acts">
           <a class="tbtn" href="/lien-he/">Nhận tư vấn / báo giá <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -426,6 +446,7 @@ export function renderAuditServicePage() {
     </div>
   </section>
 
+  ${showLearn ? `
   <!-- ============ TÌM HIỂU THÊM (bài cluster của trang trụ cột) ============ -->
   <section class="sec tint" id="tim-hieu-them" aria-labelledby="h-learn">
     <div class="wrap">
@@ -455,7 +476,7 @@ export function renderAuditServicePage() {
         </a>
       </div>
     </div>
-  </section>
+  </section>` : ''}
 
   <!-- ============ CTA ============ -->
   <section class="sec" aria-labelledby="h-cta">
@@ -475,7 +496,7 @@ export function renderAuditServicePage() {
             <input id="cta-site" name="website" type="text" inputmode="url" autocomplete="url" placeholder="website-cua-ban.vn">
             <button class="tbtn" type="submit">Nhận tư vấn / báo giá <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
           </div>
-          <small>Hoặc <a href="/bang-gia-geo/audit-ai-visibility/">xem bảng giá audit trước</a>.</small>
+          ${priceLive ? `<small>Hoặc <a href="${AUDIT_PRICE_HREF}">xem bảng giá audit trước</a>.</small>` : ''}
         </form>
       </div>
     </div>
@@ -495,7 +516,7 @@ export function renderAuditServicePage() {
     provider: { '@type': 'Organization', name: brand, url: absoluteUrl('/') },
     areaServed: { '@type': 'Country', name: 'Việt Nam' },
     category: 'Generative Engine Optimization (GEO)',
-    offers: { '@type': 'Offer', url: absoluteUrl(auditService.priceHref) },
+    offers: { '@type': 'Offer', url: absoluteUrl(priceLive ? AUDIT_PRICE_HREF : '/lien-he/') },
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Hạng mục audit',

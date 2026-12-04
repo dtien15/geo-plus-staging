@@ -1,4 +1,4 @@
-import { SITE, GEO_SERVICES } from '../data/site.mjs';
+import { SITE, GEO_SERVICES, isLiveHref } from '../data/site.mjs';
 import {
   PRICING_PACKAGES,
   SPECIALIZED_SERVICE_PRICING,
@@ -10,6 +10,15 @@ import {
   absoluteUrl,
   buildFaqSchema,
 } from '../components/layout.mjs';
+
+// Link phu duoi the gia: chi hien link toi trang dang phat hanh
+function renderSublinks(links) {
+  const live = links.filter((link) => link.href && isLiveHref(link.href));
+  if (!live.length) return '';
+  return `<div class="pricing-card__sublinks">${live
+    .map((link) => `<a href="${escapeHtml(link.href)}">${escapeHtml(link.label)}</a>`)
+    .join('<span>·</span>')}</div>`;
+}
 
 const PRICING_FAQS = [
   {
@@ -85,11 +94,10 @@ export function renderPricingCardsGrid({ compact = false } = {}) {
 
         <div class="pricing-card__footer">
           <a class="btn ${pkg.featured ? 'btn--primary' : 'btn--outline'}" href="/lien-he/">Đặt lịch tư vấn</a>
-          <div class="pricing-card__sublinks">
-            <a href="${escapeHtml(pkg.priceHref)}">Chi tiết bảng giá</a>
-            <span>·</span>
-            <a href="${escapeHtml(pkg.serviceHref)}">Xem dịch vụ</a>
-          </div>
+          ${renderSublinks([
+            { href: pkg.priceHref, label: 'Chi tiết bảng giá' },
+            { href: pkg.serviceHref, label: 'Xem dịch vụ' },
+          ])}
         </div>
       </article>
     `;

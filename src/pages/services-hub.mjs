@@ -1,4 +1,4 @@
-import { GEO_SERVICES } from '../data/site.mjs';
+import { GEO_SERVICES, isLiveHref } from '../data/site.mjs';
 import { ARTICLES } from '../data/articles.mjs';
 import { PRICING_PACKAGES, SPECIALIZED_SERVICE_PRICING } from '../data/pricing.mjs';
 import {
@@ -261,7 +261,8 @@ export function renderServicesHubPage() {
         '@type': 'ListItem',
         position: index + 1,
         name: service.name,
-        url: absoluteUrl(service.href),
+        // Chi gan URL khi trang dich vu da phat hanh
+        ...(isLiveHref(service.href) ? { url: absoluteUrl(service.href) } : {}),
       })),
     },
   };

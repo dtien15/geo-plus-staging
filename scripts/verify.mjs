@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
-import { SILO_GROUPS } from '../src/data/site.mjs';
+import { SITE, SILO_GROUPS, LIVE_ROUTES, isLiveHref } from '../src/data/site.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST = path.resolve(__dirname, '..', 'dist');
@@ -33,27 +33,28 @@ function run() {
     path.join('assets', 'images', 'hero-geo.jpg'),
     path.join('assets', 'images', 'audit-ai.jpg'),
     path.join('assets', 'images', 'geo-knowledge.jpg'),
-    path.join('he-sinh-thai', 'index.html'),
-    path.join('giai-phap', 'thuong-mai-dien-tu', 'index.html'),
-    path.join('giai-phap', 'du-lich-khach-san', 'index.html'),
-    path.join('giai-phap', 'giao-duc-y-te', 'index.html'),
-    path.join('giai-phap', 'b2b-saas', 'index.html'),
-    path.join('giai-phap', 'bat-dong-san-tai-chinh', 'index.html'),
-    path.join('bang-gia-geo', 'index.html'),
-    path.join('bang-gia-geo', 'audit-ai-visibility', 'index.html'),
-    path.join('bang-gia-geo', 'goi-geo-tron-goi', 'index.html'),
-    path.join('kien-thuc', 'geo-co-ban', 'geo-la-gi', 'index.html'),
-    path.join('kien-thuc', 'huong-dan', 'ai-visibility-la-gi', 'index.html'),
-    path.join('kien-thuc', 'huong-dan', 'checklist-audit-geo', 'index.html'),
-    path.join('kien-thuc', 'huong-dan', 'llms-txt-la-gi', 'index.html'),
+    ...LIVE_ROUTES.map((route) => path.join(route.slice(1), 'index.html')),
   ];
 
   for (const rel of requiredFiles) {
     assert.ok(fs.existsSync(path.join(DIST, rel)), `Missing required output file: ${rel}`);
   }
 
+  // Chi xuat dung cac trang trong LIVE_ROUTES
   const htmlFiles = walkHtmlFiles(DIST);
-  assert.ok(htmlFiles.length >= 10, `Expected >= 10 HTML files, got ${htmlFiles.length}`);
+  assert.equal(htmlFiles.length, LIVE_ROUTES.length, `Expected ${LIVE_ROUTES.length} HTML files, got ${htmlFiles.length}`);
+
+  // Moi URL tuyet doi cua site trong JSON-LD, llms.txt va sitemap phai tro toi trang dang phat hanh
+  const siteBase = SITE.domain.replace(/\/+$/, '').replace(/[.*+?^$()|[\]\\{}]/g, '\\$&');
+  const checkAbsoluteUrls = (text, where) => {
+    const urlRegex = new RegExp(siteBase + '(/[^"\\s)<]*)', 'g');
+    let m;
+    while ((m = urlRegex.exec(text)) !== null) {
+      assert.ok(isLiveHref(m[1]), `URL to unpublished page "${m[1]}" in ${where}`);
+    }
+  };
+  checkAbsoluteUrls(fs.readFileSync(path.join(DIST, 'llms.txt'), 'utf8'), 'llms.txt');
+  checkAbsoluteUrls(fs.readFileSync(path.join(DIST, 'sitemap.xml'), 'utf8'), 'sitemap.xml');
 
   // Check every internal link and every JSON-LD script across all HTML files
   let checkedLinks = 0;
@@ -95,6 +96,7 @@ function run() {
     let schemaMatch;
     while ((schemaMatch = schemaRegex.exec(html)) !== null) {
       JSON.parse(schemaMatch[1]);
+      checkAbsoluteUrls(schemaMatch[1], `JSON-LD of ${file}`);
       checkedSchemas += 1;
     }
 
@@ -116,7 +118,7 @@ function run() {
   const servicesHtml = fs.readFileSync(path.join(DIST, 'dich-vu-geo', 'index.html'), 'utf8');
   const auditHtml = fs.readFileSync(path.join(DIST, 'dich-vu-geo', 'audit-ai-visibility', 'index.html'), 'utf8');
 
-  for (const group of SILO_GROUPS) {
+  for (const group of SILO_GROUPS.filter((g) => isLiveHref(g.href))) {
     assert.ok(homeHtml.includes(group.label), `Home missing group ${group.label}`);
     assert.ok(servicesHtml.includes(group.label), `/dich-vu-geo/ missing group ${group.label}`);
   }
@@ -143,11 +145,7 @@ function run() {
   assert.ok(css.includes('--bg-page: #ffffff'), 'CSS missing white background token');
   assert.ok(css.includes('--blue-brand: #0b57d0'), 'CSS missing blue brand token');
 
-  // Verify pricing pages & Offer schema
-  const pricingHtml = fs.readFileSync(path.join(DIST, 'bang-gia-geo', 'index.html'), 'utf8');
-  assert.ok(pricingHtml.includes('12.000.000₫'), 'Pricing hub missing 12.000.000₫');
-  assert.ok(pricingHtml.includes('28.000.000₫'), 'Pricing hub missing 28.000.000₫');
-  assert.ok(pricingHtml.includes('"@type":"Offer"'), 'Pricing hub missing Offer schema');
+  // Verify pricing cards on Home (cac trang bang gia rieng chua phat hanh)
   assert.ok(homeHtml.includes('12.000.000₫') && homeHtml.includes('28.000.000₫'), 'Home missing pricing cards');
 
   console.log(
