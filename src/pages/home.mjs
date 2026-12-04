@@ -1,5 +1,6 @@
 import { SITE, SILO_GROUPS } from '../data/site.mjs';
 import { ARTICLES } from '../data/articles.mjs';
+import { renderHeroMotionScene } from '../components/motion-scenes.mjs';
 import {
   renderLayout,
   escapeHtml,
@@ -101,7 +102,7 @@ export function renderHomePage() {
             <a class="btn btn--outline" href="/dich-vu-geo/#audit-ai-visibility">Vào lối Audit</a>
           </div>
 
-          <div class="interactive-widget" data-tabs aria-label="Mô phỏng trích dẫn AI Search">
+          <div class="interactive-widget" data-tabs="auto" aria-label="Mô phỏng trích dẫn AI Search">
             <div class="tab-bar" role="tablist" aria-label="Chọn nền tảng AI">
               <button class="tab-btn is-active" type="button" role="tab" aria-selected="true" data-tab-target="chatgpt">ChatGPT</button>
               <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab-target="perplexity">Perplexity</button>
@@ -123,15 +124,7 @@ export function renderHomePage() {
         </div>
 
         <div class="audit-spotlight" data-hero-step="2" aria-labelledby="home-audit-entry">
-          <figure class="visual-frame visual-frame--float" style="margin-bottom:14px;padding:8px">
-            <img
-              src="/assets/images/hero-geo.jpg"
-              alt="Minh họa thương hiệu được AI Search xác thực và trích dẫn nguồn chuẩn GEO"
-              width="640"
-              height="360"
-              fetchpriority="high"
-            >
-          </figure>
+          ${renderHeroMotionScene()}
           <span class="audit-spotlight__tag"><span class="live-dot" aria-hidden="true"></span> Lối vào ưu tiên</span>
           <h2 id="home-audit-entry">Audit AI Visibility</h2>
           <p class="card__desc" style="margin-bottom:14px">
@@ -144,6 +137,25 @@ export function renderHomePage() {
         </div>
       </div>
     </section>
+
+    <div class="marquee-strip" aria-label="Các chuẩn tối ưu GEO">
+      <div class="marquee-track">
+        <span class="marquee-item"><span class="marquee-dot" aria-hidden="true"></span>ChatGPT Citation</span>
+        <span class="marquee-item"><span class="marquee-dot" aria-hidden="true"></span>Perplexity AI Source</span>
+        <span class="marquee-item"><span class="marquee-dot" aria-hidden="true"></span>Google AI Overviews</span>
+        <span class="marquee-item"><span class="marquee-dot" aria-hidden="true"></span>Audit AI Visibility</span>
+        <span class="marquee-item"><span class="marquee-dot" aria-hidden="true"></span>llms.txt &amp; GPTBot</span>
+        <span class="marquee-item"><span class="marquee-dot" aria-hidden="true"></span>Schema &amp; Entity Graph</span>
+        <span class="marquee-item"><span class="marquee-dot" aria-hidden="true"></span>Cấu trúc Silo 3 cấp</span>
+        <span class="marquee-item" aria-hidden="true"><span class="marquee-dot"></span>ChatGPT Citation</span>
+        <span class="marquee-item" aria-hidden="true"><span class="marquee-dot"></span>Perplexity AI Source</span>
+        <span class="marquee-item" aria-hidden="true"><span class="marquee-dot"></span>Google AI Overviews</span>
+        <span class="marquee-item" aria-hidden="true"><span class="marquee-dot"></span>Audit AI Visibility</span>
+        <span class="marquee-item" aria-hidden="true"><span class="marquee-dot"></span>llms.txt &amp; GPTBot</span>
+        <span class="marquee-item" aria-hidden="true"><span class="marquee-dot"></span>Schema &amp; Entity Graph</span>
+        <span class="marquee-item" aria-hidden="true"><span class="marquee-dot"></span>Cấu trúc Silo 3 cấp</span>
+      </div>
+    </div>
 
     <section class="section section--tint" aria-labelledby="silo-heading">
       <div class="container">

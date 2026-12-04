@@ -1,4 +1,5 @@
 import { SITE, GEO_SERVICES } from '../data/site.mjs';
+import { renderAuditMotionScene } from '../components/motion-scenes.mjs';
 import {
   renderLayout,
   escapeHtml,
@@ -55,16 +56,8 @@ export function renderAuditServicePage() {
         </div>
 
         <aside class="audit-spotlight" data-hero-step="2" aria-labelledby="audit-deliverables-title">
-          <figure class="visual-frame visual-frame--float" style="margin-bottom:14px;padding:8px">
-            <img
-              src="/assets/images/audit-ai.jpg"
-              alt="Biểu đồ đo lường Audit AI Visibility và trích dẫn thương hiệu trên AI Search"
-              width="640"
-              height="360"
-              fetchpriority="high"
-            >
-          </figure>
-          <span class="audit-spotlight__tag">Đầu ra chính</span>
+          ${renderAuditMotionScene()}
+          <span class="audit-spotlight__tag"><span class="live-dot" aria-hidden="true"></span> Đầu ra chính</span>
           <h2 id="audit-deliverables-title">4 hạng mục bàn giao</h2>
           <ul class="check-list">
             <li>Điểm Share of Voice trên AI Search</li>

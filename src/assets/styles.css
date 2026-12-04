@@ -545,11 +545,23 @@ p {
   position: absolute;
   top: -120px;
   right: -80px;
-  width: 540px;
-  height: 540px;
-  background: radial-gradient(circle, rgba(219, 234, 254, 0.72) 0%, rgba(255, 255, 255, 0) 70%);
+  width: 560px;
+  height: 560px;
+  background: radial-gradient(circle, rgba(219, 234, 254, 0.8) 0%, rgba(255, 255, 255, 0) 70%);
   pointer-events: none;
-  animation: floatGlow 10s ease-in-out infinite alternate;
+  animation: floatGlow 9s ease-in-out infinite alternate;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  bottom: -140px;
+  left: -100px;
+  width: 440px;
+  height: 440px;
+  background: radial-gradient(circle, rgba(237, 243, 255, 0.9) 0%, rgba(255, 255, 255, 0) 70%);
+  pointer-events: none;
+  animation: floatGlowReverse 11s ease-in-out infinite alternate;
 }
 
 .hero > .container {
@@ -597,12 +609,14 @@ p {
 }
 
 .tab-btn {
+  position: relative;
+  overflow: hidden;
   border: none;
   background: transparent;
   color: var(--text-muted);
   font-weight: 700;
   font-size: 0.8rem;
-  padding: 6px 11px;
+  padding: 6px 12px;
   border-radius: 7px;
   cursor: pointer;
   transition: background-color 0.18s var(--ease-out), color 0.18s var(--ease-out), transform 0.14s ease;
@@ -617,6 +631,22 @@ p {
   background-color: var(--blue-brand);
   color: #ffffff;
   box-shadow: 0 2px 8px rgba(11, 87, 208, 0.24);
+}
+
+[data-tabs="auto"] .tab-btn.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2.5px;
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.75);
+  transform-origin: left center;
+  animation: tabTimer 4s linear infinite;
+}
+
+[data-tabs="auto"].is-paused .tab-btn.is-active::after {
+  animation-play-state: paused;
 }
 
 .tab-panel {
@@ -645,14 +675,140 @@ p {
   color: var(--blue-brand);
 }
 
-/* Audit Spotlight */
+/* Audit Spotlight with continuous subtle glowing border */
 .audit-spotlight {
+  position: relative;
   background-color: #ffffff;
   border: 1.5px solid var(--blue-brand);
   border-radius: var(--radius-lg);
   padding: clamp(20px, 3vw, 26px);
   box-shadow: var(--shadow-md);
+  animation: borderPulse 4.5s ease-in-out infinite;
   transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out);
+}
+
+/* Continuous 60fps SVG Motion Stages */
+.motion-stage {
+  background-color: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: calc(var(--radius-lg) - 4px);
+  padding: 6px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-xs);
+  overflow: hidden;
+}
+
+.motion-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.dash-flow {
+  animation: dashMove 18s linear infinite;
+}
+
+.spin-slow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spin360 18s linear infinite;
+}
+
+.spin-reverse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spin360 12s linear infinite reverse;
+}
+
+.radar-spin {
+  transform-origin: 0 0;
+  animation: spin360 4.5s linear infinite;
+}
+
+.core-breathe {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: coreBreathe 2.8s ease-in-out infinite;
+}
+
+.svg-float-a {
+  animation: floatSlow 4.8s ease-in-out infinite;
+}
+
+.svg-float-b {
+  animation: floatSlow 5.6s ease-in-out 0.6s infinite;
+}
+
+.svg-float-c {
+  animation: floatSlow 5.2s ease-in-out 1.2s infinite;
+}
+
+.blip-1 {
+  animation: blipFlash 4.5s ease-in-out 0.5s infinite;
+}
+
+.blip-2 {
+  animation: blipFlash 4.5s ease-in-out 3.1s infinite;
+}
+
+.blip-3 {
+  animation: blipFlash 4.5s ease-in-out 1.8s infinite;
+}
+
+.bar-pulse-1 {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: barScale 3.2s ease-in-out infinite alternate;
+}
+
+.bar-pulse-2 {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: barScale 3.8s ease-in-out 0.6s infinite alternate;
+}
+
+.bar-pulse-3 {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: barScale 2.9s ease-in-out 1.1s infinite alternate;
+}
+
+/* Infinite Smooth Ticker Marquee */
+.marquee-strip {
+  overflow: hidden;
+  background-color: var(--bg-soft);
+  border-bottom: 1px solid var(--border-light);
+  padding: 12px 0;
+  user-select: none;
+}
+
+.marquee-track {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.marquee-strip:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.marquee-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--blue-brand);
 }
 
 .audit-spotlight:hover {
@@ -1196,6 +1352,90 @@ img {
   }
   100% {
     transform: translate(-24px, 16px) scale(1.06);
+  }
+}
+
+@keyframes floatGlowReverse {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    transform: translate(26px, -18px) scale(1.08);
+  }
+}
+
+@keyframes dashMove {
+  to {
+    stroke-dashoffset: -240;
+  }
+}
+
+@keyframes spin360 {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes coreBreathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes blipFlash {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+  20% {
+    opacity: 1;
+    transform: scale(1.35);
+  }
+  45% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+}
+
+@keyframes barScale {
+  0% {
+    transform: scaleX(0.86);
+  }
+  100% {
+    transform: scaleX(1.04);
+  }
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes borderPulse {
+  0%,
+  100% {
+    box-shadow: 0 14px 36px rgba(11, 87, 208, 0.1), 0 0 0 0 rgba(11, 87, 208, 0.12);
+  }
+  50% {
+    box-shadow: 0 18px 44px rgba(11, 87, 208, 0.18), 0 0 0 4px rgba(11, 87, 208, 0.08);
+  }
+}
+
+@keyframes tabTimer {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
   }
 }
 

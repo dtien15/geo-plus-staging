@@ -99,24 +99,60 @@
     }
   }
 
-  // 4. Interactive Tabs (AI Search preview & Audit pillars)
+  // 4. Interactive Tabs (AI Search preview & Audit pillars, with optional auto-cycling)
   document.querySelectorAll('[data-tabs]').forEach((widget) => {
     const buttons = Array.from(widget.querySelectorAll('[data-tab-target]'));
     const panels = Array.from(widget.querySelectorAll('[data-tab-panel]'));
+    if (!buttons.length) return;
 
-    buttons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const targetId = btn.getAttribute('data-tab-target');
-        buttons.forEach((b) => {
-          const active = b === btn;
-          b.classList.toggle('is-active', active);
-          b.setAttribute('aria-selected', String(active));
-        });
-        panels.forEach((panel) => {
-          const active = panel.getAttribute('data-tab-panel') === targetId;
-          panel.classList.toggle('is-active', active);
-        });
+    let currentIndex = Math.max(
+      0,
+      buttons.findIndex((b) => b.classList.contains('is-active'))
+    );
+
+    const activate = (index) => {
+      currentIndex = index;
+      const targetId = buttons[index].getAttribute('data-tab-target');
+      buttons.forEach((b, i) => {
+        const active = i === index;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-selected', String(active));
       });
+      panels.forEach((panel) => {
+        const active = panel.getAttribute('data-tab-panel') === targetId;
+        panel.classList.toggle('is-active', active);
+      });
+    };
+
+    buttons.forEach((btn, idx) => {
+      btn.addEventListener('click', () => activate(idx));
     });
+
+    const isAuto = widget.getAttribute('data-tabs') === 'auto';
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (isAuto && !reducedMotion) {
+      let paused = false;
+      widget.addEventListener('mouseenter', () => {
+        paused = true;
+        widget.classList.add('is-paused');
+      });
+      widget.addEventListener('mouseleave', () => {
+        paused = false;
+        widget.classList.remove('is-paused');
+      });
+      widget.addEventListener('focusin', () => {
+        paused = true;
+        widget.classList.add('is-paused');
+      });
+      widget.addEventListener('focusout', () => {
+        paused = false;
+        widget.classList.remove('is-paused');
+      });
+
+      window.setInterval(() => {
+        if (paused || document.hidden) return;
+        activate((currentIndex + 1) % buttons.length);
+      }, 4000);
+    }
   });
 })();

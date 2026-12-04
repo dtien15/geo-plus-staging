@@ -1,5 +1,6 @@
 import { GEO_SERVICES } from '../data/site.mjs';
 import { ARTICLES } from '../data/articles.mjs';
+import { renderAuditMotionScene } from '../components/motion-scenes.mjs';
 import {
   renderLayout,
   escapeHtml,
@@ -128,7 +129,7 @@ export function renderServicesHubPage() {
               Đo tỷ lệ thương hiệu xuất hiện trên ChatGPT, Perplexity, AI Overviews và phát hiện lỗi crawl AI trước khi triển khai gói trọn gói.
             </p>
 
-            <div class="interactive-widget" data-tabs style="margin-top:0;margin-bottom:16px" aria-label="4 trụ cột Audit">
+            <div class="interactive-widget" data-tabs="auto" style="margin-top:0;margin-bottom:16px" aria-label="4 trụ cột Audit">
               <div class="tab-bar" role="tablist">
                 <button class="tab-btn is-active" type="button" role="tab" aria-selected="true" data-tab-target="a1">1. Visibility</button>
                 <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab-target="a2">2. Crawl</button>
@@ -154,15 +155,9 @@ export function renderServicesHubPage() {
               <a class="btn btn--outline" href="/bang-gia-geo/audit-ai-visibility/">Xem bảng giá audit</a>
             </div>
           </div>
-          <figure class="visual-frame visual-frame--float">
-            <img
-              src="/assets/images/audit-ai.jpg"
-              alt="Minh họa đo lường và kiểm toán Audit AI Visibility trên các nền tảng tìm kiếm AI"
-              width="640"
-              height="360"
-              fetchpriority="high"
-            >
-          </figure>
+          <div>
+            ${renderAuditMotionScene()}
+          </div>
         </div>
       </div>
     </section>
