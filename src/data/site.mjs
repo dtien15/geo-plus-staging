@@ -5,10 +5,10 @@
 
 export const SITE = {
   brandName: 'GEO PLUS',
-  legalName: 'Zafago Digital',
+  legalName: '',
   tagline: 'Dịch vụ Tối ưu hóa Công cụ Tạo sinh (GEO)',
-  domain: process.env.SITE_URL || 'https://zafago.vn',
-  email: 'hello@zafago.vn',
+  domain: process.env.SITE_URL || 'https://dtien15.github.io/geo-plus-staging',
+  email: '',
   phone: '0900 000 000',
   phoneHref: 'tel:+84900000000',
   address: 'TP. Hồ Chí Minh, Việt Nam',

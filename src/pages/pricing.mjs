@@ -221,7 +221,7 @@ export function renderPricingHubPage() {
   `;
 
   return renderLayout({
-    title: 'Bảng giá dịch vụ GEO | Audit AI Visibility & Gói trọn gói - Zafago GEO',
+    title: 'Bảng giá dịch vụ GEO | Audit AI Visibility & Gói trọn gói - GEO PLUS',
     description:
       'Bảng giá dịch vụ GEO minh bạch: Audit AI Visibility từ 12 triệu, Gói GEO trọn gói 28 triệu/tháng và 5 hạng mục chuyên sâu kèm đầu ra cụ thể.',
     canonicalPath: '/bang-gia-geo/',
@@ -322,7 +322,7 @@ export function renderAuditPricingPage() {
   `;
 
   return renderLayout({
-    title: 'Báo giá Audit AI Visibility | Bảng giá GEO - Zafago GEO',
+    title: 'Báo giá Audit AI Visibility | Bảng giá GEO - GEO PLUS',
     description:
       'Báo giá dịch vụ Audit AI Visibility từ 12.000.000₫: kiểm thử prompt AI Search, rà soát llms.txt, Schema & Entity và bàn giao lộ trình 30–90 ngày.',
     canonicalPath: '/bang-gia-geo/audit-ai-visibility/',
@@ -467,7 +467,7 @@ export function renderFullPackagePricingPage() {
   `;
 
   return renderLayout({
-    title: 'Báo giá dịch vụ GEO trọn gói | Bảng giá GEO - Zafago GEO',
+    title: 'Báo giá dịch vụ GEO trọn gói | Bảng giá GEO - GEO PLUS',
     description:
       'Báo giá dịch vụ GEO trọn gói từ 28.000.000₫/tháng: làm gì và đạt được gì trong 90 ngày về kỹ thuật llms.txt, Schema Entity, nội dung và trích dẫn AI.',
     canonicalPath: '/bang-gia-geo/goi-geo-tron-goi/',

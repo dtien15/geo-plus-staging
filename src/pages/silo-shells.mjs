@@ -468,7 +468,7 @@ export function getShellPages() {
                 <span class="eyebrow">Thông tin doanh nghiệp</span>
                 <h1>${escapeHtml(support.label)}</h1>
                 <p class="hero__summary">
-                  ${escapeHtml(support.summary)} Email: <a href="mailto:${escapeHtml(SITE.email)}">${escapeHtml(SITE.email)}</a> · Hotline: <a href="${escapeHtml(SITE.phoneHref)}">${escapeHtml(SITE.phone)}</a>.
+                  ${escapeHtml(support.summary)} ${SITE.email ? `Email: <a href="mailto:${escapeHtml(SITE.email)}">${escapeHtml(SITE.email)}</a> · ` : ''}Hotline: <a href="${escapeHtml(SITE.phoneHref)}">${escapeHtml(SITE.phone)}</a>.
                 </p>
                 <div class="btn-group">
                   <a class="btn btn--primary" href="/dich-vu-geo/audit-ai-visibility/">Đặt lịch Audit AI Visibility</a>

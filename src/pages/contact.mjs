@@ -93,7 +93,7 @@ export function renderContactPage() {
     name: 'Liên hệ & đặt lịch tư vấn GEO',
     url: absoluteUrl('/lien-he/'),
     inLanguage: 'vi-VN',
-    about: { '@type': 'Organization', name: brand, url: absoluteUrl('/'), email: SITE.email, telephone: SITE.phone },
+    about: { '@type': 'Organization', name: brand, url: absoluteUrl('/'), ...(SITE.email ? { email: SITE.email } : {}), telephone: SITE.phone },
   };
 
   return renderLayout({

@@ -37,9 +37,9 @@ export function buildOrganizationSchema() {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: SITE.brandName,
-    legalName: SITE.legalName,
+    ...(SITE.legalName ? { legalName: SITE.legalName } : {}),
     url: absoluteUrl('/'),
-    email: SITE.email,
+    ...(SITE.email ? { email: SITE.email } : {}),
     telephone: SITE.phone,
     address: {
       '@type': 'PostalAddress',
@@ -194,7 +194,7 @@ export function renderFooter() {
           </div>
           <div class="foot-reach">
             <ul class="foot-contact">
-              <li><a href="mailto:${escapeHtml(SITE.email)}">${escapeHtml(SITE.email)}</a></li>
+              ${SITE.email ? `<li><a href="mailto:${escapeHtml(SITE.email)}">${escapeHtml(SITE.email)}</a></li>` : ''}
               <li><a href="${escapeHtml(SITE.phoneHref)}">${escapeHtml(SITE.phone)}</a></li>
               <li>${escapeHtml(SITE.address)}</li>
             </ul>
