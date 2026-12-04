@@ -23,6 +23,31 @@ import {
 import { renderArticlePage } from '../src/pages/articles.mjs';
 import { getShellPages } from '../src/pages/silo-shells.mjs';
 import { renderContactPage } from '../src/pages/contact.mjs';
+import { renderEcosystemHubPage, renderIndustryPage } from '../src/pages/ecosystem.mjs';
+import {
+  renderKnowledgeHubPage,
+  renderKnowledgeBasicsPage,
+  renderKnowledgePlatformsPage,
+  renderKnowledgeGuidesPage,
+  renderKnowledgeResearchPage,
+} from '../src/pages/knowledge.mjs';
+import {
+  renderCaseStudyHubPage,
+  renderCaseStudySectorPage,
+  renderCaseStudyMarketPage,
+  renderCaseStudyReviewPage,
+} from '../src/pages/case-study.mjs';
+import {
+  renderToolsHubPage,
+  renderVisibilityToolPage,
+  renderLlmsToolPage,
+  renderSchemaToolPage,
+} from '../src/pages/tools.mjs';
+import {
+  renderServiceDetailPage,
+  renderAboutPage,
+  renderPolicyPage,
+} from '../src/pages/service-details.mjs';
 
 // Nut va link "xem them" tro toi trang chua co thi bo han; link trong cau van thanh chu thuong.
 const CTA_LINK_CLASS = /\b(btn|tbtn|card__more)\b/;
@@ -161,10 +186,35 @@ function build() {
     { path: '/', render: renderHomePage },
     { path: '/dich-vu-geo/', render: renderServicesHubPage },
     { path: '/dich-vu-geo/audit-ai-visibility/', render: renderAuditServicePage },
+    ...GEO_SERVICES.filter((s) => s.slug !== 'audit-ai-visibility').map((service) => ({
+      path: service.href,
+      render: () => renderServiceDetailPage(service),
+    })),
     { path: '/bang-gia-geo/', render: renderPricingHubPage },
     { path: '/bang-gia-geo/audit-ai-visibility/', render: renderAuditPricingPage },
     { path: '/bang-gia-geo/goi-geo-tron-goi/', render: renderFullPackagePricingPage },
+    { path: '/he-sinh-thai/', render: renderEcosystemHubPage },
+    { path: '/giai-phap/thuong-mai-dien-tu/', render: () => renderIndustryPage('/giai-phap/thuong-mai-dien-tu/') },
+    { path: '/giai-phap/du-lich-khach-san/', render: () => renderIndustryPage('/giai-phap/du-lich-khach-san/') },
+    { path: '/giai-phap/giao-duc-y-te/', render: () => renderIndustryPage('/giai-phap/giao-duc-y-te/') },
+    { path: '/giai-phap/b2b-saas/', render: () => renderIndustryPage('/giai-phap/b2b-saas/') },
+    { path: '/giai-phap/bat-dong-san-tai-chinh/', render: () => renderIndustryPage('/giai-phap/bat-dong-san-tai-chinh/') },
+    { path: '/kien-thuc/', render: renderKnowledgeHubPage },
+    { path: '/kien-thuc/geo-co-ban/', render: renderKnowledgeBasicsPage },
+    { path: '/kien-thuc/nen-tang-ai/', render: renderKnowledgePlatformsPage },
+    { path: '/kien-thuc/huong-dan/', render: renderKnowledgeGuidesPage },
+    { path: '/kien-thuc/nghien-cuu/', render: renderKnowledgeResearchPage },
+    { path: '/case-study/', render: renderCaseStudyHubPage },
+    { path: '/case-study/theo-nganh/', render: renderCaseStudySectorPage },
+    { path: '/case-study/thi-truong/', render: renderCaseStudyMarketPage },
+    { path: '/case-study/danh-gia/', render: renderCaseStudyReviewPage },
+    { path: '/cong-cu/', render: renderToolsHubPage },
+    { path: '/cong-cu/kiem-tra-ai-visibility/', render: renderVisibilityToolPage },
+    { path: '/cong-cu/kiem-tra-llms-txt/', render: renderLlmsToolPage },
+    { path: '/cong-cu/tao-schema/', render: renderSchemaToolPage },
     { path: '/lien-he/', render: renderContactPage },
+    { path: '/ve-chung-toi/', render: renderAboutPage },
+    { path: '/chinh-sach/', render: renderPolicyPage },
     ...ARTICLES.map((article) => ({
       path: article.href,
       render: () => renderArticlePage(article),

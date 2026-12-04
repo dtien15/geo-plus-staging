@@ -23,9 +23,50 @@ export const SITE = {
  */
 export const LIVE_ROUTES = [
   '/',
+  // Silo 1: Dich vu GEO
   '/dich-vu-geo/',
   '/dich-vu-geo/audit-ai-visibility/',
+  '/dich-vu-geo/goi-geo-tron-goi/',
+  '/dich-vu-geo/toi-uu-noi-dung-cho-ai/',
+  '/dich-vu-geo/schema-entity/',
+  '/dich-vu-geo/llms-txt-crawl-ai/',
+  '/dich-vu-geo/digital-pr-brand-mentions/',
+  '/dich-vu-geo/theo-doi-trich-dan-ai/',
+  // Silo 2: Bang gia GEO
+  '/bang-gia-geo/',
+  '/bang-gia-geo/goi-geo-tron-goi/',
+  '/bang-gia-geo/audit-ai-visibility/',
+  // Silo 3: He sinh thai
+  '/he-sinh-thai/',
+  '/giai-phap/thuong-mai-dien-tu/',
+  '/giai-phap/du-lich-khach-san/',
+  '/giai-phap/giao-duc-y-te/',
+  '/giai-phap/b2b-saas/',
+  '/giai-phap/bat-dong-san-tai-chinh/',
+  // Silo 4: Kien thuc GEO
+  '/kien-thuc/',
+  '/kien-thuc/geo-co-ban/',
+  '/kien-thuc/geo-co-ban/geo-la-gi/',
+  '/kien-thuc/nen-tang-ai/',
+  '/kien-thuc/huong-dan/',
+  '/kien-thuc/huong-dan/ai-visibility-la-gi/',
+  '/kien-thuc/huong-dan/checklist-audit-geo/',
+  '/kien-thuc/huong-dan/llms-txt-la-gi/',
+  '/kien-thuc/nghien-cuu/',
+  // Silo 5: Case study
+  '/case-study/',
+  '/case-study/theo-nganh/',
+  '/case-study/thi-truong/',
+  '/case-study/danh-gia/',
+  // Silo 6: Cong cu mien phi
+  '/cong-cu/',
+  '/cong-cu/kiem-tra-ai-visibility/',
+  '/cong-cu/kiem-tra-llms-txt/',
+  '/cong-cu/tao-schema/',
+  // Trang ho tro
   '/lien-he/',
+  '/ve-chung-toi/',
+  '/chinh-sach/',
 ];
 
 /** Link noi bo co dan toi trang dang phat hanh (hoac tep tinh nhu /llms.txt) khong. */

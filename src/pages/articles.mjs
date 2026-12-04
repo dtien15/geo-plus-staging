@@ -160,6 +160,7 @@ export function renderArticlePage(article) {
     description: article.excerpt,
     canonicalPath: article.href,
     activePath: '/kien-thuc/',
+    head: '<link rel="stylesheet" href="/assets/geo-pages.css"><link rel="stylesheet" href="/assets/geo-motion.css">',
     ogImage: article.image,
     breadcrumbs: [
       { label: 'Trang chủ', href: '/' },
@@ -168,6 +169,6 @@ export function renderArticlePage(article) {
       { label: article.title, href: article.href },
     ],
     schemas: [articleSchema, ...(article.faqs?.length ? [buildFaqSchema(article.faqs)] : [])],
-    content,
+    content: `<div class="tp gp gx">${content}</div>`,
   });
 }
