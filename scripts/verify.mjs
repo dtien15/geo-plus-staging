@@ -131,8 +131,20 @@ function run() {
   const auditHtml = fs.readFileSync(path.join(DIST, 'dich-vu-geo', 'audit-ai-visibility', 'index.html'), 'utf8');
 
   for (const group of SILO_GROUPS) {
+    assert.ok(isLiveHref(group.href), `Menu group hub not live: ${group.href}`);
     assert.ok(homeHtml.includes(group.label), `Home missing group ${group.label}`);
     assert.ok(servicesHtml.includes(group.label), `/dich-vu-geo/ missing group ${group.label}`);
+    for (const child of group.children) {
+      assert.ok(isLiveHref(child.href), `Menu child route not live: ${child.href}`);
+    }
+  }
+
+  // Moi trang con tren menu va ho tro (ngoai trang chu) phai co Breadcrumb hien thi va BreadcrumbList JSON-LD
+  for (const route of LIVE_ROUTES) {
+    if (route === '/') continue;
+    const pageHtml = fs.readFileSync(path.join(DIST, route.slice(1), 'index.html'), 'utf8');
+    assert.ok(pageHtml.includes('aria-label="Breadcrumb"'), `Missing visual Breadcrumb on ${route}`);
+    assert.ok(pageHtml.includes('"@type":"BreadcrumbList"'), `Missing BreadcrumbList schema on ${route}`);
   }
 
   // Verify Homepage -> /dich-vu-geo/ & Audit entry links
@@ -152,10 +164,12 @@ function run() {
   assert.ok(auditHtml.includes('aria-label="Breadcrumb"'), 'Audit page missing shared Breadcrumb');
   assert.ok(auditHtml.includes('"@type":"BreadcrumbList"'), 'Audit page missing BreadcrumbList schema');
 
-  // Verify CSS white background + blue text theme
+  // Verify CSS white background + blue text theme & .tp a.btn--primary white text override
   const css = fs.readFileSync(path.join(DIST, 'assets', 'styles.css'), 'utf8');
+  const siteCss = fs.readFileSync(path.join(DIST, 'assets', 'tien', 'site.css'), 'utf8');
   assert.ok(css.includes('--bg-page: #ffffff'), 'CSS missing white background token');
   assert.ok(css.includes('--blue-brand: #0b57d0'), 'CSS missing blue brand token');
+  assert.ok(siteCss.includes('.tp a.btn--primary') && siteCss.includes('color:#ffffff'), 'Missing white text override for .tp a.btn--primary');
 
   // Distinct search intent: brand homepage vs commercial service collection.
   assert.ok(!homeHtml.includes('12.000.000₫'), 'Home must not repeat service pricing');

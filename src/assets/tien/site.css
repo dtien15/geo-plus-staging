@@ -44,8 +44,14 @@
 .th .nav-hub.soon em{grid-column:2;grid-row:1;align-self:center}
 
 /* Breadcrumb cua khung chung: canh theo cung luoi 1200px voi header */
+.breadcrumb{background:linear-gradient(180deg,#f8fbff,#f3f7fd);border-bottom:1px solid #e1eaf5;padding:11px 0;font-family:"Be Vietnam Pro","Segoe UI",system-ui,sans-serif}
 .breadcrumb .container{max-width:1200px;margin:0 auto;padding:0 24px}
-.breadcrumb{font-family:"Be Vietnam Pro","Segoe UI",system-ui,sans-serif}
+.breadcrumb__list{display:flex;flex-wrap:wrap;align-items:center;gap:6px;list-style:none;margin:0;padding:0;font-size:13.5px}
+.breadcrumb__item{display:inline-flex;align-items:center;gap:6px;color:#526776}
+.breadcrumb__item+.breadcrumb__item::before{content:"›";color:#8fa6bf;font-size:15px;line-height:1}
+.breadcrumb__item a{color:#0b57d0;font-weight:600;padding:3px 7px;border-radius:6px;text-decoration:none;transition:background .15s,color .15s}
+.breadcrumb__item a:hover{background:#e7f0ff;color:#0842a0;text-decoration:none}
+.breadcrumb__item[aria-current="page"] span{color:#0f2230;font-weight:700;padding:3px 6px}
 
 /* ---------- Footer ---------- */
 .tp.tf{background:var(--ink);color:#9db2c2;font-size:14.5px;padding:72px 0 32px}
@@ -66,6 +72,15 @@
 .tf .foot-contact{margin-bottom:22px}
 .tf .tbtn{padding:12px 20px;font-size:14.5px;color:var(--ink);text-decoration:none}
 .tf .tbtn:hover{color:#fff;text-decoration:none}
+.tf .tbtn.light:hover{color:var(--ink);background:#eaf1ff}
+
+/* Bao toan mau chu tren cac nut .btn / .gp-button khi dung ben trong .tp */
+.tp a.btn,.tp a.btn:hover{text-decoration:none}
+.tp a.btn--primary,.tp a.btn--primary:hover,.tp button.btn--primary,.tp button.btn--primary:hover{color:#ffffff}
+.tp a.btn--outline{color:#0b57d0}
+.tp a.btn--outline:hover{color:#0842a0}
+.tp a.gp-button,.tp a.gp-button:hover{color:#ffffff;text-decoration:none}
+.tp a.gp-button.white,.tp a.gp-button.white:hover{color:#1249b8;text-decoration:none}
 .tf .foot-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:26px;font-size:13.5px}
 .tf .foot-bottom nav{display:flex;gap:8px 20px;flex-wrap:wrap}
 
