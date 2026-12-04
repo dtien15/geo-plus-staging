@@ -21,7 +21,7 @@ const AUDIT_FAQS = [
   },
   {
     question: 'Tôi cần chuẩn bị gì để bắt đầu?',
-    answer: 'Chỉ cần địa chỉ website và email hoặc số điện thoại. Nếu có, bạn gửi thêm danh sách đối thủ và những câu hỏi khách hàng hay hỏi để bộ câu hỏi kiểm tra sát thực tế hơn.',
+    answer: 'Chỉ cần địa chỉ website và email. Nếu có, bạn gửi thêm danh sách đối thủ và những câu hỏi khách hàng hay hỏi để bộ câu hỏi kiểm tra sát thực tế hơn.',
   },
   {
     question: 'Audit kiểm tra trên những nền tảng AI nào?',
@@ -35,8 +35,8 @@ const AUDIT_FAQS = [
           answerHtml: `Chi phí phụ thuộc quy mô website và số thị trường cần kiểm tra. Bạn có thể xem trang <a href="${AUDIT_PRICE_HREF}">bảng giá audit AI visibility</a> hoặc <a href="/lien-he/">để lại thông tin</a> để nhận báo giá.`,
         }
       : {
-          answer: 'Chi phí phụ thuộc quy mô website và số thị trường cần kiểm tra. Bạn để lại tên, website và email hoặc số điện thoại, chúng tôi sẽ gửi báo giá riêng cho website của bạn.',
-          answerHtml: 'Chi phí phụ thuộc quy mô website và số thị trường cần kiểm tra. Bạn <a href="/lien-he/">để lại tên, website và email hoặc số điện thoại</a>, chúng tôi sẽ gửi báo giá riêng cho website của bạn.',
+          answer: 'Chi phí phụ thuộc quy mô website và số thị trường cần kiểm tra. Bạn để lại tên, website và email, chúng tôi sẽ gửi báo giá riêng cho website của bạn.',
+          answerHtml: 'Chi phí phụ thuộc quy mô website và số thị trường cần kiểm tra. Bạn <a href="/lien-he/">để lại tên, website và email</a>, chúng tôi sẽ gửi báo giá riêng cho website của bạn.',
         }),
   },
   {
@@ -431,7 +431,7 @@ ${TIEN_SPRITE}
         <span class="cites-float cf4" aria-hidden="true">4/4 nền tảng</span>
         <span class="kicker"><b>Bắt đầu</b>Tư vấn và báo giá</span>
         <h2 id="h-cta">Biết thương hiệu của bạn đang đứng ở đâu <span>trong câu trả lời của AI</span></h2>
-        <p>Nhập website để bắt đầu. Ở bước sau bạn để lại tên và email hoặc số điện thoại, chúng tôi sẽ liên hệ lại để tư vấn và báo giá.</p>
+        <p>Nhập website để bắt đầu. Ở bước sau bạn để lại tên và email, chúng tôi sẽ liên hệ lại để tư vấn và báo giá.</p>
         <form class="cta-form" action="/lien-he/" method="get">
           <label class="sr-only" for="cta-site">Website của bạn</label>
           <div class="cta-input">

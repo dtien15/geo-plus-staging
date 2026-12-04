@@ -5,13 +5,12 @@
 
   var ok = document.getElementById('form-ok');
   var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-  var phoneRe = /^(\+?84|0)\d{9,10}$/;
   var siteRe = /^(https?:\/\/)?([a-z0-9-]+\.)+[a-z]{2,}(\/\S*)?$/i;
 
   var rules = {
     name: function (v) { return v.length >= 2; },
     website: function (v) { return siteRe.test(v); },
-    contact: function (v) { return emailRe.test(v) || phoneRe.test(v.replace(/[\s.\-()]/g, '')); }
+    email: function (v) { return emailRe.test(v); }
   };
 
   function check(input) {

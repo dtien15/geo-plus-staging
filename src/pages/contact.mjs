@@ -1,7 +1,7 @@
 import { SITE } from '../data/site.mjs';
 import { renderLayout, escapeHtml, absoluteUrl } from '../components/layout.mjs';
 
-/* Trang /lien-he/ (phan cua Tien): form tu van lay ten, website, email hoac so dien thoai.
+/* Trang /lien-he/ (phan cua Tien): form tu van lay ten, website, email.
    Ban demo: chi kiem tra phia trinh duyet, chua gui du lieu di dau. */
 
 const brand = SITE.brandName;
@@ -67,13 +67,12 @@ export function renderContactPage() {
           </div>
 
           <div class="field">
-            <label for="contact">Email hoặc số điện thoại <em aria-hidden="true">*</em></label>
+            <label for="contact">Email <em aria-hidden="true">*</em></label>
             <div class="inp">
-              <input id="contact" name="contact" type="text" autocomplete="email" placeholder="ban@congty.com hoặc 09xx xxx xxx" required aria-describedby="contact-hint contact-err">
+              <input id="contact" name="email" type="email" inputmode="email" autocomplete="email" placeholder="ban@congty.com" required aria-describedby="contact-err">
               <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
             </div>
-            <div class="hint" id="contact-hint">Nhập một trong hai là đủ.</div>
-            <div class="error" id="contact-err">Vui lòng nhập email hoặc số điện thoại hợp lệ.</div>
+            <div class="error" id="contact-err">Vui lòng nhập email hợp lệ.</div>
           </div>
 
           <button class="tbtn block" type="submit">Gửi yêu cầu tư vấn <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
@@ -82,8 +81,6 @@ export function renderContactPage() {
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg>
             <div>Đã kiểm tra thông tin hợp lệ. Đây là bản thử nội bộ; yêu cầu chưa được gửi tới bộ phận tư vấn.</div>
           </div>
-
-          <p class="privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Bản demo nội bộ: form chưa gửi dữ liệu đi đâu.</p>
         </form>
       </div>
     </div>
@@ -101,7 +98,7 @@ export function renderContactPage() {
 
   return renderLayout({
     title: `Liên hệ & đặt lịch tư vấn GEO | ${brand}`,
-    description: `Để lại tên, website và email hoặc số điện thoại để nhận tư vấn và báo giá dịch vụ GEO, audit AI visibility từ ${brand}.`,
+    description: `Để lại tên, website và email để nhận tư vấn và báo giá dịch vụ GEO, audit AI visibility từ ${brand}.`,
     canonicalPath: '/lien-he/',
     activePath: '/lien-he/',
     breadcrumbs: [

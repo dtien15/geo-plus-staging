@@ -29,7 +29,7 @@ Chỉ xuất 4 trang: `/`, `/dich-vu-geo/`, `/dich-vu-geo/audit-ai-visibility/`,
 Luồng nghiệm thu: Trang chủ → Dịch vụ GEO → Audit AI Visibility → Nhận tư vấn / báo giá → Gửi yêu cầu tư vấn.
 Header, footer và breadcrumb dùng chung. Menu giữ đủ 6 nhóm; trang chưa triển khai hiển thị tên bình thường, không gắn nhãn “Sắp có” và không dẫn đến trang 404.
 
-Form bắt buộc tên, website và email hoặc số điện thoại. Hiện chỉ xác thực trong trình duyệt, chưa có backend tiếp nhận; thông báo thành công là kết quả thử form.
+Form bắt buộc tên, website và email. Hiện chỉ xác thực trong trình duyệt, chưa có backend tiếp nhận; thông báo thành công là kết quả thử form.
 Thông tin pháp nhân, domain, email và số điện thoại trong `src/data/site.mjs` vẫn là cấu hình cũ/mẫu, cần xác nhận trước khi công khai. Đặt `SITE_URL` khi build trên domain chính thức.
 
 ## Phân vai nội dung và tìm kiếm
