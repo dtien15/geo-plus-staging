@@ -35,6 +35,7 @@ Khi build trên Pages, `BASE_PATH=/geo-plus-staging` và `SITE_URL` được wor
 | Nội dung từng trang | `src/pages/*.mjs` (mỗi file xuất hàm `render…Page()`) |
 | Build, sitemap, llms.txt, robots.txt | `scripts/build.mjs` |
 | Kiểm tra tự động | `scripts/verify.mjs` |
+| Icon (Lucide gốc, ISC) | `scripts/icons.mjs` → `ICON_MAP`, chạy `npm run icons` để sinh `src/data/icons.mjs` (cần `npm install` một lần; build/CI không cần) |
 | Đường dẫn khi chạy dưới `/geo-plus-staging` | `src/data/deployment.mjs` (`publicPath`, tự gắn `BASE_PATH` cho `href/src/action` bắt đầu bằng `/`) |
 
 **Quy tắc đường dẫn:** luôn viết link nội bộ dạng tuyệt đối từ gốc, có dấu `/` cuối: `/dich-vu-geo/audit-ai-visibility/`. Không viết `https://…` cứng, không viết `../`. Build tự thêm `BASE_PATH`.

@@ -102,7 +102,7 @@ body{background:#fff;color:var(--px-ink);-webkit-font-smoothing:antialiased;text
 .cta-banner::before,.gp-home-close::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;
   background-image:linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px);background-size:44px 44px;
   -webkit-mask-image:radial-gradient(ellipse at 80% 20%,#000,transparent 70%);mask-image:radial-gradient(ellipse at 80% 20%,#000,transparent 70%)}
-.gp-integrated{background:linear-gradient(120deg,#0a2658,#123f9c)!important;border-radius:24px!important;box-shadow:0 30px 70px rgba(10,38,88,.3)}
+.gp:not(.gx) .gp-integrated{background:linear-gradient(120deg,#0a2658,#123f9c)!important;border-radius:24px!important;box-shadow:0 30px 70px rgba(10,38,88,.3)}
 
 /* ---------- Mục nền mềm ---------- */
 .gp-soft,.section--tint,.tint{background:radial-gradient(900px 420px at 100% 0%,rgba(79,139,255,.08),transparent 60%),var(--px-soft)!important}
