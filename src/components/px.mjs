@@ -27,7 +27,18 @@ export function pxHero({ eyebrow, title, lead, actions = [], visual = '', meta =
         ${chips.length ? `<ul class="pxh-chips">${chips.map((c) => `<li>${e(c)}</li>`).join('')}</ul>` : ''}
         ${meta}
       </div>
-      ${visual ? `<div class="pxh-visual">${visual}</div>` : ''}
+      ${
+        visual
+          ? `<div class="pxh-visual">
+        <div class="pxh-stage" aria-hidden="true"><span class="pxh-ring r1"></span><span class="pxh-ring r2"></span></div>
+        ${visual}
+        <span class="pxh-float f1" aria-hidden="true"><i></i>ChatGPT</span>
+        <span class="pxh-float f2" aria-hidden="true"><i></i>AI Overviews</span>
+        <span class="pxh-float f3" aria-hidden="true"><i></i>Perplexity</span>
+        <span class="pxh-float f4" aria-hidden="true"><i></i>Gemini</span>
+      </div>`
+          : ''
+      }
     </div>
     ${nav.length ? `<nav class="px-shell pxh-nav" aria-label="Mục lục trang">${nav.map((n) => `<a href="${e(n.href)}">${e(n.label)}</a>`).join('')}</nav>` : ''}
   </section>`;
@@ -143,11 +154,28 @@ export function pxIcon(name) {
   return `<svg class="px-ico" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name] || ICONS.spark}</svg>`;
 }
 
+/* ------------------------------------------- ANH MINH HOA NHO CHO THE */
+const THUMBS = {
+  'audit-ai-visibility': `<circle cx="60" cy="60" r="34" class="t-track"/><circle cx="60" cy="60" r="34" class="t-arc" pathLength="100" style="--to:38"/><text x="60" y="66" text-anchor="middle" class="t-num">4/4</text><g class="t-pills"><rect x="112" y="22" width="76" height="18" rx="9"/><rect x="112" y="48" width="60" height="18" rx="9"/><rect x="112" y="74" width="68" height="18" rx="9"/></g>`,
+  'goi-geo-tron-goi': `<g class="t-bars"><rect x="20" y="28" width="150" height="14" rx="7" style="--w:150"/><rect x="20" y="54" width="110" height="14" rx="7" style="--w:110"/><rect x="20" y="80" width="70" height="14" rx="7" style="--w:70"/></g><g class="t-dots"><circle cx="186" cy="35" r="6"/><circle cx="146" cy="61" r="6"/><circle cx="106" cy="87" r="6"/></g>`,
+  'toi-uu-noi-dung-cho-ai': `<rect x="16" y="14" width="96" height="92" rx="10" class="t-card"/><g class="t-lines"><rect x="28" y="30" width="58" height="7" rx="3"/><rect x="28" y="46" width="72" height="5" rx="2.5"/><rect x="28" y="58" width="64" height="5" rx="2.5"/><rect x="28" y="70" width="70" height="5" rx="2.5"/></g><rect x="26" y="42" width="78" height="40" rx="6" class="t-hl"/><path d="M124 60h26" class="t-arrow"/><rect x="156" y="36" width="50" height="48" rx="10" class="t-spark"/><path d="M181 48l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" class="t-star"/>`,
+  'schema-entity': `<g class="t-edges"><path d="M104 60L48 30M104 60L48 90M104 60L168 26M104 60L170 94M104 60L196 60"/></g><circle cx="104" cy="60" r="16" class="t-core"/><g class="t-nodes"><circle cx="48" cy="30" r="8"/><circle cx="48" cy="90" r="8"/><circle cx="168" cy="26" r="8"/><circle cx="170" cy="94" r="8"/><circle cx="196" cy="60" r="7"/></g>`,
+  'llms-txt-crawl-ai': `<rect x="14" y="16" width="92" height="88" rx="10" class="t-card"/><g class="t-code"><rect x="26" y="30" width="40" height="6" rx="3"/><rect x="26" y="44" width="64" height="5" rx="2.5"/><rect x="26" y="56" width="52" height="5" rx="2.5"/><rect x="26" y="68" width="60" height="5" rx="2.5"/><rect x="26" y="80" width="44" height="5" rx="2.5"/></g><g class="t-bot"><rect x="138" y="40" width="48" height="38" rx="12"/><circle cx="152" cy="59" r="4"/><circle cx="172" cy="59" r="4"/><path d="M162 30v10"/></g><path d="M110 60h22" class="t-scan"/>`,
+  'digital-pr-brand-mentions': `<g class="t-edges"><path d="M108 62L40 28M108 62L44 98M108 62L178 30M108 62L182 96"/></g><circle cx="108" cy="62" r="22" class="t-core"/><g class="t-docs"><rect x="24" y="16" width="34" height="26" rx="6"/><rect x="28" y="86" width="34" height="26" rx="6"/><rect x="162" y="18" width="34" height="26" rx="6"/><rect x="166" y="84" width="34" height="26" rx="6"/></g>`,
+  'theo-doi-trich-dan-ai': `<g class="t-grid"><path d="M16 96h192M16 66h192M16 36h192"/></g><path d="M16 92 L56 84 L96 72 L136 56 L176 44 L208 30" class="t-line" pathLength="100"/><path d="M16 74 L56 76 L96 72 L136 74 L176 70 L208 72" class="t-rival"/><g class="t-dots"><circle cx="136" cy="56" r="5"/><circle cx="208" cy="30" r="5"/></g>`,
+  industry: `<rect x="18" y="20" width="120" height="80" rx="12" class="t-card"/><rect x="30" y="34" width="60" height="8" rx="4" class="t-q"/><g class="t-lines"><rect x="30" y="52" width="94" height="5" rx="2.5"/><rect x="30" y="64" width="80" height="5" rx="2.5"/><rect x="30" y="76" width="88" height="5" rx="2.5"/></g><circle cx="176" cy="60" r="26" class="t-core"/><path d="M176 46l3.5 10 10 3.5-10 3.5-3.5 10-3.5-10-10-3.5 10-3.5z" class="t-star2"/>`,
+};
+export function pxThumb(kind) {
+  const body = THUMBS[kind] || THUMBS.industry;
+  return `<svg class="pxt" viewBox="0 0 220 120" aria-hidden="true" focusable="false">${body}</svg>`;
+}
+
 export function pxCards(items, { cols = 3, numbered = false } = {}) {
   return `<div class="pxc-grid cols-${cols}">${items
     .map(
-      (it, i) => `<article class="pxc">
-      <div class="pxc-top">${numbered ? `<span class="pxc-num">${String(i + 1).padStart(2, '0')}</span>` : pxIcon(it.icon)}${it.tag ? `<span class="pxc-tag">${e(it.tag)}</span>` : ''}</div>
+      (it, i) => `<article class="pxc${it.thumb ? ' pxc--thumb' : ''}">
+      ${it.thumb ? `<div class="pxc-art">${pxThumb(it.thumb)}</div>` : ''}
+      <div class="pxc-top">${numbered ? `<span class="pxc-num">${String(i + 1).padStart(2, '0')}</span>` : it.thumb ? '' : pxIcon(it.icon)}${it.tag ? `<span class="pxc-tag">${e(it.tag)}</span>` : ''}</div>
       <h3>${it.href ? `<a href="${e(it.href)}">${e(it.title)}</a>` : e(it.title)}</h3>
       <p>${e(it.text)}</p>
       ${it.href ? `<a class="pxc-more" href="${e(it.href)}">${e(it.more || 'Xem chi tiết')} ${ARROW}</a>` : ''}
@@ -180,6 +208,14 @@ export function pxScope({ doTitle = 'Chúng tôi thực hiện', doItems = [], g
       <ul>${getItems.map((x) => `<li>${e(x)}</li>`).join('')}</ul>
       ${note ? `<p class="pxk-note">${e(note)}</p>` : ''}
     </article>
+  </div>`;
+}
+
+/* --------------------------------------------------- PHU HOP / CHUA PHU HOP */
+export function pxFit({ fit = [], notFit = [] }) {
+  return `<div class="pxfit">
+    <article class="pxfit-col is-yes"><p class="pxfit-label"><span>✓</span>Phù hợp khi</p><ul>${fit.map((x) => `<li>${e(x)}</li>`).join('')}</ul></article>
+    <article class="pxfit-col is-no"><p class="pxfit-label"><span>–</span>Chưa cần khi</p><ul>${notFit.map((x) => `<li>${e(x)}</li>`).join('')}</ul></article>
   </div>`;
 }
 
@@ -221,6 +257,11 @@ export function pxFaq(faqs, { title = 'Câu hỏi thường gặp', lead = '' } 
 export function pxCta({ eyebrow = 'Bắt đầu', title, text, actions = [] }) {
   return `<section class="px-sec px-sec--cta"><div class="px-shell"><div class="pxcta">
     <div class="pxcta-glow" aria-hidden="true"></div>
+    <div class="pxcta-rings" aria-hidden="true"><span></span><span></span><span></span></div>
+    <span class="pxcta-chip c1" aria-hidden="true">✓ Được nhắc tên</span>
+    <span class="pxcta-chip c2" aria-hidden="true">[1] website-cua-ban.vn</span>
+    <span class="pxcta-chip c3" aria-hidden="true">4 nền tảng AI</span>
+    <span class="pxcta-chip c4" aria-hidden="true">[2] báo ngành</span>
     <p class="px-eyebrow">${e(eyebrow)}</p>
     <h2>${title}</h2>
     ${text ? `<p>${e(text)}</p>` : ''}

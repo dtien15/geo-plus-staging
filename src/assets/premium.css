@@ -109,6 +109,10 @@ body{background:#fff;color:var(--px-ink);-webkit-font-smoothing:antialiased;text
 .gp .gp-section-head h2,.section__header h2{position:relative}
 .gp .gp-value-grid{border-top:0;gap:22px}
 .gp .gp-value-grid article,.gp .gp-value-grid article+article{border:1px solid var(--px-line)!important;padding:34px!important}
+/* Muc cua Hieu von chi co vien tren: khi thanh the thi phai co padding */
+.gx .gx-use-card,.gx .gx-module-detail,.gp .gp-audit-entry{padding:30px 30px 32px!important;border-top-width:1px!important}
+.gx .gx-use-card .gx-use-icon{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,#eaf2ff,#e8fbf5);margin-bottom:6px}
+.gx-world .gx-demo{display:block;padding:10px 18px 14px!important}
 
 /* ---------- Danh sách tích ---------- */
 .check-list li::marker,.outcome-list li::marker{color:var(--px-blue)}

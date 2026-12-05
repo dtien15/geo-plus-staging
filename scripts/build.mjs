@@ -52,11 +52,16 @@ import {
 // Nut va link "xem them" tro toi trang chua co thi bo han; link trong cau van thanh chu thuong.
 const CTA_LINK_CLASS = /\b(btn|tbtn|card__more)\b/;
 
-function unlinkDeadAnchors(html) {
+export const DEAD_LINKS = new Map();
+
+function unlinkDeadAnchors(html, page = '') {
   return html.replace(
     /<a\b([^>]*?)\s+href="(\/[^"]*)"([^>]*)>([\s\S]*?)<\/a>/g,
     (match, before, href, after, inner) => {
       if (isLiveHref(href)) return match;
+      const list = DEAD_LINKS.get(page) || new Set();
+      list.add(href);
+      DEAD_LINKS.set(page, list);
       const attrs = `${before}${after}`;
       if (CTA_LINK_CLASS.test(attrs)) return '';
       return `<span${attrs}>${inner}</span>`;
@@ -229,8 +234,14 @@ function build() {
   const renderedRoutes = [];
 
   for (const page of allPages) {
-    writeRouteHtml(page.path, prepareHtml(unlinkDeadAnchors(page.render())));
+    writeRouteHtml(page.path, prepareHtml(unlinkDeadAnchors(page.render(), page.path)));
     renderedRoutes.push(page.path);
+  }
+
+  // Canh bao link toi trang chua phat hanh: build da bien chung thanh chu, nhung nen sua tan goc.
+  if (DEAD_LINKS.size) {
+    console.warn(`Canh bao: ${DEAD_LINKS.size} trang co link toi trang chua phat hanh:`);
+    for (const [p, hrefs] of DEAD_LINKS) console.warn(`  ${p} -> ${[...hrefs].join(', ')}`);
   }
 
   fs.writeFileSync(path.join(DIST, '.nojekyll'), '');

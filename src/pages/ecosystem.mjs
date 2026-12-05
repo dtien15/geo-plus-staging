@@ -1,8 +1,8 @@
 import { SITE, SILO_GROUPS } from '../data/site.mjs';
 import { ECOSYSTEM_INDUSTRIES } from '../data/pricing.mjs';
-import { INDUSTRY_CONTENT } from '../data/page-content.mjs';
-import { renderLayout, escapeHtml, absoluteUrl } from '../components/layout.mjs';
-import { pxHero, pxVisual, pxAnswer, pxHead, pxSection, pxCards, pxScope, pxCta } from '../components/px.mjs';
+import { INDUSTRY_CONTENT, INDUSTRY_FAQ } from '../data/page-content.mjs';
+import { renderLayout, escapeHtml, absoluteUrl, buildFaqSchema } from '../components/layout.mjs';
+import { pxHero, pxVisual, pxAnswer, pxHead, pxSection, pxCards, pxScope, pxCta, pxFaq } from '../components/px.mjs';
 
 const INDUSTRY_MATRIX = [
   {
@@ -145,6 +145,7 @@ export function renderIndustryPage(href) {
   const meta = INDUSTRY_MATRIX.find((m) => m.href === href);
   const c = INDUSTRY_CONTENT[href];
   const siblings = INDUSTRY_MATRIX.filter((m) => m.href !== href);
+  const faqs = INDUSTRY_FAQ[href] || [];
 
   const content = `<div class="px">
     ${pxHero({
@@ -162,6 +163,7 @@ export function renderIndustryPage(href) {
         { label: 'Dấu hiệu', href: '#dau-hieu' },
         { label: 'Câu hỏi khách hay hỏi AI', href: '#cau-hoi-ai' },
         { label: 'Phạm vi', href: '#pham-vi' },
+        ...(faqs.length ? [{ label: 'Câu hỏi thường gặp', href: '#cau-hoi' }] : []),
         { label: 'Lĩnh vực khác', href: '#linh-vuc-khac' },
       ],
     })}
@@ -211,9 +213,10 @@ export function renderIndustryPage(href) {
       </div>`,
     })}
 
+    ${faqs.length ? pxSection({ id: 'cau-hoi', tone: 'soft', inner: pxFaq(faqs, { lead: `Những câu doanh nghiệp ${industry.name} hay hỏi trước khi triển khai GEO.` }) }) : ''}
+
     ${pxSection({
       id: 'linh-vuc-khac',
-      tone: 'soft',
       inner: `${pxHead({ eyebrow: 'Lĩnh vực khác', title: 'Giải pháp GEO cho ngành khác' })}
       ${pxCards(siblings.map((s) => ({ icon: s.icon, tag: s.serviceLabel, title: s.name, text: s.aiNeed, href: s.href, more: 'Xem giải pháp' })), { cols: 4 })}
       <p class="px-byline">Xem <a href="/he-sinh-thai/">tổng quan giải pháp theo ngành</a> hoặc <a href="/case-study/theo-nganh/">khung case study theo ngành</a>.</p>`,
@@ -250,7 +253,8 @@ export function renderIndustryPage(href) {
         about: { '@type': 'Thing', name: industry.name },
         publisher: { '@type': 'Organization', name: SITE.brandName, url: absoluteUrl('/') },
       },
-    ],
+      buildFaqSchema(faqs),
+    ].filter(Boolean),
     content,
   });
 }

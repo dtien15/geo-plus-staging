@@ -277,6 +277,7 @@ export function renderLayout({
   <script src="/assets/main.js" defer></script>
   <script src="/assets/tien/site.js" defer></script>${scripts}
   <script src="/assets/premium.js" defer></script>
+  ${content.includes('class="px') ? '<script src="/assets/px-motion.js" defer></script>' : ''}
 </body>
 </html>
 `;

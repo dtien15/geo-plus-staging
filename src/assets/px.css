@@ -82,14 +82,14 @@
 .pxv-net{width:100%;height:auto}
 .pxv-net .lines line{stroke:#9bbcf5;stroke-width:1.4;stroke-dasharray:4 5;animation:px-dash 3s linear infinite}
 @keyframes px-dash{to{stroke-dashoffset:-36}}
-.pxv-net .core{fill:url(#none);fill:#1255dc;filter:drop-shadow(0 8px 18px rgba(18,85,220,.45))}
+.pxv-net .core{fill:#1255dc;filter:drop-shadow(0 8px 18px rgba(18,85,220,.45))}
 .pxv-net .core-t{fill:#fff;font:700 13px "Be Vietnam Pro",sans-serif}
 .pxv-net .node circle{fill:#fff;stroke:#2ab5a0;stroke-width:3;animation:px-blink 2.4s ease-in-out var(--d) infinite}
 .pxv-net .node text{fill:#33475b;font:600 11.5px "Be Vietnam Pro",sans-serif}
 @keyframes px-blink{50%{fill:#2ab5a0}}
 .pxv-chart{width:100%;height:auto}
 .pxv-chart .grid line{stroke:#e5edf6}
-.pxv-chart .area{fill:url(#none);fill:rgba(79,139,255,.14)}
+.pxv-chart .area{fill:rgba(79,139,255,.14)}
 .pxv-chart .line{fill:none;stroke:#1255dc;stroke-width:3;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;animation:px-draw 2.6s var(--ease) .3s forwards}
 .pxv-chart .rival{stroke:#b5c3d2;stroke-dasharray:5 6;stroke-width:2;animation:none;stroke-dashoffset:0}
 .pxv-chart circle{fill:#fff;stroke:#1255dc;stroke-width:2.5}
@@ -296,6 +296,109 @@ button.pxb--ghost{border:1.5px solid rgba(10,28,46,.18)}
 .px-table tbody tr:hover td{background:#f8fbff}
 .px-table td a{color:var(--blue);font-weight:650}
 
+/* =====================================================================
+   WOW LAYER: san khau 3D hero, chip bay, anh minh hoa the, phu hop, CTA
+   ===================================================================== */
+.pxh-visual{position:relative;isolation:isolate;perspective:1200px}
+.pxh-visual .pxv{position:relative;z-index:2;transform-style:preserve-3d;will-change:transform}
+.pxh-stage{position:absolute;z-index:0;left:50%;top:50%;width:150%;aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none}
+.pxh-stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;opacity:0;transition:opacity 1.4s var(--ease)}
+.pxh-stage canvas.on{opacity:1}
+.pxh-ring{position:absolute;left:50%;top:50%;border-radius:50%;border:1.5px dashed rgba(18,85,220,.22);transform:translate(-50%,-50%)}
+.pxh-ring.r1{width:72%;height:72%;animation:px-spin 40s linear infinite}
+.pxh-ring.r2{width:92%;height:92%;border-style:solid;border-color:rgba(42,181,160,.16);animation:px-spin 70s linear infinite reverse}
+.pxh-ring.r1::after,.pxh-ring.r2::after{content:"";position:absolute;top:-6px;left:50%;width:11px;height:11px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 6px rgba(18,85,220,.14),0 0 24px rgba(18,85,220,.6)}
+.pxh-ring.r2::after{background:var(--mint);box-shadow:0 0 0 6px rgba(42,181,160,.14),0 0 24px rgba(42,181,160,.6);top:auto;bottom:-6px}
+@keyframes px-spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.pxh-float{position:absolute;z-index:3;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:99px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border:1px solid rgba(18,85,220,.14);box-shadow:0 14px 34px rgba(10,28,46,.14);font:700 12.5px/1 "Be Vietnam Pro",sans-serif;color:var(--ink);white-space:nowrap;animation:px-bob 6s ease-in-out infinite}
+.pxh-float i{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px rgba(42,181,160,.18)}
+.pxh-float.f1{top:-4%;left:-6%}.pxh-float.f2{top:16%;right:-8%;animation-delay:-1.5s}
+.pxh-float.f3{bottom:12%;left:-9%;animation-delay:-3s}.pxh-float.f4{bottom:-5%;right:4%;animation-delay:-4.5s}
+.pxh-float.f2 i,.pxh-float.f4 i{background:var(--blue);box-shadow:0 0 0 4px rgba(18,85,220,.16)}
+@keyframes px-bob{0%,100%{translate:0 0}50%{translate:0 -12px}}
+
+/* Anh minh hoa trong the */
+.pxc--thumb{padding-top:0;overflow:hidden}
+.pxc-art{margin:0 -30px 6px;height:150px;display:grid;place-items:center;background:radial-gradient(260px 140px at 70% 20%,rgba(79,139,255,.18),transparent 70%),linear-gradient(160deg,#f3f8ff,#eefbf7);border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.pxc-art::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(18,85,220,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(18,85,220,.06) 1px,transparent 1px);background-size:22px 22px;-webkit-mask-image:radial-gradient(ellipse at center,#000,transparent 75%);mask-image:radial-gradient(ellipse at center,#000,transparent 75%)}
+.pxt{width:min(86%,240px);height:auto;position:relative;z-index:1;overflow:visible;transition:transform .7s var(--ease)}
+.pxc--thumb:hover .pxt{transform:scale(1.07) translateY(-3px)}
+.pxt .t-track{fill:none;stroke:#dbe7f7;stroke-width:10}
+.pxt .t-arc{fill:none;stroke:var(--blue);stroke-width:10;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;transform:rotate(-90deg);transform-origin:60px 60px;transition:stroke-dashoffset 1.6s var(--ease)}
+.px-in .pxt .t-arc,.pxc:hover .pxt .t-arc{stroke-dashoffset:var(--to,30)}
+.pxt .t-num{font:800 20px "Bricolage Grotesque",sans-serif;fill:var(--ink)}
+.pxt .t-pills rect{fill:#fff;stroke:#cfe0f6}.pxt .t-pills rect:first-child{fill:var(--ink);stroke:none}
+.pxt .t-bars rect{fill:var(--blue);opacity:.85;transform-box:fill-box;transform-origin:left;transform:scaleX(.05);transition:transform 1.2s var(--ease)}
+.pxt .t-bars rect:nth-child(2){fill:var(--sky);transition-delay:.15s}.pxt .t-bars rect:nth-child(3){fill:var(--mint);transition-delay:.3s}
+.px-in .pxt .t-bars rect,.pxc:hover .pxt .t-bars rect{transform:none}
+.pxt .t-dots circle{fill:#fff;stroke:var(--blue);stroke-width:3}
+.pxt .t-card{fill:#fff;stroke:#cfe0f6}
+.pxt .t-lines rect,.pxt .t-code rect{fill:#c9d8ea}.pxt .t-lines rect:first-child,.pxt .t-code rect:first-child{fill:var(--ink)}
+.pxt .t-hl{fill:rgba(42,181,160,.14);stroke:var(--mint);stroke-dasharray:4 4;animation:px-dash 8s linear infinite}
+@keyframes px-dash{to{stroke-dashoffset:-80}}
+.pxt .t-arrow,.pxt .t-scan{stroke:var(--blue);stroke-width:3;stroke-linecap:round;stroke-dasharray:6 6;animation:px-dash 3s linear infinite}
+.pxt .t-spark,.pxt .t-core{fill:var(--blue)}.pxt .t-star,.pxt .t-star2{fill:#fff}
+.pxt .t-core{filter:drop-shadow(0 6px 14px rgba(18,85,220,.45))}
+.pxt .t-edges path{stroke:#9db8e6;stroke-width:2;fill:none;stroke-dasharray:4 5;animation:px-dash 6s linear infinite}
+.pxt .t-nodes circle{fill:#fff;stroke:var(--mint);stroke-width:3;transform-box:fill-box;transform-origin:center;animation:px-pulse 3s ease-in-out infinite}
+.pxt .t-nodes circle:nth-child(2n){stroke:var(--blue);animation-delay:-1s}
+@keyframes px-pulse{50%{transform:scale(1.25)}}
+.pxt .t-docs rect{fill:#fff;stroke:#cfe0f6;transform-box:fill-box;transform-origin:center;animation:px-pulse 4s ease-in-out infinite}
+.pxt .t-docs rect:nth-child(2){animation-delay:-1s}.pxt .t-docs rect:nth-child(3){animation-delay:-2s}.pxt .t-docs rect:nth-child(4){animation-delay:-3s}
+.pxt .t-bot rect{fill:var(--ink)}.pxt .t-bot circle{fill:#9bf0d6}.pxt .t-bot path{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.pxt .t-grid path{stroke:#dbe7f7;stroke-width:1.5}
+.pxt .t-line{fill:none;stroke:var(--blue);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset 1.8s var(--ease)}
+.px-in .pxt .t-line,.pxc:hover .pxt .t-line{stroke-dashoffset:0}
+.pxt .t-rival{fill:none;stroke:#b7c4d3;stroke-width:2.5;stroke-dasharray:5 5}
+.pxt .t-q{fill:var(--ink)}
+
+/* Phu hop / chua phu hop */
+.pxfit{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.pxfit-col{padding:clamp(24px,3vw,36px);border-radius:24px;border:1px solid var(--line);background:#fff;box-shadow:0 14px 34px rgba(10,28,46,.06)}
+.pxfit-col.is-yes{background:linear-gradient(160deg,#f1fbf7,#fff 60%);border-color:#cdeee3}
+.pxfit-label{display:flex;align-items:center;gap:12px;font:700 19px "Bricolage Grotesque",sans-serif;color:var(--ink)!important;margin-bottom:18px!important}
+.pxfit-label span{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:16px;color:#fff;background:var(--mint)}
+.is-no .pxfit-label span{background:#9aa9b8}
+.pxfit ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.pxfit li{position:relative;padding-left:22px;font-size:15.5px;line-height:1.65;color:var(--ink2)}
+.pxfit li::before{content:"";position:absolute;left:0;top:10px;width:8px;height:8px;border-radius:50%;background:var(--mint)}
+.is-no li::before{background:#b7c4d3}
+
+/* CTA: vong quay + chip trich dan */
+.pxcta-rings{position:absolute;z-index:-1;inset:0;pointer-events:none}
+.pxcta-rings span{position:absolute;left:50%;top:50%;border-radius:50%;border:1px solid rgba(255,255,255,.14);transform:translate(-50%,-50%);animation:px-ripple 6s ease-out infinite}
+.pxcta-rings span:nth-child(2){animation-delay:2s}.pxcta-rings span:nth-child(3){animation-delay:4s}
+@keyframes px-ripple{from{width:120px;height:120px;opacity:.9}to{width:1300px;height:1300px;opacity:0}}
+.pxcta-chip{position:absolute;padding:8px 14px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px);font:600 12.5px/1 "JetBrains Mono",monospace;color:#e6efff;animation:px-bob 7s ease-in-out infinite}
+.pxcta-chip.c1{top:14%;left:6%;color:#9bf0d6}.pxcta-chip.c2{top:20%;right:6%;animation-delay:-2s}
+.pxcta-chip.c3{bottom:16%;left:9%;animation-delay:-4s}.pxcta-chip.c4{bottom:12%;right:8%;animation-delay:-5s}
+
+/* Quy trinh: duong noi tu ve, so nhap nhay */
+.pxp::before{transform-origin:left;transform:scaleX(0);transition:transform 1.8s var(--ease);opacity:.6}
+.pxp.is-in::before{transform:scaleX(1)}
+.pxp-n::after{content:"";position:absolute;inset:-6px;border-radius:22px;border:2px solid rgba(79,139,255,.5);opacity:0}
+.pxp.is-in .pxp-n::after{animation:px-ping 2.4s ease-out infinite}
+.pxp.is-in .pxp-step:nth-child(2) .pxp-n::after{animation-delay:.6s}.pxp.is-in .pxp-step:nth-child(3) .pxp-n::after{animation-delay:1.2s}.pxp.is-in .pxp-step:nth-child(4) .pxp-n::after{animation-delay:1.8s}
+@keyframes px-ping{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.35)}}
+
+/* Bieu tuong tu ve khi hien */
+.js-motion .pxc .px-ico *{stroke-dasharray:80;stroke-dashoffset:80;transition:stroke-dashoffset 1.4s var(--ease) .2s}
+.js-motion .pxc.px-in .px-ico *{stroke-dashoffset:0}
+
+/* Tieu de hien theo tu */
+.pxw{display:inline-block;will-change:transform}
+.js-motion .pxw{opacity:0;transform:translateY(.55em) rotate(2deg)}
+.js-motion .is-words .pxw{opacity:1;transform:none;transition:opacity .7s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--i) * 45ms)}
+
+/* Nen hat o section toi */
+.px-sec--dark{position:relative;isolation:isolate;overflow:hidden}
+.px-stars{position:absolute;inset:0;z-index:-1;width:100%;height:100%;opacity:.7;pointer-events:none}
+
+/* The nghieng 3D */
+.pxc,.pxcase,.pxfit-col,.pxk-col{transform-style:preserve-3d}
+
+/* Phan dung chung nhung nam trong trang khac (.tp) */
+.px.px-embed{overflow:visible;background:none}
 /* ---------- Responsive ---------- */
 @media (max-width:1080px){
   .pxh-grid{grid-template-columns:1fr}.pxh-visual{max-width:560px}
@@ -312,8 +415,14 @@ button.pxb--ghost{border:1.5px solid rgba(10,28,46,.18)}
   .pxf-list details p{padding:12px 0 0 44px}
   .pxv-bots li{grid-template-columns:104px 1fr}.pxv-ok{display:none}
   .pxc:hover{transform:none}
+  .pxfit{grid-template-columns:1fr}
+  .pxh-float.f1{left:0;top:-14px}.pxh-float.f2{right:0}.pxh-float.f3{left:0}.pxh-float.f4{right:0;bottom:-16px}
+  .pxh-float.f2,.pxh-float.f3{display:none}
+  .pxcta-chip{display:none}
+  .pxh-stage{width:130%}
 }
 @media (prefers-reduced-motion:reduce){
-  .pxv,.pxv *,.pxcta-glow,.px-eyebrow::before{animation:none!important}
+  .pxv,.pxv *,.pxcta-glow,.px-eyebrow::before,.pxh-ring,.pxh-float,.pxcta-rings span,.pxcta-chip,.pxt *{animation:none!important}
+  .pxp::before{transform:none}.pxt .t-arc,.pxt .t-line{stroke-dashoffset:0}.pxt .t-bars rect{transform:none}
   .pxv-chart .line{stroke-dashoffset:0}
 }

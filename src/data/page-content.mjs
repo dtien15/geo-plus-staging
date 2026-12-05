@@ -199,3 +199,60 @@ export const INDUSTRY_CONTENT = {
     prompts: ['Dự án hoặc sản phẩm nào phù hợp nhu cầu', 'Pháp lý, tiến độ, điều kiện cụ thể', 'Đơn vị nào uy tín trong khu vực'],
   },
 };
+
+/* Phu hop / chua can: giup khach tu xac dinh nhanh, tranh ban nham dich vu. */
+export const SERVICE_FIT = {
+  'goi-geo-tron-goi': {
+    fit: ['Muốn làm GEO bài bản, có người điều phối chung', 'Website có từ 15 trang trở lên và đang bán hàng/dịch vụ thật', 'Cần báo cáo định kỳ cho ban lãnh đạo'],
+    notFit: ['Chỉ cần sửa một lỗi kỹ thuật cụ thể', 'Website mới, chưa có sản phẩm hay dịch vụ rõ ràng', 'Chưa có người phía doanh nghiệp duyệt nội dung'],
+  },
+  'toi-uu-noi-dung-cho-ai': {
+    fit: ['Đã có nhiều bài viết nhưng ít được AI trích', 'Có chuyên gia nội bộ sẵn sàng duyệt nội dung', 'Muốn xây cụm bài quanh một dịch vụ chính'],
+    notFit: ['Bot AI đang bị chặn (nên mở đường crawl trước)', 'Cần sản xuất số lượng lớn bài không cần chuyên môn', 'Chưa xác định dịch vụ trọng tâm'],
+  },
+  'schema-entity': {
+    fit: ['AI hoặc Google hiển thị sai tên, dịch vụ, giá', 'Website chưa có hoặc có schema báo lỗi', 'Có nhiều hồ sơ doanh nghiệp ở nơi khác cần đồng bộ'],
+    notFit: ['Nội dung trang còn sơ sài (nên viết nội dung trước)', 'Mong schema tự tăng thứ hạng', 'Muốn khai báo đánh giá chưa có thật'],
+  },
+  'llms-txt-crawl-ai': {
+    fit: ['Không rõ bot AI có đọc được website không', 'Website dùng CDN, tường lửa hoặc dựng bằng JavaScript', 'Muốn có llms.txt chuẩn cho trang trọng tâm'],
+    notFit: ['Bot đã đọc tốt và nội dung là điểm yếu chính', 'Website chỉ có vài trang tĩnh đơn giản', 'Muốn chặn toàn bộ bot AI'],
+  },
+  'digital-pr-brand-mentions': {
+    fit: ['Website tốt nhưng ít nguồn bên ngoài nhắc tên', 'Có chuyên gia, dữ liệu hoặc câu chuyện đáng đưa tin', 'Đối thủ xuất hiện nhiều hơn trên báo ngành'],
+    notFit: ['Website chưa có trang dịch vụ rõ ràng để dẫn về', 'Muốn mua backlink số lượng lớn', 'Chưa có thông tin doanh nghiệp được xác nhận'],
+  },
+  'theo-doi-trich-dan-ai': {
+    fit: ['Đang đầu tư GEO và cần đo hiệu quả', 'Muốn theo dõi đối thủ trên câu trả lời AI', 'Cần số liệu so sánh được giữa các tháng'],
+    notFit: ['Chưa làm hạng mục tối ưu nào (nên audit trước)', 'Chỉ cần thử vài câu hỏi một lần', 'Cần cam kết số lần được nhắc tên'],
+  },
+};
+
+/* FAQ theo nganh: tra loi 40-80 tu, dong bo voi FAQPage tren trang nganh. */
+export const INDUSTRY_FAQ = {
+  '/giai-phap/thuong-mai-dien-tu/': [
+    { question: 'Cửa hàng online nhỏ có làm GEO được không?', answer: 'Được. Cửa hàng nhỏ nên tập trung vào danh mục bán chạy: mô tả sản phẩm riêng, bảng thông số, chính sách đổi trả rõ ràng và schema Product khớp giá đang bán. Làm tốt vài danh mục trọng tâm hiệu quả hơn dàn trải toàn bộ.' },
+    { question: 'Sàn thương mại điện tử có ảnh hưởng đến việc AI gợi ý website không?', answer: 'Có. AI thường dẫn sàn vì thông tin sản phẩm đầy đủ. Website chính cần có dữ liệu ít nhất bằng sàn, cộng thêm nội dung tư vấn chọn mua và chính sách riêng để có lý do được dẫn trực tiếp.' },
+    { question: 'Có nên khai báo đánh giá sao trong schema?', answer: 'Chỉ khi đánh giá là thật, hiển thị trên trang và tuân thủ hướng dẫn của Google. Không tự tạo đánh giá hay khai báo số sao không có trên trang.' },
+  ],
+  '/giai-phap/du-lich-khach-san/': [
+    { question: 'Khách sạn có cần GEO khi đã có trên trang đặt phòng?', answer: 'Nên có. Trang đặt phòng giúp bán phòng, nhưng AI cũng cần nguồn chính thức về vị trí, tiện ích, chính sách và trải nghiệm riêng. Website chính đầy đủ giúp thông tin AI đưa ra chính xác và có cơ hội dẫn khách về đặt trực tiếp.' },
+    { question: 'Nội dung điểm đến có giúp được AI gợi ý không?', answer: 'Có, nếu nội dung hữu ích thật: khoảng cách, thời gian di chuyển, gợi ý lịch trình theo nhóm khách. Nội dung chung chung sao chép từ nơi khác ít có giá trị trích dẫn.' },
+    { question: 'Schema nào quan trọng cho khách sạn?', answer: 'Thường là Hotel hoặc LodgingBusiness, kèm địa chỉ, tọa độ, tiện ích, giờ nhận trả phòng và FAQPage cho câu hỏi về chính sách. Thông tin phải khớp với nội dung hiển thị.' },
+  ],
+  '/giai-phap/giao-duc-y-te/': [
+    { question: 'Vì sao giáo dục và y tế khó được AI trích dẫn hơn?', answer: 'Vì nội dung ảnh hưởng đến sức khỏe và quyết định học tập, nên AI ưu tiên nguồn có chuyên môn rõ ràng. Website cần hồ sơ chuyên gia thật, người duyệt nội dung, ngày cập nhật và nguồn tham khảo đáng tin.' },
+    { question: 'Có cần bác sĩ hoặc giáo viên đứng tên bài viết không?', answer: 'Nên có người có chuyên môn viết hoặc duyệt, ghi rõ tên, chức danh và trang hồ sơ. Không dùng tên hay chức danh khi chưa được người đó đồng ý.' },
+    { question: 'Có được đưa kết quả điều trị hoặc tỷ lệ đỗ lên website không?', answer: 'Chỉ khi số liệu có thật, có nguồn, đúng quy định ngành và được trình bày kèm điều kiện. Số liệu chưa kiểm chứng làm giảm độ tin cậy và có thể vi phạm quy định quảng cáo.' },
+  ],
+  '/giai-phap/b2b-saas/': [
+    { question: 'Phần mềm SaaS nên ưu tiên trang nào cho GEO?', answer: 'Trang tính năng, trang tích hợp, bảng giá và trang so sánh với giải pháp khác. Đây là những trang AI hay dùng khi người mua hỏi nên chọn công cụ nào cho quy mô và nhu cầu cụ thể.' },
+    { question: 'Website dựng bằng React hoặc Vue có vấn đề gì với AI?', answer: 'Nếu nội dung chỉ xuất hiện sau khi chạy JavaScript, nhiều bot có thể không đọc được. Nên dựng sẵn HTML (SSR hoặc tạo tĩnh) cho trang marketing và tài liệu quan trọng.' },
+    { question: 'Có nên viết trang so sánh với đối thủ?', answer: 'Có, nếu trung thực: nêu rõ điểm mạnh, điểm yếu và trường hợp mỗi bên phù hợp. Trang so sánh thiên vị hoặc sai thông tin dễ làm giảm uy tín với cả người đọc và AI.' },
+  ],
+  '/giai-phap/bat-dong-san-tai-chinh/': [
+    { question: 'Làm sao để AI không nêu sai số liệu dự án hay lãi suất?', answer: 'Đưa số liệu chính thức lên website dưới dạng bảng rõ ràng, ghi ngày cập nhật và nguồn, cập nhật ngay khi thay đổi. Đồng bộ thông tin trên các kênh chính thức để AI không lấy dữ liệu cũ.' },
+    { question: 'Thông tin pháp lý nên trình bày thế nào?', answer: 'Trình bày ngắn gọn, có số văn bản, ngày ban hành và cơ quan cấp nếu được phép công bố. Tránh câu chung chung như “pháp lý hoàn chỉnh” mà không có căn cứ.' },
+    { question: 'Báo chí nhắc tên có quan trọng với ngành này không?', answer: 'Rất quan trọng. Với nhóm ngành tài chính và bất động sản, AI thường tham khảo nguồn báo chí và tổ chức uy tín. Bài đưa tin chính xác giúp tăng độ tin cậy của thương hiệu.' },
+  ],
+};

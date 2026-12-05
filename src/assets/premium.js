@@ -2,6 +2,10 @@
    Mọi thứ là tăng cường: không có JS/WebGL vẫn đủ nội dung. Tôn trọng prefers-reduced-motion. */
 (function () {
   'use strict';
+  // Duong goc lay tu chinh file nay, de chay dung ca o localhost lan duoi /geo-plus-staging/
+  var SELF = (document.currentScript && document.currentScript.src) || '';
+  var ASSETS = SELF ? SELF.replace(/premium\.js(\?.*)?$/, '') : '/assets/';
+  window.PX_ASSETS = ASSETS;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   var small = window.matchMedia('(max-width: 760px)').matches;
@@ -23,7 +27,8 @@
   }
   function ensureGsap() {
     if (window.gsap) return Promise.resolve(window.gsap);
-    return loadScript('/assets/vendor/gsap.min.js').then(function () { return window.gsap; });
+    if (!ensureGsap.p) ensureGsap.p = loadScript(ASSETS + 'vendor/gsap.min.js').then(function () { return window.gsap; });
+    return ensureGsap.p;
   }
 
   /* ---------- 1. Hero: lưới, orb, canvas Three.js ---------- */
@@ -43,7 +48,7 @@
   }
 
   function startField(hero, canvas) {
-    import('/assets/vendor/three.module.js').then(function (THREE) {
+    import(ASSETS + 'vendor/three.module.js').then(function (THREE) {
       var renderer;
       try {
         renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
@@ -168,14 +173,14 @@
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (!en.isIntersecting || seen.has(en.target)) return;
-        seen.add(en.target); io.unobserve(en.target);
+        seen.add(en.target); io.unobserve(en.target); en.target.classList.add('px-in');
         var idx = Array.prototype.indexOf.call(en.target.parentNode ? en.target.parentNode.children : [], en.target);
         gsap.to(en.target, { opacity: 1, y: 0, duration: .95, ease: 'power3.out', delay: Math.min(idx, 5) * .07, clearProps: 'opacity,transform' });
       });
     }, { rootMargin: '0px 0px -8% 0px', threshold: .08 });
     items.forEach(function (el) { io.observe(el); });
     // dự phòng: nếu IO không chạy (in, bot), tự hiện sau 2,5 s
-    setTimeout(function () { items.forEach(function (el) { if (!seen.has(el)) { gsap.set(el, { opacity: 1, y: 0, clearProps: 'opacity,transform' }); } }); }, 6000);
+    setTimeout(function () { items.forEach(function (el) { if (!seen.has(el)) { el.classList.add('px-in'); gsap.set(el, { opacity: 1, y: 0, clearProps: 'opacity,transform' }); } }); }, 6000);
 
     if (finePointer) {
       // Đèn rọi theo chuột trên thẻ
@@ -204,5 +209,6 @@
     if (reduce) return;
     ensureGsap().then(function (gsap) { if (gsap) initMotion(gsap, refs); }).catch(function () {});
   }
+  window.PX_ensureGsap = ensureGsap;
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

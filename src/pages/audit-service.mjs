@@ -1,5 +1,7 @@
 import { SITE, GEO_SERVICES, isLiveHref } from '../data/site.mjs';
 import { renderLayout, escapeHtml, absoluteUrl, buildFaqSchema } from '../components/layout.mjs';
+import { ARTICLES } from '../data/articles.mjs';
+import { renderArticleCards } from './knowledge.mjs';
 import { TIEN_SPRITE, TIEN_MOTION_SCRIPTS, AUDIT_SCENES, renderEngineDock, renderHeroSim } from './tien-assets.mjs';
 
 /* Trang /dich-vu-geo/audit-ai-visibility/ (phan cua Tien).
@@ -59,12 +61,9 @@ export function renderAuditServicePage() {
   const auditService = AUDIT_SERVICE;
   const priceLive = isLiveHref(AUDIT_PRICE_HREF);
   // Phan "Đọc thêm" chi hien khi it nhat mot bai huong dan da co trang
-  const showLearn = [
-    '/kien-thuc/huong-dan/ai-visibility-la-gi/',
-    '/kien-thuc/huong-dan/kiem-tra-thuong-hieu-tren-chatgpt/',
-    '/kien-thuc/huong-dan/checklist-audit-geo/',
-    '/kien-thuc/huong-dan/vi-sao-khong-duoc-ai-nhac-den/',
-  ].some((href) => isLiveHref(href));
+  // Phan "Đọc thêm": chi bai cluster da phat hanh cua dich vu Audit (dung chung the bai viet)
+  const learnArticles = ARTICLES.filter((a) => (AUDIT_SERVICE.clusters || []).some((cl) => cl.href === a.href) && isLiveHref(a.href));
+  const showLearn = learnArticles.length > 0;
   const priceBandText = priceLive
     ? `Phụ thuộc quy mô website và số thị trường cần kiểm tra. Xem <a href="${AUDIT_PRICE_HREF}">bảng giá audit AI visibility</a> hoặc để lại thông tin để nhận báo giá riêng.`
     : 'Phụ thuộc quy mô website và số thị trường cần kiểm tra. Để lại thông tin, chúng tôi gửi báo giá riêng cho website của bạn.';
@@ -400,23 +399,7 @@ ${TIEN_SPRITE}
         </div>
         <p>Các bài viết giúp bạn hiểu rõ hơn trước khi quyết định audit.</p>
       </div>
-      <div class="learn">
-        <a class="reveal" href="/kien-thuc/huong-dan/ai-visibility-la-gi/">
-          <span class="cover cv1" aria-hidden="true"><svg viewBox="0 0 240 160"><circle cx="120" cy="84" r="54" fill="none" stroke="#fff" stroke-width="16"/><circle cx="120" cy="84" r="54" fill="none" stroke="#0b57d0" stroke-width="16" stroke-linecap="round" stroke-dasharray="214 340" transform="rotate(-90 120 84)"/><text x="120" y="96" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="34" fill="#0f2230">63%</text><g font-family="JetBrains Mono,monospace" font-size="10" font-weight="600"><rect x="6" y="18" width="62" height="22" rx="11" fill="#0f2230"/><text x="37" y="33" text-anchor="middle" fill="#fff">ChatGPT</text><rect x="178" y="34" width="56" height="22" rx="11" fill="#fff"/><text x="206" y="49" text-anchor="middle" fill="#0f2230">AIO</text><rect x="172" y="118" width="62" height="22" rx="11" fill="#fff"/><text x="203" y="133" text-anchor="middle" fill="#0f2230">Gemini</text><rect x="4" y="122" width="72" height="22" rx="11" fill="#0b57d0"/><text x="40" y="137" text-anchor="middle" fill="#fff">Perplexity</text></g></svg></span>
-          <span class="lb"><span class="t">Là gì</span><b>AI visibility là gì và đo thế nào</b><small>Đọc bài <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></small></span>
-        </a>
-        <a class="reveal" href="/kien-thuc/huong-dan/kiem-tra-thuong-hieu-tren-chatgpt/">
-          <span class="cover cv2" aria-hidden="true"><svg viewBox="0 0 240 160"><rect x="84" y="16" width="140" height="34" rx="14" fill="#0f2230"/><rect x="100" y="29" width="92" height="8" rx="4" fill="#fff" opacity=".85"/><rect x="16" y="62" width="196" height="84" rx="16" fill="#fff"/><circle cx="36" cy="82" r="10" fill="#0b57d0"/><rect x="54" y="77" width="140" height="8" rx="4" fill="#c6d8d1"/><rect x="30" y="98" width="70" height="14" rx="4" fill="#e6ecff"/><rect x="34" y="102" width="62" height="6" rx="3" fill="#0b57d0"/><rect x="106" y="101" width="86" height="8" rx="4" fill="#c6d8d1"/><rect x="30" y="122" width="120" height="8" rx="4" fill="#c6d8d1"/></svg></span>
-          <span class="lb"><span class="t">Cách làm</span><b>Cách kiểm tra thương hiệu có được ChatGPT nhắc đến</b><small>Đọc bài <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></small></span>
-        </a>
-        <a class="reveal" href="/kien-thuc/huong-dan/checklist-audit-geo/">
-          <span class="cover cv3" aria-hidden="true"><svg viewBox="0 0 240 160"><rect x="40" y="14" width="160" height="134" rx="16" fill="#fff"/><g stroke-linecap="round" stroke-linejoin="round"><circle cx="64" cy="42" r="10" fill="#0b57d0"/><path d="M59 42l4 4 6-7" stroke="#fff" stroke-width="2.6" fill="none"/><circle cx="64" cy="72" r="10" fill="#0b57d0"/><path d="M59 72l4 4 6-7" stroke="#fff" stroke-width="2.6" fill="none"/><circle cx="64" cy="102" r="10" fill="#0b57d0"/><path d="M59 102l4 4 6-7" stroke="#fff" stroke-width="2.6" fill="none"/><circle cx="64" cy="128" r="9" fill="none" stroke="#c6d8d1" stroke-width="2.4"/></g><rect x="84" y="38" width="96" height="8" rx="4" fill="#0f2230"/><rect x="84" y="68" width="76" height="8" rx="4" fill="#0f2230"/><rect x="84" y="98" width="88" height="8" rx="4" fill="#0f2230"/><rect x="84" y="124" width="64" height="8" rx="4" fill="#c6d8d1"/></svg></span>
-          <span class="lb"><span class="t">Checklist</span><b>Checklist audit GEO cho website</b><small>Đọc bài <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></small></span>
-        </a>
-        <a class="reveal" href="/kien-thuc/huong-dan/vi-sao-khong-duoc-ai-nhac-den/">
-          <span class="cover cv4" aria-hidden="true"><svg viewBox="0 0 240 160"><rect x="20" y="22" width="200" height="116" rx="18" fill="#fff"/><g font-family="JetBrains Mono,monospace" font-size="11" font-weight="600"><rect x="38" y="42" width="72" height="26" rx="13" fill="#0f2230"/><text x="74" y="59" text-anchor="middle" fill="#fff">Đơn vị B</text><rect x="118" y="42" width="72" height="26" rx="13" fill="#0f2230"/><text x="154" y="59" text-anchor="middle" fill="#fff">Đơn vị C</text><rect x="38" y="80" width="72" height="26" rx="13" fill="#0f2230"/><text x="74" y="97" text-anchor="middle" fill="#fff">Đơn vị D</text><rect x="118" y="80" width="72" height="26" rx="13" fill="none" stroke="#ff5a36" stroke-width="2" stroke-dasharray="5 4"/><text x="154" y="97" text-anchor="middle" fill="#ff5a36">Bạn?</text></g><rect x="38" y="116" width="120" height="7" rx="3.5" fill="#e3ebf0"/></svg></span>
-          <span class="lb"><span class="t">Vì sao</span><b>Vì sao thương hiệu không được AI nhắc đến</b><small>Đọc bài <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></small></span>
-        </a>
+      <div class="px px-embed">${renderArticleCards(learnArticles, { cols: learnArticles.length >= 3 ? 3 : 2 })}</div>
       </div>
     </div>
   </section>` : ''}

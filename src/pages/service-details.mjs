@@ -1,6 +1,6 @@
 import { SITE, GEO_SERVICES, LIVE_ROUTES } from '../data/site.mjs';
 import { PRICING_PACKAGES, SPECIALIZED_SERVICE_PRICING } from '../data/pricing.mjs';
-import { SERVICE_CONTENT } from '../data/page-content.mjs';
+import { SERVICE_CONTENT, SERVICE_FIT } from '../data/page-content.mjs';
 import { renderLayout, escapeHtml, absoluteUrl, buildFaqSchema } from '../components/layout.mjs';
 import {
   pxHero,
@@ -15,6 +15,7 @@ import {
   pxFaq,
   pxCta,
   pxProse,
+  pxFit,
 } from '../components/px.mjs';
 
 const UPDATED = '2026-12-05';
@@ -70,6 +71,7 @@ export function renderServiceDetailPage(service) {
     nav: [
       { label: 'Trả lời nhanh', href: '#tra-loi-nhanh' },
       { label: 'Khi nào cần', href: '#dau-hieu' },
+      ...(SERVICE_FIT[service.slug] ? [{ label: 'Phù hợp với ai', href: '#phu-hop' }] : []),
       { label: 'Phạm vi', href: '#pham-vi' },
       { label: 'Quy trình', href: '#quy-trinh' },
       { label: 'Chi phí', href: priceHref },
@@ -112,8 +114,15 @@ export function renderServiceDetailPage(service) {
       ${pxCards(c.signs, { cols: 3 })}`,
     })}
 
+    ${SERVICE_FIT[service.slug] ? pxSection({
+      id: 'phu-hop',
+      inner: `${pxHead({ eyebrow: 'Phù hợp với ai', title: 'Dịch vụ này <em>có dành cho bạn?</em>', lead: 'Tự kiểm tra nhanh trước khi liên hệ. Nếu chưa phù hợp, chúng tôi sẽ gợi ý hạng mục nên làm trước.' })}
+      ${pxFit(SERVICE_FIT[service.slug])}`,
+    }) : ''}
+
     ${pxSection({
       id: 'pham-vi',
+      tone: 'soft',
       inner: `${pxHead({ eyebrow: 'Phạm vi & bàn giao', title: 'Chúng tôi làm gì, bạn nhận được gì?', lead: 'Phạm vi được ghi rõ trong đề xuất trước khi bắt đầu. Việc nằm ngoài phạm vi sẽ được báo trước, không phát sinh âm thầm.' })}
       ${pxScope({
         doItems: priceData ? priceData.whatWeDo : service.deliverables,
@@ -144,7 +153,7 @@ export function renderServiceDetailPage(service) {
       id: 'dich-vu-khac',
       tone: 'soft',
       inner: `${pxHead({ eyebrow: 'Dịch vụ liên quan', title: 'Kết hợp với các hạng mục khác', lead: 'GEO hiệu quả nhất khi kỹ thuật, nội dung và uy tín đi cùng nhau.' })}
-      ${pxCards(siblings.map((s) => ({ icon: 'layers', tag: s.priorityTag, title: s.name, text: s.shortDesc, href: s.href, more: 'Xem dịch vụ' })), { cols: 3 })}
+      ${pxCards(siblings.map((s) => ({ thumb: s.slug, tag: s.priorityTag, title: s.name, text: s.shortDesc, href: s.href, more: 'Xem dịch vụ' })), { cols: 3 })}
       <p class="px-byline">Đơn vị chịu trách nhiệm nội dung: đội ngũ ${escapeHtml(SITE.brandName)} · Cập nhật ${UPDATED_VI} · <a href="/dich-vu-geo/">Xem tất cả dịch vụ GEO</a></p>`,
     })}
 
@@ -202,7 +211,7 @@ export function renderAboutPage() {
     'Không cam kết "top 1" hay "chắc chắn được AI nhắc tên"',
     'Không giữ tài khoản, dữ liệu của khách hàng sau khi kết thúc',
   ];
-  const services = GEO_SERVICES.slice(0, 6).map((s) => ({ icon: 'layers', tag: s.priorityTag, title: s.name, text: s.shortDesc, href: s.href, more: 'Xem dịch vụ' }));
+  const services = GEO_SERVICES.slice(0, 6).map((s) => ({ thumb: s.slug, tag: s.priorityTag, title: s.name, text: s.shortDesc, href: s.href, more: 'Xem dịch vụ' }));
 
   const content = `<div class="px">
     ${pxHero({
