@@ -1,164 +1,162 @@
-import { SITE, GEO_SERVICES } from '../data/site.mjs';
+import { SITE, GEO_SERVICES, LIVE_ROUTES } from '../data/site.mjs';
 import { PRICING_PACKAGES, SPECIALIZED_SERVICE_PRICING } from '../data/pricing.mjs';
+import { SERVICE_CONTENT } from '../data/page-content.mjs';
+import { renderLayout, escapeHtml, absoluteUrl, buildFaqSchema } from '../components/layout.mjs';
 import {
-  renderLayout,
-  escapeHtml,
-  absoluteUrl,
-  buildFaqSchema,
-} from '../components/layout.mjs';
+  pxHero,
+  pxVisual,
+  pxAnswer,
+  pxHead,
+  pxSection,
+  pxCards,
+  pxSteps,
+  pxScope,
+  pxPrice,
+  pxFaq,
+  pxCta,
+  pxProse,
+} from '../components/px.mjs';
+
+const UPDATED = '2026-12-05';
+const UPDATED_VI = '05/12/2026';
+
+/* Cong cu mien phi lien quan tung dich vu (chi trang dang phat hanh). */
+const SERVICE_TOOLS = {
+  'llms-txt-crawl-ai': { title: 'Kiểm tra llms.txt miễn phí', href: '/cong-cu/kiem-tra-llms-txt/' },
+  'schema-entity': { title: 'Tạo schema JSON-LD miễn phí', href: '/cong-cu/tao-schema/' },
+  'theo-doi-trich-dan-ai': { title: 'Kiểm tra AI Visibility miễn phí', href: '/cong-cu/kiem-tra-ai-visibility/' },
+  'toi-uu-noi-dung-cho-ai': { title: 'Kiểm tra AI Visibility miễn phí', href: '/cong-cu/kiem-tra-ai-visibility/' },
+};
+
+const isLive = (href) => LIVE_ROUTES.includes(href);
 
 export function renderServiceDetailPage(service) {
+  const c = SERVICE_CONTENT[service.slug];
   const isFullPackage = service.slug === 'goi-geo-tron-goi';
   const pkg = PRICING_PACKAGES.find((p) => p.id === service.slug);
+  const enterprise = PRICING_PACKAGES.find((p) => p.id === 'geo-enterprise');
   const inlinePrice = SPECIALIZED_SERVICE_PRICING[service.slug];
-  const siblings = GEO_SERVICES.filter((s) => s.slug !== service.slug).slice(0, 4);
+  const priceData = pkg || inlinePrice;
+  const priceHref = isFullPackage ? '/bang-gia-geo/goi-geo-tron-goi/' : '#bang-gia';
+  const siblings = GEO_SERVICES.filter((s) => s.slug !== service.slug && s.slug !== 'audit-ai-visibility').slice(0, 3);
 
-  const whatWeDo = pkg ? pkg.whatWeDo : inlinePrice ? inlinePrice.whatWeDo : service.deliverables;
-  const outcomes = pkg
-    ? pkg.outcomes
-    : inlinePrice
-      ? inlinePrice.outcomes
-      : ['Đo lường rõ đầu ra theo tiêu chuẩn GEO'];
-
-  const pricingBlock = isFullPackage
-    ? `
-      <div class="gp-integrated" data-reveal>
-        <div>
-          <span class="gp-chip">CẶP TRANG DỊCH VỤ – BẢNG GIÁ</span>
-          <h3>Báo giá Gói GEO trọn gói</h3>
-          <p>Xem bảng so sánh chi tiết gói GEO Growth (28.000.000₫/tháng) &amp; GEO Enterprise (45.000.000₫/tháng) cùng lộ trình triển khai 90 ngày.</p>
-          <a class="gp-text-link" href="/bang-gia-geo/goi-geo-tron-goi/">Xem bảng giá gói GEO trọn gói →</a>
-        </div>
-        <div class="gx-package-map">
-          <div><span>Tháng 1</span><b>Audit &amp; Kỹ thuật AI</b></div>
-          <div><span>Tháng 2</span><b>Nội dung &amp; Entity</b></div>
-          <div><span>Tháng 3</span><b>Digital PR &amp; Đo lường</b></div>
-          <small>Khấu trừ 100% chi phí Audit đầu kỳ nếu ký tiếp gói 90 ngày.</small>
-        </div>
-      </div>`
-    : inlinePrice
-      ? `
-      <div class="pricing-card is-featured" id="bang-gia" data-reveal>
-        <div>
-          <div class="pricing-card__head">
-            <span class="card__tag">Bảng giá tích hợp trong trang</span>
-            <h2>Chi phí triển khai ${escapeHtml(service.name)}</h2>
-            <div class="pricing-card__price">
-              <strong>${escapeHtml(inlinePrice.price)}</strong>
-              <span>${escapeHtml(inlinePrice.unit)}</span>
-            </div>
-          </div>
-          <div class="grid-2">
-            <div class="pricing-card__group">
-              <span class="pricing-card__label">Doanh nghiệp được làm gì</span>
-              <ul class="check-list">
-                ${inlinePrice.whatWeDo.map((w) => `<li>${escapeHtml(w)}</li>`).join('')}
-              </ul>
-            </div>
-            <div class="pricing-card__group pricing-card__group--outcome">
-              <span class="pricing-card__label">Khách hàng đạt được</span>
-              <ul class="outcome-list">
-                ${inlinePrice.outcomes.map((o) => `<li>${escapeHtml(o)}</li>`).join('')}
-              </ul>
-            </div>
-          </div>
-        </div>
-        <div class="card__actions">
-          <a class="btn btn--primary btn--sm" href="/lien-he/">Nhận đề xuất &amp; báo giá</a>
-          <a class="btn btn--outline btn--sm" href="/dich-vu-geo/audit-ai-visibility/">Kiểm tra Audit trước</a>
-        </div>
-      </div>`
-      : '';
-
-  const serviceFaqs = [
-    {
-      question: `Khi nào nên triển khai ${service.name}?`,
-      answer: `Phù hợp khi website đã xác định rõ nhu cầu ở mảng ${service.priorityTag.toLowerCase()} hoặc sau khi hoàn thành Audit AI Visibility để xử lý đúng điểm nghẽn ưu tiên.`,
-    },
-    {
-      question: `${service.name} bàn giao những tài liệu gì?`,
-      answer: service.deliverables.join('; ') + '.',
-    },
+  const liveClusters = (service.clusters || []).filter((cl) => isLive(cl.href));
+  const learnMore = [
+    ...liveClusters.map((cl) => ({ icon: 'doc', tag: 'Bài hướng dẫn', title: cl.title, text: 'Bài viết giải thích chi tiết, có ví dụ và các bước làm được ngay.', href: cl.href, more: 'Đọc bài' })),
   ];
+  if (!liveClusters.some((cl) => cl.href === '/kien-thuc/geo-co-ban/geo-la-gi/')) {
+    learnMore.push({ icon: 'spark', tag: 'Kiến thức nền', title: 'GEO là gì?', text: 'Định nghĩa Generative Engine Optimization, khác gì SEO và vì sao doanh nghiệp cần quan tâm.', href: '/kien-thuc/geo-co-ban/geo-la-gi/', more: 'Đọc bài' });
+  }
+  const tool = SERVICE_TOOLS[service.slug];
+  if (tool && isLive(tool.href)) {
+    learnMore.push({ icon: 'search', tag: 'Công cụ miễn phí', title: tool.title, text: 'Tự kiểm tra nhanh trước khi làm việc với đội ngũ, không cần đăng ký.', href: tool.href, more: 'Dùng thử' });
+  }
+  if (learnMore.length < 3) {
+    learnMore.push({ icon: 'chart', tag: 'Bước đầu tiên', title: 'Audit AI Visibility', text: 'Đo hiện trạng thương hiệu trên AI trước khi quyết định đầu tư vào hạng mục nào.', href: '/dich-vu-geo/audit-ai-visibility/', more: 'Xem dịch vụ Audit' });
+  }
 
-  const content = `<div class="tp gp gx">
-    <section class="gp-service-hero">
-      <div class="gp-shell gp-service-heading">
-        <div>
-          <p class="gp-eyebrow">DỊCH VỤ GEO · ${escapeHtml(service.priorityTag.toUpperCase())}</p>
-          <h1 id="h1">${escapeHtml(service.name)}</h1>
-        </div>
-        <div>
-          <p>${escapeHtml(service.shortDesc)}</p>
-          <div class="gp-actions">
-            <a class="gp-button" href="/lien-he/">Đặt lịch tư vấn</a>
-            <a class="gp-text-link" href="${isFullPackage ? '/bang-gia-geo/goi-geo-tron-goi/' : '#bang-gia'}">${isFullPackage ? 'Xem bảng giá gói' : 'Xem chi phí tích hợp'}</a>
-          </div>
-        </div>
-      </div>
-      <nav class="gp-shell gp-service-index" aria-label="Điều hướng dịch vụ">
-        <a href="#pham-vi">Phạm vi &amp; Đầu ra</a>
-        <a href="${isFullPackage ? '/bang-gia-geo/goi-geo-tron-goi/' : '#bang-gia'}">Chi phí triển khai</a>
-        <a href="#dich-vu-khac">Dịch vụ liên quan</a>
-      </nav>
-    </section>
+  const faqs = c.faqs;
 
-    <section class="gp-section" id="pham-vi">
-      <div class="gp-shell">
-        <div class="grid-2" style="margin-bottom:36px">
-          <article class="card" data-reveal>
-            <div>
-              <span class="card__tag">Phạm vi triển khai</span>
-              <h2 style="margin-top:10px;font-size:1.35rem">Công việc thực hiện</h2>
-              <ul class="check-list" style="margin-top:14px">
-                ${whatWeDo.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}
-              </ul>
-            </div>
-          </article>
+  const hero = pxHero({
+    eyebrow: `Dịch vụ GEO · ${service.priorityTag}`,
+    title: c.titleHtml,
+    lead: service.shortDesc,
+    actions: [
+      { label: 'Nhận đề xuất & báo giá', href: '/lien-he/' },
+      { label: isFullPackage ? 'Xem bảng giá gói' : 'Xem chi phí', href: priceHref, primary: false },
+    ],
+    chips: [priceData ? `Từ ${priceData.price}` : '', ...(c.facts || []).slice(0, 1).map(([, v]) => v)].filter(Boolean),
+    visual: pxVisual(c.visual, { question: c.question }),
+    nav: [
+      { label: 'Trả lời nhanh', href: '#tra-loi-nhanh' },
+      { label: 'Khi nào cần', href: '#dau-hieu' },
+      { label: 'Phạm vi', href: '#pham-vi' },
+      { label: 'Quy trình', href: '#quy-trinh' },
+      { label: 'Chi phí', href: priceHref },
+      { label: 'Câu hỏi thường gặp', href: '#cau-hoi' },
+    ],
+  });
 
-          <article class="card" data-reveal data-delay="70">
-            <div>
-              <span class="card__tag">Kết quả mục tiêu</span>
-              <h2 style="margin-top:10px;font-size:1.35rem">Đầu ra &amp; Giá trị đạt được</h2>
-              <ul class="outcome-list" style="margin-top:14px">
-                ${outcomes.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}
-              </ul>
-            </div>
-            <a class="card__more" href="/case-study/">Xem khung kiểm chứng thực tế →</a>
-          </article>
-        </div>
+  const price = isFullPackage
+    ? pxPrice({
+        name: `${pkg.name} — lộ trình 90 ngày`,
+        price: pkg.price,
+        unit: pkg.unit,
+        note: `Doanh nghiệp quy mô lớn, đa thị trường có thể chọn ${enterprise.name} (${enterprise.price} ${enterprise.unit}). Chi phí Audit đầu kỳ được khấu trừ khi ký tiếp gói 90 ngày.`,
+        items: pkg.whatWeDo,
+        actions: [
+          { label: 'Xem bảng giá gói GEO trọn gói', href: '/bang-gia-geo/goi-geo-tron-goi/' },
+          { label: 'Nhận đề xuất riêng', href: '/lien-he/', primary: false },
+        ],
+      })
+    : pxPrice({
+        name: `Chi phí ${service.name}`,
+        price: inlinePrice.price,
+        unit: inlinePrice.unit,
+        note: 'Giá tham khảo cho phạm vi tiêu chuẩn. Báo giá cuối cùng phụ thuộc quy mô website và hiện trạng sau khi rà soát.',
+        items: inlinePrice.whatWeDo,
+        actions: [
+          { label: 'Nhận báo giá chính xác', href: '/lien-he/' },
+          { label: 'Làm Audit trước', href: '/dich-vu-geo/audit-ai-visibility/', primary: false },
+        ],
+      });
 
-        ${pricingBlock}
-      </div>
-    </section>
+  const content = `<div class="px">
+    ${hero}
+    ${pxAnswer({ question: c.question, answer: c.answer, facts: c.facts })}
 
-    <section class="gp-section gp-soft" id="dich-vu-khac">
-      <div class="gp-shell">
-        <div class="gp-section-head" data-reveal>
-          <div>
-            <p class="gp-eyebrow">DỊCH VỤ GEO KHÁC</p>
-            <h2>Dịch vụ GEO liên quan</h2>
-          </div>
-          <a class="gp-text-link" href="/dich-vu-geo/">Về tổng quan Dịch vụ GEO →</a>
-        </div>
-        <div class="grid-2">
-          ${siblings
-            .map(
-              (s) => `
-              <article class="card" data-reveal>
-                <div>
-                  <span class="card__tag">${escapeHtml(s.priorityTag)}</span>
-                  <h3 style="margin-top:8px"><a href="${escapeHtml(s.href)}">${escapeHtml(s.name)}</a></h3>
-                  <p class="card__desc">${escapeHtml(s.shortDesc)}</p>
-                </div>
-                <a class="card__more" href="${escapeHtml(s.href)}">Chi tiết dịch vụ →</a>
-              </article>
-            `
-            )
-            .join('')}
-        </div>
-      </div>
-    </section>
+    ${pxSection({
+      id: 'dau-hieu',
+      tone: 'soft',
+      inner: `${pxHead({ eyebrow: 'Khi nào cần', title: `Dấu hiệu doanh nghiệp nên làm <em>${escapeHtml(service.name)}</em>`, lead: 'Nếu bạn gặp một trong các tình huống dưới đây, đây là hạng mục nên ưu tiên.' })}
+      ${pxCards(c.signs, { cols: 3 })}`,
+    })}
+
+    ${pxSection({
+      id: 'pham-vi',
+      inner: `${pxHead({ eyebrow: 'Phạm vi & bàn giao', title: 'Chúng tôi làm gì, bạn nhận được gì?', lead: 'Phạm vi được ghi rõ trong đề xuất trước khi bắt đầu. Việc nằm ngoài phạm vi sẽ được báo trước, không phát sinh âm thầm.' })}
+      ${pxScope({
+        doItems: priceData ? priceData.whatWeDo : service.deliverables,
+        getItems: [...service.deliverables, ...(priceData ? priceData.outcomes.slice(0, 1) : [])],
+        note: 'Không cam kết thứ hạng hay số lần được AI nhắc tên — câu trả lời của AI thay đổi theo thời điểm và ngữ cảnh. Chúng tôi cam kết khối lượng việc, tài liệu bàn giao và báo cáo đo trung thực.',
+      })}`,
+    })}
+
+    ${pxSection({
+      id: 'quy-trinh',
+      tone: 'dark',
+      inner: `${pxHead({ eyebrow: 'Quy trình', title: 'Triển khai theo <em>4 bước</em> rõ ràng', lead: 'Mốc thời gian là ước tính cho phạm vi thông thường; lịch cụ thể được chốt trong đề xuất.' })}
+      ${pxSteps(c.steps)}`,
+    })}
+
+    ${pxSection({ inner: price })}
+
+    ${pxSection({
+      id: 'tim-hieu-them',
+      tone: 'soft',
+      inner: `${pxHead({ eyebrow: 'Tìm hiểu thêm', title: 'Tài liệu liên quan', lead: 'Đọc thêm trước khi trao đổi với đội ngũ để tận dụng tốt buổi tư vấn.' })}
+      ${pxCards(learnMore.slice(0, 3), { cols: 3 })}`,
+    })}
+
+    ${pxSection({ id: 'cau-hoi', inner: pxFaq(faqs, { lead: `Những câu khách hàng hay hỏi về ${service.name}.` }) })}
+
+    ${pxSection({
+      id: 'dich-vu-khac',
+      tone: 'soft',
+      inner: `${pxHead({ eyebrow: 'Dịch vụ liên quan', title: 'Kết hợp với các hạng mục khác', lead: 'GEO hiệu quả nhất khi kỹ thuật, nội dung và uy tín đi cùng nhau.' })}
+      ${pxCards(siblings.map((s) => ({ icon: 'layers', tag: s.priorityTag, title: s.name, text: s.shortDesc, href: s.href, more: 'Xem dịch vụ' })), { cols: 3 })}
+      <p class="px-byline">Đơn vị chịu trách nhiệm nội dung: đội ngũ ${escapeHtml(SITE.brandName)} · Cập nhật ${UPDATED_VI} · <a href="/dich-vu-geo/">Xem tất cả dịch vụ GEO</a></p>`,
+    })}
+
+    ${pxCta({
+      eyebrow: 'Bắt đầu từ hiện trạng',
+      title: `Muốn biết website của bạn cần <em>${escapeHtml(service.name)}</em> đến mức nào?`,
+      text: 'Gửi website và lĩnh vực kinh doanh, đội ngũ sẽ phản hồi phạm vi đề xuất và chi phí phù hợp.',
+      actions: [
+        { label: 'Đặt lịch tư vấn', href: '/lien-he/' },
+        { label: 'Xem dịch vụ Audit AI Visibility', href: '/dich-vu-geo/audit-ai-visibility/' },
+      ],
+    })}
   </div>`;
 
   return renderLayout({
@@ -171,7 +169,6 @@ export function renderServiceDetailPage(service) {
       { label: 'Dịch vụ GEO', href: '/dich-vu-geo/' },
       { label: service.name, href: service.href },
     ],
-    head: '<link rel="stylesheet" href="/assets/geo-pages.css"><link rel="stylesheet" href="/assets/geo-motion.css">',
     schemas: [
       {
         '@context': 'https://schema.org',
@@ -180,129 +177,140 @@ export function renderServiceDetailPage(service) {
         url: absoluteUrl(service.href),
         serviceType: service.keyword,
         description: service.shortDesc,
-        provider: {
-          '@type': 'Organization',
-          name: SITE.brandName,
-          url: absoluteUrl('/'),
-        },
+        dateModified: UPDATED,
+        areaServed: 'VN',
+        provider: { '@type': 'Organization', name: SITE.brandName, url: absoluteUrl('/') },
+        ...(priceData && priceData.priceNumeric
+          ? { offers: { '@type': 'Offer', price: priceData.priceNumeric, priceCurrency: 'VND', url: absoluteUrl(isFullPackage ? '/bang-gia-geo/goi-geo-tron-goi/' : service.href) } }
+          : {}),
       },
-      buildFaqSchema(serviceFaqs),
+      buildFaqSchema(faqs),
     ],
     content,
   });
 }
 
 export function renderAboutPage() {
-  const pillars = [
-    ['Trung thực dữ liệu', 'Không cam kết vị trí ảo trên AI Search; mọi đề xuất đều gắn với công việc và chỉ số kiểm chứng được.'],
-    ['Chuẩn kỹ thuật & Nội dung', 'Kết hợp chặt chẽ kỹ sư dữ liệu cấu trúc (Schema, llms.txt) với biên tập viên chuyên sâu theo ngành.'],
-    ['Chuyển giao bền vững', 'Mỗi dự án đều bàn giao tài liệu, khung prompt đo lường và quy trình để đội ngũ của doanh nghiệp tiếp nối lâu dài.'],
+  const principles = [
+    { icon: 'shield', title: 'Trung thực dữ liệu', text: 'Không cam kết vị trí trên AI. Mọi đề xuất gắn với công việc cụ thể và chỉ số kiểm chứng được.' },
+    { icon: 'code', title: 'Kỹ thuật đi cùng nội dung', text: 'Người làm dữ liệu có cấu trúc (schema, llms.txt) làm việc cùng biên tập viên hiểu ngành của bạn.' },
+    { icon: 'doc', title: 'Bàn giao để bạn tự làm tiếp', text: 'Mỗi dự án có tài liệu, bộ câu hỏi đo lường và quy trình để đội ngũ của bạn tiếp tục.' },
   ];
+  const notDo = [
+    'Không mua bán backlink hay đánh giá',
+    'Không viết đánh giá, lời chứng thực giả',
+    'Không cam kết "top 1" hay "chắc chắn được AI nhắc tên"',
+    'Không giữ tài khoản, dữ liệu của khách hàng sau khi kết thúc',
+  ];
+  const services = GEO_SERVICES.slice(0, 6).map((s) => ({ icon: 'layers', tag: s.priorityTag, title: s.name, text: s.shortDesc, href: s.href, more: 'Xem dịch vụ' }));
 
-  const content = `<div class="tp gp gx">
-    <section class="gp-service-hero">
-      <div class="gp-shell gp-service-heading">
-        <div>
-          <p class="gp-eyebrow">VỀ CHÚNG TÔI · ${escapeHtml(SITE.brandName)}</p>
-          <h1 id="h1">Xây dựng nền tảng thương hiệu<br><span>đáng tin cậy trong kỷ nguyên AI.</span></h1>
-        </div>
-        <div>
-          <p>${escapeHtml(SITE.brandName)} (${escapeHtml(SITE.legalName)}) tập trung vào chiến lược hiện diện thương hiệu trên các công cụ tìm kiếm tạo sinh, đặt sự minh bạch dữ liệu và giá trị thực tế cho người đọc làm trọng tâm.</p>
-          <div class="gp-actions">
-            <a class="gp-button" href="/dich-vu-geo/">Khám phá Dịch vụ GEO</a>
-            <a class="gp-text-link" href="/lien-he/">Liên hệ đội ngũ</a>
-          </div>
-        </div>
-      </div>
-    </section>
+  const content = `<div class="px">
+    ${pxHero({
+      eyebrow: `Về ${SITE.brandName}`,
+      title: 'Giúp thương hiệu được <em>AI hiểu đúng</em> và nhắc tên',
+      lead: `${SITE.brandName} làm Generative Engine Optimization (GEO): tối ưu website và nội dung để ChatGPT, Google AI Overviews, Perplexity và Gemini hiểu đúng doanh nghiệp và có cơ sở để trích dẫn.`,
+      actions: [
+        { label: 'Xem dịch vụ GEO', href: '/dich-vu-geo/' },
+        { label: 'Liên hệ đội ngũ', href: '/lien-he/', primary: false },
+      ],
+      visual: pxVisual('about'),
+    })}
 
-    <section class="gp-section gp-soft">
-      <div class="gp-shell">
-        <div class="gp-section-head" data-reveal>
-          <div>
-            <p class="gp-eyebrow">NGUYÊN TẮC HOẠT ĐỘNG</p>
-            <h2>3 giá trị cốt lõi trong mọi dự án</h2>
-          </div>
-        </div>
-        <div class="grid-3">
-          ${pillars
-            .map(
-              ([title, desc], idx) => `
-              <article class="card" data-reveal data-delay="${idx * 65}">
-                <span class="card__num">0${idx + 1}</span>
-                <h3>${escapeHtml(title)}</h3>
-                <p class="card__desc">${escapeHtml(desc)}</p>
-              </article>
-            `
-            )
-            .join('')}
-        </div>
-      </div>
-    </section>
+    ${pxAnswer({
+      question: `${SITE.brandName} là ai?`,
+      answer: `<b>${escapeHtml(SITE.brandName)}</b> là đơn vị tư vấn và triển khai GEO cho doanh nghiệp Việt Nam. Chúng tôi kiểm tra cách AI đang nói về thương hiệu, sửa phần kỹ thuật để bot AI đọc được website, viết lại nội dung theo kiểu trả lời trực diện và đo kết quả bằng bộ câu hỏi cố định.`,
+      facts: [['Lĩnh vực', 'Generative Engine Optimization'], ['Nền tảng theo dõi', 'ChatGPT, AI Overviews, Perplexity, Gemini'], ['Khu vực', 'Việt Nam']],
+    })}
+
+    ${pxSection({
+      tone: 'soft',
+      inner: `${pxHead({ eyebrow: 'Nguyên tắc', title: '3 nguyên tắc trong <em>mọi dự án</em>' })}
+      ${pxCards(principles, { cols: 3 })}`,
+    })}
+
+    ${pxSection({
+      inner: `${pxHead({ eyebrow: 'Cam kết', title: 'Điều chúng tôi làm và không làm', lead: 'GEO là việc dài hạn. Cách làm minh bạch giúp doanh nghiệp đánh giá đúng hiệu quả.' })}
+      ${pxScope({
+        doTitle: 'Chúng tôi làm',
+        doItems: ['Đo hiện trạng trước khi đề xuất', 'Ghi rõ phạm vi, thời gian và tài liệu bàn giao', 'Báo cáo bằng cùng một bộ câu hỏi giữa các kỳ', 'Giải thích giới hạn của từng phương pháp'],
+        getTitle: 'Chúng tôi không làm',
+        getItems: notDo,
+      })}`,
+    })}
+
+    ${pxSection({
+      tone: 'soft',
+      inner: `${pxHead({ eyebrow: 'Dịch vụ', title: 'Các hạng mục GEO', lead: 'Bắt đầu bằng Audit AI Visibility hoặc chọn đúng hạng mục đang là điểm nghẽn.' })}
+      ${pxCards(services, { cols: 3 })}`,
+    })}
+
+    ${pxCta({
+      eyebrow: 'Trao đổi',
+      title: 'Bạn muốn biết AI đang nói gì <em>về thương hiệu</em>?',
+      text: 'Gửi website và lĩnh vực, đội ngũ sẽ đề xuất bước bắt đầu phù hợp.',
+      actions: [
+        { label: 'Đặt lịch tư vấn', href: '/lien-he/' },
+        { label: 'Xem bảng giá GEO', href: '/bang-gia-geo/' },
+      ],
+    })}
   </div>`;
 
   return renderLayout({
     title: `Về chúng tôi | ${SITE.brandName}`,
-    description: `Tìm hiểu về ${SITE.brandName}, sứ mệnh tối ưu hóa công cụ tạo sinh (GEO) và nguyên tắc đồng hành minh bạch cùng doanh nghiệp.`,
+    description: `Tìm hiểu về ${SITE.brandName}, đơn vị triển khai GEO giúp thương hiệu được AI hiểu đúng, cùng nguyên tắc làm việc minh bạch với doanh nghiệp.`,
     canonicalPath: '/ve-chung-toi/',
     activePath: '/ve-chung-toi/',
     breadcrumbs: [
       { label: 'Trang chủ', href: '/' },
       { label: 'Về chúng tôi', href: '/ve-chung-toi/' },
     ],
-    head: '<link rel="stylesheet" href="/assets/geo-pages.css"><link rel="stylesheet" href="/assets/geo-motion.css">',
+    schemas: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'AboutPage',
+        name: `Về ${SITE.brandName}`,
+        url: absoluteUrl('/ve-chung-toi/'),
+        about: { '@type': 'Organization', name: SITE.brandName, url: absoluteUrl('/') },
+      },
+    ],
     content,
   });
 }
 
 export function renderPolicyPage() {
   const sections = [
-    ['1. Bảo mật thông tin & dữ liệu website', 'Mọi thông tin liên hệ, tên miền, cấu trúc dữ liệu và báo cáo Audit AI Visibility của khách hàng chỉ phục vụ cho mục đích tư vấn và triển khai dự án, không chia sẻ cho bên thứ ba khi chưa có sự đồng ý.'],
-    ['2. Quyền sở hữu nội dung & tài sản kỹ thuật', 'Toàn bộ bài viết, tệp llms.txt, mã Schema JSON-LD và tài liệu hướng dẫn bàn giao thuộc quyền sở hữu đầy đủ của doanh nghiệp khách hàng sau khi bàn giao.'],
-    ['3. Tiêu chuẩn minh bạch trong báo cáo', 'Các công cụ tìm kiếm AI thay đổi câu trả lời theo thời điểm và ngữ cảnh truy vấn. Chúng tôi cam kết báo cáo trung thực dựa trên bộ câu hỏi kiểm chuẩn cố định, không sử dụng số liệu giả lập.'],
+    ['Bảo mật thông tin và dữ liệu website', 'Thông tin liên hệ, tên miền, dữ liệu kỹ thuật và báo cáo Audit AI Visibility của khách hàng chỉ dùng cho mục đích tư vấn và triển khai dự án, không chia sẻ cho bên thứ ba khi chưa có sự đồng ý bằng văn bản.'],
+    ['Quyền sở hữu nội dung và tài sản kỹ thuật', 'Bài viết, tệp llms.txt, mã schema JSON-LD, bộ câu hỏi đo lường và tài liệu hướng dẫn thuộc quyền sở hữu của doanh nghiệp khách hàng sau khi bàn giao.'],
+    ['Minh bạch trong báo cáo', 'Câu trả lời của công cụ AI thay đổi theo thời điểm và ngữ cảnh. Chúng tôi báo cáo dựa trên bộ câu hỏi cố định, ghi rõ phương pháp và giới hạn, không dùng số liệu giả lập.'],
+    ['Biểu mẫu trên website', 'Biểu mẫu tư vấn hiện ở chế độ xem trước và chưa gửi dữ liệu đi. Khi biểu mẫu được kết nối chính thức, trang này sẽ cập nhật cách lưu trữ và thời gian giữ dữ liệu.'],
   ];
 
-  const content = `<div class="tp gp gx">
-    <section class="gp-service-hero">
-      <div class="gp-shell gp-service-heading">
-        <div>
-          <p class="gp-eyebrow">CHÍNH SÁCH &amp; ĐIỀU KHOẢN</p>
-          <h1 id="h1">Chính sách bảo mật<br><span>và nguyên tắc triển khai.</span></h1>
-        </div>
-        <div>
-          <p>Quy định minh bạch về bảo mật dữ liệu khách hàng, quyền sở hữu tài sản số và tiêu chuẩn bàn giao dịch vụ tại ${escapeHtml(SITE.brandName)}.</p>
-        </div>
-      </div>
-    </section>
+  const body = sections
+    .map(([t, d], i) => `<h2 id="muc-${i + 1}">${i + 1}. ${escapeHtml(t)}</h2><p>${escapeHtml(d)}</p>`)
+    .join('');
 
-    <section class="gp-section gp-soft">
-      <div class="gp-shell">
-        <div class="grid-3">
-          ${sections
-            .map(
-              ([title, desc], idx) => `
-              <article class="card" data-reveal data-delay="${idx * 65}">
-                <h3>${escapeHtml(title)}</h3>
-                <p class="card__desc">${escapeHtml(desc)}</p>
-              </article>
-            `
-            )
-            .join('')}
-        </div>
-      </div>
-    </section>
+  const content = `<div class="px">
+    ${pxHero({
+      eyebrow: 'Chính sách & điều khoản',
+      title: 'Chính sách bảo mật và <em>nguyên tắc triển khai</em>',
+      lead: `Cách ${SITE.brandName} bảo vệ dữ liệu khách hàng, quy định quyền sở hữu tài sản số và tiêu chuẩn báo cáo khi triển khai dịch vụ GEO.`,
+      actions: [{ label: 'Liên hệ khi cần giải đáp', href: '/lien-he/' }],
+      nav: sections.map(([t], i) => ({ label: t, href: `#muc-${i + 1}` })),
+    })}
+    ${pxSection({
+      inner: pxProse(`<p class="px-byline">Cập nhật lần cuối: ${UPDATED_VI}</p>${body}<p>Có câu hỏi về chính sách? <a href="/lien-he/">Liên hệ đội ngũ ${escapeHtml(SITE.brandName)}</a> hoặc xem <a href="/ve-chung-toi/">nguyên tắc làm việc của chúng tôi</a>.</p>`),
+    })}
   </div>`;
 
   return renderLayout({
     title: `Chính sách & điều khoản | ${SITE.brandName}`,
-    description: `Chính sách bảo mật thông tin, quyền sở hữu tài sản và điều khoản minh bạch dịch vụ tại ${SITE.brandName}.`,
+    description: `Chính sách bảo mật thông tin, quyền sở hữu tài sản số và nguyên tắc báo cáo minh bạch khi triển khai dịch vụ GEO tại ${SITE.brandName}.`,
     canonicalPath: '/chinh-sach/',
     activePath: '/chinh-sach/',
     breadcrumbs: [
       { label: 'Trang chủ', href: '/' },
       { label: 'Chính sách & điều khoản', href: '/chinh-sach/' },
     ],
-    head: '<link rel="stylesheet" href="/assets/geo-pages.css"><link rel="stylesheet" href="/assets/geo-motion.css">',
     content,
   });
 }

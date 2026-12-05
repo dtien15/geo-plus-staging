@@ -263,6 +263,7 @@ export function renderLayout({
   <script>document.documentElement.classList.add('js-motion');</script>
   <link rel="stylesheet" href="/assets/styles.css">${TIEN_HEAD}${head}
   <link rel="stylesheet" href="/assets/premium.css">
+  <link rel="stylesheet" href="/assets/px.css">
   ${schemaTags}
 </head>
 <body>

@@ -10,6 +10,7 @@ import {
   absoluteUrl,
   buildFaqSchema,
 } from '../components/layout.mjs';
+import { pxHero, pxVisual, pxAnswer, pxSection, pxFaq, pxCta, pxSteps, pxHead } from '../components/px.mjs';
 
 // Link phu duoi the gia: chi hien link toi trang dang phat hanh
 function renderSublinks(links) {
@@ -124,32 +125,46 @@ export function renderPricingHubPage() {
     })
     .join('');
 
-  const faqHtml = PRICING_FAQS.map(
-    (item) => `
-      <details class="faq-item">
-        <summary>${escapeHtml(item.question)}</summary>
-        <div class="faq-item__body">
-          <p>${escapeHtml(item.answer)}</p>
-        </div>
-      </details>
-    `
-  ).join('');
+  const [audit, growth, enterprise] = PRICING_PACKAGES;
+
+  const top = `<div class="px">
+    ${pxHero({
+      eyebrow: 'Bảng giá GEO',
+      title: 'Bảng giá dịch vụ GEO <em>minh bạch</em>',
+      lead: 'Mỗi gói công khai chi phí, phạm vi công việc và tài liệu bàn giao. Không phát sinh ngoài phạm vi đã chốt trong đề xuất.',
+      actions: [
+        { label: 'Nhận báo giá theo website', href: '/lien-he/' },
+        { label: 'Xem dịch vụ Audit AI Visibility', href: '/dich-vu-geo/audit-ai-visibility/', primary: false },
+      ],
+      visual: pxVisual('package'),
+      chips: [`${audit.name} ${audit.price}`, `${growth.name} ${growth.price}/tháng`],
+      nav: [
+        { label: '3 gói trọng tâm', href: '#packages-heading' },
+        { label: 'Dịch vụ lẻ', href: '#specialized-pricing-heading' },
+        { label: 'Câu hỏi về chi phí', href: '#cau-hoi' },
+      ],
+    })}
+    ${pxAnswer({
+      question: 'Làm GEO tốn bao nhiêu tiền?',
+      answer: `Tại ${escapeHtml(SITE.brandName)}, <b>${escapeHtml(audit.name)}</b> có giá ${escapeHtml(audit.price)} ${escapeHtml(audit.unit)}. <b>${escapeHtml(growth.name)}</b> có giá ${escapeHtml(growth.price)} ${escapeHtml(growth.unit)}, và <b>${escapeHtml(enterprise.name)}</b> từ ${escapeHtml(enterprise.price)} ${escapeHtml(enterprise.unit)}. Các hạng mục lẻ như schema, llms.txt hay nội dung có giá cố định theo phạm vi.`,
+      facts: [['Bắt đầu từ', audit.price], ['Gói phổ biến', `${growth.price}/tháng`], ['Khấu trừ', 'Phí Audit khi nâng cấp gói']],
+    })}
+  </div>`;
+
+  const bottom = `<div class="px">
+    ${pxSection({ id: 'cau-hoi', tone: 'soft', inner: pxFaq(PRICING_FAQS, { title: 'Câu hỏi về chi phí' }) })}
+    ${pxCta({
+      eyebrow: 'Chưa chắc chọn gói nào?',
+      title: 'Bắt đầu bằng <em>Audit AI Visibility</em>',
+      text: `Đặt lịch tư vấn 1:1 hoặc bắt đầu với ${audit.name} từ ${audit.price} để biết nên đầu tư vào hạng mục nào trước.`,
+      actions: [
+        { label: 'Đặt lịch tư vấn', href: '/lien-he/' },
+        { label: 'Xem báo giá Audit chi tiết', href: '/bang-gia-geo/audit-ai-visibility/' },
+      ],
+    })}
+  </div>`;
 
   const content = `
-    <section class="hero hero--compact" aria-labelledby="pricing-hub-title">
-      <div class="container" data-hero-step="1">
-        <span class="eyebrow"><span class="live-dot" aria-hidden="true"></span> Bảng giá GEO</span>
-        <h1 id="pricing-hub-title">Bảng giá dịch vụ GEO minh bạch theo hạng mục</h1>
-        <p class="hero__summary">
-          Mỗi gói dịch vụ đều công khai rõ chi phí, phạm vi công việc thực hiện và kết quả đầu ra khách hàng nhận được.
-        </p>
-        <div class="btn-group">
-          <a class="btn btn--primary" href="/lien-he/">Đặt lịch tư vấn báo giá</a>
-          <a class="btn btn--outline" href="/dich-vu-geo/audit-ai-visibility/">Xem chi tiết Audit AI Visibility</a>
-        </div>
-      </div>
-    </section>
-
     <section class="section section--tint" aria-labelledby="packages-heading">
       <div class="container">
         <div class="section__header" data-reveal>
@@ -194,36 +209,11 @@ export function renderPricingHubPage() {
       </div>
     </section>
 
-    <section class="section section--tint" aria-labelledby="pricing-faq-heading">
-      <div class="container">
-        <div class="section__header" data-reveal>
-          <div>
-            <span class="eyebrow">Giải đáp chi phí</span>
-            <h2 id="pricing-faq-heading">Câu hỏi thường gặp về bảng giá</h2>
-          </div>
-        </div>
-        <div class="faq-list" data-reveal data-delay="50" style="margin-bottom:28px">
-          ${faqHtml}
-        </div>
-
-        <div class="cta-banner" data-reveal data-delay="80">
-          <div class="cta-banner__content">
-            <h2>Chưa chắc website nên chọn gói nào?</h2>
-            <p>Đặt lịch tư vấn 1:1 hoặc bắt đầu với gói Audit AI Visibility chỉ từ 12.000.000₫.</p>
-          </div>
-          <div class="btn-group">
-            <a class="btn btn--primary" href="/lien-he/">Đặt lịch tư vấn</a>
-            <a class="btn btn--outline" href="/bang-gia-geo/audit-ai-visibility/">Xem giá Audit chi tiết</a>
-          </div>
-        </div>
-      </div>
-    </section>
   `;
 
   return renderLayout({
     title: `Bảng giá dịch vụ GEO | Audit AI Visibility & Gói trọn gói - ${SITE.brandName}`,
-    description:
-      'Bảng giá dịch vụ GEO minh bạch: Audit AI Visibility từ 12 triệu, Gói GEO trọn gói 28 triệu/tháng và 5 hạng mục chuyên sâu kèm đầu ra cụ thể.',
+    description: `Bảng giá dịch vụ GEO minh bạch: ${audit.name} từ ${audit.price}, ${growth.name} ${growth.price}/tháng và 5 hạng mục chuyên sâu kèm đầu ra cụ thể.`,
     canonicalPath: '/bang-gia-geo/',
     activePath: '/bang-gia-geo/',
     head: '<link rel="stylesheet" href="/assets/geo-pages.css"><link rel="stylesheet" href="/assets/geo-motion.css">',
@@ -237,7 +227,7 @@ export function renderPricingHubPage() {
       ),
       buildFaqSchema(PRICING_FAQS),
     ],
-    content: `<div class="tp gp gx">${content}</div>`,
+    content: `${top}<div class="tp gp gx">${content}</div>${bottom}`,
   });
 }
 
@@ -277,21 +267,39 @@ export function renderAuditPricingPage() {
     `
   ).join('');
 
-  const content = `
-    <section class="hero hero--compact" aria-labelledby="audit-pricing-title">
-      <div class="container" data-hero-step="1">
-        <span class="eyebrow">Bảng giá GEO · Báo giá chi tiết</span>
-        <h1 id="audit-pricing-title">Báo giá Audit AI Visibility</h1>
-        <p class="hero__summary">
-          <a href="/dich-vu-geo/audit-ai-visibility/">Chi tiết dịch vụ Audit AI Visibility →</a> · Khấu trừ 100% chi phí Audit nếu tiếp tục triển khai Gói GEO trọn gói.
-        </p>
-        <div class="btn-group">
-          <a class="btn btn--primary" href="/lien-he/">Đặt lịch tư vấn</a>
-          <a class="btn btn--outline" href="/dich-vu-geo/audit-ai-visibility/">Xem quy trình Audit</a>
-        </div>
-      </div>
-    </section>
+  const [t1, t2] = AUDIT_TIERS;
+  const top = `<div class="px">
+    ${pxHero({
+      eyebrow: 'Bảng giá GEO · Audit AI Visibility',
+      title: 'Báo giá <em>Audit AI Visibility</em>',
+      lead: 'Đo thương hiệu trên ChatGPT, Google AI Overviews, Perplexity và Gemini, rà soát kỹ thuật cho AI crawler và nhận lộ trình ưu tiên. Chi phí Audit được khấu trừ khi tiếp tục triển khai Gói GEO trọn gói.',
+      actions: [
+        { label: 'Đặt lịch tư vấn', href: '/lien-he/' },
+        { label: 'Xem dịch vụ Audit AI Visibility', href: '/dich-vu-geo/audit-ai-visibility/', primary: false },
+      ],
+      visual: pxVisual('track'),
+      chips: AUDIT_TIERS.map((t) => `${t.name} ${t.price}`),
+    })}
+    ${pxAnswer({
+      question: 'Audit AI Visibility giá bao nhiêu?',
+      answer: `<b>${escapeHtml(t1.name)}</b> có giá ${escapeHtml(t1.price)} ${escapeHtml(t1.unit)}. <b>${escapeHtml(t2.name)}</b> có giá ${escapeHtml(t2.price)} ${escapeHtml(t2.unit)}. Cả hai đều bàn giao báo cáo hiện trạng trên AI, danh sách lỗi kỹ thuật cần sửa và lộ trình ưu tiên; khác nhau ở số câu hỏi kiểm tra và độ sâu phân tích đối thủ.`,
+      facts: AUDIT_TIERS.map((t) => [t.name, `${t.price} ${t.unit}`]),
+    })}
+  </div>`;
+  const bottom = `<div class="px">
+    ${pxSection({ id: 'cau-hoi', tone: 'soft', inner: pxFaq(PRICING_FAQS, { title: 'Câu hỏi về chi phí' }) })}
+    ${pxCta({
+      eyebrow: 'Bắt đầu',
+      title: 'Kiểm tra AI Visibility <em>trong 5–7 ngày</em>',
+      text: 'Nhận báo cáo Share of Voice, danh sách lỗi cần sửa cho AI crawler và lộ trình hành động.',
+      actions: [
+        { label: 'Đặt lịch tư vấn', href: '/lien-he/' },
+        { label: 'Xem toàn bộ bảng giá GEO', href: '/bang-gia-geo/' },
+      ],
+    })}
+  </div>`;
 
+  const content = `
     <section class="section section--tint" aria-labelledby="audit-tiers-title">
       <div class="container">
         <div class="section__header" data-reveal>
@@ -306,26 +314,12 @@ export function renderAuditPricingPage() {
       </div>
     </section>
 
-    <section class="section">
-      <div class="container">
-        <div class="cta-banner" data-reveal>
-          <div class="cta-banner__content">
-            <h2>Bắt đầu kiểm toán AI Visibility trong 5–7 ngày</h2>
-            <p>Nhận báo cáo Share of Voice, danh sách sửa lỗi crawl AI và lộ trình hành động ngay.</p>
-          </div>
-          <div class="btn-group">
-            <a class="btn btn--primary" href="/lien-he/">Đặt lịch tư vấn</a>
-            <a class="btn btn--outline" href="/bang-gia-geo/">Xem tất cả bảng giá</a>
-          </div>
-        </div>
-      </div>
-    </section>
   `;
 
   return renderLayout({
     title: `Báo giá Audit AI Visibility | Bảng giá GEO - ${SITE.brandName}`,
     description:
-      'Báo giá dịch vụ Audit AI Visibility từ 12.000.000₫: kiểm thử prompt AI Search, rà soát llms.txt, Schema & Entity và bàn giao lộ trình 30–90 ngày.',
+      `Báo giá dịch vụ Audit AI Visibility từ ${t1.price}: kiểm thử câu hỏi trên AI Search, rà soát llms.txt, schema & entity và bàn giao lộ trình 30–90 ngày.`,
     canonicalPath: '/bang-gia-geo/audit-ai-visibility/',
     activePath: '/bang-gia-geo/',
     head: '<link rel="stylesheet" href="/assets/geo-pages.css"><link rel="stylesheet" href="/assets/geo-motion.css">',
@@ -340,7 +334,7 @@ export function renderAuditPricingPage() {
       ),
       buildFaqSchema(PRICING_FAQS),
     ],
-    content: `<div class="tp gp gx">${content}</div>`,
+    content: `${top}<div class="tp gp gx">${content}</div>${bottom}`,
   });
 }
 
@@ -384,21 +378,50 @@ export function renderFullPackagePricingPage() {
     )
     .join('');
 
-  const content = `
-    <section class="hero hero--compact" aria-labelledby="full-pricing-title">
-      <div class="container" data-hero-step="1">
-        <span class="eyebrow">Bảng giá GEO · Báo giá chi tiết</span>
-        <h1 id="full-pricing-title">Báo giá dịch vụ GEO trọn gói</h1>
-        <p class="hero__summary">
-          <a href="/dich-vu-geo/goi-geo-tron-goi/">Chi tiết dịch vụ Gói GEO trọn gói →</a> · Lộ trình đồng bộ 90 ngày đưa thương hiệu vào câu trả lời AI Search.
-        </p>
-        <div class="btn-group">
-          <a class="btn btn--primary" href="/lien-he/">Đặt lịch tư vấn</a>
-          <a class="btn btn--outline" href="/dich-vu-geo/goi-geo-tron-goi/">Xem chi tiết dịch vụ</a>
-        </div>
-      </div>
-    </section>
+  const [growth, enterprise] = fullPackages;
+  const top = `<div class="px">
+    ${pxHero({
+      eyebrow: 'Bảng giá GEO · Gói trọn gói',
+      title: 'Báo giá <em>GEO trọn gói</em> 90 ngày',
+      lead: 'Kỹ thuật cho AI crawler, schema và thực thể, nội dung trả lời trực diện, nhắc tên từ nguồn bên ngoài và đo lường hằng tháng trong một lộ trình đồng bộ.',
+      actions: [
+        { label: 'Nhận đề xuất lộ trình', href: '/lien-he/' },
+        { label: 'Xem dịch vụ Gói GEO trọn gói', href: '/dich-vu-geo/goi-geo-tron-goi/', primary: false },
+      ],
+      visual: pxVisual('package'),
+      chips: fullPackages.map((p) => `${p.name} ${p.price}/tháng`),
+    })}
+    ${pxAnswer({
+      question: 'Gói GEO trọn gói giá bao nhiêu?',
+      answer: `<b>${escapeHtml(growth.name)}</b> có giá ${escapeHtml(growth.price)} ${escapeHtml(growth.unit)}, phù hợp doanh nghiệp một thị trường. <b>${escapeHtml(enterprise.name)}</b> từ ${escapeHtml(enterprise.price)} ${escapeHtml(enterprise.unit)} cho hệ thống nhiều ngành, nhiều ngôn ngữ. Phí Audit đầu kỳ được khấu trừ khi ký gói trong vòng 30 ngày.`,
+      facts: fullPackages.map((p) => [p.name, `${p.price} ${p.unit}`]),
+    })}
+  </div>`;
+  const bottom = `<div class="px">
+    ${pxSection({
+      id: 'lo-trinh',
+      tone: 'dark',
+      inner: `${pxHead({ eyebrow: 'Lộ trình 90 ngày', title: 'Làm gì và <em>bàn giao gì</em> mỗi tháng?', lead: 'Mốc thời gian là ước tính cho phạm vi thông thường; lịch cụ thể được chốt trong đề xuất.' })}
+      ${pxSteps([
+        { title: 'Tháng 1 · Nền tảng', text: 'Audit AI Visibility, dựng khung nội dung, cài llms.txt và mở đường cho AI crawler. Bàn giao: báo cáo hiện trạng, danh sách lỗi đã sửa.', time: 'Tuần 1–4' },
+        { title: 'Tháng 2 · Nội dung & thực thể', text: 'Gắn đồ thị schema, viết lại trang trọng tâm theo kiểu trả lời trực diện 40–60 từ. Bàn giao: trang đã xuất bản, mã schema.', time: 'Tuần 5–8' },
+        { title: 'Tháng 3 · Uy tín & đo lường', text: 'Nhắc tên từ nguồn bên ngoài, đo lại bộ câu hỏi ngành. Bàn giao: báo cáo so sánh đầu kỳ và đề xuất tiếp theo.', time: 'Tuần 9–12' },
+        { title: 'Sau 90 ngày', text: 'Tiếp tục theo dõi hằng tháng hoặc để đội ngũ của bạn tự vận hành với tài liệu đã bàn giao.', time: 'Tùy chọn' },
+      ])}`,
+    })}
+    ${pxSection({ id: 'cau-hoi', tone: 'soft', inner: pxFaq(PRICING_FAQS, { title: 'Câu hỏi về chi phí' }) })}
+    ${pxCta({
+      eyebrow: 'Sẵn sàng triển khai?',
+      title: 'Nhận lộ trình và ngân sách <em>theo ngành của bạn</em>',
+      text: 'Đặt lịch trao đổi để nhận đề xuất phạm vi, mốc bàn giao và chi phí phù hợp.',
+      actions: [
+        { label: 'Đặt lịch tư vấn', href: '/lien-he/' },
+        { label: 'Xem toàn bộ bảng giá GEO', href: '/bang-gia-geo/' },
+      ],
+    })}
+  </div>`;
 
+  const content = `
     <section class="section section--tint" aria-labelledby="full-tiers-title">
       <div class="container">
         <div class="section__header" data-reveal>
@@ -413,65 +436,12 @@ export function renderFullPackagePricingPage() {
       </div>
     </section>
 
-    <section class="section" aria-labelledby="roadmap-value-title">
-      <div class="container">
-        <div class="section__header" data-reveal>
-          <div>
-            <span class="eyebrow">Minh bạch từng giai đoạn</span>
-            <h2 id="roadmap-value-title">Doanh nghiệp làm gì và đạt được gì trong 90 ngày?</h2>
-          </div>
-        </div>
-        <div class="table-wrap" data-reveal data-delay="50">
-          <table class="geo-table">
-            <thead>
-              <tr>
-                <th scope="col">Giai đoạn</th>
-                <th scope="col">Công việc triển khai</th>
-                <th scope="col">Kết quả bàn giao</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">Tháng 1</th>
-                <td>Audit AI Visibility, dựng khung nội dung, cài <code>llms.txt</code> &amp; mở AI crawler</td>
-                <td>AI bot đọc sạch 100% trang trọng tâm, sửa dứt điểm lỗi chặn crawl</td>
-              </tr>
-              <tr>
-                <th scope="row">Tháng 2</th>
-                <td>Gắn đồ thị Schema Entity &amp; viết bài Answer-First 40–60 từ theo cụm chủ đề</td>
-                <td>Nội dung đủ chuẩn trích xuất câu trả lời ngắn trên Google AI &amp; Perplexity</td>
-              </tr>
-              <tr>
-                <th scope="row">Tháng 3</th>
-                <td>Digital PR brand mentions &amp; đo lường Share of Voice theo bộ prompt ngành</td>
-                <td>Tăng trưởng tỷ lệ nhắc tên thương hiệu và lưu lượng giới thiệu từ AI Search</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section--tint">
-      <div class="container">
-        <div class="cta-banner" data-reveal>
-          <div class="cta-banner__content">
-            <h2>Sẵn sàng triển khai Gói GEO trọn gói?</h2>
-            <p>Đặt lịch trao đổi để nhận đề xuất lộ trình và ngân sách tối ưu theo ngành của bạn.</p>
-          </div>
-          <div class="btn-group">
-            <a class="btn btn--primary" href="/lien-he/">Đặt lịch tư vấn</a>
-            <a class="btn btn--outline" href="/bang-gia-geo/">Xem toàn bộ bảng giá</a>
-          </div>
-        </div>
-      </div>
-    </section>
   `;
 
   return renderLayout({
     title: `Báo giá dịch vụ GEO trọn gói | Bảng giá GEO - ${SITE.brandName}`,
     description:
-      'Báo giá dịch vụ GEO trọn gói từ 28.000.000₫/tháng: làm gì và đạt được gì trong 90 ngày về kỹ thuật llms.txt, Schema Entity, nội dung và trích dẫn AI.',
+      `Báo giá dịch vụ GEO trọn gói từ ${growth.price}/tháng: làm gì và bàn giao gì trong 90 ngày về kỹ thuật llms.txt, schema, nội dung và đo trích dẫn AI.`,
     canonicalPath: '/bang-gia-geo/goi-geo-tron-goi/',
     activePath: '/bang-gia-geo/',
     head: '<link rel="stylesheet" href="/assets/geo-pages.css"><link rel="stylesheet" href="/assets/geo-motion.css">',
@@ -486,6 +456,6 @@ export function renderFullPackagePricingPage() {
       ),
       buildFaqSchema(PRICING_FAQS),
     ],
-    content: `<div class="tp gp gx">${content}</div>`,
+    content: `${top}<div class="tp gp gx">${content}</div>${bottom}`,
   });
 }

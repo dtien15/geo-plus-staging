@@ -47,8 +47,8 @@ export const PRICING_PACKAGES = [
       'Triển khai Digital PR brand mentions & báo cáo biến động AI Citation hàng tháng',
     ],
     outcomes: [
-      '100% trang trọng tâm được AI bot đọc sạch, hiểu đúng danh tính thương hiệu',
-      'Tăng rõ rệt tần suất thương hiệu được nhắc tên & gắn nguồn trên AI Search sau 60–90 ngày',
+      'Trang trọng tâm được AI bot đọc được, thông tin thương hiệu nhất quán trên website',
+      'Báo cáo so sánh tỷ lệ được nhắc tên & gắn nguồn trên AI Search giữa đầu kỳ và tháng thứ 3',
       'Sở hữu hệ thống nội dung & dữ liệu có cấu trúc tăng trưởng bền vững lâu dài',
     ],
   },
@@ -70,9 +70,9 @@ export const PRICING_PACKAGES = [
       'Theo dõi 150+ prompt ngành theo tuần và họp đồng hành chiến lược 1:1',
     ],
     outcomes: [
-      'Thương hiệu chiếm vị thế nguồn tham chiếu ưu tiên trên AI Search toàn ngành',
+      'Hệ thống dữ liệu và nội dung đủ chuẩn để AI có cơ sở tham chiếu thương hiệu trong ngành',
       'Mở rộng độ phủ thương hiệu đa quốc gia với dữ liệu đồng nhất không sai lệch',
-      'Tăng lưu lượng truy cập chất lượng cao và khách hàng tiềm năng từ AI Referral',
+      'Theo dõi lưu lượng truy cập giới thiệu từ AI (AI Referral) theo từng thị trường',
     ],
   },
 ];
@@ -97,7 +97,7 @@ export const SPECIALIZED_SERVICE_PRICING = {
     whatWeDo: [
       'Triển khai đồ thị JSON-LD liên kết Organization, Service, FAQPage, Article, BreadcrumbList',
       'Khai báo thuộc tính Entity (sameAs, knowsAbout, areaServed, priceSpecification)',
-      'Kiểm định sạch lỗi 100% trên Schema Markup Validator & Rich Results Test',
+      'Kiểm tra và sửa lỗi trên Schema Markup Validator & Rich Results Test',
     ],
     outcomes: [
       'Công cụ AI nhận diện chính xác thương hiệu, dịch vụ, bảng giá và lĩnh vực chuyên môn',
@@ -113,8 +113,8 @@ export const SPECIALIZED_SERVICE_PRICING = {
       'Tối ưu HTML ngữ nghĩa tĩnh để AI crawler đọc đầy đủ nội dung không cần đợi JS nặng',
     ],
     outcomes: [
-      'AI crawler truy cập thông suốt 100% nội dung quan trọng mà không bị chặn nhầm',
-      'Rút ngắn thời gian AI Search lập chỉ mục và cập nhật thông tin mới của doanh nghiệp',
+      'AI crawler hợp lệ truy cập được nội dung quan trọng, không bị chặn nhầm',
+      'Bot AI có bản tóm tắt rõ ràng (llms.txt, sitemap) để tìm thấy trang mới của doanh nghiệp',
     ],
   },
   'digital-pr-brand-mentions': {

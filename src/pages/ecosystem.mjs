@@ -1,13 +1,17 @@
 import { SITE, SILO_GROUPS } from '../data/site.mjs';
 import { ECOSYSTEM_INDUSTRIES } from '../data/pricing.mjs';
+import { INDUSTRY_CONTENT } from '../data/page-content.mjs';
 import { renderLayout, escapeHtml, absoluteUrl } from '../components/layout.mjs';
+import { pxHero, pxVisual, pxAnswer, pxHead, pxSection, pxCards, pxScope, pxCta } from '../components/px.mjs';
 
 const INDUSTRY_MATRIX = [
   {
     href: '/giai-phap/thuong-mai-dien-tu/',
     name: 'Thương mại điện tử',
+    icon: 'tag',
+    platform: 'ChatGPT',
     aiNeed: 'So sánh sản phẩm, thông số, chính sách bảo hành & đánh giá thật',
-    schemaFocus: 'Product, Offer, AggregateRating, FAQPage',
+    schemaFocus: 'Product, Offer, FAQPage',
     challenge: 'Mô tả sản phẩm ngắn hoặc trùng lặp từ nhà sản xuất khiến AI bỏ qua khi gợi ý mua sắm.',
     serviceHref: '/dich-vu-geo/goi-geo-tron-goi/',
     serviceLabel: 'Gói GEO trọn gói',
@@ -15,36 +19,44 @@ const INDUSTRY_MATRIX = [
   {
     href: '/giai-phap/du-lich-khach-san/',
     name: 'Du lịch – khách sạn',
+    icon: 'spark',
+    platform: 'Google AI Overviews',
     aiNeed: 'Lịch trình gợi ý, vị trí, tiện ích phòng, trải nghiệm địa phương',
     schemaFocus: 'Hotel, LocalBusiness, TouristAttraction',
-    challenge: 'Thông tin phụ thuộc vào OTA, website chính thiếu dữ liệu điểm đến và bảng giá rõ ràng.',
+    challenge: 'Thông tin phụ thuộc vào trang đặt phòng trung gian, website chính thiếu dữ liệu điểm đến và giá rõ ràng.',
     serviceHref: '/dich-vu-geo/audit-ai-visibility/',
     serviceLabel: 'Audit AI Visibility',
   },
   {
     href: '/giai-phap/giao-duc-y-te/',
     name: 'Giáo dục · Y tế',
+    icon: 'shield',
+    platform: 'Perplexity',
     aiNeed: 'Xác thực chuyên môn tác giả, cơ sở kiểm chứng, quy trình minh bạch',
     schemaFocus: 'Person, EducationalOrganization, MedicalOrganization',
-    challenge: 'Nhóm nội dung YMYL đòi hỏi tín hiệu E-E-A-T và hồ sơ chuyên gia chặt chẽ để AI tin cậy.',
+    challenge: 'Nội dung ảnh hưởng đến sức khỏe, học tập đòi hỏi hồ sơ chuyên gia rõ ràng để AI tin cậy.',
     serviceHref: '/dich-vu-geo/schema-entity/',
     serviceLabel: 'Schema & Entity',
   },
   {
     href: '/giai-phap/b2b-saas/',
     name: 'B2B / SaaS',
-    aiNeed: 'So sánh tính năng, tích hợp API, tài liệu kỹ thuật và case thực tế',
+    icon: 'code',
+    platform: 'ChatGPT',
+    aiNeed: 'So sánh tính năng, tích hợp API, tài liệu kỹ thuật và ví dụ sử dụng',
     schemaFocus: 'SoftwareApplication, TechArticle, Organization',
-    challenge: 'Tài liệu sản phẩm rời rạc hoặc ẩn sau SPA khiến AI crawler khó lập chỉ mục tính năng cốt lõi.',
+    challenge: 'Tài liệu sản phẩm rời rạc hoặc chỉ hiện khi chạy JavaScript khiến AI crawler khó đọc tính năng cốt lõi.',
     serviceHref: '/dich-vu-geo/llms-txt-crawl-ai/',
     serviceLabel: 'llms.txt & crawl AI',
   },
   {
     href: '/giai-phap/bat-dong-san-tai-chinh/',
     name: 'Bất động sản · Tài chính',
+    icon: 'chart',
+    platform: 'Gemini',
     aiNeed: 'Thông số dự án, pháp lý, điều kiện dịch vụ và độ chính xác số liệu',
     schemaFocus: 'FinancialProduct, RealEstateListing, Organization',
-    challenge: 'Số liệu dễ bị AI tổng hợp sai lệch nếu thiếu bảng dữ liệu chuẩn và nguồn báo chí uy tín.',
+    challenge: 'Số liệu dễ bị AI tổng hợp sai nếu thiếu bảng dữ liệu chuẩn và nguồn báo chí uy tín.',
     serviceHref: '/dich-vu-geo/digital-pr-brand-mentions/',
     serviceLabel: 'Digital PR & brand mentions',
   },
@@ -53,76 +65,53 @@ const INDUSTRY_MATRIX = [
 export function renderEcosystemHubPage() {
   const group = SILO_GROUPS.find((g) => g.id === 'he-sinh-thai');
 
-  const cardsHtml = INDUSTRY_MATRIX.map(
-    (item, idx) => `
-      <article class="gp-module" data-reveal data-delay="${idx * 55}">
-        <div class="gp-module-top">
-          <span class="gp-module-icon" aria-hidden="true">${['▤', '◎', '✦', '⌘', '◇'][idx]}</span>
-          <span>Lĩnh vực 0${idx + 1}</span>
-        </div>
-        <h3><a href="${escapeHtml(item.href)}">${escapeHtml(item.name)}</a></h3>
-        <p class="gp-module-tag">${escapeHtml(item.aiNeed)}</p>
-        <p style="font-size:14.5px;margin-bottom:16px">${escapeHtml(item.challenge)}</p>
-        <dl style="margin-top:auto">
-          <div>
-            <dt>Trọng tâm thực thể</dt>
-            <dd><code>${escapeHtml(item.schemaFocus)}</code></dd>
-          </div>
-          <div>
-            <dt>Hướng khởi đầu</dt>
-            <dd><a href="${escapeHtml(item.serviceHref)}">${escapeHtml(item.serviceLabel)}</a></dd>
-          </div>
-        </dl>
-        <a href="${escapeHtml(item.href)}">Xem giải pháp ${escapeHtml(item.name)} →</a>
-      </article>
-    `
-  ).join('');
+  const table = `<div class="px-table-wrap"><table class="px-table">
+    <thead><tr><th scope="col">Lĩnh vực</th><th scope="col">AI cần thông tin gì</th><th scope="col">Schema trọng tâm</th><th scope="col">Nên bắt đầu từ</th></tr></thead>
+    <tbody>${INDUSTRY_MATRIX.map(
+      (i) => `<tr><th scope="row"><a href="${escapeHtml(i.href)}">${escapeHtml(i.name)}</a></th><td>${escapeHtml(i.aiNeed)}</td><td><code>${escapeHtml(i.schemaFocus)}</code></td><td><a href="${escapeHtml(i.serviceHref)}">${escapeHtml(i.serviceLabel)}</a></td></tr>`
+    ).join('')}</tbody>
+  </table></div>`;
 
-  const content = `<div class="tp gp gx">
-    <section class="gp-service-hero">
-      <div class="gp-shell gp-service-heading">
-        <div>
-          <p class="gp-eyebrow">HỆ SINH THÁI GEO THEO NGÀNH</p>
-          <h1 id="h1">Hệ sinh thái giải pháp<br><span>theo 5 lĩnh vực trọng điểm.</span></h1>
-        </div>
-        <div>
-          <p>Mỗi ngành có cách người mua đặt câu hỏi và tiêu chuẩn kiểm chứng nguồn khác nhau trên AI Search. Chọn lĩnh vực của doanh nghiệp để xem cấu trúc thực thể, nội dung và hạng mục ưu tiên.</p>
-          <div class="gp-actions">
-            <a class="gp-button" href="/dich-vu-geo/audit-ai-visibility/">Audit AI Visibility</a>
-            <a class="gp-text-link" href="/bang-gia-geo/">Xem bảng giá GEO</a>
-          </div>
-        </div>
-      </div>
-      <nav class="gp-shell gp-service-index" aria-label="5 lĩnh vực trong Hệ sinh thái">
-        ${INDUSTRY_MATRIX.map((i) => `<a href="${escapeHtml(i.href)}">${escapeHtml(i.name)}</a>`).join('')}
-      </nav>
-    </section>
+  const content = `<div class="px">
+    ${pxHero({
+      eyebrow: 'GEO theo ngành',
+      title: 'Giải pháp GEO cho <em>5 lĩnh vực</em> trọng điểm',
+      lead: 'Mỗi ngành có cách khách hàng đặt câu hỏi cho AI và tiêu chuẩn tin cậy khác nhau. Chọn lĩnh vực của bạn để xem AI cần thông tin gì và nên ưu tiên hạng mục nào.',
+      actions: [
+        { label: 'Nhận tư vấn theo ngành', href: '/lien-he/' },
+        { label: 'Xem bảng giá GEO', href: '/bang-gia-geo/', primary: false },
+      ],
+      visual: pxVisual('industry', { platform: 'ChatGPT', question: 'Đơn vị nào uy tín trong lĩnh vực này?', need: 'dữ liệu rõ ràng, nguồn đáng tin', schema: 'Website chính thức, Báo ngành, Hồ sơ chuyên gia' }),
+      nav: INDUSTRY_MATRIX.map((i) => ({ label: i.name, href: i.href })),
+    })}
 
-    <section class="gp-section gp-soft" aria-labelledby="eco-grid-title">
-      <div class="gp-shell">
-        <div class="gp-section-head" data-reveal>
-          <div>
-            <p class="gp-eyebrow">CẤU TRÚC THEO NGÀNH</p>
-            <h2 id="eco-grid-title">5 nhóm doanh nghiệp<br>trong hệ sinh thái GEO PLUS</h2>
-          </div>
-          <p>Kết nối dữ liệu đặc thù ngành với cấu trúc nội dung, Schema.org và giải pháp triển khai phù hợp.</p>
-        </div>
-        <div class="gp-module-grid">
-          ${cardsHtml}
-        </div>
-      </div>
-    </section>
+    ${pxAnswer({
+      question: 'Vì sao GEO cần làm khác nhau theo từng ngành?',
+      answer: 'Vì mỗi ngành có loại câu hỏi và tiêu chuẩn tin cậy riêng. Thương mại điện tử cần thông số và giá, du lịch cần vị trí và tiện ích, giáo dục – y tế cần chuyên môn được xác thực, B2B cần tài liệu đọc được, bất động sản – tài chính cần số liệu chính xác. Ưu tiên đúng giúp tránh đầu tư dàn trải.',
+      facts: [['Số lĩnh vực', '5 nhóm ngành'], ['Đo lường', 'Bộ câu hỏi riêng cho từng ngành'], ['Bắt đầu', 'Audit AI Visibility']],
+    })}
 
-    <section class="gp-section">
-      <div class="gp-shell gp-service-close" data-reveal>
-        <div>
-          <p class="gp-eyebrow">KIỂM TRA HIỆN TRẠNG NGÀNH</p>
-          <h2>Doanh nghiệp bạn nằm trong lĩnh vực nào?</h2>
-          <p>Bắt đầu bằng đợt kiểm tra bộ prompt đặc thù ngành để biết AI đang nhắc tên ai và vì sao.</p>
-        </div>
-        <a class="gp-button" href="/lien-he/">Nhận tư vấn theo ngành</a>
-      </div>
-    </section>
+    ${pxSection({
+      tone: 'soft',
+      inner: `${pxHead({ eyebrow: 'Chọn lĩnh vực', title: 'Bạn đang kinh doanh <em>trong ngành nào</em>?' })}
+      ${pxCards(INDUSTRY_MATRIX.map((i) => ({ icon: i.icon, tag: i.serviceLabel, title: i.name, text: i.challenge, href: i.href, more: 'Xem giải pháp' })), { cols: 3 })}`,
+    })}
+
+    ${pxSection({
+      inner: `${pxHead({ eyebrow: 'So sánh nhanh', title: 'AI cần gì ở mỗi ngành?', lead: 'Bảng tóm tắt giúp bạn biết nên chuẩn bị dữ liệu gì và bắt đầu từ hạng mục nào.' })}
+      ${table}
+      <p class="px-byline">Xem thêm <a href="/case-study/theo-nganh/">khung case study theo ngành</a> và <a href="/dich-vu-geo/">toàn bộ dịch vụ GEO</a>.</p>`,
+    })}
+
+    ${pxCta({
+      eyebrow: 'Kiểm tra theo ngành',
+      title: 'AI đang nhắc tên ai <em>trong ngành của bạn</em>?',
+      text: 'Bắt đầu bằng bộ câu hỏi đặc thù ngành để biết vị trí hiện tại và đối thủ đang được gợi ý.',
+      actions: [
+        { label: 'Nhận tư vấn theo ngành', href: '/lien-he/' },
+        { label: 'Xem dịch vụ Audit AI Visibility', href: '/dich-vu-geo/audit-ai-visibility/' },
+      ],
+    })}
   </div>`;
 
   return renderLayout({
@@ -134,7 +123,6 @@ export function renderEcosystemHubPage() {
       { label: 'Trang chủ', href: '/' },
       { label: group.label, href: group.href },
     ],
-    head: '<link rel="stylesheet" href="/assets/geo-pages.css"><link rel="stylesheet" href="/assets/geo-motion.css">',
     schemas: [
       {
         '@context': 'https://schema.org',
@@ -142,6 +130,10 @@ export function renderEcosystemHubPage() {
         name: group.label,
         url: absoluteUrl(group.href),
         description: group.description,
+        mainEntity: {
+          '@type': 'ItemList',
+          itemListElement: INDUSTRY_MATRIX.map((i, idx) => ({ '@type': 'ListItem', position: idx + 1, name: i.name, url: absoluteUrl(i.href) })),
+        },
       },
     ],
     content,
@@ -151,106 +143,91 @@ export function renderEcosystemHubPage() {
 export function renderIndustryPage(href) {
   const industry = ECOSYSTEM_INDUSTRIES[href];
   const meta = INDUSTRY_MATRIX.find((m) => m.href === href);
+  const c = INDUSTRY_CONTENT[href];
   const siblings = INDUSTRY_MATRIX.filter((m) => m.href !== href);
 
-  const content = `<div class="tp gp gx">
-    <section class="gp-service-hero">
-      <div class="gp-shell gp-service-heading">
-        <div>
-          <p class="gp-eyebrow">HỆ SINH THÁI · ${escapeHtml(industry.name.toUpperCase())}</p>
-          <h1 id="h1">${escapeHtml(industry.headline)}</h1>
-        </div>
-        <div>
-          <p>${escapeHtml(industry.summary)}</p>
-          <div class="gp-actions">
-            <a class="gp-button" href="${escapeHtml(industry.recommendedServiceHref)}">Xem dịch vụ phù hợp</a>
-            <a class="gp-text-link" href="${escapeHtml(industry.recommendedPriceHref)}">Xem bảng giá</a>
-          </div>
-        </div>
-      </div>
-      <nav class="gp-shell gp-service-index" aria-label="Điều hướng ngành">
-        <a href="#thuc-hien">Hạng mục triển khai</a>
-        <a href="#ket-qua">Giá trị đạt được</a>
-        <a href="#linh-vuc-khac">Lĩnh vực khác</a>
-      </nav>
-    </section>
+  const content = `<div class="px">
+    ${pxHero({
+      eyebrow: `GEO theo ngành · ${industry.name}`,
+      title: c.titleHtml,
+      lead: industry.summary,
+      actions: [
+        { label: 'Nhận tư vấn cho ngành', href: '/lien-he/' },
+        { label: `Xem ${meta.serviceLabel}`, href: meta.serviceHref, primary: false },
+      ],
+      chips: meta.schemaFocus.split(',').map((s) => s.trim()),
+      visual: pxVisual('industry', { platform: meta.platform, question: c.prompt, need: meta.aiNeed, schema: meta.schemaFocus }),
+      nav: [
+        { label: 'Trả lời nhanh', href: '#tra-loi-nhanh' },
+        { label: 'Dấu hiệu', href: '#dau-hieu' },
+        { label: 'Câu hỏi khách hay hỏi AI', href: '#cau-hoi-ai' },
+        { label: 'Phạm vi', href: '#pham-vi' },
+        { label: 'Lĩnh vực khác', href: '#linh-vuc-khac' },
+      ],
+    })}
 
-    <section class="gp-section" id="thuc-hien">
-      <div class="gp-shell">
-        <div class="grid-2">
-          <article class="pricing-card is-featured" data-reveal>
-            <div>
-              <div class="pricing-card__head">
-                <span class="card__tag">Doanh nghiệp được làm gì</span>
-                <h2>Hạng mục trọng tâm cho ${escapeHtml(industry.name)}</h2>
-                <p class="card__desc">${escapeHtml(meta ? meta.challenge : '')}</p>
-              </div>
-              <div class="pricing-card__group">
-                <span class="pricing-card__label">Phạm vi triển khai</span>
-                <ul class="check-list">
-                  ${industry.whatWeDo.map((w) => `<li>${escapeHtml(w)}</li>`).join('')}
-                  ${meta ? `<li>Chuẩn hóa Schema đặc thù: <code>${escapeHtml(meta.schemaFocus)}</code></li>` : ''}
-                </ul>
-              </div>
-            </div>
-            <div class="pricing-card__footer">
-              <a class="btn btn--primary" href="${escapeHtml(industry.recommendedServiceHref)}">Xem chi tiết dịch vụ đề xuất</a>
-            </div>
-          </article>
+    ${pxAnswer({
+      question: `GEO cho ${industry.name} cần tập trung vào đâu?`,
+      answer: c.answer,
+      facts: [['AI cần', meta.aiNeed], ['Schema trọng tâm', meta.schemaFocus], ['Nên bắt đầu', meta.serviceLabel]],
+    })}
 
-          <article class="pricing-card" id="ket-qua" data-reveal data-delay="70">
-            <div>
-              <div class="pricing-card__head">
-                <span class="card__tag">Khách hàng đạt được</span>
-                <h2>Giá trị đầu ra thực tế</h2>
-                <p class="card__desc">Tập trung giải quyết truy vấn có ý định tìm kiếm cao: <em>${escapeHtml(meta ? meta.aiNeed : '')}</em>.</p>
-              </div>
-              <div class="pricing-card__group pricing-card__group--outcome">
-                <span class="pricing-card__label">Kết quả mục tiêu</span>
-                <ul class="outcome-list">
-                  ${industry.outcomes.map((o) => `<li>${escapeHtml(o)}</li>`).join('')}
-                  <li>Đo lường định kỳ bằng bộ câu hỏi đặc thù ngành trên 4 nền tảng AI</li>
-                </ul>
-              </div>
-            </div>
-            <div class="pricing-card__footer">
-              <a class="btn btn--outline" href="${escapeHtml(industry.recommendedPriceHref)}">Xem bảng giá tương ứng</a>
-              <div class="pricing-card__sublinks">
-                <a href="/lien-he/">Đặt lịch tư vấn riêng cho ngành</a>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
+    ${pxSection({
+      id: 'dau-hieu',
+      tone: 'soft',
+      inner: `${pxHead({ eyebrow: 'Dấu hiệu', title: 'Website ngành bạn có <em>đang gặp</em> những điều này?', lead: meta.challenge })}
+      ${pxCards(c.signs.map((t, i) => ({ icon: ['search', 'doc', 'code'][i] || 'spark', title: t, text: i === 0 ? 'Khi đó AI dễ chọn nguồn khác để trả lời thay vì website của bạn.' : i === 1 ? 'Người đọc và AI đều thiếu căn cứ để tin và trích dẫn.' : 'Thông tin lệch nhau làm giảm độ tin cậy của toàn bộ website.' })), { cols: 3 })}`,
+    })}
 
-    <section class="gp-section gp-soft" id="linh-vuc-khac">
-      <div class="gp-shell">
-        <div class="gp-section-head" data-reveal>
-          <div>
-            <p class="gp-eyebrow">HỆ SINH THÁI</p>
-            <h2>Khám phá các lĩnh vực khác</h2>
-          </div>
-          <a class="gp-text-link" href="/he-sinh-thai/">Về tổng quan Hệ sinh thái →</a>
-        </div>
-        <div class="grid-2">
-          ${siblings
-            .map(
-              (s) => `
-              <article class="card" data-reveal>
-                <div>
-                  <span class="card__tag">Hệ sinh thái</span>
-                  <h3 style="margin-top:8px"><a href="${escapeHtml(s.href)}">${escapeHtml(s.name)}</a></h3>
-                  <p class="card__desc">${escapeHtml(s.aiNeed)}</p>
-                </div>
-                <a class="card__more" href="${escapeHtml(s.href)}">Xem chi tiết →</a>
-              </article>
-            `
-            )
-            .join('')}
-        </div>
-      </div>
-    </section>
+    ${pxSection({
+      id: 'cau-hoi-ai',
+      tone: 'dark',
+      inner: `${pxHead({ eyebrow: 'Hành vi tìm kiếm', title: 'Khách hàng ngành này <em>hỏi AI</em> những gì?', lead: 'Các nhóm câu hỏi này là cơ sở để xây bộ câu hỏi đo lường riêng cho doanh nghiệp.' })}
+      ${pxCards(
+        c.prompts.map((p, i) => ({
+          tag: ['Tìm hiểu', 'So sánh', 'Chọn nhà cung cấp'][i],
+          title: p,
+          text: [
+            'Khách mới bắt đầu tìm hiểu nhu cầu. Website cần trang giải thích rõ, có đoạn trả lời ngắn.',
+            'Khách đặt các lựa chọn cạnh nhau. Bảng so sánh và thông số có nguồn giúp AI trích đúng.',
+            'Khách sắp ra quyết định. Thông tin liên hệ, giá, chính sách và đánh giá thật cần nhất quán.',
+          ][i],
+        })),
+        { cols: 3, numbered: true }
+      )}`,
+    })}
+
+    ${pxSection({
+      id: 'pham-vi',
+      inner: `${pxHead({ eyebrow: 'Triển khai', title: `Hạng mục trọng tâm cho ${escapeHtml(industry.name)}`, lead: 'Phạm vi cụ thể được chốt sau khi đo hiện trạng bằng bộ câu hỏi đặc thù ngành.' })}
+      ${pxScope({
+        doItems: [...industry.whatWeDo, `Chuẩn hóa schema đặc thù: ${meta.schemaFocus}`],
+        getItems: [...industry.outcomes, 'Báo cáo định kỳ trên bộ câu hỏi riêng của ngành'],
+        note: 'Không cam kết vị trí trên AI. Kết quả được đo và báo cáo trung thực trên cùng một bộ câu hỏi giữa các kỳ.',
+      })}
+      <div class="px-actions" style="margin-top:28px">
+        <a class="pxb pxb--pri" href="${escapeHtml(industry.recommendedServiceHref)}">Xem dịch vụ đề xuất</a>
+        <a class="pxb pxb--ghost" href="${escapeHtml(industry.recommendedPriceHref)}">Xem bảng giá tương ứng</a>
+      </div>`,
+    })}
+
+    ${pxSection({
+      id: 'linh-vuc-khac',
+      tone: 'soft',
+      inner: `${pxHead({ eyebrow: 'Lĩnh vực khác', title: 'Giải pháp GEO cho ngành khác' })}
+      ${pxCards(siblings.map((s) => ({ icon: s.icon, tag: s.serviceLabel, title: s.name, text: s.aiNeed, href: s.href, more: 'Xem giải pháp' })), { cols: 4 })}
+      <p class="px-byline">Xem <a href="/he-sinh-thai/">tổng quan giải pháp theo ngành</a> hoặc <a href="/case-study/theo-nganh/">khung case study theo ngành</a>.</p>`,
+    })}
+
+    ${pxCta({
+      eyebrow: industry.name,
+      title: 'Muốn biết AI đang gợi ý <em>ai trong ngành bạn</em>?',
+      text: 'Gửi website, đội ngũ sẽ chạy thử bộ câu hỏi đặc thù ngành và đề xuất bước bắt đầu.',
+      actions: [
+        { label: 'Đặt lịch tư vấn', href: '/lien-he/' },
+        { label: 'Xem dịch vụ Audit AI Visibility', href: '/dich-vu-geo/audit-ai-visibility/' },
+      ],
+    })}
   </div>`;
 
   return renderLayout({
@@ -263,7 +240,6 @@ export function renderIndustryPage(href) {
       { label: 'Hệ sinh thái', href: '/he-sinh-thai/' },
       { label: industry.name, href: href },
     ],
-    head: '<link rel="stylesheet" href="/assets/geo-pages.css"><link rel="stylesheet" href="/assets/geo-motion.css">',
     schemas: [
       {
         '@context': 'https://schema.org',
@@ -271,6 +247,8 @@ export function renderIndustryPage(href) {
         name: industry.headline,
         url: absoluteUrl(href),
         description: industry.summary,
+        about: { '@type': 'Thing', name: industry.name },
+        publisher: { '@type': 'Organization', name: SITE.brandName, url: absoluteUrl('/') },
       },
     ],
     content,

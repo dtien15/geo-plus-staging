@@ -6,10 +6,10 @@
   var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   var small = window.matchMedia('(max-width: 760px)').matches;
 
-  var HERO_SEL = '.gx-home-hero, .gp-service-hero, .gp-home-hero, section.hero, .hero';
-  var CARD_SEL = '.card, .pricing-card, .gp-module, .article-card, .gx-use-card';
+  var HERO_SEL = '.pxh, .gx-home-hero, .gp-service-hero, .gp-home-hero, section.hero, .hero';
+  var CARD_SEL = '.pxc, .card, .pricing-card, .gp-module, .article-card, .gx-use-card';
   var REVEAL_SEL = [
-    '.gp-section .gp-section-head', '.gp-section .gp-editorial > *', '.gp-value-grid article', '.gp-principles article',
+    '.pxs-head', '.pxc', '.pxp-step', '.pxk-col', '.pxpr', '.pxa', '.pxf-list details', '.pxcta', '.pxprose > *', '.gp-section .gp-section-head', '.gp-section .gp-editorial > *', '.gp-value-grid article', '.gp-principles article',
     '.gp-entry-links a', '.gp-module', '.gp-collab-rows article', '.gp-service-faq details', '.gp-audit-entry', '.gp-integrated',
     '.section__header', '.card', '.pricing-card', '.article-card', '.cta-banner', '.gp-home-close', '.answer-box',
     '.article-body > h2', '.geo-table', '.table-wrap', ''
@@ -146,7 +146,7 @@
     // Tiêu đề hero: các khối con trồi lên lần lượt
     var hero = document.querySelector('.px-hero');
     if (hero) {
-      var parts = hero.querySelectorAll('h1, .gp-eyebrow, .eyebrow, .gx-badge, .gp-lead, .hero__summary, .gp-actions, .btn-group, .gx-engines, .gp-service-heading > div > p');
+      var parts = hero.querySelectorAll('.pxh-copy > *, .pxh-visual, h1, .gp-eyebrow, .eyebrow, .gx-badge, .gp-lead, .hero__summary, .gp-actions, .btn-group, .gx-engines, .gp-service-heading > div > p');
       gsap.from(parts, { y: 38, opacity: 0, duration: 1, ease: 'power3.out', stagger: .09, delay: .05, clearProps: 'all' });
       if (finePointer && heroRefs) {
         hero.addEventListener('pointermove', function (e) {
@@ -188,7 +188,7 @@
       }, { passive: true });
 
       // Nút nam châm
-      document.querySelectorAll('.gp-button, .btn--primary, .tbtn, .nav-cta').forEach(function (btn) {
+      document.querySelectorAll('.pxb--pri, .gp-button, .btn--primary, .tbtn, .nav-cta').forEach(function (btn) {
         btn.addEventListener('pointermove', function (e) {
           var r = btn.getBoundingClientRect();
           gsap.to(btn, { x: (e.clientX - r.left - r.width / 2) * .18, y: (e.clientY - r.top - r.height / 2) * .28, duration: .4, ease: 'power3.out' });
