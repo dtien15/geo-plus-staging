@@ -1,7 +1,7 @@
 /* HERO TRANG CHU (.hx): chu can giua, khung minh hoa rong ben duoi.
    Khong JS: moi thu hien day du. JS (home-hero.js) chi them chuyen dong. */
 .hx{--ink:#0a1c2e;--mut:#4d6478;--blue:#1255dc;--sky:#4f8bff;--mint:#2ab5a0;--line:#dbe5f0;--ease:cubic-bezier(.22,1,.36,1);
-  position:relative;isolation:isolate;overflow:hidden;padding:clamp(56px,8vw,104px) 24px 0;text-align:center;color:var(--ink);
+  position:relative;isolation:isolate;overflow:hidden;padding:clamp(32px,4vw,52px) 24px 0;text-align:center;color:var(--ink);
   font-family:"Be Vietnam Pro","Segoe UI",system-ui,sans-serif;background:linear-gradient(180deg,#f6f9ff 0%,#eef4ff 46%,#ffffff 100%);border-bottom:1px solid var(--line)}
 .hx *,.hx *::before,.hx *::after{box-sizing:border-box}
 
