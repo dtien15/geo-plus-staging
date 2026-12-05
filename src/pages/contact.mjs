@@ -1,10 +1,31 @@
 import { SITE } from '../data/site.mjs';
-import { renderLayout, escapeHtml, absoluteUrl } from '../components/layout.mjs';
+import { renderLayout, escapeHtml, absoluteUrl, buildFaqSchema } from '../components/layout.mjs';
+import { pxSection, pxFaq } from '../components/px.mjs';
 
 /* Trang /lien-he/ (phan cua Tien): form tu van lay ten, website, email.
    Ban demo: chi kiem tra phia trinh duyet, chua gui du lieu di dau. */
 
 const brand = SITE.brandName;
+
+/* FAQ truoc khi lien he: answerHtml hien thi (co link), answer (chu thuan) dung cho FAQPage. */
+const CONTACT_FAQS = [
+  {
+    question: 'Cần chuẩn bị gì trước buổi trao đổi?',
+    answerHtml: 'Website, mục tiêu kinh doanh, nhóm sản phẩm hoặc dịch vụ ưu tiên, thị trường và người phụ trách phía doanh nghiệp. Nếu đã có báo cáo SEO, dữ liệu Search Console hoặc danh sách đối thủ, hãy gửi kèm để buổi trao đổi đi thẳng vào vấn đề của website.',
+  },
+  {
+    question: 'Chưa biết nên làm hạng mục nào thì bắt đầu từ đâu?',
+    answerHtml: 'Nếu chưa rõ hiện trạng, nên bắt đầu bằng <a href="/dich-vu-geo/audit-ai-visibility/">dịch vụ Audit AI Visibility</a> để biết thương hiệu đang được AI mô tả thế nào và website có rào cản gì. Kết quả audit giúp chọn hạng mục ưu tiên thay vì triển khai dàn trải.',
+  },
+  {
+    question: 'Báo giá được tính theo yếu tố nào?',
+    answerHtml: 'Theo số URL cần xử lý, nền tảng kỹ thuật, khối lượng nội dung, số thị trường và phần việc đội ngũ của bạn tự thực hiện. Bạn có thể xem <a href="/bang-gia-geo/">bảng giá GEO</a> để tham khảo mức khởi điểm của từng gói trước khi trao đổi.',
+  },
+  {
+    question: `${brand} có cam kết thương hiệu được AI nhắc tên không?`,
+    answerHtml: `Không. Câu trả lời của AI thay đổi theo câu hỏi, nguồn dữ liệu và thời điểm. ${brand} cam kết phạm vi công việc, đầu ra bàn giao và cách đo nhất quán trên cùng một bộ câu hỏi, để bạn thấy rõ thay đổi qua từng kỳ.`,
+  },
+].map((f) => ({ ...f, answer: f.answerHtml.replace(/<[^>]+>/g, '') }));
 
 export function renderContactPage() {
   const content = `<div class="tp">
@@ -85,6 +106,7 @@ export function renderContactPage() {
       </div>
     </div>
   </section>
+  <div class="px px-embed">${pxSection({ id: 'cau-hoi', tone: 'soft', inner: pxFaq(CONTACT_FAQS, { title: 'Trước khi gửi yêu cầu', lead: 'Những câu hỏi thường gặp khi doanh nghiệp liên hệ lần đầu.', ask: '' }) })}</div>
 </div>`;
 
   const contactSchema = {
@@ -105,7 +127,7 @@ export function renderContactPage() {
       { label: 'Trang chủ', href: '/' },
       { label: 'Liên hệ & đặt lịch', href: '/lien-he/' },
     ],
-    schemas: [contactSchema],
+    schemas: [contactSchema, buildFaqSchema(CONTACT_FAQS)],
     scripts: `
   <script src="/assets/tien/contact-form.js" defer></script>`,
     content,

@@ -2,6 +2,7 @@ import { SITE, GEO_SERVICES, isLiveHref } from '../data/site.mjs';
 import { renderLayout, escapeHtml, absoluteUrl, buildFaqSchema } from '../components/layout.mjs';
 import { ARTICLES } from '../data/articles.mjs';
 import { renderArticleCards } from './knowledge.mjs';
+import { pxSection, pxHead, pxFaq, pxCta } from '../components/px.mjs';
 import { TIEN_SPRITE, TIEN_MOTION_SCRIPTS, AUDIT_SCENES, renderEngineDock, renderHeroSim } from './tien-assets.mjs';
 
 /* Trang /dich-vu-geo/audit-ai-visibility/ (phan cua Tien).
@@ -67,14 +68,6 @@ export function renderAuditServicePage() {
   const priceBandText = priceLive
     ? `Phụ thuộc quy mô website và số thị trường cần kiểm tra. Xem <a href="${AUDIT_PRICE_HREF}">bảng giá audit AI visibility</a> hoặc để lại thông tin để nhận báo giá riêng.`
     : 'Phụ thuộc quy mô website và số thị trường cần kiểm tra. Để lại thông tin, chúng tôi gửi báo giá riêng cho website của bạn.';
-
-  const faqHtml = AUDIT_FAQS.map(
-    (item, i) => `
-        <details class="reveal"${i === 0 ? ' open' : ''}>
-          <summary>${escapeHtml(item.question)}</summary>
-          <div class="a">${item.answerHtml || escapeHtml(item.answer)}</div>
-        </details>`
-  ).join('');
 
   const content = `<div class="tp">
 ${TIEN_SPRITE}
@@ -371,62 +364,17 @@ ${TIEN_SPRITE}
     </div>
   </section>
 
-  <!-- ============ FAQ ============ -->
-  <section class="sec" id="cau-hoi" aria-labelledby="h-faq">
-    <div class="wrap faq-grid">
-      <div class="faq-side reveal">
-        <span class="kicker"><b>FAQ</b>Câu hỏi thường gặp</span>
-        <h2 id="h-faq">Những điều khách hay hỏi trước khi audit</h2>
-        <p>Sáu câu hỏi chúng tôi nhận nhiều nhất trước khi khách quyết định audit.</p>
-        <div class="ask">
-          <b>Chưa thấy câu hỏi của bạn?</b>
-          <p>Gửi câu hỏi cho chúng tôi, người phụ trách tư vấn sẽ trả lời trực tiếp.</p>
-          <a class="tbtn light" href="/lien-he/">Đặt câu hỏi <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        </div>
-      </div>
-      <div class="faq">${faqHtml}</div>
-    </div>
-  </section>
-
-  ${showLearn ? `
-  <!-- ============ TÌM HIỂU THÊM (bài cluster của trang trụ cột) ============ -->
-  <section class="sec tint" id="tim-hieu-them" aria-labelledby="h-learn">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <div>
-          <span class="kicker"><b>Đọc thêm</b>Hướng dẫn liên quan</span>
-          <h2 id="h-learn">Hướng dẫn liên quan đến <em>AI visibility</em></h2>
-        </div>
-        <p>Các bài viết giúp bạn hiểu rõ hơn trước khi quyết định audit.</p>
-      </div>
-      <div class="px px-embed">${renderArticleCards(learnArticles, { cols: learnArticles.length >= 3 ? 3 : 2 })}</div>
-      </div>
-    </div>
-  </section>` : ''}
-
-  <!-- ============ CTA ============ -->
-  <section class="sec" aria-labelledby="h-cta">
-    <div class="wrap">
-      <div class="cta reveal">
-        <span class="cites-float cf1" aria-hidden="true">[1] website-cua-ban.vn</span>
-        <span class="cites-float cf2" aria-hidden="true">✓ Được nhắc tên</span>
-        <span class="cites-float cf3" aria-hidden="true">[2] báo ngành</span>
-        <span class="cites-float cf4" aria-hidden="true">4/4 nền tảng</span>
-        <span class="kicker"><b>Bắt đầu</b>Tư vấn và báo giá</span>
-        <h2 id="h-cta">Biết thương hiệu của bạn đang đứng ở đâu <span>trong câu trả lời của AI</span></h2>
-        <p>Nhập website để bắt đầu. Ở bước sau bạn để lại tên và email, chúng tôi sẽ liên hệ lại để tư vấn và báo giá.</p>
-        <form class="cta-form" action="/lien-he/" method="get">
-          <label class="sr-only" for="cta-site">Website của bạn</label>
-          <div class="cta-input">
-            <span aria-hidden="true">https://</span>
-            <input id="cta-site" name="website" type="text" inputmode="url" autocomplete="url" placeholder="website-cua-ban.vn">
-            <button class="tbtn" type="submit">Nhận tư vấn / báo giá <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
-          </div>
-          ${priceLive ? `<small>Hoặc <a href="${AUDIT_PRICE_HREF}">xem bảng giá audit trước</a>.</small>` : ''}
-        </form>
-      </div>
-    </div>
-  </section>
+  <!-- ============ FAQ, doc them, CTA: khoi dung chung (px) ============ -->
+  <div class="px px-embed">
+  ${pxSection({ id: 'cau-hoi', inner: pxFaq(AUDIT_FAQS, { title: 'Những điều khách hay hỏi trước khi audit', lead: 'Sáu câu hỏi chúng tôi nhận nhiều nhất trước khi khách quyết định audit.', ask: 'Đặt câu hỏi cho đội ngũ' }) })}
+  ${showLearn ? pxSection({ id: 'tim-hieu-them', tone: 'soft', inner: `${pxHead({ eyebrow: 'Đọc thêm', title: 'Hướng dẫn liên quan đến <em>AI visibility</em>', lead: 'Các bài viết giúp bạn hiểu rõ hơn trước khi quyết định audit.' })}${renderArticleCards(learnArticles, { cols: learnArticles.length >= 3 ? 3 : 2 })}` }) : ''}
+  ${pxCta({
+    eyebrow: 'Tư vấn và báo giá',
+    title: 'Biết thương hiệu của bạn đang đứng ở đâu <em>trong câu trả lời của AI</em>',
+    text: 'Nhập website để bắt đầu. Ở bước sau bạn để lại tên và email, chúng tôi sẽ liên hệ lại để tư vấn và báo giá.',
+    form: { action: '/lien-he/', button: 'Nhận tư vấn / báo giá', noteHtml: priceLive ? `Hoặc <a href="${AUDIT_PRICE_HREF}">xem bảng giá audit trước</a>.` : '' },
+  })}
+  </div>
 
 </div>`;
 

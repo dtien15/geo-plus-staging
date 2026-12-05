@@ -234,19 +234,19 @@ export function pxPrice({ id = 'bang-gia', name, price, unit, items = [], action
 }
 
 /* ---------------------------------------------------------------- FAQ */
-export function pxFaq(faqs, { title = 'Câu hỏi thường gặp', lead = '' } = {}) {
+export function pxFaq(faqs, { title = 'Câu hỏi thường gặp', lead = '', ask = 'Hỏi trực tiếp đội ngũ' } = {}) {
   return `<div class="pxf">
     <div class="pxf-side">
       <p class="px-eyebrow">FAQ</p>
       <h2>${e(title)}</h2>
       ${lead ? `<p>${e(lead)}</p>` : ''}
-      <a class="pxb pxb--ghost" href="/lien-he/">Hỏi trực tiếp đội ngũ</a>
+      ${ask ? `<a class="pxb pxb--ghost" href="/lien-he/">${e(ask)}</a>` : ''}
     </div>
     <div class="pxf-list">${faqs
       .map(
         (f, i) => `<details${i === 0 ? ' open' : ''}>
         <summary><span class="pxf-n">${String(i + 1).padStart(2, '0')}</span>${e(f.question)}</summary>
-        <p>${e(f.answer)}</p>
+        <p>${f.answerHtml || e(f.answer)}</p>
       </details>`
       )
       .join('')}</div>
@@ -254,7 +254,7 @@ export function pxFaq(faqs, { title = 'Câu hỏi thường gặp', lead = '' } 
 }
 
 /* ---------------------------------------------------------------- CTA */
-export function pxCta({ eyebrow = 'Bắt đầu', title, text, actions = [] }) {
+export function pxCta({ eyebrow = 'Bắt đầu', title, text, actions = [], form = null }) {
   return `<section class="px-sec px-sec--cta"><div class="px-shell"><div class="pxcta">
     <div class="pxcta-glow" aria-hidden="true"></div>
     <div class="pxcta-rings" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -265,7 +265,12 @@ export function pxCta({ eyebrow = 'Bắt đầu', title, text, actions = [] }) {
     <p class="px-eyebrow">${e(eyebrow)}</p>
     <h2>${title}</h2>
     ${text ? `<p>${e(text)}</p>` : ''}
-    <div class="px-actions">${actions.map((a, i) => `<a class="${i === 0 ? 'pxb pxb--light' : 'pxb pxb--line'}" href="${e(a.href)}">${e(a.label)}${i === 0 ? ARROW : ''}</a>`).join('')}</div>
+    ${form ? `<form class="pxcta-form" action="${e(form.action || '/lien-he/')}" method="get">
+      <label class="sr-only" for="pxcta-site">Website của bạn</label>
+      <div class="pxcta-input"><span aria-hidden="true">https://</span><input id="pxcta-site" name="website" type="text" inputmode="url" autocomplete="url" placeholder="${e(form.placeholder || 'website-cua-ban.vn')}"><button class="pxb pxb--light" type="submit">${e(form.button || 'Nhận tư vấn')}${ARROW}</button></div>
+      ${form.noteHtml ? `<small>${form.noteHtml}</small>` : ''}
+    </form>` : ''}
+    ${actions.length ? `<div class="px-actions">${actions.map((a, i) => `<a class="${i === 0 ? 'pxb pxb--light' : 'pxb pxb--line'}" href="${e(a.href)}">${e(a.label)}${i === 0 ? ARROW : ''}</a>`).join('')}</div>` : ''}
   </div></div></section>`;
 }
 
