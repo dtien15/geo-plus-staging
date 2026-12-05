@@ -165,3 +165,13 @@ body{background:#fff;color:var(--px-ink);-webkit-font-smoothing:antialiased;text
 
 .answer-box__label{display:inline-block;margin-bottom:10px;padding:5px 11px;border-radius:99px;background:rgba(18,85,220,.1);color:var(--px-blue);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
 .answer-box p{margin:0;color:var(--px-ink-2)}
+
+/* Quang nen hero: bo filter blur (ton GPU khi chuyen dong), gradient da du mem */
+.px-orb{filter:none!important}
+.px-orb.a{background:radial-gradient(circle,rgba(79,139,255,.3),transparent 62%)}
+.px-orb.b{background:radial-gradient(circle,rgba(127,216,192,.28),transparent 62%)}
+
+/* Tuong phan: lop premium ep mau tieu de .gx h2 toi, sai tren nen toi cua khoi "Chon diem bat dau" */
+.gx .gx-next-section h2{color:#fff}
+.gx .gx-next-section .gp-eyebrow{color:#9bc4ff!important;border-color:rgba(155,196,255,.3)!important;background:rgba(255,255,255,.06)!important}
+.tp .sec.dark .kicker{color:#c3d3e0!important}

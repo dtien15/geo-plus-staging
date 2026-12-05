@@ -38,12 +38,8 @@
     var a = document.createElement('div'); a.className = 'px-orb a'; a.setAttribute('aria-hidden', 'true');
     var b = document.createElement('div'); b.className = 'px-orb b'; b.setAttribute('aria-hidden', 'true');
     hero.prepend(b); hero.prepend(a); hero.prepend(grid);
-    if (!reduce) {
-      var canvas = document.createElement('canvas');
-      canvas.className = 'px-field'; canvas.setAttribute('aria-hidden', 'true');
-      hero.insertBefore(canvas, grid.nextSibling);
-      startField(hero, canvas);
-    }
+    // Nen mang Three.js (startField) da tat: chong len hinh minh hoa gay roi mat va nang may.
+    // Hero chi con luoi + 2 quang sang CSS. Bat lai: tao canvas.px-field va goi startField(hero, canvas).
     return { orbA: a, orbB: b };
   }
 

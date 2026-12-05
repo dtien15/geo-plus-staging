@@ -8,7 +8,7 @@ const INDUSTRY_MATRIX = [
   {
     href: '/giai-phap/thuong-mai-dien-tu/',
     name: 'Thương mại điện tử',
-    icon: 'tag',
+    icon: 'shopping-bag',
     platform: 'ChatGPT',
     aiNeed: 'So sánh sản phẩm, thông số, chính sách bảo hành & đánh giá thật',
     schemaFocus: 'Product, Offer, FAQPage',
@@ -19,7 +19,7 @@ const INDUSTRY_MATRIX = [
   {
     href: '/giai-phap/du-lich-khach-san/',
     name: 'Du lịch – khách sạn',
-    icon: 'spark',
+    icon: 'map-pin',
     platform: 'Google AI Overviews',
     aiNeed: 'Lịch trình gợi ý, vị trí, tiện ích phòng, trải nghiệm địa phương',
     schemaFocus: 'Hotel, LocalBusiness, TouristAttraction',
@@ -30,7 +30,7 @@ const INDUSTRY_MATRIX = [
   {
     href: '/giai-phap/giao-duc-y-te/',
     name: 'Giáo dục · Y tế',
-    icon: 'shield',
+    icon: 'graduation-cap',
     platform: 'Perplexity',
     aiNeed: 'Xác thực chuyên môn tác giả, cơ sở kiểm chứng, quy trình minh bạch',
     schemaFocus: 'Person, EducationalOrganization, MedicalOrganization',
@@ -41,7 +41,7 @@ const INDUSTRY_MATRIX = [
   {
     href: '/giai-phap/b2b-saas/',
     name: 'B2B / SaaS',
-    icon: 'code',
+    icon: 'cloud',
     platform: 'ChatGPT',
     aiNeed: 'So sánh tính năng, tích hợp API, tài liệu kỹ thuật và ví dụ sử dụng',
     schemaFocus: 'SoftwareApplication, TechArticle, Organization',
@@ -52,7 +52,7 @@ const INDUSTRY_MATRIX = [
   {
     href: '/giai-phap/bat-dong-san-tai-chinh/',
     name: 'Bất động sản · Tài chính',
-    icon: 'chart',
+    icon: 'landmark',
     platform: 'Gemini',
     aiNeed: 'Thông số dự án, pháp lý, điều kiện dịch vụ và độ chính xác số liệu',
     schemaFocus: 'FinancialProduct, RealEstateListing, Organization',
@@ -178,7 +178,7 @@ export function renderIndustryPage(href) {
       id: 'dau-hieu',
       tone: 'soft',
       inner: `${pxHead({ eyebrow: 'Dấu hiệu', title: 'Website ngành bạn có <em>đang gặp</em> những điều này?', lead: meta.challenge })}
-      ${pxCards(c.signs.map((t, i) => ({ icon: ['search', 'doc', 'code'][i] || 'spark', title: t, text: i === 0 ? 'Khi đó AI dễ chọn nguồn khác để trả lời thay vì website của bạn.' : i === 1 ? 'Người đọc và AI đều thiếu căn cứ để tin và trích dẫn.' : 'Thông tin lệch nhau làm giảm độ tin cậy của toàn bộ website.' })), { cols: 3 })}`,
+      ${pxCards(c.signs.map((t, i) => ({ icon: ['eye', 'file-text', 'link'][i] || 'sparkles', title: t, text: i === 0 ? 'Khi đó AI dễ chọn nguồn khác để trả lời thay vì website của bạn.' : i === 1 ? 'Người đọc và AI đều thiếu căn cứ để tin và trích dẫn.' : 'Thông tin lệch nhau làm giảm độ tin cậy của toàn bộ website.' })), { cols: 3 })}`,
     })}
 
     ${pxSection({
