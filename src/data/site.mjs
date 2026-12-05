@@ -207,9 +207,9 @@ export const GEO_SERVICES = [
     priorityTag: 'Dịch vụ chủ lực',
     keyword: 'dịch vụ GEO trọn gói',
     shortDesc:
-      'Triển khai đồng bộ kỹ thuật crawl AI, cấu trúc Silo, Schema & Entity, tối ưu nội dung trích dẫn và xây dựng tín hiệu thương hiệu trong 90+ ngày.',
+      'Triển khai đồng bộ kỹ thuật crawl AI, cấu trúc nội dung, Schema & Entity, tối ưu nội dung trích dẫn và xây dựng tín hiệu thương hiệu trong 90+ ngày.',
     deliverables: [
-      'Audit nền tảng, thiết kế kiến trúc Silo và Topic Cluster theo hành trình tìm kiếm AI',
+      'Audit nền tảng, thiết kế kiến trúc nội dung và cụm chủ đề theo hành trình tìm kiếm AI',
       'Chuẩn hóa Schema.org, Entity và tệp llms.txt / robots.txt cho toàn bộ website',
       'Biên tập nội dung Answer-First, số liệu và nguồn trích dẫn đáng tin cậy',
       'Theo dõi tần suất trích dẫn AI và báo cáo tăng trưởng định kỳ hàng tháng',
@@ -234,7 +234,7 @@ export const GEO_SERVICES = [
     deliverables: [
       'Chuẩn hóa cấu trúc Heading dạng câu hỏi – trả lời ngắn rõ ràng',
       'Bổ sung dữ liệu định lượng, trích nguồn uy tín và hồ sơ tác giả E-E-A-T',
-      'Xây dựng cụm bài hỗ trợ (Topic Cluster) gắn kết về trang đích',
+      'Xây dựng cụm bài hỗ trợ (cụm chủ đề) gắn kết về trang đích',
     ],
     clusters: [
       { title: 'Cách viết nội dung để AI trích dẫn', href: '/kien-thuc/huong-dan/viet-noi-dung-de-ai-trich-dan/' },

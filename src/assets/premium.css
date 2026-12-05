@@ -1,0 +1,163 @@
+/* =====================================================================
+   PREMIUM LAYER — giao diện nâng cấp dùng chung cho toàn bộ trang.
+   Nạp SAU mọi CSS khác (layout.mjs), chỉ ghi đè bề mặt: nền, thẻ, nút,
+   tiêu đề, bảng, FAQ, CTA. Không đổi cấu trúc HTML của từng trang.
+   Chuyển động: premium.js (Three.js nền hero + GSAP). Mọi hiệu ứng có
+   fallback tĩnh và tôn trọng prefers-reduced-motion.
+   ===================================================================== */
+:root{
+  --px-blue:#1255dc; --px-blue-2:#0b3fa8; --px-sky:#4f8bff; --px-mint:#7fd8c0;
+  --px-ink:#0a1c2e; --px-ink-2:#12304a; --px-mut:#4d6478; --px-line:#dbe5f0;
+  --px-soft:#f4f8fd; --px-glow:rgba(18,85,220,.18);
+  --px-ease:cubic-bezier(.22,1,.36,1);
+  --px-r:22px;
+}
+html{scroll-behavior:smooth}
+body{background:#fff;color:var(--px-ink);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:#cfe0ff;color:var(--px-ink)}
+
+/* ---------- Thanh tiến trình cuộn ---------- */
+.scroll-progress{height:3px!important;background:linear-gradient(90deg,var(--px-blue),var(--px-sky),var(--px-mint))!important;box-shadow:0 0 14px rgba(79,139,255,.55)}
+
+/* ---------- HERO: nền lưới + aurora + canvas Three.js ---------- */
+.px-hero{position:relative;isolation:isolate;overflow:hidden}
+.px-hero>*:not(.px-field):not(.px-orb):not(.px-grid){position:relative;z-index:2}
+.px-field{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:0;transition:opacity 1.4s var(--px-ease);-webkit-mask-image:linear-gradient(90deg,transparent 0%,transparent 34%,#000 66%);mask-image:linear-gradient(90deg,transparent 0%,transparent 34%,#000 66%)}
+.px-field.on{opacity:.9}
+.px-hero:not(.gx-home-hero) .px-field.on{opacity:.4}
+.px-grid{position:absolute;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(rgba(18,85,220,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(18,85,220,.07) 1px,transparent 1px);
+  background-size:56px 56px;
+  -webkit-mask-image:radial-gradient(ellipse 75% 85% at 70% 40%,#000 25%,transparent 78%);mask-image:radial-gradient(ellipse 75% 85% at 70% 40%,#000 25%,transparent 78%)}
+.px-orb{position:absolute;z-index:0;border-radius:50%;filter:blur(70px);pointer-events:none;will-change:transform}
+.px-orb.a{width:520px;height:520px;right:-120px;top:-160px;background:radial-gradient(circle,rgba(79,139,255,.42),transparent 68%)}
+.px-orb.b{width:420px;height:420px;left:-140px;bottom:-200px;background:radial-gradient(circle,rgba(127,216,192,.38),transparent 68%)}
+.gp .gp-service-hero,.gx-home-hero,.gp-home-hero,section.hero,.hero{background:linear-gradient(135deg,#f7faff 0%,#eef4ff 52%,#f2fbf8 100%)!important}
+.gx-home-hero{border-bottom:1px solid var(--px-line)}
+
+/* ---------- Tiêu đề, chữ nhấn gradient ---------- */
+.gp h1,.gx h1,.hero h1,.article-page h1{letter-spacing:-.045em;font-weight:800;color:var(--px-ink)}
+.gp h2,.gx h2,.section h2{letter-spacing:-.035em;color:var(--px-ink)}
+.gp h1 em,.gx h1 em,.gp h2 em,.gx h2 em,.hero h1 em{
+  font-style:normal;background:linear-gradient(100deg,var(--px-blue) 0%,var(--px-sky) 55%,#2ab5a0 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--px-blue)}
+.gp p,.gx p{color:var(--px-mut)}
+
+/* ---------- Eyebrow dạng viên thuốc ---------- */
+.gp .gp-eyebrow,.eyebrow,.kicker{
+  display:inline-flex;align-items:center;gap:9px;padding:7px 14px 7px 12px;border-radius:99px;
+  background:rgba(18,85,220,.07);border:1px solid rgba(18,85,220,.16);color:var(--px-blue)!important;
+  font-size:11.5px!important;font-weight:700;letter-spacing:.12em!important;margin-bottom:22px}
+.gp .gp-eyebrow::before,.eyebrow::before,.kicker::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--px-blue);box-shadow:0 0 0 4px rgba(18,85,220,.16);animation:px-pulse 2.4s ease-in-out infinite}
+@keyframes px-pulse{50%{box-shadow:0 0 0 7px rgba(18,85,220,0)}}
+.gp-home-entry .gp-eyebrow,.gp-home-close .gp-eyebrow,.cta-banner .eyebrow{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#cfe0ff!important}
+.gp-home-entry .gp-eyebrow::before,.gp-home-close .gp-eyebrow::before{background:#9bc4ff;box-shadow:0 0 0 4px rgba(155,196,255,.25)}
+
+/* ---------- Nút: gradient + vệt sáng ---------- */
+.gp .gp-button,.btn--primary,a.btn.btn--primary{
+  position:relative;overflow:hidden;border:0!important;border-radius:14px!important;color:#fff!important;
+  background:linear-gradient(135deg,#1a63f0 0%,#0d46c4 100%)!important;
+  box-shadow:0 10px 26px rgba(18,85,220,.32),inset 0 1px 0 rgba(255,255,255,.28)!important;
+  transition:transform .35s var(--px-ease),box-shadow .35s var(--px-ease)!important}
+.gp .gp-button::after,.btn--primary::after{content:"";position:absolute;top:0;left:-70%;width:50%;height:100%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-20deg);transition:left .7s var(--px-ease)}
+.gp .gp-button:hover,.btn--primary:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(18,85,220,.42),inset 0 1px 0 rgba(255,255,255,.3)!important}
+.gp .gp-button:hover::after,.btn--primary:hover::after{left:130%}
+.gp .gp-button.white{background:#fff!important;color:#0d3ca0!important;box-shadow:0 10px 26px rgba(4,20,60,.25)!important}
+.btn--outline,a.btn.btn--outline{border-radius:14px!important;border:1.5px solid rgba(10,28,46,.2)!important;background:rgba(255,255,255,.7)!important;backdrop-filter:blur(8px);color:var(--px-ink)!important;transition:all .3s var(--px-ease)!important}
+.btn--outline:hover{border-color:var(--px-blue)!important;color:var(--px-blue)!important;transform:translateY(-2px)}
+.gp .gp-text-link{color:var(--px-blue);text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1.5px no-repeat;padding-bottom:3px;transition:background-size .35s var(--px-ease)}
+.gp .gp-text-link:hover{background-size:0 1.5px;background-position:100% 100%}
+
+/* ---------- Thẻ: viền gradient, đổ bóng nhiều lớp, đèn rọi theo chuột ---------- */
+.card,.pricing-card,.gp-module,.article-card,.gp-audit-entry,.gx-use-card,.gx-module-detail,.gp-value-grid article{
+  --mx:50%;--my:50%;position:relative;border-radius:var(--px-r)!important;border:1px solid var(--px-line)!important;background:#fff;
+  box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 2px 4px rgba(10,28,46,.04),0 14px 34px rgba(10,28,46,.06);
+  transition:transform .5s var(--px-ease),box-shadow .5s var(--px-ease),border-color .4s}
+.card::after,.pricing-card::after,.gp-module::after,.article-card::after,.gx-use-card::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;
+  background:radial-gradient(420px circle at var(--mx) var(--my),rgba(79,139,255,.16),transparent 60%)}
+.card:hover,.pricing-card:hover,.gp-module:hover,.article-card:hover,.gx-use-card:hover{
+  transform:translateY(-8px);border-color:rgba(18,85,220,.35)!important;
+  box-shadow:0 2px 4px rgba(10,28,46,.04),0 30px 60px rgba(18,85,220,.16)}
+.card:hover::after,.pricing-card:hover::after,.gp-module:hover::after,.article-card:hover::after,.gx-use-card:hover::after{opacity:1}
+.card__tag{display:inline-block;padding:5px 11px;border-radius:99px;background:rgba(18,85,220,.08);color:var(--px-blue);font-weight:700;font-size:11px;letter-spacing:.08em}
+.card__more{color:var(--px-blue);font-weight:700;text-decoration:none}
+.card__more{display:inline-block;transition:transform .35s var(--px-ease)}
+.card:hover .card__more{transform:translateX(6px)}
+.card__num{background:linear-gradient(135deg,var(--px-blue),var(--px-sky));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+
+/* ---------- Bảng giá ---------- */
+.pricing-card.is-featured{
+  border:1.5px solid transparent!important;
+  background:linear-gradient(#fff,#fff) padding-box,linear-gradient(145deg,var(--px-blue),var(--px-sky) 55%,var(--px-mint)) border-box;
+  box-shadow:0 30px 70px rgba(18,85,220,.22);transform:translateY(-6px)}
+.pricing-card__price{background:linear-gradient(120deg,var(--px-ink),var(--px-blue));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-.04em}
+.pricing-card__label{letter-spacing:.1em;color:var(--px-blue)}
+
+/* ---------- Khối tối: vào nghề / CTA ---------- */
+.gp-home-entry,.gp-integrated,.cta-banner,.gp-home-close{position:relative;isolation:isolate;overflow:hidden}
+.gp-home-entry{background:radial-gradient(900px 500px at 85% 0%,rgba(79,139,255,.28),transparent 60%),radial-gradient(700px 420px at 0% 100%,rgba(42,181,160,.2),transparent 60%),#091a2b!important}
+.cta-banner,.gp-home-close{background:radial-gradient(800px 420px at 90% -10%,rgba(127,216,192,.28),transparent 60%),linear-gradient(120deg,#0a2b6e 0%,#1255dc 100%)!important;border-radius:28px!important;box-shadow:0 40px 90px rgba(18,85,220,.32)}
+.cta-banner::before,.gp-home-close::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;
+  background-image:linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px);background-size:44px 44px;
+  -webkit-mask-image:radial-gradient(ellipse at 80% 20%,#000,transparent 70%);mask-image:radial-gradient(ellipse at 80% 20%,#000,transparent 70%)}
+.gp-integrated{background:linear-gradient(120deg,#0a2658,#123f9c)!important;border-radius:24px!important;box-shadow:0 30px 70px rgba(10,38,88,.3)}
+
+/* ---------- Mục nền mềm ---------- */
+.gp-soft,.section--tint,.tint{background:radial-gradient(900px 420px at 100% 0%,rgba(79,139,255,.08),transparent 60%),var(--px-soft)!important}
+.gp .gp-section-head h2,.section__header h2{position:relative}
+.gp .gp-value-grid{border-top:0;gap:22px}
+.gp .gp-value-grid article,.gp .gp-value-grid article+article{border:1px solid var(--px-line)!important;padding:34px!important}
+
+/* ---------- Danh sách tích ---------- */
+.check-list li::marker,.outcome-list li::marker{color:var(--px-blue)}
+
+/* ---------- Bảng ---------- */
+.table-wrap,.geo-table{border-radius:var(--px-r)!important;overflow:hidden;border:1px solid var(--px-line);box-shadow:0 14px 34px rgba(10,28,46,.06)}
+.geo-table table,.table-wrap table{border-collapse:collapse;width:100%}
+.geo-table th,.table-wrap th{background:linear-gradient(180deg,#f4f8fd,#eaf1fb);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--px-ink-2)}
+.geo-table tr:nth-child(even) td,.table-wrap tr:nth-child(even) td{background:#fafcff}
+.geo-table tr:hover td,.table-wrap tr:hover td{background:#f0f6ff}
+
+/* ---------- FAQ ---------- */
+.gp-service-faq details{border-radius:16px;transition:background .3s}
+.gp-service-faq details summary{list-style:none;position:relative}
+.gp-service-faq details summary::-webkit-details-marker{display:none}
+.gp-service-faq details summary::after{content:"+";position:absolute;right:0;top:-2px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(18,85,220,.08);color:var(--px-blue);font-size:20px;line-height:1;transition:transform .4s var(--px-ease),background .3s}
+.gp-service-faq details[open] summary::after{transform:rotate(135deg);background:var(--px-blue);color:#fff}
+
+/* ---------- Bài viết ---------- */
+.answer-box{padding:26px 30px!important;border-radius:20px!important;border:1px solid rgba(18,85,220,.2)!important;border-left:5px solid var(--px-blue)!important;
+  background:linear-gradient(120deg,#f2f7ff,#fff)!important;box-shadow:0 18px 40px rgba(18,85,220,.1)}
+.article-body h2{position:relative;padding-top:8px}
+.article-body h2::before{content:"";display:block;width:44px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--px-blue),var(--px-sky));margin-bottom:16px}
+.article-body p{line-height:1.85;font-size:17px}
+
+/* ---------- Breadcrumb ---------- */
+.breadcrumb{background:rgba(255,255,255,.7)!important;backdrop-filter:blur(10px)}
+
+/* ---------- Mini visual trong hero (bo góc, nổi) ---------- */
+.gx-world,.gp-signal,.visual-frame{border-radius:26px!important;box-shadow:0 40px 90px rgba(18,85,220,.22),0 0 0 1px rgba(255,255,255,.6) inset}
+
+/* ---------- Hiện dần khi cuộn (do GSAP điều khiển; có fallback) ---------- */
+.js-motion .px-pre{opacity:0;transform:translateY(34px)}
+.js-motion .px-pre.px-in{opacity:1;transform:none;transition:opacity .9s var(--px-ease),transform .9s var(--px-ease)}
+
+@media (max-width:760px){
+  .px-field{-webkit-mask-image:none;mask-image:none;opacity:.45!important}
+  .px-orb{filter:blur(50px)}.px-orb.a{width:300px;height:300px}.px-orb.b{width:260px;height:260px}
+  .pricing-card.is-featured{transform:none}
+  .card:hover,.pricing-card:hover,.gp-module:hover,.article-card:hover{transform:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .px-field{display:none}
+  .js-motion .px-pre{opacity:1;transform:none}
+  .gp .gp-eyebrow::before,.eyebrow::before,.kicker::before{animation:none}
+  .card,.pricing-card,.gp-module,.article-card{transition:none}
+}
+
+.answer-box__label{display:inline-block;margin-bottom:10px;padding:5px 11px;border-radius:99px;background:rgba(18,85,220,.1);color:var(--px-blue);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.answer-box p{margin:0;color:var(--px-ink-2)}

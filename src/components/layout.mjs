@@ -262,6 +262,7 @@ export function renderLayout({
   <meta name="twitter:image" content="${escapeHtml(ogImageUrl)}">
   <script>document.documentElement.classList.add('js-motion');</script>
   <link rel="stylesheet" href="/assets/styles.css">${TIEN_HEAD}${head}
+  <link rel="stylesheet" href="/assets/premium.css">
   ${schemaTags}
 </head>
 <body>
@@ -274,6 +275,7 @@ export function renderLayout({
   ${renderFooter()}
   <script src="/assets/main.js" defer></script>
   <script src="/assets/tien/site.js" defer></script>${scripts}
+  <script src="/assets/premium.js" defer></script>
 </body>
 </html>
 `;

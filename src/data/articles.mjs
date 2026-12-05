@@ -52,7 +52,7 @@ export const ARTICLES = [
       {
         question: 'Website nhỏ có làm được GEO không?',
         answer:
-          'Có. Các website ngách thường dễ được AI trích dẫn nhanh nếu tổ chức cấu trúc Silo chặt chẽ, trả lời đúng trọng tâm và có số liệu thực tế.',
+          'Có. Các website ngách thường dễ được AI trích dẫn nhanh nếu tổ chức cấu trúc nội dung chặt chẽ, trả lời đúng trọng tâm và có số liệu thực tế.',
       },
     ],
   },
@@ -103,7 +103,7 @@ export const ARTICLES = [
     category: 'Hướng dẫn GEO',
     categoryHref: '/kien-thuc/huong-dan/',
     title: 'Checklist Audit GEO chuẩn cho website doanh nghiệp',
-    excerpt: '10 điểm kiểm tra bắt buộc từ robots.txt, llms.txt, Schema JSON-LD đến cấu trúc Silo và câu trả lời 40–60 từ.',
+    excerpt: '10 điểm kiểm tra bắt buộc từ robots.txt, llms.txt, Schema JSON-LD đến cấu trúc nội dung và câu trả lời 40–60 từ.',
     readTime: '5 phút đọc',
     publishedAt: '2026-11-30',
     updatedAt: '2026-12-03',
@@ -113,7 +113,7 @@ export const ARTICLES = [
     targetServiceHref: '/dich-vu-geo/audit-ai-visibility/',
     targetServiceLabel: 'dịch vụ audit AI visibility',
     directAnswer:
-      'Checklist Audit GEO gồm 4 nhóm kiểm tra: quyền thu thập của AI crawler (robots.txt, llms.txt), khả năng đọc HTML tĩnh không phụ thuộc JavaScript, độ đầy đủ của Schema & Entity JSON-LD và cấu trúc nội dung trả lời trực diện theo mô hình Silo 3 cấp.',
+      'Checklist Audit GEO gồm 4 nhóm kiểm tra: quyền thu thập của AI crawler (robots.txt, llms.txt), khả năng đọc HTML tĩnh không phụ thuộc JavaScript, độ đầy đủ của Schema & Entity JSON-LD và cấu trúc nội dung trả lời trực diện theo kiến trúc nội dung 3 cấp.',
     sections: [
       {
         heading: 'Danh mục kiểm tra nhanh trước khi tối ưu',
@@ -168,7 +168,7 @@ export const ARTICLES = [
         list: [
           'Tiêu đề H1 tên thương hiệu và 1 đoạn blockquote mô tả lĩnh vực cốt lõi.',
           'Nhóm liên kết trang trọng tâm: Trang chủ, Dịch vụ GEO, Audit AI Visibility.',
-          'Danh sách dịch vụ chính và 6 nhóm nội dung Silo kèm mô tả ngắn 1 dòng.',
+          'Danh sách dịch vụ chính và 6 nhóm nội dung kèm mô tả ngắn 1 dòng.',
         ],
       },
     ],

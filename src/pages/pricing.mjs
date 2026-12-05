@@ -24,7 +24,7 @@ const PRICING_FAQS = [
   {
     question: 'Chi phí dịch vụ GEO có phát sinh thêm ngoài báo giá không?',
     answer:
-      'Không. Toàn bộ hạng mục kỹ thuật (llms.txt, Schema, Silo), biên tập nội dung và báo cáo đo lường trong gói đều được chốt rõ phạm vi ngay từ hợp đồng ban đầu.',
+      'Không. Toàn bộ hạng mục kỹ thuật (llms.txt, Schema, cấu trúc nội dung), biên tập nội dung và báo cáo đo lường trong gói đều được chốt rõ phạm vi ngay từ hợp đồng ban đầu.',
   },
   {
     question: 'Nếu làm Audit AI Visibility xong rồi nâng cấp lên Gói trọn gói thì sao?',
@@ -138,7 +138,7 @@ export function renderPricingHubPage() {
   const content = `
     <section class="hero hero--compact" aria-labelledby="pricing-hub-title">
       <div class="container" data-hero-step="1">
-        <span class="eyebrow"><span class="live-dot" aria-hidden="true"></span> Silo 2 · Bảng giá GEO</span>
+        <span class="eyebrow"><span class="live-dot" aria-hidden="true"></span> Bảng giá GEO</span>
         <h1 id="pricing-hub-title">Bảng giá dịch vụ GEO minh bạch theo hạng mục</h1>
         <p class="hero__summary">
           Mỗi gói dịch vụ đều công khai rõ chi phí, phạm vi công việc thực hiện và kết quả đầu ra khách hàng nhận được.
@@ -280,7 +280,7 @@ export function renderAuditPricingPage() {
   const content = `
     <section class="hero hero--compact" aria-labelledby="audit-pricing-title">
       <div class="container" data-hero-step="1">
-        <span class="eyebrow">Bảng giá GEO · Cặp trang song song</span>
+        <span class="eyebrow">Bảng giá GEO · Báo giá chi tiết</span>
         <h1 id="audit-pricing-title">Báo giá Audit AI Visibility</h1>
         <p class="hero__summary">
           <a href="/dich-vu-geo/audit-ai-visibility/">Chi tiết dịch vụ Audit AI Visibility →</a> · Khấu trừ 100% chi phí Audit nếu tiếp tục triển khai Gói GEO trọn gói.
@@ -387,7 +387,7 @@ export function renderFullPackagePricingPage() {
   const content = `
     <section class="hero hero--compact" aria-labelledby="full-pricing-title">
       <div class="container" data-hero-step="1">
-        <span class="eyebrow">Bảng giá GEO · Cặp trang song song</span>
+        <span class="eyebrow">Bảng giá GEO · Báo giá chi tiết</span>
         <h1 id="full-pricing-title">Báo giá dịch vụ GEO trọn gói</h1>
         <p class="hero__summary">
           <a href="/dich-vu-geo/goi-geo-tron-goi/">Chi tiết dịch vụ Gói GEO trọn gói →</a> · Lộ trình đồng bộ 90 ngày đưa thương hiệu vào câu trả lời AI Search.
@@ -433,12 +433,12 @@ export function renderFullPackagePricingPage() {
             <tbody>
               <tr>
                 <th scope="row">Tháng 1</th>
-                <td>Audit AI Visibility, dựng khung Silo, cài <code>llms.txt</code> &amp; mở AI crawler</td>
+                <td>Audit AI Visibility, dựng khung nội dung, cài <code>llms.txt</code> &amp; mở AI crawler</td>
                 <td>AI bot đọc sạch 100% trang trọng tâm, sửa dứt điểm lỗi chặn crawl</td>
               </tr>
               <tr>
                 <th scope="row">Tháng 2</th>
-                <td>Gắn đồ thị Schema Entity &amp; viết bài Answer-First 40–60 từ theo Topic Cluster</td>
+                <td>Gắn đồ thị Schema Entity &amp; viết bài Answer-First 40–60 từ theo cụm chủ đề</td>
                 <td>Nội dung đủ chuẩn trích xuất câu trả lời ngắn trên Google AI &amp; Perplexity</td>
               </tr>
               <tr>

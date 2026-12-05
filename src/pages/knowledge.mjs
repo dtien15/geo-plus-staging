@@ -77,7 +77,7 @@ export function renderKnowledgeHubPage() {
     <section class="gp-service-hero">
       <div class="gp-shell gp-service-heading">
         <div>
-          <p class="gp-eyebrow">NHÓM 4 · KIẾN THỨC GEO</p>
+          <p class="gp-eyebrow">KIẾN THỨC GEO</p>
           <h1 id="h1">Thư viện kiến thức<br><span>chuẩn SEO &amp; GEO thực chiến.</span></h1>
         </div>
         <div>
@@ -389,7 +389,7 @@ export function renderKnowledgeResearchPage() {
     ['Khả năng đọc HTML tĩnh', 'Website phụ thuộc hoàn toàn vào client-side JS thường bị nhiều AI crawler bỏ qua nội dung chính nếu không pre-render.'],
     ['Đoạn tóm tắt 40–60 từ', 'Các trang mở đầu trực diện vào định nghĩa, phạm vi và đối tượng giúp mô hình AI dễ trích xuất chính xác hơn so với văn bản mở đầu dài dòng.'],
     ['Dữ liệu thực thể & Schema', 'Sự thống nhất giữa tên thương hiệu, dịch vụ, FAQPage và hồ sơ bên ngoài giúp giảm sai lệch khi AI tổng hợp đa nguồn.'],
-    ['Cấu trúc Silo tối đa 3 cấp', 'Đường dẫn ngắn gọn kèm BreadcrumbList hỗ trợ crawler khám phá đủ cụm nội dung dịch vụ mà không bỏ sót trang con.'],
+    ['Cấu trúc website tối đa 3 cấp', 'Đường dẫn ngắn gọn kèm BreadcrumbList hỗ trợ crawler khám phá đủ cụm nội dung dịch vụ mà không bỏ sót trang con.'],
   ];
 
   const faqs = [

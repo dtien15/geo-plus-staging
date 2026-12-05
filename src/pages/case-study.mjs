@@ -29,11 +29,11 @@ export function renderCaseStudyHubPage() {
     <section class="gp-service-hero">
       <div class="gp-shell gp-service-heading">
         <div>
-          <p class="gp-eyebrow">NHÓM 5 · CASE STUDY &amp; BẰNG CHỨNG</p>
+          <p class="gp-eyebrow">CASE STUDY &amp; BẰNG CHỨNG</p>
           <h1 id="h1">Case study GEO.<br><span>Triển khai thật, đo lường thật.</span></h1>
         </div>
         <div>
-          <p>Khung hồ sơ triển khai mẫu theo ngành, thị trường và tiêu chí nghiệm thu minh bạch. Chúng tôi không dùng số liệu giả lập mà trình bày rõ bài toán, cách xử lý và cách kiểm chứng kết quả.</p>
+          <p>Khung hồ sơ triển khai mẫu theo ngành, thị trường và tiêu chí bàn giao minh bạch. Chúng tôi không dùng số liệu giả lập mà trình bày rõ bài toán, cách xử lý và cách kiểm chứng kết quả.</p>
           <div class="gp-actions">
             <a class="gp-button" href="/dich-vu-geo/audit-ai-visibility/">Kiểm tra website của bạn</a>
             <a class="gp-text-link" href="/case-study/theo-nganh/">Xem theo ngành</a>
@@ -205,7 +205,7 @@ export function renderCaseStudyMarketPage() {
           <h1 id="h1">Mở rộng GEO<br><span>theo thị trường &amp; ngôn ngữ.</span></h1>
         </div>
         <div>
-          <p>Theo lộ trình triển khai chuẩn Silo, doanh nghiệp chỉ nhân bản đa ngôn ngữ sau khi cấu trúc lõi và dữ liệu tiếng Việt đã vận hành ổn định.</p>
+          <p>Theo lộ trình triển khai bài bản, doanh nghiệp chỉ nhân bản đa ngôn ngữ sau khi cấu trúc lõi và dữ liệu tiếng Việt đã vận hành ổn định.</p>
           <div class="gp-actions">
             <a class="gp-button" href="/dich-vu-geo/goi-geo-tron-goi/">Xem gói GEO đa thị trường</a>
             <a class="gp-text-link" href="/bang-gia-geo/goi-geo-tron-goi/">Xem báo giá</a>
@@ -253,9 +253,9 @@ export function renderCaseStudyMarketPage() {
 
 export function renderCaseStudyReviewPage() {
   const criteria = [
-    ['1. Nghiệm thu minh bạch theo đầu việc', 'Mỗi giai đoạn bàn giao đều có URL cụ thể, tệp cấu hình (llms.txt, JSON-LD) và biên bản kiểm tra kỹ thuật đi kèm.'],
+    ['1. Bàn giao minh bạch theo từng đầu việc', 'Mỗi giai đoạn bàn giao đều có URL cụ thể, tệp cấu hình (llms.txt, JSON-LD) và biên bản kiểm tra kỹ thuật đi kèm.'],
     ['2. Đo lường cùng bộ câu hỏi cố định', 'So sánh trước và sau triển khai trên cùng nhóm prompt người mua để tránh đánh giá cảm tính từ một câu trả lời đơn lẻ.'],
-    ['3. Chuyển giao làm chủ nội bộ', 'Tài liệu hướng dẫn biên tập Answer-First và checklist kiểm tra được bàn giao đầy đủ cho đội ngũ doanh nghiệp.'],
+    ['3. Chuyển giao để doanh nghiệp tự vận hành', 'Tài liệu hướng dẫn biên tập Answer-First và checklist kiểm tra được bàn giao đầy đủ cho đội ngũ doanh nghiệp.'],
   ];
 
   const content = `<div class="tp gp gx">
@@ -263,7 +263,7 @@ export function renderCaseStudyReviewPage() {
       <div class="gp-shell gp-service-heading">
         <div>
           <p class="gp-eyebrow">CASE STUDY · TIÊU CHÍ ĐÁNH GIÁ</p>
-          <h1 id="h1">Tiêu chuẩn nghiệm thu<br><span>và đánh giá dự án GEO.</span></h1>
+          <h1 id="h1">Tiêu chuẩn bàn giao<br><span>và đánh giá dự án GEO.</span></h1>
         </div>
         <div>
           <p>Thay vì sử dụng lời khen ngợi chung chung, chúng tôi công khai bộ tiêu chí đánh giá mà mọi khách hàng có thể kiểm chứng trực tiếp trong quá trình đồng hành.</p>
@@ -295,7 +295,7 @@ export function renderCaseStudyReviewPage() {
 
   return renderLayout({
     title: `Testimonial & Tiêu chí đánh giá | Case study GEO - ${SITE.brandName}`,
-    description: 'Tiêu chí đánh giá chất lượng triển khai và nghiệm thu minh bạch trong các dự án GEO PLUS.',
+    description: 'Tiêu chí đánh giá chất lượng triển khai và bàn giao minh bạch trong các dự án GEO PLUS.',
     canonicalPath: '/case-study/danh-gia/',
     activePath: '/case-study/',
     breadcrumbs: [

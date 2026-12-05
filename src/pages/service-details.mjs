@@ -136,7 +136,7 @@ export function renderServiceDetailPage(service) {
       <div class="gp-shell">
         <div class="gp-section-head" data-reveal>
           <div>
-            <p class="gp-eyebrow">HẠNG MỤC KHÁC TRONG SILO 1</p>
+            <p class="gp-eyebrow">DỊCH VỤ GEO KHÁC</p>
             <h2>Dịch vụ GEO liên quan</h2>
           </div>
           <a class="gp-text-link" href="/dich-vu-geo/">Về tổng quan Dịch vụ GEO →</a>
@@ -196,7 +196,7 @@ export function renderAboutPage() {
   const pillars = [
     ['Trung thực dữ liệu', 'Không cam kết vị trí ảo trên AI Search; mọi đề xuất đều gắn với công việc và chỉ số kiểm chứng được.'],
     ['Chuẩn kỹ thuật & Nội dung', 'Kết hợp chặt chẽ kỹ sư dữ liệu cấu trúc (Schema, llms.txt) với biên tập viên chuyên sâu theo ngành.'],
-    ['Chuyển giao bền vững', 'Mỗi dự án đều bàn giao tài liệu, khung prompt đo lường và quy trình để đội ngũ nội bộ tiếp nối lâu dài.'],
+    ['Chuyển giao bền vững', 'Mỗi dự án đều bàn giao tài liệu, khung prompt đo lường và quy trình để đội ngũ của doanh nghiệp tiếp nối lâu dài.'],
   ];
 
   const content = `<div class="tp gp gx">
@@ -258,7 +258,7 @@ export function renderAboutPage() {
 export function renderPolicyPage() {
   const sections = [
     ['1. Bảo mật thông tin & dữ liệu website', 'Mọi thông tin liên hệ, tên miền, cấu trúc dữ liệu và báo cáo Audit AI Visibility của khách hàng chỉ phục vụ cho mục đích tư vấn và triển khai dự án, không chia sẻ cho bên thứ ba khi chưa có sự đồng ý.'],
-    ['2. Quyền sở hữu nội dung & tài sản kỹ thuật', 'Toàn bộ bài viết, tệp llms.txt, mã Schema JSON-LD và tài liệu hướng dẫn bàn giao thuộc quyền sở hữu đầy đủ của doanh nghiệp khách hàng sau khi nghiệm thu.'],
+    ['2. Quyền sở hữu nội dung & tài sản kỹ thuật', 'Toàn bộ bài viết, tệp llms.txt, mã Schema JSON-LD và tài liệu hướng dẫn bàn giao thuộc quyền sở hữu đầy đủ của doanh nghiệp khách hàng sau khi bàn giao.'],
     ['3. Tiêu chuẩn minh bạch trong báo cáo', 'Các công cụ tìm kiếm AI thay đổi câu trả lời theo thời điểm và ngữ cảnh truy vấn. Chúng tôi cam kết báo cáo trung thực dựa trên bộ câu hỏi kiểm chuẩn cố định, không sử dụng số liệu giả lập.'],
   ];
 
@@ -270,7 +270,7 @@ export function renderPolicyPage() {
           <h1 id="h1">Chính sách bảo mật<br><span>và nguyên tắc triển khai.</span></h1>
         </div>
         <div>
-          <p>Quy định minh bạch về bảo mật dữ liệu khách hàng, quyền sở hữu tài sản số và tiêu chuẩn nghiệm thu dịch vụ tại ${escapeHtml(SITE.brandName)}.</p>
+          <p>Quy định minh bạch về bảo mật dữ liệu khách hàng, quyền sở hữu tài sản số và tiêu chuẩn bàn giao dịch vụ tại ${escapeHtml(SITE.brandName)}.</p>
         </div>
       </div>
     </section>

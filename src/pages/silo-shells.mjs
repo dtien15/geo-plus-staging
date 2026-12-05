@@ -71,7 +71,7 @@ export function getShellPages() {
             content: `
               <section class="hero hero--compact">
                 <div class="container" data-hero-step="1">
-                  <span class="eyebrow">Nhóm ${group.order} · ${escapeHtml(group.hubKeyword)}</span>
+                  <span class="eyebrow">${escapeHtml(group.label)}</span>
                   <h1>${escapeHtml(group.label)}</h1>
                   <p class="hero__summary">${escapeHtml(group.description)}</p>
                   <div class="btn-group">
@@ -102,7 +102,7 @@ export function getShellPages() {
           const industry = ECOSYSTEM_INDUSTRIES[child.href];
           const desc = industry
             ? industry.summary
-            : `Thành phần thuộc nhóm ${group.label} trong cấu trúc Silo chuẩn GEO.`;
+            : `Thành phần thuộc nhóm ${group.label} trong hệ thống nội dung GEO.`;
           return `
             <article class="card" data-reveal data-delay="${idx * 60}">
               <div>
@@ -140,7 +140,7 @@ export function getShellPages() {
             content: `
               <section class="hero hero--compact">
                 <div class="container" data-hero-step="1">
-                  <span class="eyebrow">Nhóm ${group.order} · ${escapeHtml(group.hubKeyword)}</span>
+                  <span class="eyebrow">${escapeHtml(group.label)}</span>
                   <h1>${escapeHtml(group.label)}</h1>
                   <p class="hero__summary">${escapeHtml(group.description)}</p>
                   <div class="btn-group">

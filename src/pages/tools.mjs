@@ -44,7 +44,7 @@ export function renderToolsHubPage() {
     <section class="gp-service-hero">
       <div class="gp-shell gp-service-heading">
         <div>
-          <p class="gp-eyebrow">NHÓM 6 · CÔNG CỤ MIỄN PHÍ</p>
+          <p class="gp-eyebrow">CÔNG CỤ MIỄN PHÍ</p>
           <h1 id="h1">Bộ công cụ kiểm tra<br><span>chuẩn GEO miễn phí.</span></h1>
         </div>
         <div>

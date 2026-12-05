@@ -82,7 +82,7 @@ export function renderEcosystemHubPage() {
     <section class="gp-service-hero">
       <div class="gp-shell gp-service-heading">
         <div>
-          <p class="gp-eyebrow">NHÓM 3 · HỆ SINH THÁI GEO</p>
+          <p class="gp-eyebrow">HỆ SINH THÁI GEO THEO NGÀNH</p>
           <h1 id="h1">Hệ sinh thái giải pháp<br><span>theo 5 lĩnh vực trọng điểm.</span></h1>
         </div>
         <div>
@@ -105,7 +105,7 @@ export function renderEcosystemHubPage() {
             <p class="gp-eyebrow">CẤU TRÚC THEO NGÀNH</p>
             <h2 id="eco-grid-title">5 nhóm doanh nghiệp<br>trong hệ sinh thái GEO PLUS</h2>
           </div>
-          <p>Kết nối dữ liệu đặc thù ngành với cấu trúc Silo, Schema.org và giải pháp triển khai phù hợp.</p>
+          <p>Kết nối dữ liệu đặc thù ngành với cấu trúc nội dung, Schema.org và giải pháp triển khai phù hợp.</p>
         </div>
         <div class="gp-module-grid">
           ${cardsHtml}

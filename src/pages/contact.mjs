@@ -79,7 +79,7 @@ export function renderContactPage() {
 
           <div class="form-ok" id="form-ok" role="status">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg>
-            <div>Đã kiểm tra thông tin hợp lệ. Đây là bản thử nội bộ; yêu cầu chưa được gửi tới bộ phận tư vấn.</div>
+            <div>Đã kiểm tra thông tin hợp lệ. Biểu mẫu đang ở chế độ xem trước nên thông tin chưa được gửi đi. Bạn có thể liên hệ trực tiếp qua email hoặc số điện thoại ở cuối trang.</div>
           </div>
         </form>
       </div>

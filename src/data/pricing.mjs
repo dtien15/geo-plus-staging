@@ -36,14 +36,14 @@ export const PRICING_PACKAGES = [
     price: '28.000.000₫',
     priceNumeric: 28000000,
     unit: '/ tháng (lộ trình 90 ngày)',
-    summary: 'Triển khai toàn diện từ kỹ thuật AI crawler, cấu trúc Silo, Entity đến nội dung chuẩn trích dẫn.',
+    summary: 'Triển khai toàn diện từ kỹ thuật AI crawler, cấu trúc nội dung, Entity đến nội dung chuẩn trích dẫn.',
     featured: true,
     serviceHref: '/dich-vu-geo/goi-geo-tron-goi/',
     priceHref: '/bang-gia-geo/goi-geo-tron-goi/',
     whatWeDo: [
-      'Bao gồm trọn gói Audit AI Visibility đầu kỳ và tái cấu trúc Silo 6 nhóm chuẩn 3 cấp',
+      'Bao gồm trọn gói Audit AI Visibility đầu kỳ và tái cấu trúc website thành 6 nhóm nội dung, tối đa 3 cấp',
       'Thiết lập tệp /llms.txt, mở khóa AI crawler và chuẩn hóa đồ thị Schema & Entity',
-      'Biên tập 12–16 trang đích & bài Topic Cluster chuẩn Answer-First 40–60 từ + E-E-A-T',
+      'Biên tập 12–16 trang đích & cụm bài chủ đề chuẩn Answer-First 40–60 từ + E-E-A-T',
       'Triển khai Digital PR brand mentions & báo cáo biến động AI Citation hàng tháng',
     ],
     outcomes: [
@@ -84,7 +84,7 @@ export const SPECIALIZED_SERVICE_PRICING = {
     whatWeDo: [
       'Tái cấu trúc đoạn mở đầu Answer-First 40–60 từ và Heading dạng câu hỏi',
       'Bổ sung bảng so sánh dữ liệu, số liệu dẫn nguồn và hồ sơ tác giả E-E-A-T',
-      'Liên kết nội bộ chuẩn Topic Cluster về trang dịch vụ trụ cột',
+      'Liên kết nội bộ theo cụm chủ đề về trang dịch vụ trụ cột',
     ],
     outcomes: [
       'LLM dễ dàng trích xuất trực tiếp đoạn trả lời và bảng số liệu chính xác',
@@ -155,7 +155,7 @@ export const AUDIT_TIERS = [
     whatWeDo: [
       'Kiểm thử 30 prompt ngành trên ChatGPT, Perplexity, AI Overviews',
       'Kiểm tra robots.txt, llms.txt, tốc độ đọc HTML cho AI bot',
-      'Rà soát Schema.org và cấu trúc Silo 20 URL trọng điểm',
+      'Rà soát Schema.org và cấu trúc nội dung 20 URL trọng điểm',
     ],
     outcomes: [
       'Báo cáo điểm AI Visibility & danh sách lỗi cần xử lý ngay',
@@ -175,7 +175,7 @@ export const AUDIT_TIERS = [
       'Audit toàn diện Schema Graph, Entity & cấu trúc nội dung toàn site',
     ],
     outcomes: [
-      'Bản đồ khoảng trống nội dung & danh sách bài Topic Cluster cần viết ngay',
+      'Bản đồ khoảng trống nội dung & danh sách cụm bài chủ đề cần viết ngay',
       'Lộ trình 90 ngày chi tiết từng tuần + tệp mẫu llms.txt & Schema chuẩn',
     ],
   },
