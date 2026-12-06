@@ -54,7 +54,6 @@ export function renderHomeHero() {
   <div class="hx-bg" aria-hidden="true"><span class="hx-grid"></span><span class="hx-glow g1"></span><span class="hx-glow g2"></span><span class="hx-beam"></span></div>
   <div class="hx-orbs" aria-hidden="true">${ORBS.map((o) => `<span class="hx-orb ${o.cls}" data-depth="${o.depth}"><span class="hx-orb-t">${aiLogo(o.key)}</span></span>`).join('')}</div>
   <div class="hx-copy">
-    <p class="hx-badge"><i></i>GEO PLUS · Thương hiệu &amp; AI Search</p>
     <h1 id="h1"><span class="hx-l">Thương hiệu của bạn.</span> <em><span class="hx-l">Một vị thế mới</span> <span class="hx-l">trong thế giới AI.</span></em></h1>
     <p class="hx-lead">GEO PLUS giúp doanh nghiệp được ChatGPT, Google AI Overviews, Perplexity và Gemini hiểu đúng và nhắc đến khi khách hàng hỏi về sản phẩm, dịch vụ của bạn.</p>
     <div class="hx-actions">

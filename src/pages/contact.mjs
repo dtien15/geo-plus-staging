@@ -37,7 +37,6 @@ export function renderContactPage() {
 
       <div class="contact">
         <div class="contact-copy">
-          <span class="tag"><i></i>Liên hệ &amp; đặt lịch</span>
           <h1 id="h1">Nhận <span>tư vấn</span> và báo giá dịch vụ GEO</h1>
           <p class="intro">${FORM_LIVE
             ? 'Để lại thông tin, chúng tôi sẽ liên hệ lại để trao đổi nhu cầu và gửi báo giá phù hợp với website của bạn.'

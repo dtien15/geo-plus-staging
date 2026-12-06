@@ -16,12 +16,12 @@ function btn(a, i) {
 }
 
 /* ------------------------------------------------------------------ HERO */
+/* eyebrow khong con hien tren H1 (chi lap lai breadcrumb); giu tham so de cac trang goi khong phai sua. */
 export function pxHero({ eyebrow, title, lead, actions = [], visual = '', meta = '', nav = [], chips = [] }) {
   return `
   <section class="pxh">
     <div class="px-shell pxh-grid">
       <div class="pxh-copy">
-        ${eyebrow ? `<p class="px-eyebrow">${e(eyebrow)}</p>` : ''}
         <h1 id="h1">${title}</h1>
         ${lead ? `<p class="pxh-lead">${e(lead)}</p>` : ''}
         ${actions.length ? `<div class="px-actions">${actions.map(btn).join('')}</div>` : ''}

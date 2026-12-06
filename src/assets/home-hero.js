@@ -42,14 +42,13 @@
 
   /* ---------- 1. Vao trang ---------- */
   var orbs = Array.prototype.slice.call(q('.hx-orb'));
-  gsap.set(q('.hx-badge, .hx-lead, .hx-actions'), { opacity: 0, y: 24 });
+  gsap.set(q('.hx-lead, .hx-actions'), { opacity: 0, y: 24 });
   gsap.set(q('.hx h1 .hx-l'), { opacity: 0, yPercent: 70, rotationX: -35, transformPerspective: 700, transformOrigin: '50% 100%' });
   gsap.set(shot, { opacity: 0, y: 90 });
   gsap.set(orbs, { opacity: 0, scale: .5, y: 40 });
   var intro = gsap.timeline({ defaults: { ease: 'power3.out' } });
   intro
-    .to(q('.hx-badge'), { opacity: 1, y: 0, duration: .7 })
-    .to(q('.hx h1 .hx-l'), { opacity: 1, yPercent: 0, rotationX: 0, duration: 1.05, stagger: .12 }, '-=.35')
+    .to(q('.hx h1 .hx-l'), { opacity: 1, yPercent: 0, rotationX: 0, duration: 1.05, stagger: .12 })
     .to(q('.hx-lead'), { opacity: 1, y: 0, duration: .8 }, '-=.6')
     .to(q('.hx-actions'), { opacity: 1, y: 0, duration: .8 }, '-=.6')
     .to(orbs, { opacity: 1, scale: 1, y: 0, duration: 1.1, ease: 'back.out(1.6)', stagger: .12 }, '-=1.4')

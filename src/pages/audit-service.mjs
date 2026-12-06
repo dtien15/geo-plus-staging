@@ -80,7 +80,6 @@ ${TIEN_SPRITE}
 
       <div class="hero-grid">
         <div class="hero-copy">
-          <span class="tag"><i></i>Dịch vụ GEO · Audit</span>
           <h1 id="h1">Dịch vụ audit <span class="hl">AI Visibility<svg viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14C90 4 260 2 396 10"/></svg></span></h1>
           <p class="sub">Khách hỏi ChatGPT, Google AI Overviews hay Perplexity: thương hiệu của bạn có được nhắc tên không? Chúng tôi kiểm tra, chỉ ra nguyên nhân và đưa lộ trình khắc phục.</p>
           <div class="hero-actions">

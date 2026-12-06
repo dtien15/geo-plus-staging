@@ -40,6 +40,7 @@ export function renderArticlePage(article) {
       <span>Biên soạn: <strong>${escapeHtml(article.author)}</strong></span>
       <span>Xuất bản: <time datetime="${escapeHtml(article.publishedAt)}">${viDate(article.publishedAt)}</time></span>
       <span>Cập nhật: <time datetime="${escapeHtml(article.updatedAt)}">${viDate(article.updatedAt)}</time></span>
+      <span>${escapeHtml(article.readTime)}</span>
     </p>`;
 
   const visual = `<figure class="pxart-cover"><img src="${escapeHtml(article.image)}" alt="${escapeHtml(article.imageAlt)}" width="640" height="400" fetchpriority="high"></figure>`;
