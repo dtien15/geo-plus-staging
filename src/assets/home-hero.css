@@ -141,11 +141,14 @@
 /* ---------- Tieu de Trang chu: dam, lon, nhan manh mau thuong hieu + vach to sang (theo kieu trang Audit) ---------- */
 .gp.gp-home h2{font-family:var(--f-display,"Bricolage Grotesque"),"Be Vietnam Pro",system-ui,sans-serif;font-size:clamp(32px,4.2vw,54px);line-height:1.06;font-weight:800;letter-spacing:-.04em}
 .gp.gp-home .gx-section-intro h2,.gp.gp-home .gx-evidence h2{font-size:clamp(32px,3.7vw,50px)}
+/* Gach duoi: net cong mong giong tieu de hero trang Audit (.thero h1 .hl), ve tu trai sang phai khi vao man hinh */
 .gp.gp-home h2 em{font-style:normal;color:#0b57d0;-webkit-text-fill-color:currentColor;-webkit-background-clip:border-box;background-clip:border-box;
-  background:linear-gradient(rgba(11,87,208,.16),rgba(11,87,208,.16)) 0 88%/100% .24em no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .04em;
-  transition:background-size 1s cubic-bezier(.22,1,.36,1) .25s}
-.gp.gp-home h2 em.em-wait{background-size:0 .24em}
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 20' preserveAspectRatio='none'%3E%3Cpath d='M4 14C90 4 260 2 396 10' fill='none' stroke='%23a9bcff' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E") 0 100%/100% .2em no-repeat;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .02em .06em;
+  transition:background-size 1.2s cubic-bezier(.22,1,.36,1) .25s}
+.gp.gp-home h2 em.em-wait{background-size:0 .2em}
 /* Khoi nen toi (Chon diem bat dau, CTA cuoi trang): chu nhan manh mau mint de doc ro tren nen xanh dam */
-.gp.gp-home .gx-next-section h2 em,.gp.gp-home .pxcta h2 em{color:#9bf0d6;background-image:linear-gradient(rgba(155,240,214,.22),rgba(155,240,214,.22))}
+.gp.gp-home .gx-next-section h2 em,.gp.gp-home .pxcta h2 em{color:#9bf0d6;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 20' preserveAspectRatio='none'%3E%3Cpath d='M4 14C90 4 260 2 396 10' fill='none' stroke='%239bf0d6' stroke-opacity='.55' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E")}
 @media (max-width:760px){.gp.gp-home h2,.gp.gp-home .gx-section-intro h2,.gp.gp-home .gx-evidence h2{font-size:clamp(30px,8.4vw,38px);line-height:1.1}}
-@media (prefers-reduced-motion:reduce){.gp.gp-home h2 em{transition:none}.gp.gp-home h2 em.em-wait{background-size:100% .24em}}
+@media (prefers-reduced-motion:reduce){.gp.gp-home h2 em{transition:none}.gp.gp-home h2 em.em-wait{background-size:100% .2em}}
