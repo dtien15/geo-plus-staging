@@ -41,16 +41,18 @@
   var srcs = Array.prototype.slice.call(q('.hx-src')), sigs = q('.hx-signals li'), avs = Array.prototype.slice.call(q('.hx-av i'));
 
   /* ---------- 1. Vao trang ---------- */
-  gsap.set(q('.hx-badge, .hx-lead, .hx-actions, .hx-engines li'), { opacity: 0, y: 24 });
+  var orbs = Array.prototype.slice.call(q('.hx-orb'));
+  gsap.set(q('.hx-badge, .hx-lead, .hx-actions'), { opacity: 0, y: 24 });
   gsap.set(q('.hx h1 .hx-l'), { opacity: 0, yPercent: 70, rotationX: -35, transformPerspective: 700, transformOrigin: '50% 100%' });
   gsap.set(shot, { opacity: 0, y: 90 });
+  gsap.set(orbs, { opacity: 0, scale: .5, y: 40 });
   var intro = gsap.timeline({ defaults: { ease: 'power3.out' } });
   intro
     .to(q('.hx-badge'), { opacity: 1, y: 0, duration: .7 })
     .to(q('.hx h1 .hx-l'), { opacity: 1, yPercent: 0, rotationX: 0, duration: 1.05, stagger: .12 }, '-=.35')
     .to(q('.hx-lead'), { opacity: 1, y: 0, duration: .8 }, '-=.6')
     .to(q('.hx-actions'), { opacity: 1, y: 0, duration: .8 }, '-=.6')
-    .to(q('.hx-engines li'), { opacity: 1, y: 0, duration: .6, stagger: .06 }, '-=.6')
+    .to(orbs, { opacity: 1, scale: 1, y: 0, duration: 1.1, ease: 'back.out(1.6)', stagger: .12 }, '-=1.4')
     .to(shot, { opacity: 1, y: 0, duration: 1.4, ease: 'expo.out', onComplete: function () { started = true; play(); } }, '-=.7');
 
   /* ---------- 2. Nghieng theo cuon + 4. theo chuot ---------- */
@@ -76,9 +78,15 @@
       gsap.to(g1, { x: x * 120, y: y * 60, duration: 1.4, ease: 'power2.out' });
       gsap.to(g2, { x: x * -90, y: y * -50, duration: 1.6, ease: 'power2.out' });
       gsap.to(tilt, { v: x * 6, duration: .9, ease: 'power3.out', overwrite: true, onUpdate: applyTilt });
+      /* O logo troi nguoc chieu chuot, o gan (depth lon) troi nhieu hon de tao chieu sau */
+      orbs.forEach(function (el) {
+        var d = parseFloat(el.getAttribute('data-depth')) || .5;
+        gsap.to(el, { x: x * -46 * d, y: y * -34 * d, duration: 1.3, ease: 'power3.out', overwrite: 'auto' });
+      });
     }, { passive: true });
     hero.addEventListener('pointerleave', function () {
       gsap.to(tilt, { v: 0, duration: 1.2, ease: 'power3.out', overwrite: true, onUpdate: applyTilt });
+      gsap.to(orbs, { x: 0, y: 0, duration: 1.4, ease: 'power3.out', overwrite: 'auto' });
     });
   }
 

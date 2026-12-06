@@ -27,6 +27,14 @@ const SCENES = [
 
 const SIGNALS = ['Danh tính', 'Chuyên môn', 'Bằng chứng'];
 
+/* O logo gia 3D bay quanh tieu de (chi trang tri, chi hien tu 1200px). depth: cang lon cang gan, troi theo chuot nhieu hon. */
+const ORBS = [
+  { key: 'chatgpt', cls: 'o1', depth: 1 },
+  { key: 'gemini', cls: 'o2', depth: 0.45 },
+  { key: 'aio', cls: 'o3', depth: 0.55 },
+  { key: 'perplexity', cls: 'o4', depth: 0.9 },
+];
+
 function esc(value = '') {
   return String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
@@ -44,6 +52,7 @@ export function renderHomeHero() {
   const cited = citedOf(first.a);
   return `<section class="hx" aria-labelledby="h1">
   <div class="hx-bg" aria-hidden="true"><span class="hx-grid"></span><span class="hx-glow g1"></span><span class="hx-glow g2"></span><span class="hx-beam"></span></div>
+  <div class="hx-orbs" aria-hidden="true">${ORBS.map((o) => `<span class="hx-orb ${o.cls}" data-depth="${o.depth}"><span class="hx-orb-t">${aiLogo(o.key)}</span></span>`).join('')}</div>
   <div class="hx-copy">
     <p class="hx-badge"><i></i>GEO PLUS · Thương hiệu &amp; AI Search</p>
     <h1 id="h1"><span class="hx-l">Thương hiệu của bạn.</span> <em><span class="hx-l">Một vị thế mới</span> <span class="hx-l">trong thế giới AI.</span></em></h1>
@@ -52,7 +61,6 @@ export function renderHomeHero() {
       <a class="hx-btn" href="/dich-vu-geo/">Xem Dịch vụ GEO<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <a class="hx-link" href="/dich-vu-geo/audit-ai-visibility/">Bắt đầu với Audit AI Visibility</a>
     </div>
-    <ul class="hx-engines" aria-label="Các nền tảng AI">${AI_ENGINE_KEYS.map((k) => `<li>${aiLogo(k)}${aiName(k)}</li>`).join('')}</ul>
   </div>
 
   <div class="hx-stage">

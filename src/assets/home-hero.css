@@ -36,9 +36,22 @@
 .hx-btn:focus-visible,.hx-link:focus-visible{outline:3px solid #9bc4ff;outline-offset:3px}
 .hx-link{font-weight:700;font-size:16px;color:var(--ink)!important;text-decoration:none!important;background:linear-gradient(currentColor,currentColor) 0 100%/100% 2px no-repeat;padding-bottom:4px;transition:background-size .35s var(--ease)}
 .hx-link:hover{background-size:40% 2px}
-.hx-engines{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:30px 0 0;padding:0}
-.hx-engines li{display:inline-flex;align-items:center;gap:8px;padding:7px 15px 7px 9px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.85);font-size:13.5px;font-weight:650;color:#21405c;box-shadow:0 4px 14px rgba(10,28,46,.05)}
-.hx-engines .ai-logo{width:18px;height:18px}
+/* ---------- o logo gia 3D quanh tieu de (chi trang tri) ---------- */
+.hx-orbs{position:absolute;left:50%;top:0;z-index:0;width:min(1400px,100%);height:640px;transform:translateX(-50%);pointer-events:none;display:none}
+.hx-orb{position:absolute;display:block;will-change:transform}
+.hx-orb-t{display:grid;place-items:center;width:var(--s);height:var(--s);border-radius:calc(var(--s) * .28);
+  background:linear-gradient(150deg,#ffffff 0%,#f4f8ff 55%,#e8f0fd 100%);border:1px solid rgba(255,255,255,.95);
+  box-shadow:inset 0 1px 0 #fff,inset 0 -5px 12px rgba(18,85,220,.07),0 7px 0 -1px #dbe6f6,0 7px 0 0 rgba(18,85,220,.12),0 30px 46px -20px rgba(18,85,220,.42),0 12px 20px -12px rgba(10,28,46,.22);
+  transform:perspective(700px) rotateX(var(--rx)) rotateY(var(--ry)) rotate(var(--rz));animation:hx-float var(--dur,7s) ease-in-out var(--dl,0s) infinite}
+.hx-orb-t .ai-logo{width:46%;height:46%;filter:drop-shadow(0 2px 3px rgba(10,28,46,.14))}
+.hx-orb.o1{left:3%;top:150px}.hx-orb.o1 .hx-orb-t{--s:92px;--rx:12deg;--ry:18deg;--rz:-9deg;--dur:7s}
+.hx-orb.o2{left:10.5%;top:410px}.hx-orb.o2 .hx-orb-t{--s:64px;--rx:-8deg;--ry:22deg;--rz:7deg;--dur:8.5s;--dl:-2s;opacity:.85;filter:blur(.6px)}
+.hx-orb.o3{right:9.5%;top:118px}.hx-orb.o3 .hx-orb-t{--s:70px;--rx:10deg;--ry:-20deg;--rz:8deg;--dur:8s;--dl:-4s;opacity:.9;filter:blur(.4px)}
+.hx-orb.o4{right:3.5%;top:380px}.hx-orb.o4 .hx-orb-t{--s:88px;--rx:-10deg;--ry:-16deg;--rz:-7deg;--dur:7.5s;--dl:-1s}
+@keyframes hx-float{50%{translate:0 -12px}}
+@media (min-width:1200px){.hx-orbs{display:block}}
+@media (min-width:1200px) and (max-width:1359px){.hx-orb.o1{left:1.5%}.hx-orb.o2{left:5%}.hx-orb.o3{right:2.5%;top:96px}.hx-orb.o4{right:2%;top:400px}}
+.hx-copy{z-index:1}
 
 /* ---------- khung minh hoa ---------- */
 .hx-stage{position:relative;max-width:1180px;margin:clamp(48px,6vw,72px) auto 0;perspective:1600px}
