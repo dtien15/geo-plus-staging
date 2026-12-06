@@ -115,7 +115,8 @@ function run() {
     }
 
     // Internal links resolve in dist/
-    const hrefRegex = /href="(\/[^"#?]*)(#[^"]*)?"/g;
+    // Cho phep query (vd. ?v=<hash> cua CSS/JS do build gan) nhung van kiem tra file dich
+    const hrefRegex = /href="(\/[^"#?]*)(\?[^"#]*)?(#[^"]*)?"/g;
     let hrefMatch;
     while ((hrefMatch = hrefRegex.exec(html)) !== null) {
       const targetPath = routePath(hrefMatch[1]);

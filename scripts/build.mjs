@@ -1,6 +1,7 @@
 import { prepareHtml, ALLOW_INDEX } from '../src/data/deployment.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import {
   SITE,
@@ -74,7 +75,27 @@ const ROOT = path.resolve(__dirname, '..');
 const DIST = path.join(ROOT, 'dist');
 const SRC_ASSETS = path.join(ROOT, 'src', 'assets');
 
+/* Gan ?v=<hash noi dung> vao link CSS/JS trong /assets/: file doi thi duong dan doi,
+   trinh duyet tai ban moi ngay thay vi dung ban cu da luu (GitHub Pages cho luu 10 phut). */
+const assetVersions = new Map();
+function assetVersion(relPath) {
+  if (!assetVersions.has(relPath)) {
+    const file = path.join(SRC_ASSETS, relPath);
+    assetVersions.set(relPath, fs.existsSync(file)
+      ? crypto.createHash('sha1').update(fs.readFileSync(file)).digest('hex').slice(0, 8)
+      : '');
+  }
+  return assetVersions.get(relPath);
+}
+function versionAssets(html) {
+  return html.replace(/\b(href|src)="(\/(?:[^"?#]*\/)?assets\/([^"?#]+\.(?:css|js)))"/g, (match, attr, url, rel) => {
+    const v = assetVersion(rel);
+    return v ? `${attr}="${url}?v=${v}"` : match;
+  });
+}
+
 function writeRouteHtml(routePath, html) {
+  html = versionAssets(html);
   const normalized = routePath.replace(/^\/+/, '').replace(/\/+$/, '');
   const targetDir = normalized ? path.join(DIST, normalized) : DIST;
   fs.mkdirSync(targetDir, { recursive: true });
