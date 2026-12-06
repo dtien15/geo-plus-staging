@@ -5,7 +5,7 @@
 .px{--ink:#0a1c2e;--ink2:#12304a;--mut:#4d6478;--line:#dbe5f0;--soft:#f4f8fd;--blue:#1255dc;--sky:#4f8bff;--mint:#2ab5a0;
   --ease:cubic-bezier(.22,1,.36,1);color:var(--ink);font-family:"Be Vietnam Pro","Segoe UI",system-ui,sans-serif;font-size:16.5px;line-height:1.75;overflow-x:clip}
 .px *,.px *::before,.px *::after{box-sizing:border-box}
-.px h1,.px h2,.px h3{font-family:"Bricolage Grotesque","Be Vietnam Pro",system-ui,sans-serif;color:var(--ink);margin:0}
+.px h1,.px h2,.px h3{font-family:"Bricolage Grotesque","Be Vietnam Pro",system-ui,sans-serif;color:var(--ink);margin:0;text-wrap:balance}
 .px p{margin:0;color:var(--mut)}
 .px a{color:inherit}
 .px-shell{width:min(1240px,100%);margin-inline:auto;padding-inline:32px}
@@ -199,7 +199,7 @@
 @keyframes px-breathe{50%{transform:translateX(-50%) scale(1.15);opacity:.7}}
 .pxcta .px-eyebrow{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#d6e5ff!important}.pxcta .px-eyebrow::before{background:#9bf0d6}
 .pxcta h2{color:#fff;font-size:clamp(30px,3.8vw,52px);letter-spacing:-.04em;line-height:1.1;max-width:880px}
-.pxcta h2 em{font-style:normal;color:#9bf0d6}
+.pxcta h2 em{font-style:normal;color:#9bf0d6;background:none;-webkit-text-fill-color:currentColor}
 .pxcta>p{color:#cfe0ff;font-size:18px;max-width:640px;margin-top:18px!important}
 .pxcta>p.px-eyebrow{font-size:11.5px;max-width:none;margin-top:0!important}
 .pxcta .px-actions{justify-content:center}
@@ -395,6 +395,7 @@ button.pxb--ghost{border:1.5px solid rgba(10,28,46,.18)}
 
 /* Tieu de hien theo tu */
 .pxw{display:inline-block;will-change:transform}
+.pxw.pxw-in{display:inline;will-change:auto}
 .js-motion .pxw{opacity:0;transform:translateY(.55em) rotate(2deg)}
 .js-motion .is-words .pxw{opacity:1;transform:none;transition:opacity .7s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--i) * 45ms)}
 

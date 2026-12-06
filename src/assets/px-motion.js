@@ -28,14 +28,17 @@
     nodes.forEach(function (node) {
       if (node.nodeType === 3) {
         var frag = document.createDocumentFragment();
-        node.textContent.split(/(\s+)/).forEach(function (part) {
+        /* Chu dinh lien sau the (vd. "?" sau </em>) de hien thi inline, tranh bi ngat xuong dong rieng */
+        var glued = node.previousSibling && node.previousSibling.nodeType === 1 && /^\S/.test(node.textContent);
+        node.textContent.split(/(\s+)/).forEach(function (part, k) {
           if (!part) return;
           if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
-          var s = document.createElement('span'); s.className = 'pxw'; s.style.setProperty('--i', i++); s.textContent = part; frag.appendChild(s);
+          var s = document.createElement('span'); s.className = (glued && k === 0) ? 'pxw pxw-in' : 'pxw'; s.style.setProperty('--i', i++); s.textContent = part; frag.appendChild(s);
         });
         h.replaceChild(frag, node);
       } else if (node.nodeType === 1 && node.tagName !== 'BR') {
-        node.classList.add('pxw'); node.style.setProperty('--i', i++);
+        /* The long (em, strong...) giu inline de cum chu xuong dong tu nhien; chi hien dan bang opacity */
+        node.classList.add('pxw', 'pxw-in'); node.style.setProperty('--i', i++);
       }
     });
   }

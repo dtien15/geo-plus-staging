@@ -94,6 +94,14 @@ h3 {
   line-height: 1.22;
   margin-top: 0;
   letter-spacing: -0.025em;
+  /* Chia đều chữ giữa các dòng, tránh một chữ rơi lẻ xuống dòng cuối */
+  text-wrap: balance;
+}
+
+/* Tiêu đề nhiều câu: mỗi câu một khối để cân dòng riêng (text-wrap không cân khi có <br>) */
+.h-line {
+  display: block;
+  text-wrap: balance;
 }
 
 h1 {

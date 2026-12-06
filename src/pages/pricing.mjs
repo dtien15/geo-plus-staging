@@ -123,16 +123,16 @@ export function renderPricingHubPage() {
     .map((service) => {
       const info = SPECIALIZED_SERVICE_PRICING[service.slug];
       return `
-        <tr>
-          <th scope="row">
+        <tr role="row">
+          <th scope="row" role="rowheader">
             <a href="${escapeHtml(service.href)}">${escapeHtml(service.name)}</a>
           </th>
-          <td>
+          <td role="cell" data-label="Chi phí">
             <strong style="color:var(--blue-brand)">${escapeHtml(priceOf(info))}</strong>
             <div style="font-size:0.82rem;color:var(--text-muted)">${escapeHtml(unitOf(info))}</div>
           </td>
-          <td>${escapeHtml(info.whatWeDo[0])}</td>
-          <td>${escapeHtml(info.outcomes[0])}</td>
+          <td role="cell" data-label="Công việc chính">${escapeHtml(info.whatWeDo[0])}</td>
+          <td role="cell" data-label="Kết quả đạt được">${escapeHtml(info.outcomes[0])}</td>
         </tr>
       `;
     })
@@ -216,17 +216,17 @@ export function renderPricingHubPage() {
           <a class="card__more" href="/dich-vu-geo/">Xem tất cả Dịch vụ GEO →</a>
         </div>
 
-        <div class="table-wrap" data-reveal data-delay="60">
-          <table class="geo-table">
-            <thead>
-              <tr>
-                <th scope="col">Dịch vụ</th>
-                <th scope="col">Chi phí</th>
-                <th scope="col">Công việc chính</th>
-                <th scope="col">Kết quả đạt được</th>
+        <div class="table-wrap table-wrap--stack" data-reveal data-delay="60">
+          <table class="geo-table" role="table">
+            <thead role="rowgroup">
+              <tr role="row">
+                <th scope="col" role="columnheader">Dịch vụ</th>
+                <th scope="col" role="columnheader">Chi phí</th>
+                <th scope="col" role="columnheader">Công việc chính</th>
+                <th scope="col" role="columnheader">Kết quả đạt được</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody role="rowgroup">
               ${specializedRows}
             </tbody>
           </table>

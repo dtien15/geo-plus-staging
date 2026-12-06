@@ -123,6 +123,23 @@ body{background:#fff;color:var(--px-ink);-webkit-font-smoothing:antialiased;text
 .geo-table th,.table-wrap th{background:linear-gradient(180deg,#f4f8fd,#eaf1fb);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--px-ink-2)}
 .geo-table tr:nth-child(even) td,.table-wrap tr:nth-child(even) td{background:#fafcff}
 .geo-table tr:hover td,.table-wrap tr:hover td{background:#f0f6ff}
+/* Giữ cuộn ngang cho bảng rộng (dòng trên bo góc bằng overflow:hidden làm mất cột cuối trên màn hẹp) */
+.table-wrap{overflow-x:auto}
+/* Bảng có .table-wrap--stack: trên điện thoại mỗi dòng thành một thẻ, nhãn cột lấy từ data-label */
+@media (max-width:640px){
+  .table-wrap--stack .geo-table{min-width:0;border:0;border-radius:0!important;box-shadow:none}
+  .table-wrap--stack .geo-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .table-wrap--stack .geo-table,.table-wrap--stack .geo-table tbody,.table-wrap--stack .geo-table tr,
+  .table-wrap--stack .geo-table th,.table-wrap--stack .geo-table td{display:block;width:auto}
+  .table-wrap--stack .geo-table tbody tr{padding:18px 18px 16px;border-bottom:1px solid var(--px-line)}
+  .table-wrap--stack .geo-table tbody tr:last-child{border-bottom:0}
+  .table-wrap--stack .geo-table tbody tr:nth-child(even){background:#fafcff}
+  .table-wrap--stack .geo-table tbody th,.table-wrap--stack .geo-table td{padding:0;border:0;background:none!important}
+  .table-wrap--stack .geo-table tbody th{margin-bottom:12px;font-size:17px;letter-spacing:-.01em;text-transform:none;line-height:1.35}
+  .table-wrap--stack .geo-table td{line-height:1.6}
+  .table-wrap--stack .geo-table td+td{margin-top:12px}
+  .table-wrap--stack .geo-table td[data-label]::before{content:attr(data-label);content:attr(data-label) / "";display:block;margin-bottom:3px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--px-mut)}
+}
 
 /* ---------- FAQ ---------- */
 .gp-service-faq details{border-radius:16px;transition:background .3s}
