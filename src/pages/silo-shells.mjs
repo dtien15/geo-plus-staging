@@ -73,7 +73,6 @@ export function getShellPages() {
             content: `
               <section class="hero hero--compact">
                 <div class="container" data-hero-step="1">
-                  <span class="eyebrow">${escapeHtml(group.label)}</span>
                   <h1>${escapeHtml(group.label)}</h1>
                   <p class="hero__summary">${escapeHtml(group.description)}</p>
                   <div class="btn-group">
@@ -86,7 +85,6 @@ export function getShellPages() {
                 <div class="container">
                   <div class="section__header" data-reveal>
                     <div>
-                      <span class="eyebrow">Bài viết chuẩn GEO</span>
                       <h2>Tài liệu nền tảng &amp; hướng dẫn thực hành</h2>
                     </div>
                   </div>
@@ -142,7 +140,6 @@ export function getShellPages() {
             content: `
               <section class="hero hero--compact">
                 <div class="container" data-hero-step="1">
-                  <span class="eyebrow">${escapeHtml(group.label)}</span>
                   <h1>${escapeHtml(group.label)}</h1>
                   <p class="hero__summary">${escapeHtml(group.description)}</p>
                   <div class="btn-group">
@@ -187,7 +184,6 @@ export function getShellPages() {
               content: `
                 <section class="hero hero--compact">
                   <div class="container" data-hero-step="1">
-                    <span class="eyebrow">Hệ sinh thái · ${escapeHtml(industry.name)}</span>
                     <h1>${escapeHtml(industry.headline)}</h1>
                     <p class="hero__summary">${escapeHtml(industry.summary)}</p>
                     <div class="btn-group">
@@ -246,7 +242,6 @@ export function getShellPages() {
             content: `
               <section class="hero hero--compact">
                 <div class="container" data-hero-step="1">
-                  <span class="eyebrow">${escapeHtml(group.label)}</span>
                   <h1>${escapeHtml(child.label)}</h1>
                   <p class="hero__summary">
                     Nội dung thuộc nhóm <strong>${escapeHtml(group.label)}</strong>, kết nối đồng bộ với <a href="/dich-vu-geo/">Dịch vụ GEO</a> và <a href="/dich-vu-geo/audit-ai-visibility/">Audit AI Visibility</a>.
@@ -306,7 +301,6 @@ export function getShellPages() {
           content: `
             <section class="hero hero--compact">
               <div class="container" data-hero-step="1">
-                <span class="eyebrow">Dịch vụ GEO · ${escapeHtml(service.priorityTag)}</span>
                 <h1>${escapeHtml(service.name)}</h1>
                 <p class="hero__summary">${escapeHtml(service.shortDesc)}</p>
                 <ul class="check-list">
@@ -397,7 +391,6 @@ export function getShellPages() {
             content: `
               <section class="hero hero--compact">
                 <div class="container" data-hero-step="1">
-                  <span class="eyebrow">Hướng dẫn GEO</span>
                   <h1>${escapeHtml(cluster.title)}</h1>
                   <p class="hero__summary">
                     Tài liệu hỗ trợ cho <a href="${escapeHtml(service.href)}">${escapeHtml(service.keyword)}</a>. Kiểm tra hiện trạng website ngay với <a href="/dich-vu-geo/audit-ai-visibility/">dịch vụ audit AI visibility</a>.
@@ -434,7 +427,6 @@ export function getShellPages() {
           content: `
             <section class="hero hero--compact">
               <div class="container" data-hero-step="1">
-                <span class="eyebrow">Hướng dẫn · Audit AI Visibility</span>
                 <h1>${escapeHtml(cluster.title)}</h1>
                 <p class="hero__summary">
                   Tài liệu hỗ trợ trực tiếp cho <a href="/dich-vu-geo/audit-ai-visibility/">dịch vụ audit AI visibility</a>.
@@ -467,7 +459,6 @@ export function getShellPages() {
           content: `
             <section class="hero hero--compact">
               <div class="container" data-hero-step="1">
-                <span class="eyebrow">Thông tin doanh nghiệp</span>
                 <h1>${escapeHtml(support.label)}</h1>
                 <p class="hero__summary">
                   ${escapeHtml(support.summary)} ${SITE.email ? `Email: <a href="mailto:${escapeHtml(SITE.email)}">${escapeHtml(SITE.email)}</a> · ` : ''}Hotline: <a href="${escapeHtml(SITE.phoneHref)}">${escapeHtml(SITE.phone)}</a>.

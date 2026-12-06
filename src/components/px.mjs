@@ -123,7 +123,7 @@ export function pxAnswer({ id = 'tra-loi-nhanh', question, answer, facts = [] })
 /* ------------------------------------------------------------ TIEU DE */
 export function pxHead({ eyebrow, title, lead, align = 'split' }) {
   return `<div class="pxs-head ${align === 'center' ? 'is-center' : ''}">
-    <div>${eyebrow ? `<p class="px-eyebrow">${e(eyebrow)}</p>` : ''}<h2>${title}</h2></div>
+    <div><h2>${title}</h2></div>
     ${lead ? `<p>${e(lead)}</p>` : ''}
   </div>`;
 }
@@ -211,7 +211,6 @@ export function pxFit({ fit = [], notFit = [] }) {
 export function pxPrice({ id = 'bang-gia', name, price, unit, items = [], actions = [], note = '' }) {
   return `<div class="pxpr" id="${e(id)}">
     <div class="pxpr-main">
-      <p class="px-eyebrow">Chi phí tham khảo</p>
       <h2>${e(name)}</h2>
       <p class="pxpr-price"><strong>${e(price)}</strong><span>${e(unit)}</span></p>
       ${note ? `<p class="pxpr-note">${e(note)}</p>` : ''}
@@ -225,7 +224,6 @@ export function pxPrice({ id = 'bang-gia', name, price, unit, items = [], action
 export function pxFaq(faqs, { title = 'Câu hỏi thường gặp', lead = '', ask = 'Hỏi trực tiếp đội ngũ' } = {}) {
   return `<div class="pxf">
     <div class="pxf-side">
-      <p class="px-eyebrow">FAQ</p>
       <h2>${e(title)}</h2>
       ${lead ? `<p>${e(lead)}</p>` : ''}
       ${ask ? `<a class="pxb pxb--ghost" href="/lien-he/">${e(ask)}</a>` : ''}
@@ -250,7 +248,6 @@ export function pxCta({ eyebrow = 'Bắt đầu', title, text, actions = [], for
     <span class="pxcta-chip c2" aria-hidden="true">[1] website-cua-ban.vn</span>
     <span class="pxcta-chip c3" aria-hidden="true">4 nền tảng AI</span>
     <span class="pxcta-chip c4" aria-hidden="true">[2] báo ngành</span>
-    <p class="px-eyebrow">${e(eyebrow)}</p>
     <h2>${title}</h2>
     ${text ? `<p>${e(text)}</p>` : ''}
     ${form ? `<form class="pxcta-form" action="${e(form.action || '/lien-he/')}" method="get">

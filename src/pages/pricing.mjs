@@ -194,7 +194,6 @@ export function renderPricingHubPage() {
       <div class="container">
         <div class="section__header" data-reveal>
           <div>
-            <span class="eyebrow">3 gói trọng tâm</span>
             <h2 id="packages-heading">Chi tiết gói dịch vụ &amp; kết quả đạt được</h2>
           </div>
           <p>${pending('Khấu trừ 100% phí Audit khi nâng cấp lên Gói GEO trọn gói.', 'Mỗi gói ghi rõ việc chúng tôi làm và kết quả bạn nhận được. Chi phí được báo theo website.')}</p>
@@ -210,7 +209,6 @@ export function renderPricingHubPage() {
       <div class="container">
         <div class="section__header" data-reveal>
           <div>
-            <span class="eyebrow">Triển khai theo từng lớp</span>
             <h2 id="specialized-pricing-heading">Bảng giá 5 dịch vụ chuyên sâu (tích hợp trong trang dịch vụ)</h2>
           </div>
           <a class="card__more" href="/dich-vu-geo/">Xem tất cả Dịch vụ GEO →</a>
@@ -338,7 +336,6 @@ export function renderAuditPricingPage() {
       <div class="container">
         <div class="section__header" data-reveal>
           <div>
-            <span class="eyebrow">2 tùy chọn kiểm toán</span>
             <h2 id="audit-tiers-title">Chọn gói Audit phù hợp quy mô website</h2>
           </div>
         </div>
@@ -465,7 +462,6 @@ export function renderFullPackagePricingPage() {
       <div class="container">
         <div class="section__header" data-reveal>
           <div>
-            <span class="eyebrow">Gói triển khai toàn diện</span>
             <h2 id="full-tiers-title">So sánh gói GEO Growth &amp; GEO Enterprise</h2>
           </div>
         </div>

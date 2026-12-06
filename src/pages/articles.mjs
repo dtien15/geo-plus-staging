@@ -70,7 +70,6 @@ export function renderArticlePage(article) {
           ${body}
           <div class="pxart-next">
             <div>
-              <p class="px-eyebrow">Áp dụng cho website của bạn</p>
               <p>Xem chi tiết <a href="${escapeHtml(article.targetServiceHref)}">${escapeHtml(article.targetServiceLabel)}</a> hoặc bắt đầu bằng <a href="/dich-vu-geo/audit-ai-visibility/">Audit AI Visibility</a> để biết thương hiệu đang ở đâu trên AI.</p>
             </div>
             <a class="pxb pxb--pri" href="/lien-he/">Đặt lịch tư vấn${PX_ARROW}</a>

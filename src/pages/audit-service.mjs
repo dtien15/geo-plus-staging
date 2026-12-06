@@ -117,7 +117,6 @@ ${TIEN_SPRITE}
     <div class="wrap">
       <div class="sec-head reveal">
         <div>
-          <span class="kicker"><b>Vì sao</b>Cách khách tìm đã đổi</span>
           <h2 id="vi-sao">Khách hàng đang hỏi AI, <em>không chỉ tìm trên Google</em></h2>
         </div>
         <p>Trang kết quả tìm kiếm cho khách mười đường link để tự chọn. AI đưa ra một câu trả lời và chỉ nhắc vài thương hiệu. Nếu bạn không nằm trong đó, khách gần như không biết đến bạn.</p>
@@ -174,7 +173,6 @@ ${TIEN_SPRITE}
     <div class="wrap">
       <div class="sec-head reveal">
         <div>
-          <span class="kicker"><b>01</b>Phạm vi kiểm tra</span>
           <h2 id="h-pham-vi">Sáu nhóm yếu tố quyết định <em>AI có nhắc đến bạn</em> hay không</h2>
         </div>
         <p>Mỗi nhóm được rà soát riêng và chấm điểm, để bạn thấy rõ điểm yếu nằm ở đâu thay vì một con số chung chung.</p>
@@ -280,7 +278,6 @@ ${TIEN_SPRITE}
     <div class="wrap">
       <div class="sec-head reveal">
         <div>
-          <span class="kicker"><b>02</b>Quy trình</span>
           <h2 id="h-quy-trinh">Bốn bước từ lúc gửi yêu cầu <em>đến khi nhận báo cáo</em></h2>
         </div>
         <p>Mỗi bước có đầu ra rõ ràng, bạn luôn biết chúng tôi đang làm gì và tiếp theo là gì.</p>
@@ -299,7 +296,6 @@ ${TIEN_SPRITE}
     <div class="wrap">
       <div class="sec-head reveal">
         <div>
-          <span class="kicker"><b>03</b>Kết quả khách nhận được</span>
           <h2 id="h-ket-qua">Ba tài liệu <em>dùng được ngay</em> sau buổi bàn giao</h2>
         </div>
         <p>Bạn biết mình đang ở đâu, vướng ở đâu và nên làm gì trước, kể cả khi đội của bạn tự triển khai.</p>
