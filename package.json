@@ -12,6 +12,7 @@
     "icons": "node scripts/icons.mjs"
   },
   "devDependencies": {
+    "@lobehub/icons-static-svg": "^1.107.0",
     "lucide-static": "^1.87.0"
   }
 }

@@ -1925,3 +1925,7 @@ img {
     transform: none;
   }
 }
+
+/* Logo nen tang AI (src/components/ai-logos.mjs) */
+.ai-logo{display:inline-block;width:1em;height:1em;flex:none;vertical-align:-.15em}
+.ai-logo--chatgpt{color:#0d0d0d}

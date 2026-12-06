@@ -91,14 +91,21 @@ export const SILO_GROUPS = [
     href: '/dich-vu-geo/',
     hubKeyword: 'dịch vụ GEO',
     description: 'Triển khai toàn diện từ Audit AI Visibility, tối ưu nội dung, Schema & Entity đến theo dõi trích dẫn AI.',
+    /* Mega menu: cac dich vu xep theo nhom (section = chi so trong menuSections). Them dich vu moi chi can them vao children. */
+    menuSections: [
+      { title: 'Bắt đầu', featured: true },
+      { title: 'Nội dung & uy tín' },
+      { title: 'Kỹ thuật' },
+      { title: 'Đo lường' },
+    ],
     children: [
-      { label: 'Audit AI Visibility', href: '/dich-vu-geo/audit-ai-visibility/', featured: true, badge: 'Khởi điểm' },
-      { label: 'Gói GEO trọn gói', href: '/dich-vu-geo/goi-geo-tron-goi/', featured: true, badge: 'Chủ lực' },
-      { label: 'Tối ưu nội dung cho AI', href: '/dich-vu-geo/toi-uu-noi-dung-cho-ai/' },
-      { label: 'Schema & Entity', href: '/dich-vu-geo/schema-entity/' },
-      { label: 'llms.txt & crawl AI', href: '/dich-vu-geo/llms-txt-crawl-ai/' },
-      { label: 'Digital PR & brand mentions', href: '/dich-vu-geo/digital-pr-brand-mentions/' },
-      { label: 'Theo dõi trích dẫn AI', href: '/dich-vu-geo/theo-doi-trich-dan-ai/' },
+      { label: 'Audit AI Visibility', href: '/dich-vu-geo/audit-ai-visibility/', featured: true, badge: 'Khởi điểm', section: 0, icon: 'scan-search', desc: 'Đo mức độ thương hiệu được 4 nền tảng AI nhắc tên, chỉ ra điểm nghẽn.' },
+      { label: 'Gói GEO trọn gói', href: '/dich-vu-geo/goi-geo-tron-goi/', featured: true, badge: 'Chủ lực', section: 0, icon: 'layers', desc: 'Triển khai đồng bộ kỹ thuật, nội dung, Schema và tín hiệu thương hiệu.' },
+      { label: 'Tối ưu nội dung cho AI', href: '/dich-vu-geo/toi-uu-noi-dung-cho-ai/', section: 1, icon: 'file-text', desc: 'Viết lại nội dung dạng trả lời trực diện để AI dễ trích dẫn.' },
+      { label: 'Schema & Entity', href: '/dich-vu-geo/schema-entity/', section: 2, icon: 'braces', desc: 'Dữ liệu có cấu trúc JSON-LD giúp AI hiểu đúng thực thể thương hiệu.' },
+      { label: 'llms.txt & crawl AI', href: '/dich-vu-geo/llms-txt-crawl-ai/', section: 2, icon: 'bot', desc: 'Cấu hình robots.txt, llms.txt, sitemap để bot AI đọc trọn nội dung.' },
+      { label: 'Digital PR & brand mentions', href: '/dich-vu-geo/digital-pr-brand-mentions/', section: 1, icon: 'megaphone', desc: 'Tăng tần suất được nhắc tên trên báo ngành và nguồn uy tín.' },
+      { label: 'Theo dõi trích dẫn AI', href: '/dich-vu-geo/theo-doi-trich-dan-ai/', section: 3, icon: 'trending-up', desc: 'Giám sát tỷ lệ xuất hiện, sắc thái câu trả lời và nguồn được trích.' },
     ],
   },
   {

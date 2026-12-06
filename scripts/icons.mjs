@@ -82,3 +82,46 @@ ${Object.entries(ALIASES).map(([a, k]) => `ICONS['${a}'] = ICONS['${k}'];`).join
 `;
 fs.writeFileSync(path.join(root, 'src', 'data', 'icons.mjs'), out);
 console.log(`Da ghi ${entries.length} icon (lucide-static v${version}) vao src/data/icons.mjs`);
+
+/* ---------- Logo 4 nen tang AI (lay tu @lobehub/icons-static-svg, MIT) ----------
+   Logo la nhan hieu cua tung cong ty, chi dung de goi ten nen tang. Them nen tang: them dong vao AI_LOGO_MAP. */
+const AI_LOGO_MAP = {
+  chatgpt: { name: 'ChatGPT', file: 'openai' },
+  aio: { name: 'AI Overviews', file: 'google-color' },
+  perplexity: { name: 'Perplexity', file: 'perplexity-color' },
+  gemini: { name: 'Gemini', file: 'gemini-color' },
+};
+const lobeDir = path.join(root, 'node_modules', '@lobehub', 'icons-static-svg');
+if (!fs.existsSync(lobeDir)) {
+  console.error('Chua cai @lobehub/icons-static-svg. Chay: npm install');
+  process.exit(1);
+}
+const lobeVersion = JSON.parse(fs.readFileSync(path.join(lobeDir, 'package.json'), 'utf8')).version;
+const logoEntries = Object.entries(AI_LOGO_MAP).map(([key, { name, file }]) => {
+  const svg = fs.readFileSync(path.join(lobeDir, 'icons', `${file}.svg`), 'utf8');
+  const viewBox = (svg.match(/viewBox="([^"]+)"/) || [])[1] || '0 0 24 24';
+  const rootTag = (svg.match(/<svg[^>]*>/) || [''])[0];
+  const fillRule = (rootTag.match(/fill-rule="([^"]+)"/) || [])[1] || '';
+  let i = 0;
+  const ids = {};
+  const inner = svg
+    .replace(/^[\s\S]*?<svg[^>]*>/, '')
+    .replace(/<\/svg>[\s\S]*$/, '')
+    .replace(/<title>[\s\S]*?<\/title>/, '')
+    // id gradient on dinh, moi lan chen se gan them hau to rieng (xem src/components/ai-logos.mjs)
+    .replace(/id="([^"]+)"/g, (m, id) => `id="${(ids[id] = `ai-${key}-${i++}`)}"`)
+    .replace(/url\(#([^)]+)\)/g, (m, id) => `url(#${ids[id] || id})`)
+    .replace(/\s*\n\s*/g, '')
+    .trim();
+  return `  ${key}: { name: '${name}', viewBox: '${viewBox}', fillRule: '${fillRule}', svg: '${inner.replace(/'/g, "\'")}' },`;
+});
+fs.writeFileSync(
+  path.join(root, 'src', 'data', 'ai-logos.mjs'),
+  `/* FILE TU SINH boi scripts/icons.mjs tu @lobehub/icons-static-svg v${lobeVersion} (giay phep MIT). Khong sua tay.
+   Logo la nhan hieu cua OpenAI, Google, Perplexity; chi dung de goi ten nen tang AI. */
+export const AI_LOGOS = {
+${logoEntries.join('\n')}
+};
+`
+);
+console.log(`Da ghi ${logoEntries.length} logo nen tang AI vao src/data/ai-logos.mjs`);

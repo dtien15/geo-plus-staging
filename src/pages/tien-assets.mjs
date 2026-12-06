@@ -1,5 +1,7 @@
 /* Phan dung chung cho giao dien cua Tien (moi trang: header, footer, Trang chu, Dich vu GEO, Audit, Lien he).
    TIEN_HEAD duoc renderLayout chen vao <head> cua moi trang. */
+import { aiLogo, aiName, AI_ENGINE_KEYS } from '../components/ai-logos.mjs';
+
 // layout.mjs import file nay, nen dung ham escape rieng de tranh vong import
 function escapeHtml(value = '') {
   return String(value)
@@ -45,10 +47,7 @@ export function renderEngineDock(label = 'Kiểm tra trên 4 nền tảng AI') {
   return `<div class="engines">
             <span class="lbl">${escapeHtml(label)}</span>
             <div class="eng-dock" id="eng-dock">
-              <span class="pill live"><span class="g g0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/><path d="M9 11h6M9 14h3"/></svg></span>ChatGPT</span>
-              <span class="pill"><span class="g g1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/></svg></span>AI Overviews</span>
-              <span class="pill"><span class="g g2"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span>Perplexity</span>
-              <span class="pill"><span class="g g3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c.7 4.7 4.3 8.3 9 9-4.7.7-8.3 4.3-9 9-.7-4.7-4.3-8.3-9-9 4.7-.7 8.3-4.3 9-9z"/></svg></span>Gemini</span>
+              ${AI_ENGINE_KEYS.map((k, i) => `<span class="pill${i === 0 ? ' live' : ''}"><span class="g">${aiLogo(k)}</span>${aiName(k)}</span>`).join('')}
             </div>
           </div>`;
 }
@@ -69,14 +68,13 @@ function renderSimAnswer(str) {
  */
 export function renderHeroSim(scenes, { score = '3/4', status = ['ok', 'no', 'ok', 'ok'] } = {}) {
   const first = scenes[0];
-  const engines = ['ChatGPT', 'AI Overviews', 'Perplexity', 'Gemini'];
   const statusText = { ok: 'Được nhắc', no: 'Chưa nhắc' };
   return `<div class="viz" id="hero-viz" aria-hidden="true" data-scenes="${escapeHtml(JSON.stringify(scenes))}">
           <div class="sim">
             <div class="sim-top">
               <div class="sim-dots"><i></i><i></i><i></i></div>
               <div class="sim-tabs" id="sim-tabs">
-                ${engines.map((name, i) => `<span${i === first.e ? ' class="on"' : ''}>${name}</span>`).join('')}
+                ${AI_ENGINE_KEYS.map((k, i) => `<span${i === first.e ? ' class="on"' : ''}>${aiLogo(k)}${aiName(k)}</span>`).join('')}
                 <b class="sim-ind"></b>
               </div>
             </div>
@@ -102,7 +100,7 @@ export function renderHeroSim(scenes, { score = '3/4', status = ['ok', 'no', 'ok
               <div class="eng-main">
                 <small>Nền tảng nhắc đến bạn</small>
                 <div class="er-grid">
-                  ${engines.map((name, i) => `<div class="er">${name}<span class="st ${status[i]}">${statusText[status[i]]}</span></div>`).join('\n                  ')}
+                  ${AI_ENGINE_KEYS.map((k, i) => `<div class="er"><span class="er-n">${aiLogo(k)}${aiName(k)}</span><span class="st ${status[i]}">${statusText[status[i]]}</span></div>`).join('\n                  ')}
                 </div>
               </div>
             </div>

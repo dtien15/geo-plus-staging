@@ -1,7 +1,8 @@
 /* HERO TRANG CHU — chuyen dong (GSAP). Khong JS / giam chuyen dong: hien day du, dung yen.
    1. Chu hien lan luot, tieu de truot len theo tung dong.
    2. Khung minh hoa nghieng 3D roi duoi thang dan khi cuon (khong can ScrollTrigger).
-   3. Mo phong AI tra loi: cau tra loi hien dan, to sang tu khoa, nguon [1][2][3] sang theo; doi tab nen tang moi vong.
+   3. Mo phong AI tra loi (kich ban trong data-scenes): go cau hoi, doc nguon, tra loi tung chu,
+      to sang tu khoa, nguon duoc trich dan sang len; moi kich ban mot nen tang.
    4. Quang sang va khung nghieng nhe theo chuot. Dung het khi ra khoi man hinh hoac doi tab trinh duyet. */
 (function () {
   'use strict';
@@ -34,7 +35,10 @@
   if (reduce || !gsap) return;
 
   var q = function (s) { return hero.querySelectorAll(s); };
-  var lines = q('.hx-line'), sups = q('.hx-line sup'), srcs = q('.hx-src'), sigs = q('.hx-signals li'), bubble = hero.querySelector('.hx-q'), skel = hero.querySelector('.hx-skel');
+  var $ = function (s) { return hero.querySelector(s); };
+  var scenes = []; try { scenes = JSON.parse(shot.getAttribute('data-scenes') || '[]'); } catch (e) { scenes = []; }
+  var bubble = $('.hx-q'), qText = $('.hx-q-text'), think = $('.hx-think'), answer = $('.hx-a'), line = $('.hx-line'), who = $('.hx-a-name');
+  var srcs = Array.prototype.slice.call(q('.hx-src')), sigs = q('.hx-signals li'), avs = Array.prototype.slice.call(q('.hx-av i'));
 
   /* ---------- 1. Vao trang ---------- */
   gsap.set(q('.hx-badge, .hx-lead, .hx-actions, .hx-engines li'), { opacity: 0, y: 24 });
@@ -79,34 +83,60 @@
   }
 
   /* ---------- 3. Mo phong AI tra loi ---------- */
-  var tl = null, timer = 0, started = false, visible = true;
-  function play() {
-    if (!started || !visible || document.hidden) return;
-    if (tl) tl.kill();
-    clearTimeout(timer);
-    shot.classList.remove('is-run'); void shot.offsetWidth;
-    gsap.set(bubble, { opacity: 0, y: 14, scale: .97, transformOrigin: '100% 100%' });
-    gsap.set(lines, { opacity: 0, y: 10 });
-    gsap.set(sups, { scale: 0 });
-    gsap.set(skel, { opacity: 0 });
-    gsap.set(srcs, { opacity: .38, x: 0 });
-    gsap.set(sigs, { opacity: .38, scale: 1 });
-    srcs.forEach(function (el) { el.classList.remove('is-hit'); });
-    tl = gsap.timeline({ defaults: { ease: 'power3.out' } })
-      .to(bubble, { opacity: 1, y: 0, scale: 1, duration: .55 })
-      .to(skel, { opacity: 1, duration: .3 }, '+=.15')
-      .to(lines[0], { opacity: 1, y: 0, duration: .6 }, '+=.45')
-      .call(function () { lines[0].style.setProperty('--md', '0s'); lines[1] && lines[1].style.setProperty('--md', '1.5s'); shot.classList.add('is-run'); })
-      .to(sups[0], { scale: 1, duration: .45, ease: 'back.out(3)' }, '+=.3')
-      .to(srcs[0], { opacity: 1, duration: .5, onStart: function () { srcs[0].classList.add('is-hit'); } }, '<')
-      .to(lines[1], { opacity: 1, y: 0, duration: .6 }, '+=.35')
-      .to([sups[1], sups[2]], { scale: 1, duration: .45, ease: 'back.out(3)', stagger: .15 }, '+=.3')
-      .to([srcs[1], srcs[2]], { opacity: 1, duration: .5, stagger: .15, onStart: function () { srcs[1].classList.add('is-hit'); srcs[2].classList.add('is-hit'); } }, '<')
-      .to(skel, { opacity: .45, duration: .4 }, '<')
-      .fromTo(sigs, { scale: .85 }, { opacity: 1, scale: 1, duration: .45, ease: 'back.out(2.4)', stagger: .12 }, '+=.2')
-      .call(function () { timer = setTimeout(function () { setTab((active + 1) % tabs.length); play(); }, 3600); });
+  function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  /* {x} -> mark, [n] -> sup; moi chu boc trong .w de hien lan luot */
+  function words(str) {
+    return esc(str).replace(/ ?\[(\d)\]/g, '^$1').split(/(\{[^}]*\}|\^\d|\s+)/).map(function (part) {
+      if (!part) return '';
+      if (/^\s+$/.test(part)) return ' ';
+      if (part.charAt(0) === '{') return '<mark>' + part.slice(1, -1).split(' ').map(function (w) { return '<span class="w">' + w + '</span>'; }).join(' ') + '</mark>';
+      if (part.charAt(0) === '^') return '<sup class="w">' + part.slice(1) + '</sup>';
+      return '<span class="w">' + part + '</span>';
+    }).join('');
   }
-  function pause() { if (tl) tl.pause(); clearTimeout(timer); }
+  var tl = null, started = false, visible = true, idx = 0;
+  function play() {
+    if (!started || !visible || document.hidden || !scenes.length) return;
+    if (tl) tl.kill();
+    var sc = scenes[idx], text = { n: 0 };
+    var cited = []; sc.a.replace(/\[(\d)\]/g, function (_, n) { cited.push(n); });
+    setTab(sc.e);
+    avs.forEach(function (el, k) { el.classList.toggle('is-on', k === sc.e); });
+    if (who && tabs[sc.e]) who.textContent = tabs[sc.e].textContent;
+    line.innerHTML = words(sc.a);
+    var ws = line.querySelectorAll('.w'), marks = line.querySelectorAll('mark');
+    var hits = srcs.filter(function (el) { return cited.indexOf(el.getAttribute('data-n')) > -1; });
+    srcs.forEach(function (el) { el.classList.remove('is-hit'); });
+    Array.prototype.forEach.call(sigs, function (el) { el.classList.remove('is-on'); });
+    shot.classList.add('is-run');
+    qText.textContent = '';
+    gsap.set(bubble, { opacity: 0, y: 14, scale: .97, transformOrigin: '100% 100%' });
+    gsap.set(answer, { opacity: 0, y: 12 });
+    gsap.set(ws, { opacity: 0, y: 4 });
+    think.style.display = 'none';
+
+    tl = gsap.timeline({ defaults: { ease: 'power3.out' }, onComplete: function () { idx = (idx + 1) % scenes.length; play(); } });
+    tl.to(bubble, { opacity: 1, y: 0, scale: 1, duration: .45 })
+      .call(function () { shot.classList.add('is-typing'); })
+      .to(text, { n: sc.q.length, duration: sc.q.length * .034, ease: 'none', onUpdate: function () { qText.textContent = sc.q.slice(0, Math.round(text.n)); } })
+      .call(function () { shot.classList.remove('is-typing'); think.style.display = 'flex'; }, null, '+=.25')
+      .fromTo(think, { opacity: 0 }, { opacity: 1, duration: .25 })
+      .from(think.querySelectorAll('em'), { opacity: 0, y: 6, stagger: .2, duration: .3 })
+      .to(think, { opacity: 0, duration: .25 }, '+=.4')
+      .call(function () { think.style.display = 'none'; })
+      .to(answer, { opacity: 1, y: 0, duration: .45 })
+      .to(ws, { opacity: 1, y: 0, duration: .22, stagger: .045, ease: 'power1.out' }, '-=.15')
+      .call(function () { Array.prototype.forEach.call(marks, function (m) { m.classList.add('lit'); }); });
+    hits.forEach(function (el, k) {
+      tl.call(function () { el.classList.add('is-hit'); }, null, k ? '+=.2' : '+=.1');
+    });
+    Array.prototype.forEach.call(sigs, function (el, k) {
+      tl.call(function () { el.classList.add('is-on'); }, null, k ? '+=.15' : '+=.3');
+    });
+    tl.to({}, { duration: 3 })
+      .to([bubble, answer], { opacity: 0, y: -8, duration: .35, ease: 'power1.in' });
+  }
+  function pause() { if (tl) tl.pause(); }
   function resume() { if (!started) return; if (tl && tl.progress() < 1) { tl.resume(); } else { play(); } }
 
   new IntersectionObserver(function (en) {
@@ -114,4 +144,26 @@
     visible ? resume() : pause();
   }, { threshold: .15 }).observe(shot);
   document.addEventListener('visibilitychange', function () { document.hidden ? pause() : resume(); });
+})();
+
+/* Tieu de Trang chu: vach to sang duoi chu nhan manh ve dan khi tieu de vao man hinh.
+   Khong JS / giam chuyen dong: vach hien san. */
+(function () {
+  'use strict';
+  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var ems = document.querySelectorAll('.gp-home h2 em');
+  if (!ems.length) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      en.target.classList.remove('em-wait');
+      io.unobserve(en.target);
+    });
+  }, { threshold: 0.6 });
+  Array.prototype.forEach.call(ems, function (em) {
+    var r = em.getBoundingClientRect();
+    if (r.top < window.innerHeight && r.bottom > 0) return;
+    em.classList.add('em-wait');
+    io.observe(em);
+  });
 })();

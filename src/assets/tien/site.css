@@ -43,6 +43,45 @@
 .th .nav-hub.soon small{grid-column:1/-1;grid-row:2}
 .th .nav-hub.soon em{grid-column:2;grid-row:1;align-self:center}
 
+/* Mega menu (nhom co menuSections, hien la Dich vu GEO): panel rong theo header, dich vu xep theo nhom */
+.th .nav-item.is-mega{position:static}
+.th .nav-mega{top:calc(100% + 6px);width:min(1140px,calc(100vw - 48px));padding:0;border-radius:22px}
+.th .nav-mega::before{top:-26px;height:26px}
+.th .mega-head{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:12px 18px 12px 10px;border-bottom:1px solid var(--line)}
+.th .mega-head .nav-hub{max-width:780px}
+.th .mega-head .nav-hub small{text-wrap:pretty}
+.th .mega-all{display:inline-flex;align-items:center;gap:8px;flex:none;font-weight:600;font-size:14px;color:var(--brand);text-decoration:none;padding:9px 16px;border-radius:99px;background:var(--brand-l);transition:background .2s,color .2s}
+.th .mega-all:hover{background:var(--brand);color:#fff}
+.th .mega-all svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s var(--ease)}
+.th .mega-all:hover svg{transform:translateX(3px)}
+.th .mega-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr}
+.th .mega-col{padding:16px 10px 18px;border-left:1px solid var(--line)}
+.th .mega-col:first-child{border-left:0}
+.th .mega-col.is-featured{background:linear-gradient(180deg,var(--paper),#fff 85%)}
+.th .mega-t{margin:0 10px 10px;font:700 11px/1 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.th .mega-col ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.th .mega-card{display:flex;align-items:flex-start;gap:12px;padding:10px;border-radius:14px;text-decoration:none;color:var(--ink);transition:background .2s}
+.th a.mega-card:hover{background:var(--paper)}
+.th a.mega-card[aria-current]{background:var(--paper-2)}
+.th .mega-ico{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:var(--brand-l);color:var(--brand);transition:background .2s,color .2s,transform .3s var(--ease)}
+.th .mega-ico svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.th .is-featured .mega-ico{background:var(--brand);color:#fff}
+.th a.mega-card:hover .mega-ico{background:var(--ink);color:#fff;transform:translateY(-1px)}
+.th .mega-txt{display:grid;gap:4px;min-width:0}
+.th .mega-txt b{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:14.5px;font-weight:700;line-height:1.3}
+.th .mega-txt small{font-size:12.5px;line-height:1.45;color:var(--mut);font-weight:400}
+.th .mega-badge,.th .mega-soon{font:700 10px/1 var(--f-body);font-style:normal;letter-spacing:.04em;text-transform:uppercase;padding:4px 7px;border-radius:99px;white-space:nowrap}
+.th .mega-badge{background:var(--mint);color:var(--ink)}
+.th .mega-soon{background:var(--paper);border:1px solid var(--line);color:#7b8b97}
+.th .mega-card.is-soon{color:#8a9aa6;cursor:default}
+.th .mega-card.is-soon .mega-ico{background:var(--paper);color:#8a9aa6}
+.th .mega-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 18px;border-top:1px solid var(--line);border-radius:0 0 22px 22px;background:var(--paper);font-size:13.5px;color:var(--mut)}
+.th .mega-foot-links{display:flex;align-items:center;gap:18px;flex:none}
+.th .mega-foot a{font-weight:600;color:var(--ink);text-decoration:none}
+.th .mega-foot a:hover{color:var(--brand)}
+.th .mega-foot a.mega-cta{color:#fff;background:var(--ink);padding:8px 16px;border-radius:99px;transition:background .2s}
+.th .mega-foot a.mega-cta:hover{background:var(--brand);color:#fff}
+
 /* Breadcrumb cua khung chung: canh theo cung luoi 1200px voi header */
 .breadcrumb{background:linear-gradient(180deg,#f8fbff,#f3f7fd);border-bottom:1px solid #e1eaf5;padding:11px 0;font-family:"Be Vietnam Pro","Segoe UI",system-ui,sans-serif}
 .breadcrumb .container{max-width:1200px;margin:0 auto;padding:0 24px}
@@ -236,6 +275,18 @@
   .th .nav-item.open .nav-drop{display:block;transform:none}
   .th .nav-drop ul{border-top:0;margin:0;padding:0}
   .th .nav-hub small{display:none}
+  .th .nav-item.is-mega{position:relative}
+  .th .nav-mega{width:auto;padding:0 6px 8px 14px;border-radius:0}
+  .th .mega-head{display:block;padding:0;border:0}
+  .th .mega-all,.th .mega-foot{display:none}
+  .th .mega-grid{grid-template-columns:1fr}
+  .th .mega-col{padding:4px 0;border:0}
+  .th .mega-col.is-featured{background:none}
+  .th .mega-t{margin:10px 12px 6px}
+  .th .mega-card{align-items:center;gap:10px;padding:8px 10px}
+  .th .mega-ico{width:32px;height:32px;border-radius:9px}
+  .th .mega-ico svg{width:17px;height:17px}
+  .th .mega-txt small{display:none}
   .th .nav a.nav-cta{margin:8px 0 0;text-align:center;padding:14px 20px;font-size:16px}
 }
 @media (max-width:860px){

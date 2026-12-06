@@ -1,6 +1,7 @@
 import { SITE, SILO_GROUPS as ALL_SILO_GROUPS, SUPPORT_PAGES as ALL_SUPPORT_PAGES, isLiveHref } from '../data/site.mjs';
 import { TIEN_HEAD, LOGO_SVG } from '../pages/tien-assets.mjs';
 import { ROBOTS_META } from '../data/deployment.mjs';
+import { ICONS } from '../data/icons.mjs';
 
 // Menu va footer hien du 6 nhom; trang chua phat hanh hien ten binh thuong, khong dan toi trang 404.
 
@@ -124,6 +125,38 @@ function renderDropItem(item, currentPath, { hub = false, description = '' } = {
   return `<a class="${cls}" href="${escapeHtml(item.href)}"${current}>${inner}</a>`;
 }
 
+/** The dich vu trong mega menu: icon + ten + nhan + mo ta ngan. Trang chua phat hanh hien "Sắp có", khong co link. */
+function renderMegaCard(item, currentPath) {
+  const live = isLiveHref(item.href);
+  const badge = item.badge ? `<em class="mega-badge">${escapeHtml(item.badge)}</em>` : '';
+  const soon = live ? '' : '<em class="mega-soon">Sắp có</em>';
+  const inner = `<span class="mega-ico">${item.icon && ICONS[item.icon] ? `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICONS[item.icon]}</svg>` : ''}</span><span class="mega-txt"><b>${escapeHtml(item.label)}${badge}${soon}</b>${item.desc ? `<small>${escapeHtml(item.desc)}</small>` : ''}</span>`;
+  if (!live) return `<span class="mega-card is-soon">${inner}</span>`;
+  const current = item.href === currentPath ? ' aria-current="page"' : '';
+  return `<a class="mega-card" href="${escapeHtml(item.href)}"${current}>${inner}</a>`;
+}
+
+/** Mega menu cho nhom co menuSections (hien chi Dich vu GEO): dich vu xep theo nhom, du cho nhieu dich vu ve sau. */
+function renderMegaDrop(group, id, currentPath) {
+  const sections = group.menuSections
+    .map((sec, i) => {
+      const items = group.children.filter((child) => (child.section ?? 0) === i);
+      if (!items.length) return '';
+      return `<div class="mega-col${sec.featured ? ' is-featured' : ''}"><p class="mega-t">${escapeHtml(sec.title)}</p><ul>${items
+        .map((child) => `<li>${renderMegaCard(child, currentPath)}</li>`)
+        .join('')}</ul></div>`;
+    })
+    .join('');
+  const hubLive = isLiveHref(group.href);
+  const all = hubLive ? `<a class="mega-all" href="${escapeHtml(group.href)}">Xem tất cả ${escapeHtml(group.label)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>` : '';
+  const price = isLiveHref('/bang-gia-geo/') ? `<a href="/bang-gia-geo/">Xem Bảng giá GEO</a>` : '';
+  return `<div class="nav-drop nav-mega" id="${id}">
+            <div class="mega-head">${renderDropItem(group, currentPath, { hub: true, description: group.description })}${all}</div>
+            <div class="mega-grid">${sections}</div>
+            <div class="mega-foot"><span>Chưa rõ nên bắt đầu từ đâu? Kể cho chúng tôi tình hình hiện tại của thương hiệu.</span><span class="mega-foot-links">${price}<a class="mega-cta" href="${CONTACT_HREF}">Nhận tư vấn</a></span></div>
+          </div>`;
+}
+
 /**
  * Header dung chung (giao dien ban Audit): logo, du 6 nhom menu (moi nhom co menu con), nut Lien he.
  * Tren man hinh hep menu thu vao nut "Menu"; cac nhom mo/dong bang assets/tien/site.js.
@@ -134,9 +167,18 @@ export function renderHeader(currentPath = '/') {
     const children = group.children
       .map((child) => `<li>${renderDropItem(child, currentPath)}</li>`)
       .join('');
+    const mega = Array.isArray(group.menuSections);
+    const top = `<button class="nav-top" type="button" aria-expanded="false" aria-controls="${id}">${escapeHtml(group.label)}${CHEVRON}</button>`;
+    if (mega) {
+      return `
+        <div class="nav-item is-mega${isCurrentGroup(group, currentPath) ? ' is-current' : ''}">
+          ${top}
+          ${renderMegaDrop(group, id, currentPath)}
+        </div>`;
+    }
     return `
         <div class="nav-item${isCurrentGroup(group, currentPath) ? ' is-current' : ''}">
-          <button class="nav-top" type="button" aria-expanded="false" aria-controls="${id}">${escapeHtml(group.label)}${CHEVRON}</button>
+          ${top}
           <div class="nav-drop" id="${id}">
             ${renderDropItem(group, currentPath, { hub: true, description: group.description })}
             <ul>${children}</ul>
