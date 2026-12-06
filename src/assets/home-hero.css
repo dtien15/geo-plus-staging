@@ -145,6 +145,7 @@
   background:linear-gradient(rgba(11,87,208,.16),rgba(11,87,208,.16)) 0 88%/100% .24em no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .04em;
   transition:background-size 1s cubic-bezier(.22,1,.36,1) .25s}
 .gp.gp-home h2 em.em-wait{background-size:0 .24em}
-.gp.gp-home .gx-next-section h2 em{color:#9bf0d6;background-image:linear-gradient(rgba(155,240,214,.22),rgba(155,240,214,.22))}
+/* Khoi nen toi (Chon diem bat dau, CTA cuoi trang): chu nhan manh mau mint de doc ro tren nen xanh dam */
+.gp.gp-home .gx-next-section h2 em,.gp.gp-home .pxcta h2 em{color:#9bf0d6;background-image:linear-gradient(rgba(155,240,214,.22),rgba(155,240,214,.22))}
 @media (max-width:760px){.gp.gp-home h2,.gp.gp-home .gx-section-intro h2,.gp.gp-home .gx-evidence h2{font-size:clamp(30px,8.4vw,38px);line-height:1.1}}
 @media (prefers-reduced-motion:reduce){.gp.gp-home h2 em{transition:none}.gp.gp-home h2 em.em-wait{background-size:100% .24em}}
