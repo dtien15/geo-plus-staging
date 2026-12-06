@@ -2,7 +2,7 @@
  * Hero Trang chu: chu can giua, ben duoi la khung minh hoa rong "AI tra loi + nguon trich dan".
  * HTML san o trang thai cuoi cua kich ban dau (doc duoc khi khong co JS); /assets/home-hero.js doc
  * cac kich ban tu data-scenes de chay lap: go cau hoi -> doc nguon -> tra loi tung chu -> nguon sang len.
- * Khung minh hoa ghi ro "Minh hoa", khong trinh bay nhu ket qua do that. CSS: /assets/home-hero.css.
+ * Khung minh hoa dung ten gia dinh (website-cua-ban.vn), khong co so lieu do. CSS: /assets/home-hero.css.
  */
 import { pxGlyph } from './px.mjs';
 import { aiLogo, aiName, AI_ENGINE_KEYS } from './ai-logos.mjs';
@@ -60,7 +60,6 @@ export function renderHomeHero() {
       <div class="hx-bar">
         <span class="hx-dots" aria-hidden="true"><i></i><i></i><i></i></span>
         <div class="hx-tabs" aria-hidden="true">${AI_ENGINE_KEYS.map((k, i) => `<span${i === first.e ? ' class="is-on"' : ''}>${aiLogo(k)}${aiName(k)}</span>`).join('')}<b class="hx-tab-ink"></b></div>
-        <span class="hx-tag">Minh họa</span>
       </div>
       <div class="hx-body">
         <div class="hx-chat">
@@ -83,7 +82,6 @@ export function renderHomeHero() {
           <div class="hx-signals"><span>Tín hiệu AI cần</span><ul>${SIGNALS.map((s) => `<li class="is-on">${pxGlyph('check')}${s}</li>`).join('')}</ul></div>
         </div>
       </div>
-      <figcaption>Minh họa cách AI tổng hợp câu trả lời và dẫn nguồn · không phải kết quả đo thực tế</figcaption>
     </figure>
   </div>
 </section>`;

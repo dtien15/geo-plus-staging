@@ -2,7 +2,7 @@
  * Bo thanh phan giao dien dung chung (Big Update): hero co minh hoa dong, khoi tra loi nhanh,
  * dau hieu, quy trinh, pham vi/ket qua, FAQ, CTA, the lien quan.
  * CSS: /assets/px.css (nap o layout). Chuyen dong: /assets/premium.js + /assets/px-motion.js (GSAP, quang sang CSS; khong con WebGL o hero).
- * Moi minh hoa deu ghi ro "Minh hoa", khong trinh bay nhu so lieu that.
+ * Minh hoa khong chua so lieu do; tinh huong mau o Case study van ghi ro "Tình huống minh họa".
  */
 import { escapeHtml } from './layout.mjs';
 import { ICONS } from '../data/icons.mjs';
@@ -42,11 +42,11 @@ export function pxHero({ eyebrow, title, lead, actions = [], visual = '', meta =
 }
 
 /* --------------------------------------------------------- MINH HOA HERO */
-function frame(title, body, note = 'Minh họa · không phải số liệu đo thực tế') {
+function frame(title, body, note = '') {
   return `<figure class="pxv" aria-hidden="true">
     <div class="pxv-top"><i></i><i></i><i></i><span>${e(title)}</span></div>
     <div class="pxv-body">${body}</div>
-    <figcaption>${e(note)}</figcaption>
+    ${note ? `<figcaption>${e(note)}</figcaption>` : ''}
   </figure>`;
 }
 
