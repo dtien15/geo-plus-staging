@@ -2,16 +2,20 @@
  * Noi dung chi tiet cho trang dich vu va trang nganh (Big Update).
  * Viet cho khach hang: answer-first 40-60 tu, dau hieu can lam, quy trinh, FAQ.
  * Khong bia so lieu hieu qua; moc thoi gian la uoc tinh theo pham vi thong thuong.
+ * Thoi han va dieu khoan cho duyet di qua pending() (src/data/pricing.mjs).
  */
+import { pending } from './pricing.mjs';
+
+const BY_QUOTE = 'Chốt trong báo giá';
 
 export const SERVICE_CONTENT = {
   'goi-geo-tron-goi': {
     visual: 'package',
-    titleHtml: 'Gói GEO trọn gói <em>90 ngày</em>',
+    titleHtml: pending('Gói GEO trọn gói <em>90 ngày</em>', 'Gói GEO <em>trọn gói</em>'),
     question: 'Gói GEO trọn gói là gì?',
     answer:
-      '<b>Gói GEO trọn gói</b> là chương trình triển khai đồng bộ trong khoảng 90 ngày: kiểm tra hiện trạng, mở đường cho AI crawler, chuẩn hóa schema và thực thể, viết lại nội dung trọng tâm theo kiểu trả lời trực diện, xây dựng nhắc tên từ nguồn bên ngoài và đo kết quả hằng tháng trên ChatGPT, Google AI Overviews, Perplexity và Gemini.',
-    facts: [['Thời gian', 'Khoảng 90 ngày, chia 3 giai đoạn'], ['Phù hợp', 'Doanh nghiệp muốn làm GEO bài bản'], ['Đo lường', 'Báo cáo hằng tháng trên 4 nền tảng AI']],
+      `<b>Gói GEO trọn gói</b> là chương trình triển khai đồng bộ${pending(' trong khoảng 90 ngày', '')}: kiểm tra hiện trạng, mở đường cho AI crawler, chuẩn hóa schema và thực thể, viết lại nội dung trọng tâm theo kiểu trả lời trực diện, xây dựng nhắc tên từ nguồn bên ngoài và đo kết quả hằng tháng trên ChatGPT, Google AI Overviews, Perplexity và Gemini.`,
+    facts: [['Thời gian', pending('Khoảng 90 ngày, chia 3 giai đoạn', 'Chia 3 giai đoạn, chốt trong báo giá')], ['Phù hợp', 'Doanh nghiệp muốn làm GEO bài bản'], ['Đo lường', 'Báo cáo hằng tháng trên 4 nền tảng AI']],
     signs: [
       { icon: 'search', title: 'Khách hỏi AI, bạn không xuất hiện', text: 'Câu hỏi về lĩnh vực của bạn có câu trả lời, nhưng AI chỉ nhắc đối thủ hoặc nguồn trung gian.' },
       { icon: 'layers', title: 'Nhiều việc nhỏ, không ai điều phối', text: 'Kỹ thuật, nội dung và PR do nhiều bên làm rời rạc, khó biết việc nào tạo ra thay đổi.' },
@@ -25,9 +29,9 @@ export const SERVICE_CONTENT = {
     ],
     faqs: [
       { question: 'Gói trọn gói khác gì thuê lẻ từng hạng mục?', answer: 'Gói trọn gói có một người điều phối chung, một bộ câu hỏi đo lường xuyên suốt và thứ tự ưu tiên theo kết quả audit. Thuê lẻ phù hợp khi bạn đã biết chính xác điểm nghẽn và có đội ngũ tự điều phối phần còn lại.' },
-      { question: 'Sau 90 ngày có cam kết AI nhắc tên không?', answer: 'Không ai kiểm soát được câu trả lời của AI. Chúng tôi cam kết khối lượng công việc, tài liệu bàn giao và báo cáo đo trung thực trên cùng một bộ câu hỏi để bạn thấy thay đổi thật sự.' },
+      { question: pending('Sau 90 ngày có cam kết AI nhắc tên không?', 'Làm xong gói có cam kết AI nhắc tên không?'), answer: 'Không ai kiểm soát được câu trả lời của AI. Chúng tôi cam kết khối lượng công việc, tài liệu bàn giao và báo cáo đo trung thực trên cùng một bộ câu hỏi để bạn thấy thay đổi thật sự.' },
       { question: 'Doanh nghiệp cần chuẩn bị gì?', answer: 'Một người phụ trách phía doanh nghiệp, quyền truy cập website hoặc người kỹ thuật phối hợp, thông tin sản phẩm/dịch vụ chính xác và thời gian duyệt nội dung khoảng 2–3 giờ mỗi tuần.' },
-      { question: 'Chi phí Audit có được tính vào gói không?', answer: 'Có. Nếu bạn đã làm Audit AI Visibility với chúng tôi và chuyển sang gói trọn gói, chi phí audit được khấu trừ theo chính sách trên trang bảng giá.' },
+      { question: 'Chi phí Audit có được tính vào gói không?', answer: pending('Có. Nếu bạn đã làm Audit AI Visibility với chúng tôi và chuyển sang gói trọn gói, chi phí audit được khấu trừ theo chính sách trên trang bảng giá.', 'Kết quả Audit được dùng làm điểm xuất phát nên không phải kiểm tra lại từ đầu. Cách tính chi phí khi chuyển từ Audit sang gói trọn gói được ghi rõ trong báo giá gửi cho bạn.') },
     ],
   },
 
@@ -37,7 +41,7 @@ export const SERVICE_CONTENT = {
     question: 'Tối ưu nội dung cho AI là gì?',
     answer:
       '<b>Tối ưu nội dung cho AI</b> là viết lại các trang quan trọng để mô hình ngôn ngữ dễ hiểu và dễ trích: đặt câu trả lời 40–60 từ ngay đầu mục, dùng tiêu đề dạng câu hỏi, thêm bảng so sánh, số liệu có nguồn, hồ sơ tác giả và liên kết các bài trong cùng một chủ đề.',
-    facts: [['Đơn vị', 'Cụm 6 bài + 1 trang đích'], ['Trọng tâm', 'Trả lời trực diện, dữ liệu, E-E-A-T'], ['Thời gian', 'Khoảng 3–5 tuần mỗi cụm']],
+    facts: [['Đơn vị', 'Cụm 6 bài + 1 trang đích'], ['Trọng tâm', 'Trả lời trực diện, dữ liệu, E-E-A-T'], ['Thời gian', pending('Khoảng 3–5 tuần mỗi cụm', BY_QUOTE)]],
     signs: [
       { icon: 'doc', title: 'Bài dài nhưng không được trích', text: 'Nội dung nhiều chữ, ý chính nằm sâu giữa bài nên AI khó lấy ra một đoạn trả lời rõ ràng.' },
       { icon: 'users', title: 'Không rõ ai viết, dựa trên gì', text: 'Thiếu tác giả, ngày cập nhật và nguồn dẫn khiến nội dung kém tin cậy với cả người đọc và AI.' },
@@ -63,7 +67,7 @@ export const SERVICE_CONTENT = {
     question: 'Schema và Entity là gì trong GEO?',
     answer:
       '<b>Schema</b> là dữ liệu có cấu trúc (JSON-LD) mô tả doanh nghiệp, dịch vụ, bảng giá, câu hỏi thường gặp theo chuẩn schema.org. <b>Entity</b> là cách máy nhận diện bạn như một thực thể rõ ràng. Làm đúng hai phần này giúp AI hiểu đúng bạn là ai, làm gì và không nhầm với tổ chức khác.',
-    facts: [['Đơn vị', 'Toàn bộ hệ thống website'], ['Chuẩn', 'JSON-LD theo schema.org'], ['Thời gian', 'Khoảng 2–3 tuần']],
+    facts: [['Đơn vị', 'Toàn bộ hệ thống website'], ['Chuẩn', 'JSON-LD theo schema.org'], ['Thời gian', pending('Khoảng 2–3 tuần', BY_QUOTE)]],
     signs: [
       { icon: 'search', title: 'AI mô tả sai về bạn', text: 'Tên, dịch vụ hoặc giá bị nhắc sai, lẫn với doanh nghiệp trùng tên hoặc thông tin cũ.' },
       { icon: 'code', title: 'Schema thiếu hoặc lỗi', text: 'Website chưa có dữ liệu có cấu trúc, hoặc có nhưng báo lỗi trên công cụ kiểm tra.' },
@@ -89,7 +93,7 @@ export const SERVICE_CONTENT = {
     question: 'llms.txt và crawl AI là gì?',
     answer:
       '<b>Crawl AI</b> là việc các bot như GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot truy cập và đọc website. <b>llms.txt</b> là tệp Markdown đặt ở gốc website, tóm tắt thương hiệu và các trang quan trọng cho mô hình ngôn ngữ. Dịch vụ này đảm bảo bot không bị chặn nhầm và đọc được nội dung chính.',
-    facts: [['Đơn vị', 'Một website'], ['Gồm', 'robots.txt, llms.txt, HTML, CDN/WAF'], ['Thời gian', 'Khoảng 1–2 tuần']],
+    facts: [['Đơn vị', 'Một website'], ['Gồm', 'robots.txt, llms.txt, HTML, CDN/WAF'], ['Thời gian', pending('Khoảng 1–2 tuần', BY_QUOTE)]],
     signs: [
       { icon: 'bot', title: 'Bot AI bị chặn mà không biết', text: 'Tường lửa, CDN hoặc robots.txt chặn GPTBot, PerplexityBot nên AI không đọc được trang.' },
       { icon: 'code', title: 'Nội dung chỉ hiện khi chạy JS', text: 'Trang dựng bằng JavaScript nặng, bot đọc HTML ban đầu chỉ thấy khung trống.' },
@@ -115,7 +119,7 @@ export const SERVICE_CONTENT = {
     question: 'Digital PR và brand mentions trong GEO là gì?',
     answer:
       '<b>Brand mention</b> là việc thương hiệu được nhắc tên trên các nguồn bên ngoài như báo ngành, danh bạ, diễn đàn, nghiên cứu. <b>Digital PR</b> là cách chủ động tạo ra những lần nhắc tên đó bằng nội dung chuyên gia và dữ liệu gốc. AI thường tham khảo các nguồn này khi chọn thương hiệu để giới thiệu.',
-    facts: [['Đơn vị', 'Một chiến dịch'], ['Kênh', 'Báo ngành, danh bạ, chuyên gia'], ['Thời gian', 'Khoảng 6–10 tuần']],
+    facts: [['Đơn vị', 'Một chiến dịch'], ['Kênh', 'Báo ngành, danh bạ, chuyên gia'], ['Thời gian', pending('Khoảng 6–10 tuần', BY_QUOTE)]],
     signs: [
       { icon: 'net', title: 'Chỉ website tự nói về mình', text: 'Ngoài website và mạng xã hội, gần như không có nguồn độc lập nào nhắc đến thương hiệu.' },
       { icon: 'users', title: 'Đối thủ lên báo nhiều hơn', text: 'Khi hỏi AI, các đối thủ được dẫn từ bài báo, bảng xếp hạng, còn bạn thì không.' },

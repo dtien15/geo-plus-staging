@@ -19,10 +19,10 @@ export function renderHomeHero() {
   <div class="hx-copy">
     <p class="hx-badge"><i></i>GEO PLUS · Thương hiệu &amp; AI Search</p>
     <h1 id="h1"><span class="hx-l">Thương hiệu của bạn.</span> <em><span class="hx-l">Một vị thế mới</span> <span class="hx-l">trong thế giới AI.</span></em></h1>
-    <p class="hx-lead">Biến chuyên môn, nội dung và dữ liệu doanh nghiệp thành nền tảng để khách hàng khám phá bạn qua AI.</p>
+    <p class="hx-lead">GEO PLUS giúp doanh nghiệp được ChatGPT, Google AI Overviews, Perplexity và Gemini hiểu đúng và nhắc đến khi khách hàng hỏi về sản phẩm, dịch vụ của bạn.</p>
     <div class="hx-actions">
-      <a class="hx-btn" href="/dich-vu-geo/">Khám phá Dịch vụ GEO<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <a class="hx-link" href="#goc-nhin">Điều làm nên khác biệt</a>
+      <a class="hx-btn" href="/dich-vu-geo/">Xem Dịch vụ GEO<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="hx-link" href="/dich-vu-geo/audit-ai-visibility/">Bắt đầu với Audit AI Visibility</a>
     </div>
     <ul class="hx-engines" aria-label="Các nền tảng AI">${ENGINES.map((e) => `<li>${e}</li>`).join('')}</ul>
   </div>

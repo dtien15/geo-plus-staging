@@ -1,4 +1,4 @@
-import { BASE_PATH, publicPath, routePath } from '../src/data/deployment.mjs';
+import { BASE_PATH, publicPath, routePath, ROBOTS_META } from '../src/data/deployment.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
@@ -77,6 +77,8 @@ function run() {
     assert.ok(html.includes('<meta property="og:image"'), `Missing og:image in ${file}`);
     assert.ok(html.includes('<meta name="twitter:card"'), `Missing twitter:card in ${file}`);
     assert.ok(html.includes('<html lang="vi">'), `Missing lang="vi" in ${file}`);
+    // Staging: moi trang phai noindex (tru khi build voi ALLOW_INDEX=1)
+    assert.ok(html.includes(`<meta name="robots" content="${ROBOTS_META}">`), `Wrong robots meta in ${file}`);
 
     // Verify all <img> tags have valid src in dist/ and non-empty alt
     const imgRegex = /<img\b[^>]*>/gi;

@@ -3,6 +3,8 @@ import { ARTICLES } from '../data/articles.mjs';
 import {
   SPECIALIZED_SERVICE_PRICING,
   ECOSYSTEM_INDUSTRIES,
+  priceOf,
+  unitOf,
 } from '../data/pricing.mjs';
 import { renderLayout, escapeHtml, absoluteUrl } from '../components/layout.mjs';
 
@@ -198,7 +200,7 @@ export function getShellPages() {
                   <div class="container grid-2">
                     <article class="card" data-reveal>
                       <div>
-                        <span class="card__tag">Doanh nghiệp được làm gì</span>
+                        <span class="card__tag">Chúng tôi làm gì cho bạn</span>
                         <h2 style="margin-top:10px">Hạng mục triển khai theo ngành</h2>
                         <ul class="check-list">
                           ${industry.whatWeDo.map((w) => `<li>${escapeHtml(w)}</li>`).join('')}
@@ -209,7 +211,7 @@ export function getShellPages() {
 
                     <article class="card" data-reveal data-delay="70">
                       <div>
-                        <span class="card__tag">Khách hàng đạt được</span>
+                        <span class="card__tag">Bạn nhận được gì</span>
                         <h2 style="margin-top:10px">Giá trị đầu ra thực tế</h2>
                         <ul class="outcome-list" style="margin-top:12px">
                           ${industry.outcomes.map((o) => `<li>${escapeHtml(o)}</li>`).join('')}
@@ -333,19 +335,19 @@ export function getShellPages() {
                       <span class="card__tag">Bảng giá tích hợp</span>
                       <h2>Chi phí triển khai ${escapeHtml(service.name)}</h2>
                       <div class="pricing-card__price">
-                        <strong>${escapeHtml(inlinePrice.price)}</strong>
-                        <span>${escapeHtml(inlinePrice.unit)}</span>
+                        <strong>${escapeHtml(priceOf(inlinePrice))}</strong>
+                        <span>${escapeHtml(unitOf(inlinePrice))}</span>
                       </div>
                     </div>
                     <div class="grid-2">
                       <div class="pricing-card__group">
-                        <span class="pricing-card__label">Doanh nghiệp được làm gì</span>
+                        <span class="pricing-card__label">Chúng tôi làm gì cho bạn</span>
                         <ul class="check-list">
                           ${inlinePrice.whatWeDo.map((w) => `<li>${escapeHtml(w)}</li>`).join('')}
                         </ul>
                       </div>
                       <div class="pricing-card__group pricing-card__group--outcome">
-                        <span class="pricing-card__label">Khách hàng đạt được</span>
+                        <span class="pricing-card__label">Bạn nhận được gì</span>
                         <ul class="outcome-list">
                           ${inlinePrice.outcomes.map((o) => `<li>${escapeHtml(o)}</li>`).join('')}
                         </ul>

@@ -31,7 +31,18 @@ Quy tắc silo: tối đa **3 cấp**; liên kết dày *trong* một silo, liê
 | Cặp trang dịch vụ ↔ bảng giá | Đạt cho 2 dịch vụ chính; 5 dịch vụ còn lại có giá nhúng trong trang dịch vụ |
 | Link pillar ↔ cluster | 22 URL cluster chưa tồn tại nên chưa liên kết được |
 
-**Cần quyết định:** đổi 5 URL ngành thành `/he-sinh-thai/<nganh>/` (kèm redirect 301 từ `/giai-phap/…`, cập nhật menu, sitemap, `llms.txt`, schema) để URL phản ánh đúng silo; hoặc giữ nguyên và ghi rõ lý do. Khuyến nghị đổi **trước** khi domain thật được lập chỉ mục. Lưu ý GitHub Pages không hỗ trợ redirect 301 máy chủ; khi chuyển lên domain thật phải cấu hình redirect ở tầng hosting/CDN.
+**Đề xuất thống nhất URL nhóm Giải pháp theo ngành (chờ duyệt, chưa đổi):**
+
+| Phương án | Hub | 5 trang ngành | Số URL phải đổi | Nhận xét |
+| --- | --- | --- | --- | --- |
+| **A. Dùng `/giai-phap/` (khuyến nghị)** | `/giai-phap/` | giữ nguyên `/giai-phap/<nganh>/` | 1 (hub) | Từ "giải pháp" là cách khách hàng tự gọi; "hệ sinh thái" là từ nội bộ. Ít thay đổi nhất. |
+| B. Dùng `/he-sinh-thai/` | giữ `/he-sinh-thai/` | đổi thành `/he-sinh-thai/<nganh>/` | 5 | Đúng tên silo hiện tại, nhưng tên silo khó hiểu với khách và phải đổi 5 URL. |
+
+Nếu duyệt phương án A, việc cần làm:
+1. Đổi hub `/he-sinh-thai/` → `/giai-phap/`; đổi nhãn menu/breadcrumb "Hệ sinh thái" → "Giải pháp ngành" (không dùng lại nhãn cũ "Giải pháp theo ngành", `verify.mjs` đang chặn).
+2. Cập nhật `LIVE_ROUTES`, `SILO_GROUPS`, `scripts/build.mjs`, các link nội bộ trỏ `/he-sinh-thai/`; sitemap, `llms.txt`, schema tự sinh lại khi build.
+3. Redirect `/he-sinh-thai/` → `/giai-phap/`: trên staging (GitHub Pages) dùng trang chuyển hướng tạm; khi lên domain thật cấu hình 301 ở hosting/CDN.
+4. Làm **trước** khi domain thật được lập chỉ mục (staging đang `noindex` nên đổi lúc này không ảnh hưởng SEO).
 
 ## 3. Topic Cluster theo từng dịch vụ
 

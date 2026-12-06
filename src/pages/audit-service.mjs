@@ -339,12 +339,12 @@ ${TIEN_SPRITE}
             </div>
           </div>
           <div class="rz" data-k="road">
-            <div class="rz-h">Lộ trình <em>12 tuần</em></div>
+            <div class="rz-h">Lộ trình <em>theo ưu tiên</em></div>
             <div class="road">
               <div><span style="--s:1;--e:5;--c:#0b57d0">Mở crawl, sửa schema</span></div>
               <div><span style="--s:4;--e:10;--c:#2f9c7e">Viết lại trang dịch vụ</span></div>
               <div><span style="--s:8;--e:13;--c:#0f2230">Tăng brand mention</span></div>
-              <div class="ax"><i>T1</i><i>T4</i><i>T8</i><i>T12</i></div>
+              <div class="ax"><i>Bước 1</i><i>Bước 2</i><i>Bước 3</i><i>Bước 4</i></div>
             </div>
           </div>
           <div class="rp-foot">Trang 1 / 18</div>
@@ -371,7 +371,7 @@ ${TIEN_SPRITE}
   ${pxCta({
     eyebrow: 'Tư vấn và báo giá',
     title: 'Biết thương hiệu của bạn đang đứng ở đâu <em>trong câu trả lời của AI</em>',
-    text: 'Nhập website để bắt đầu. Ở bước sau bạn để lại tên và email, chúng tôi sẽ liên hệ lại để tư vấn và báo giá.',
+    text: 'Nhập website để bắt đầu. Ở bước sau, trang Liên hệ hỏi thêm tên và email để chúng tôi tư vấn và gửi báo giá.',
     form: { action: '/lien-he/', button: 'Nhận tư vấn / báo giá', noteHtml: priceLive ? `Hoặc <a href="${AUDIT_PRICE_HREF}">xem bảng giá audit trước</a>.` : '' },
   })}
   </div>

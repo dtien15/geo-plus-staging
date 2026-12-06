@@ -87,8 +87,8 @@ export function pxVisual(kind, opts = {}) {
       </svg>
       <div class="pxv-legend"><span class="me">Thương hiệu của bạn</span><span class="rv">Đối thủ</span></div>`);
     case 'package':
-      return frame('Lộ trình 90 ngày', `<ol class="pxv-road">
-        ${[['Tháng 1', 'Audit & kỹ thuật AI', 92], ['Tháng 2', 'Nội dung & Entity', 64], ['Tháng 3', 'Digital PR & đo lường', 38]].map(([m, t, w], i) => `<li style="--w:${w}%;--d:${i * 0.25}s"><span>${m}</span><b>${t}</b><i></i></li>`).join('')}
+      return frame('Lộ trình triển khai', `<ol class="pxv-road">
+        ${[['Giai đoạn 1', 'Kiểm tra & kỹ thuật', 92], ['Giai đoạn 2', 'Nội dung & thông tin doanh nghiệp', 64], ['Giai đoạn 3', 'Nguồn nhắc tên & đo lường', 38]].map(([m, t, w], i) => `<li style="--w:${w}%;--d:${i * 0.25}s"><span>${m}</span><b>${t}</b><i></i></li>`).join('')}
       </ol>`);
     case 'industry':
       return frame(opts.platform || 'ChatGPT', `<div class="pxv-chat">

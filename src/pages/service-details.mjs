@@ -1,5 +1,5 @@
 import { SITE, GEO_SERVICES, LIVE_ROUTES } from '../data/site.mjs';
-import { PRICING_PACKAGES, SPECIALIZED_SERVICE_PRICING } from '../data/pricing.mjs';
+import { PRICING_PACKAGES, SPECIALIZED_SERVICE_PRICING, PRICING_APPROVED, pending, priceOf, unitOf } from '../data/pricing.mjs';
 import { SERVICE_CONTENT, SERVICE_FIT } from '../data/page-content.mjs';
 import { renderLayout, escapeHtml, absoluteUrl, buildFaqSchema } from '../components/layout.mjs';
 import {
@@ -66,7 +66,7 @@ export function renderServiceDetailPage(service) {
       { label: 'Nhận đề xuất & báo giá', href: '/lien-he/' },
       { label: isFullPackage ? 'Xem bảng giá gói' : 'Xem chi phí', href: priceHref, primary: false },
     ],
-    chips: [priceData ? `Từ ${priceData.price}` : '', ...(c.facts || []).slice(0, 1).map(([, v]) => v)].filter(Boolean),
+    chips: [priceData ? pending(`Từ ${priceData.price}`, '') : '', ...(c.facts || []).slice(0, 1).map(([, v]) => v)].filter(Boolean),
     visual: pxVisual(c.visual, { question: c.question }),
     nav: [
       { label: 'Trả lời nhanh', href: '#tra-loi-nhanh' },
@@ -81,10 +81,13 @@ export function renderServiceDetailPage(service) {
 
   const price = isFullPackage
     ? pxPrice({
-        name: `${pkg.name} — lộ trình 90 ngày`,
-        price: pkg.price,
-        unit: pkg.unit,
-        note: `Doanh nghiệp quy mô lớn, đa thị trường có thể chọn ${enterprise.name} (${enterprise.price} ${enterprise.unit}). Chi phí Audit đầu kỳ được khấu trừ khi ký tiếp gói 90 ngày.`,
+        name: pending(`${pkg.name} — lộ trình 90 ngày`, pkg.name),
+        price: priceOf(pkg),
+        unit: unitOf(pkg),
+        note: pending(
+          `Doanh nghiệp quy mô lớn, đa thị trường có thể chọn ${enterprise.name} (${enterprise.price} ${enterprise.unit}). Chi phí Audit đầu kỳ được khấu trừ khi ký tiếp gói 90 ngày.`,
+          `Chi phí và thời gian triển khai được báo riêng sau khi chúng tôi xem website của bạn. Doanh nghiệp nhiều thị trường, nhiều ngôn ngữ có thể hỏi thêm về ${enterprise.name}.`
+        ),
         items: pkg.whatWeDo,
         actions: [
           { label: 'Xem bảng giá gói GEO trọn gói', href: '/bang-gia-geo/goi-geo-tron-goi/' },
@@ -93,9 +96,12 @@ export function renderServiceDetailPage(service) {
       })
     : pxPrice({
         name: `Chi phí ${service.name}`,
-        price: inlinePrice.price,
-        unit: inlinePrice.unit,
-        note: 'Giá tham khảo cho phạm vi tiêu chuẩn. Báo giá cuối cùng phụ thuộc quy mô website và hiện trạng sau khi rà soát.',
+        price: priceOf(inlinePrice),
+        unit: unitOf(inlinePrice),
+        note: pending(
+          'Giá tham khảo cho phạm vi tiêu chuẩn. Báo giá cuối cùng phụ thuộc quy mô website và hiện trạng sau khi rà soát.',
+          'Chi phí được báo riêng theo quy mô website và hiện trạng sau khi chúng tôi rà soát.'
+        ),
         items: inlinePrice.whatWeDo,
         actions: [
           { label: 'Nhận báo giá chính xác', href: '/lien-he/' },
@@ -189,7 +195,7 @@ export function renderServiceDetailPage(service) {
         dateModified: UPDATED,
         areaServed: 'VN',
         provider: { '@type': 'Organization', name: SITE.brandName, url: absoluteUrl('/') },
-        ...(priceData && priceData.priceNumeric
+        ...(PRICING_APPROVED && priceData && priceData.priceNumeric
           ? { offers: { '@type': 'Offer', price: priceData.priceNumeric, priceCurrency: 'VND', url: absoluteUrl(isFullPackage ? '/bang-gia-geo/goi-geo-tron-goi/' : service.href) } }
           : {}),
       },

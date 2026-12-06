@@ -239,7 +239,7 @@ export function renderCaseStudyMarketPage() {
       inner: `${pxHead({ eyebrow: 'Liên quan', title: 'Dịch vụ hỗ trợ mở rộng thị trường' })}
       ${pxCards(
         [
-          { icon: 'layers', title: 'Gói GEO trọn gói', text: 'Triển khai đồng bộ kỹ thuật, nội dung, uy tín và đo lường trong 90 ngày.', href: '/dich-vu-geo/goi-geo-tron-goi/', more: 'Xem dịch vụ' },
+          { icon: 'layers', title: 'Gói GEO trọn gói', text: 'Làm đồng bộ phần kỹ thuật, nội dung, uy tín và đo lường trong một lộ trình.', href: '/dich-vu-geo/goi-geo-tron-goi/', more: 'Xem dịch vụ' },
           { icon: 'net', title: 'Digital PR & brand mentions', text: 'Xây nhắc tên từ nguồn uy tín tại từng thị trường.', href: '/dich-vu-geo/digital-pr-brand-mentions/', more: 'Xem dịch vụ' },
           { icon: 'chart', title: 'Theo dõi trích dẫn AI', text: 'Bộ câu hỏi và báo cáo riêng cho từng ngôn ngữ.', href: '/dich-vu-geo/theo-doi-trich-dan-ai/', more: 'Xem dịch vụ' },
         ],

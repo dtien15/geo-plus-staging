@@ -3,6 +3,11 @@ import {
   PRICING_PACKAGES,
   SPECIALIZED_SERVICE_PRICING,
   AUDIT_TIERS,
+  PRICING_APPROVED,
+  QUOTE_LABEL,
+  pending,
+  priceOf,
+  unitOf,
 } from '../data/pricing.mjs';
 import {
   renderLayout,
@@ -23,23 +28,31 @@ function renderSublinks(links) {
 
 const PRICING_FAQS = [
   {
-    question: 'Chi phí dịch vụ GEO có phát sinh thêm ngoài báo giá không?',
-    answer:
-      'Không. Toàn bộ hạng mục kỹ thuật (llms.txt, Schema, cấu trúc nội dung), biên tập nội dung và báo cáo đo lường trong gói đều được chốt rõ phạm vi ngay từ hợp đồng ban đầu.',
+    question: 'Chi phí dịch vụ GEO được tính thế nào?',
+    answer: pending(
+      'Toàn bộ phần kỹ thuật (llms.txt, schema, cấu trúc nội dung), biên tập nội dung và báo cáo đo lường trong gói đều được chốt rõ phạm vi ngay từ hợp đồng ban đầu, không phát sinh ngoài phạm vi đó.',
+      'Chi phí phụ thuộc số trang cần xử lý, nền tảng kỹ thuật của website, khối lượng nội dung và số thị trường. Bạn gửi website, chúng tôi xem hiện trạng rồi gửi báo giá ghi rõ từng việc sẽ làm và tài liệu bàn giao.'
+    ),
   },
   {
-    question: 'Nếu làm Audit AI Visibility xong rồi nâng cấp lên Gói trọn gói thì sao?',
-    answer:
+    question: 'Làm Audit AI Visibility xong rồi chuyển sang Gói GEO trọn gói thì sao?',
+    answer: pending(
       'Doanh nghiệp được khấu trừ 100% chi phí Audit vào tháng đầu tiên khi ký tiếp Gói GEO trọn gói trong vòng 30 ngày.',
+      'Kết quả Audit được dùng làm điểm xuất phát cho Gói GEO trọn gói, nên bạn không phải kiểm tra lại từ đầu. Cách tính chi phí khi chuyển gói sẽ được ghi rõ trong báo giá gửi cho bạn.'
+    ),
   },
   {
-    question: 'Các dịch vụ lẻ như Schema hay llms.txt có bán riêng không?',
-    answer:
+    question: 'Các dịch vụ lẻ như schema hay llms.txt có làm riêng được không?',
+    answer: pending(
       'Có. Doanh nghiệp có đội ngũ nội dung sẵn có thể chọn triển khai lẻ từng hạng mục kỹ thuật với mức phí cố định theo website.',
+      'Có. Nếu đội ngũ của bạn đã tự làm nội dung, bạn có thể chỉ thuê phần kỹ thuật như schema hoặc llms.txt. Mỗi phần được báo giá riêng theo website.'
+    ),
   },
 ];
 
+// Chi xuat Offer khi gia da duyet (schema phai khop noi dung hien thi)
 function buildOfferSchema(name, priceNumeric, urlPath, description) {
+  if (!PRICING_APPROVED) return null;
   return {
     '@context': 'https://schema.org',
     '@type': 'Offer',
@@ -72,21 +85,21 @@ export function renderPricingCardsGrid({ compact = false } = {}) {
             <span class="card__tag">${escapeHtml(pkg.badge)}</span>
             <h3>${escapeHtml(pkg.name)}</h3>
             <div class="pricing-card__price">
-              <strong>${escapeHtml(pkg.price)}</strong>
-              <span>${escapeHtml(pkg.unit)}</span>
+              <strong>${escapeHtml(priceOf(pkg))}</strong>
+              <span>${escapeHtml(unitOf(pkg))}</span>
             </div>
             <p class="card__desc">${escapeHtml(pkg.summary)}</p>
           </div>
 
           <div class="pricing-card__group">
-            <span class="pricing-card__label">Doanh nghiệp được làm gì</span>
+            <span class="pricing-card__label">Chúng tôi làm gì cho bạn</span>
             <ul class="check-list">
               ${doList}
             </ul>
           </div>
 
           <div class="pricing-card__group pricing-card__group--outcome">
-            <span class="pricing-card__label">Khách hàng đạt được</span>
+            <span class="pricing-card__label">Bạn nhận được gì</span>
             <ul class="outcome-list">
               ${outcomeList}
             </ul>
@@ -115,8 +128,8 @@ export function renderPricingHubPage() {
             <a href="${escapeHtml(service.href)}">${escapeHtml(service.name)}</a>
           </th>
           <td>
-            <strong style="color:var(--blue-brand)">${escapeHtml(info.price)}</strong>
-            <div style="font-size:0.82rem;color:var(--text-muted)">${escapeHtml(info.unit)}</div>
+            <strong style="color:var(--blue-brand)">${escapeHtml(priceOf(info))}</strong>
+            <div style="font-size:0.82rem;color:var(--text-muted)">${escapeHtml(unitOf(info))}</div>
           </td>
           <td>${escapeHtml(info.whatWeDo[0])}</td>
           <td>${escapeHtml(info.outcomes[0])}</td>
@@ -130,14 +143,17 @@ export function renderPricingHubPage() {
   const top = `<div class="px">
     ${pxHero({
       eyebrow: 'Bảng giá GEO',
-      title: 'Bảng giá dịch vụ GEO <em>minh bạch</em>',
-      lead: 'Mỗi gói công khai chi phí, phạm vi công việc và tài liệu bàn giao. Không phát sinh ngoài phạm vi đã chốt trong đề xuất.',
+      title: pending('Bảng giá dịch vụ GEO <em>minh bạch</em>', 'Bảng giá dịch vụ GEO <em>theo website</em>'),
+      lead: pending(
+        'Mỗi gói công khai chi phí, phạm vi công việc và tài liệu bàn giao. Không phát sinh ngoài phạm vi đã chốt trong đề xuất.',
+        'Mỗi gói ghi rõ chúng tôi làm gì và bạn nhận được gì. Chi phí được báo riêng sau khi xem website của bạn, vì mỗi website có số trang và hiện trạng khác nhau.'
+      ),
       actions: [
         { label: 'Nhận báo giá theo website', href: '/lien-he/' },
         { label: 'Xem dịch vụ Audit AI Visibility', href: '/dich-vu-geo/audit-ai-visibility/', primary: false },
       ],
       visual: pxVisual('package'),
-      chips: [`${audit.name} ${audit.price}`, `${growth.name} ${growth.price}/tháng`],
+      chips: pending([`${audit.name} ${audit.price}`, `${growth.name} ${growth.price}/tháng`], [`${audit.name}: ${QUOTE_LABEL}`, `${growth.name}: ${QUOTE_LABEL}`]),
       nav: [
         { label: '3 gói trọng tâm', href: '#packages-heading' },
         { label: 'Dịch vụ lẻ', href: '#specialized-pricing-heading' },
@@ -146,8 +162,14 @@ export function renderPricingHubPage() {
     })}
     ${pxAnswer({
       question: 'Làm GEO tốn bao nhiêu tiền?',
-      answer: `Tại ${escapeHtml(SITE.brandName)}, <b>${escapeHtml(audit.name)}</b> có giá ${escapeHtml(audit.price)} ${escapeHtml(audit.unit)}. <b>${escapeHtml(growth.name)}</b> có giá ${escapeHtml(growth.price)} ${escapeHtml(growth.unit)}, và <b>${escapeHtml(enterprise.name)}</b> từ ${escapeHtml(enterprise.price)} ${escapeHtml(enterprise.unit)}. Các hạng mục lẻ như schema, llms.txt hay nội dung có giá cố định theo phạm vi.`,
-      facts: [['Bắt đầu từ', audit.price], ['Gói phổ biến', `${growth.price}/tháng`], ['Khấu trừ', 'Phí Audit khi nâng cấp gói']],
+      answer: pending(
+        `Tại ${escapeHtml(SITE.brandName)}, <b>${escapeHtml(audit.name)}</b> có giá ${escapeHtml(audit.price)} ${escapeHtml(audit.unit)}. <b>${escapeHtml(growth.name)}</b> có giá ${escapeHtml(growth.price)} ${escapeHtml(growth.unit)}, và <b>${escapeHtml(enterprise.name)}</b> từ ${escapeHtml(enterprise.price)} ${escapeHtml(enterprise.unit)}. Các hạng mục lẻ như schema, llms.txt hay nội dung có giá cố định theo phạm vi.`,
+        `Chi phí làm GEO tại ${escapeHtml(SITE.brandName)} phụ thuộc số trang cần xử lý, nền tảng kỹ thuật, khối lượng nội dung và số thị trường. Có ba lựa chọn chính: <b>${escapeHtml(audit.name)}</b> để kiểm tra hiện trạng, <b>${escapeHtml(growth.name)}</b> để triển khai đồng bộ và <b>${escapeHtml(enterprise.name)}</b> cho hệ thống lớn. Gửi website để nhận báo giá riêng.`
+      ),
+      facts: pending(
+        [['Bắt đầu từ', audit.price], ['Gói phổ biến', `${growth.price}/tháng`], ['Khấu trừ', 'Phí Audit khi nâng cấp gói']],
+        [['Chi phí', QUOTE_LABEL], ['Cách tính', 'Theo quy mô website'], ['Nên bắt đầu', audit.name]]
+      ),
     })}
   </div>`;
 
@@ -156,7 +178,10 @@ export function renderPricingHubPage() {
     ${pxCta({
       eyebrow: 'Chưa chắc chọn gói nào?',
       title: 'Bắt đầu bằng <em>Audit AI Visibility</em>',
-      text: `Đặt lịch tư vấn 1:1 hoặc bắt đầu với ${audit.name} từ ${audit.price} để biết nên đầu tư vào hạng mục nào trước.`,
+      text: pending(
+        `Đặt lịch tư vấn 1:1 hoặc bắt đầu với ${audit.name} từ ${audit.price} để biết nên đầu tư vào hạng mục nào trước.`,
+        `Đặt lịch tư vấn hoặc bắt đầu với ${audit.name} để biết website của bạn nên ưu tiên làm gì trước.`
+      ),
       actions: [
         { label: 'Đặt lịch tư vấn', href: '/lien-he/' },
         { label: 'Xem báo giá Audit chi tiết', href: '/bang-gia-geo/audit-ai-visibility/' },
@@ -172,7 +197,7 @@ export function renderPricingHubPage() {
             <span class="eyebrow">3 gói trọng tâm</span>
             <h2 id="packages-heading">Chi tiết gói dịch vụ &amp; kết quả đạt được</h2>
           </div>
-          <p>Khấu trừ 100% phí Audit khi nâng cấp lên Gói GEO trọn gói.</p>
+          <p>${pending('Khấu trừ 100% phí Audit khi nâng cấp lên Gói GEO trọn gói.', 'Mỗi gói ghi rõ việc chúng tôi làm và kết quả bạn nhận được. Chi phí được báo theo website.')}</p>
         </div>
 
         <div class="pricing-grid">
@@ -196,7 +221,7 @@ export function renderPricingHubPage() {
             <thead>
               <tr>
                 <th scope="col">Dịch vụ</th>
-                <th scope="col">Mức phí tham khảo</th>
+                <th scope="col">Chi phí</th>
                 <th scope="col">Công việc chính</th>
                 <th scope="col">Kết quả đạt được</th>
               </tr>
@@ -212,8 +237,11 @@ export function renderPricingHubPage() {
   `;
 
   return renderLayout({
-    title: `Bảng giá dịch vụ GEO | Audit AI Visibility & Gói trọn gói - ${SITE.brandName}`,
-    description: `Bảng giá dịch vụ GEO minh bạch: ${audit.name} từ ${audit.price}, ${growth.name} ${growth.price}/tháng và 5 hạng mục chuyên sâu kèm đầu ra cụ thể.`,
+    title: `Bảng giá dịch vụ GEO: các gói & báo giá | ${SITE.brandName}`,
+    description: pending(
+      `Bảng giá dịch vụ GEO minh bạch: ${audit.name} từ ${audit.price}, ${growth.name} ${growth.price}/tháng và 5 hạng mục chuyên sâu kèm đầu ra cụ thể.`,
+      `Các gói dịch vụ GEO: ${audit.name}, ${growth.name}, ${enterprise.name} và 5 dịch vụ lẻ, ghi rõ việc làm và kết quả. Gửi website để nhận báo giá.`
+    ),
     canonicalPath: '/bang-gia-geo/',
     activePath: '/bang-gia-geo/',
     head: '<link rel="stylesheet" href="/assets/geo-pages.css"><link rel="stylesheet" href="/assets/geo-motion.css">',
@@ -226,7 +254,7 @@ export function renderPricingHubPage() {
         buildOfferSchema(p.name, p.priceNumeric, p.priceHref, p.summary)
       ),
       buildFaqSchema(PRICING_FAQS),
-    ],
+    ].filter(Boolean),
     content: `${top}<div class="tp gp gx">${content}</div>${bottom}`,
   });
 }
@@ -240,8 +268,8 @@ export function renderAuditPricingPage() {
             <span class="card__tag">${escapeHtml(tier.badge)}</span>
             <h2>${escapeHtml(tier.name)}</h2>
             <div class="pricing-card__price">
-              <strong>${escapeHtml(tier.price)}</strong>
-              <span>${escapeHtml(tier.unit)}</span>
+              <strong>${escapeHtml(priceOf(tier))}</strong>
+              <span>${escapeHtml(unitOf(tier))}</span>
             </div>
           </div>
 
@@ -272,26 +300,32 @@ export function renderAuditPricingPage() {
     ${pxHero({
       eyebrow: 'Bảng giá GEO · Audit AI Visibility',
       title: 'Báo giá <em>Audit AI Visibility</em>',
-      lead: 'Đo thương hiệu trên ChatGPT, Google AI Overviews, Perplexity và Gemini, rà soát kỹ thuật cho AI crawler và nhận lộ trình ưu tiên. Chi phí Audit được khấu trừ khi tiếp tục triển khai Gói GEO trọn gói.',
+      lead: pending(
+        'Đo thương hiệu trên ChatGPT, Google AI Overviews, Perplexity và Gemini, rà soát kỹ thuật cho AI crawler và nhận lộ trình ưu tiên. Chi phí Audit được khấu trừ khi tiếp tục triển khai Gói GEO trọn gói.',
+        'Kiểm tra thương hiệu của bạn trên ChatGPT, Google AI Overviews, Perplexity và Gemini, rà soát kỹ thuật cho AI crawler và nhận lộ trình ưu tiên. Chi phí được báo theo quy mô website.'
+      ),
       actions: [
         { label: 'Đặt lịch tư vấn', href: '/lien-he/' },
         { label: 'Xem dịch vụ Audit AI Visibility', href: '/dich-vu-geo/audit-ai-visibility/', primary: false },
       ],
       visual: pxVisual('track'),
-      chips: AUDIT_TIERS.map((t) => `${t.name} ${t.price}`),
+      chips: AUDIT_TIERS.map((t) => pending(`${t.name} ${t.price}`, t.name)),
     })}
     ${pxAnswer({
       question: 'Audit AI Visibility giá bao nhiêu?',
-      answer: `<b>${escapeHtml(t1.name)}</b> có giá ${escapeHtml(t1.price)} ${escapeHtml(t1.unit)}. <b>${escapeHtml(t2.name)}</b> có giá ${escapeHtml(t2.price)} ${escapeHtml(t2.unit)}. Cả hai đều bàn giao báo cáo hiện trạng trên AI, danh sách lỗi kỹ thuật cần sửa và lộ trình ưu tiên; khác nhau ở số câu hỏi kiểm tra và độ sâu phân tích đối thủ.`,
-      facts: AUDIT_TIERS.map((t) => [t.name, `${t.price} ${t.unit}`]),
+      answer: pending(
+        `<b>${escapeHtml(t1.name)}</b> có giá ${escapeHtml(t1.price)} ${escapeHtml(t1.unit)}. <b>${escapeHtml(t2.name)}</b> có giá ${escapeHtml(t2.price)} ${escapeHtml(t2.unit)}. Cả hai đều bàn giao báo cáo hiện trạng trên AI, danh sách lỗi kỹ thuật cần sửa và lộ trình ưu tiên; khác nhau ở số câu hỏi kiểm tra và độ sâu phân tích đối thủ.`,
+        `Chi phí Audit AI Visibility được báo theo quy mô website và số thị trường cần kiểm tra. Có hai lựa chọn: <b>${escapeHtml(t1.name)}</b> và <b>${escapeHtml(t2.name)}</b>. Cả hai đều bàn giao báo cáo hiện trạng trên AI, danh sách lỗi kỹ thuật cần sửa và lộ trình ưu tiên; khác nhau ở số câu hỏi kiểm tra và độ sâu phân tích đối thủ.`
+      ),
+      facts: AUDIT_TIERS.map((t) => [t.name, pending(`${t.price} ${t.unit}`, QUOTE_LABEL)]),
     })}
   </div>`;
   const bottom = `<div class="px">
     ${pxSection({ id: 'cau-hoi', tone: 'soft', inner: pxFaq(PRICING_FAQS, { title: 'Câu hỏi về chi phí' }) })}
     ${pxCta({
       eyebrow: 'Bắt đầu',
-      title: 'Kiểm tra AI Visibility <em>trong 5–7 ngày</em>',
-      text: 'Nhận báo cáo Share of Voice, danh sách lỗi cần sửa cho AI crawler và lộ trình hành động.',
+      title: pending('Kiểm tra AI Visibility <em>trong 5–7 ngày</em>', 'Biết thương hiệu của bạn <em>đang ở đâu trên AI</em>'),
+      text: 'Nhận báo cáo tỷ lệ được AI nhắc tên, danh sách lỗi cần sửa để AI đọc được website và lộ trình việc cần làm.',
       actions: [
         { label: 'Đặt lịch tư vấn', href: '/lien-he/' },
         { label: 'Xem toàn bộ bảng giá GEO', href: '/bang-gia-geo/' },
@@ -318,8 +352,10 @@ export function renderAuditPricingPage() {
 
   return renderLayout({
     title: `Báo giá Audit AI Visibility | Bảng giá GEO - ${SITE.brandName}`,
-    description:
+    description: pending(
       `Báo giá dịch vụ Audit AI Visibility từ ${t1.price}: kiểm thử câu hỏi trên AI Search, rà soát llms.txt, schema & entity và bàn giao lộ trình 30–90 ngày.`,
+      'Báo giá Audit AI Visibility theo quy mô website: kiểm tra câu hỏi trên AI Search, rà soát llms.txt, schema và bàn giao lộ trình việc cần làm.'
+    ),
     canonicalPath: '/bang-gia-geo/audit-ai-visibility/',
     activePath: '/bang-gia-geo/',
     head: '<link rel="stylesheet" href="/assets/geo-pages.css"><link rel="stylesheet" href="/assets/geo-motion.css">',
@@ -333,7 +369,7 @@ export function renderAuditPricingPage() {
         buildOfferSchema(t.name, t.priceNumeric, '/bang-gia-geo/audit-ai-visibility/', t.whatWeDo.join('. '))
       ),
       buildFaqSchema(PRICING_FAQS),
-    ],
+    ].filter(Boolean),
     content: `${top}<div class="tp gp gx">${content}</div>${bottom}`,
   });
 }
@@ -349,21 +385,21 @@ export function renderFullPackagePricingPage() {
             <span class="card__tag">${escapeHtml(pkg.badge)}</span>
             <h2>${escapeHtml(pkg.name)}</h2>
             <div class="pricing-card__price">
-              <strong>${escapeHtml(pkg.price)}</strong>
-              <span>${escapeHtml(pkg.unit)}</span>
+              <strong>${escapeHtml(priceOf(pkg))}</strong>
+              <span>${escapeHtml(unitOf(pkg))}</span>
             </div>
             <p class="card__desc">${escapeHtml(pkg.summary)}</p>
           </div>
 
           <div class="pricing-card__group">
-            <span class="pricing-card__label">Hạng mục triển khai</span>
+            <span class="pricing-card__label">Chúng tôi làm gì cho bạn</span>
             <ul class="check-list">
               ${pkg.whatWeDo.map((w) => `<li>${escapeHtml(w)}</li>`).join('')}
             </ul>
           </div>
 
           <div class="pricing-card__group pricing-card__group--outcome">
-            <span class="pricing-card__label">Giá trị khách hàng đạt được</span>
+            <span class="pricing-card__label">Bạn nhận được gì</span>
             <ul class="outcome-list">
               ${pkg.outcomes.map((o) => `<li>${escapeHtml(o)}</li>`).join('')}
             </ul>
@@ -382,31 +418,34 @@ export function renderFullPackagePricingPage() {
   const top = `<div class="px">
     ${pxHero({
       eyebrow: 'Bảng giá GEO · Gói trọn gói',
-      title: 'Báo giá <em>GEO trọn gói</em> 90 ngày',
-      lead: 'Kỹ thuật cho AI crawler, schema và thực thể, nội dung trả lời trực diện, nhắc tên từ nguồn bên ngoài và đo lường hằng tháng trong một lộ trình đồng bộ.',
+      title: pending('Báo giá <em>GEO trọn gói</em> 90 ngày', 'Báo giá <em>GEO trọn gói</em>'),
+      lead: 'Một lộ trình làm đồng bộ: sửa kỹ thuật để AI đọc được website, làm rõ thông tin doanh nghiệp, viết lại nội dung trả lời đúng câu khách hay hỏi, tăng nguồn bên ngoài nhắc tên và đo kết quả định kỳ.',
       actions: [
         { label: 'Nhận đề xuất lộ trình', href: '/lien-he/' },
         { label: 'Xem dịch vụ Gói GEO trọn gói', href: '/dich-vu-geo/goi-geo-tron-goi/', primary: false },
       ],
       visual: pxVisual('package'),
-      chips: fullPackages.map((p) => `${p.name} ${p.price}/tháng`),
+      chips: fullPackages.map((p) => pending(`${p.name} ${p.price}/tháng`, p.name)),
     })}
     ${pxAnswer({
       question: 'Gói GEO trọn gói giá bao nhiêu?',
-      answer: `<b>${escapeHtml(growth.name)}</b> có giá ${escapeHtml(growth.price)} ${escapeHtml(growth.unit)}, phù hợp doanh nghiệp một thị trường. <b>${escapeHtml(enterprise.name)}</b> từ ${escapeHtml(enterprise.price)} ${escapeHtml(enterprise.unit)} cho hệ thống nhiều ngành, nhiều ngôn ngữ. Phí Audit đầu kỳ được khấu trừ khi ký gói trong vòng 30 ngày.`,
-      facts: fullPackages.map((p) => [p.name, `${p.price} ${p.unit}`]),
+      answer: pending(
+        `<b>${escapeHtml(growth.name)}</b> có giá ${escapeHtml(growth.price)} ${escapeHtml(growth.unit)}, phù hợp doanh nghiệp một thị trường. <b>${escapeHtml(enterprise.name)}</b> từ ${escapeHtml(enterprise.price)} ${escapeHtml(enterprise.unit)} cho hệ thống nhiều ngành, nhiều ngôn ngữ. Phí Audit đầu kỳ được khấu trừ khi ký gói trong vòng 30 ngày.`,
+        `Chi phí Gói GEO trọn gói được báo theo số trang, khối lượng nội dung và số thị trường của website. <b>${escapeHtml(growth.name)}</b> phù hợp doanh nghiệp một thị trường; <b>${escapeHtml(enterprise.name)}</b> dành cho hệ thống nhiều ngành, nhiều ngôn ngữ. Gửi website để nhận lộ trình và báo giá riêng.`
+      ),
+      facts: fullPackages.map((p) => [p.name, pending(`${p.price} ${p.unit}`, QUOTE_LABEL)]),
     })}
   </div>`;
   const bottom = `<div class="px">
     ${pxSection({
       id: 'lo-trinh',
       tone: 'dark',
-      inner: `${pxHead({ eyebrow: 'Lộ trình 90 ngày', title: 'Làm gì và <em>bàn giao gì</em> mỗi tháng?', lead: 'Mốc thời gian là ước tính cho phạm vi thông thường; lịch cụ thể được chốt trong đề xuất.' })}
+      inner: `${pxHead({ eyebrow: 'Lộ trình triển khai', title: 'Làm gì và <em>bàn giao gì</em> ở mỗi giai đoạn?', lead: 'Thời gian từng giai đoạn được chốt trong báo giá, theo quy mô website của bạn.' })}
       ${pxSteps([
-        { title: 'Tháng 1 · Nền tảng', text: 'Audit AI Visibility, dựng khung nội dung, cài llms.txt và mở đường cho AI crawler. Bàn giao: báo cáo hiện trạng, danh sách lỗi đã sửa.', time: 'Tuần 1–4' },
-        { title: 'Tháng 2 · Nội dung & thực thể', text: 'Gắn đồ thị schema, viết lại trang trọng tâm theo kiểu trả lời trực diện 40–60 từ. Bàn giao: trang đã xuất bản, mã schema.', time: 'Tuần 5–8' },
-        { title: 'Tháng 3 · Uy tín & đo lường', text: 'Nhắc tên từ nguồn bên ngoài, đo lại bộ câu hỏi ngành. Bàn giao: báo cáo so sánh đầu kỳ và đề xuất tiếp theo.', time: 'Tuần 9–12' },
-        { title: 'Sau 90 ngày', text: 'Tiếp tục theo dõi hằng tháng hoặc để đội ngũ của bạn tự vận hành với tài liệu đã bàn giao.', time: 'Tùy chọn' },
+        { title: 'Giai đoạn 1 · Nền tảng', text: 'Kiểm tra hiện trạng, dựng khung nội dung, cài llms.txt và sửa các chỗ đang chặn AI đọc website. Bàn giao: báo cáo hiện trạng, danh sách lỗi đã sửa.' },
+        { title: 'Giai đoạn 2 · Nội dung & thông tin doanh nghiệp', text: 'Gắn dữ liệu có cấu trúc (schema), viết lại các trang quan trọng để trả lời thẳng câu khách hay hỏi. Bàn giao: trang đã xuất bản, mã schema.' },
+        { title: 'Giai đoạn 3 · Uy tín & đo lường', text: 'Tăng nguồn bên ngoài nhắc tên thương hiệu, đo lại bộ câu hỏi của ngành. Bàn giao: báo cáo so sánh với lúc bắt đầu và đề xuất tiếp theo.' },
+        { title: 'Sau khi hoàn thành', text: 'Tiếp tục theo dõi định kỳ hoặc để đội ngũ của bạn tự vận hành với tài liệu đã bàn giao.', time: 'Tùy chọn' },
       ])}`,
     })}
     ${pxSection({ id: 'cau-hoi', tone: 'soft', inner: pxFaq(PRICING_FAQS, { title: 'Câu hỏi về chi phí' }) })}
@@ -440,8 +479,10 @@ export function renderFullPackagePricingPage() {
 
   return renderLayout({
     title: `Báo giá dịch vụ GEO trọn gói | Bảng giá GEO - ${SITE.brandName}`,
-    description:
+    description: pending(
       `Báo giá dịch vụ GEO trọn gói từ ${growth.price}/tháng: làm gì và bàn giao gì trong 90 ngày về kỹ thuật llms.txt, schema, nội dung và đo trích dẫn AI.`,
+      'Báo giá dịch vụ GEO trọn gói theo website: làm gì và bàn giao gì ở từng giai đoạn về kỹ thuật llms.txt, schema, nội dung và đo trích dẫn AI.'
+    ),
     canonicalPath: '/bang-gia-geo/goi-geo-tron-goi/',
     activePath: '/bang-gia-geo/',
     head: '<link rel="stylesheet" href="/assets/geo-pages.css"><link rel="stylesheet" href="/assets/geo-motion.css">',
@@ -455,7 +496,7 @@ export function renderFullPackagePricingPage() {
         buildOfferSchema(p.name, p.priceNumeric, '/bang-gia-geo/goi-geo-tron-goi/', p.summary)
       ),
       buildFaqSchema(PRICING_FAQS),
-    ],
+    ].filter(Boolean),
     content: `${top}<div class="tp gp gx">${content}</div>${bottom}`,
   });
 }

@@ -1,4 +1,4 @@
-import { prepareHtml } from '../src/data/deployment.mjs';
+import { prepareHtml, ALLOW_INDEX } from '../src/data/deployment.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -83,6 +83,7 @@ function writeRouteHtml(routePath, html) {
 
 function buildRobotsTxt() {
   return [
+    ...(ALLOW_INDEX ? [] : ['# Ban staging: moi trang co <meta name="robots" content="noindex, nofollow">.', '# Khong chan o day de bot van doc duoc the noindex.', '']),
     'User-agent: *',
     'Allow: /',
     '',

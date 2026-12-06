@@ -3,7 +3,18 @@
  * - Muc gia minh bach
  * - Nhung gi chung toi thuc hien (Doanh nghiep lam gi)
  * - Ket qua khach hang dat duoc (Dau ra & gia tri)
+ *
+ * GIA, THOI HAN VA DIEU KHOAN DUOI DAY LA BAN NHAP, DANG CHO DUYET.
+ * Khi PRICING_APPROVED = false: moi trang hien "Nhận báo giá", khong hien so tien, thoi han goi,
+ * uu dai/khau tru; schema Offer khong duoc xuat. Doi thanh true khi da duyet (va kiem tra lai so lieu).
  */
+export const PRICING_APPROVED = false;
+export const QUOTE_LABEL = 'Nhận báo giá';
+export const QUOTE_UNIT = 'Theo quy mô website của bạn';
+/** Noi dung gia/thoi han/dieu khoan cho duyet: hien `approved` khi da duyet, nguoc lai hien `fallback`. */
+export const pending = (approved, fallback = QUOTE_LABEL) => (PRICING_APPROVED ? approved : fallback);
+export const priceOf = (item) => pending(item.price);
+export const unitOf = (item) => pending(item.unit, QUOTE_UNIT);
 
 export const PRICING_PACKAGES = [
   {
@@ -26,7 +37,7 @@ export const PRICING_PACKAGES = [
     outcomes: [
       'Biết chính xác tỷ lệ thương hiệu được AI nhắc tên (AI Share of Voice)',
       'Bộ checklist sửa lỗi kỹ thuật crawl & Schema triển khai được ngay',
-      'Lộ trình tối ưu ưu tiên 30–90 ngày tránh đầu tư dàn trải',
+      pending('Lộ trình tối ưu ưu tiên 30–90 ngày tránh đầu tư dàn trải', 'Lộ trình việc cần làm theo thứ tự ưu tiên, tránh đầu tư dàn trải'),
     ],
   },
   {
@@ -159,7 +170,7 @@ export const AUDIT_TIERS = [
     ],
     outcomes: [
       'Báo cáo điểm AI Visibility & danh sách lỗi cần xử lý ngay',
-      'Kế hoạch hành động 30–60 ngày + 1 buổi giải đáp 1:1',
+      pending('Kế hoạch hành động 30–60 ngày + 1 buổi giải đáp 1:1', 'Kế hoạch hành động theo thứ tự ưu tiên + buổi giải đáp kết quả'),
     ],
   },
   {
@@ -176,7 +187,7 @@ export const AUDIT_TIERS = [
     ],
     outcomes: [
       'Bản đồ khoảng trống nội dung & danh sách cụm bài chủ đề cần viết ngay',
-      'Lộ trình 90 ngày chi tiết từng tuần + tệp mẫu llms.txt & Schema chuẩn',
+      pending('Lộ trình 90 ngày chi tiết từng tuần + tệp mẫu llms.txt & Schema chuẩn', 'Lộ trình chi tiết theo từng bước + tệp mẫu llms.txt & schema'),
     ],
   },
 ];

@@ -78,7 +78,7 @@ Sáu silo, tối đa 3 cấp URL:
 
 **Kết quả rà soát hiện trạng** (chi tiết trong bản đồ):
 - Đạt: 6 hub có trang, độ sâu ≤ 3 cấp, breadcrumb + schema đầy đủ, menu/footer đủ 6 nhóm.
-- Lệch: 5 trang ngành của silo Hệ sinh thái nằm ở `/giai-phap/…`, không dưới `/he-sinh-thai/`. Đề xuất sửa trước khi lên domain thật.
+- Lệch: 5 trang ngành của silo Hệ sinh thái nằm ở `/giai-phap/…`, không dưới `/he-sinh-thai/`. Đề xuất thống nhất về `/giai-phap/` (chi tiết trong bản đồ silo), sửa trước khi lên domain thật.
 - Thiếu: mới 3/25 bài cluster đã viết.
 
 ## 4. Topic Cluster và liên kết nội bộ
@@ -278,8 +278,8 @@ Mục tiêu: để AI và công cụ tìm kiếm thấy thương hiệu được
 ## 14. Quyết định cần quản lý duyệt
 
 1. Domain chính thức và tên pháp nhân hiển thị.
-2. Đổi URL silo Hệ sinh thái sang `/he-sinh-thai/<nganh>/`: có hay không.
-3. Công khai bảng giá: giữ công khai toàn bộ hay ẩn một phần.
+2. URL nhóm Giải pháp theo ngành: đề xuất dùng `/giai-phap/` cho cả hub và 5 trang ngành (chỉ đổi 1 URL hub), thay cho `/he-sinh-thai/`.
+3. Duyệt mức giá, thời hạn và điều khoản các gói. Trong lúc chờ, staging hiện "Nhận báo giá" (`PRICING_APPROVED = false` trong `src/data/pricing.mjs`).
 4. Nguồn case study thật và quy trình xin phép khách.
 5. Người đứng tên tác giả cho bài kiến thức.
 6. Công cụ miễn phí: làm thật (cần backend) hay giữ demo.

@@ -3,7 +3,10 @@ import { renderLayout, escapeHtml, absoluteUrl, buildFaqSchema } from '../compon
 import { pxSection, pxFaq } from '../components/px.mjs';
 
 /* Trang /lien-he/ (phan cua Tien): form tu van lay ten, website, email.
-   Ban demo: chi kiem tra phia trinh duyet, chua gui du lieu di dau. */
+   Ban demo: chi kiem tra phia trinh duyet, chua gui du lieu di dau.
+   Moi cau chu tren trang phai noi dung su that do (khong noi "da nhan yeu cau").
+   Khi co backend that: dat FORM_LIVE = true va sua lai cac cau co nhanh FORM_LIVE. */
+const FORM_LIVE = false;
 
 const brand = SITE.brandName;
 
@@ -19,7 +22,7 @@ const CONTACT_FAQS = [
   },
   {
     question: 'Báo giá được tính theo yếu tố nào?',
-    answerHtml: 'Theo số URL cần xử lý, nền tảng kỹ thuật, khối lượng nội dung, số thị trường và phần việc đội ngũ của bạn tự thực hiện. Bạn có thể xem <a href="/bang-gia-geo/">bảng giá GEO</a> để tham khảo mức khởi điểm của từng gói trước khi trao đổi.',
+    answerHtml: 'Theo số trang cần xử lý, nền tảng kỹ thuật, khối lượng nội dung, số thị trường và phần việc đội ngũ của bạn tự làm. Bạn có thể xem <a href="/bang-gia-geo/">bảng giá GEO</a> để biết mỗi gói gồm những việc gì trước khi trao đổi.',
   },
   {
     question: `${brand} có cam kết thương hiệu được AI nhắc tên không?`,
@@ -36,7 +39,9 @@ export function renderContactPage() {
         <div class="contact-copy">
           <span class="tag"><i></i>Liên hệ &amp; đặt lịch</span>
           <h1 id="h1">Nhận <span>tư vấn</span> và báo giá dịch vụ GEO</h1>
-          <p class="intro">Để lại thông tin, chúng tôi sẽ liên hệ lại để trao đổi nhu cầu và gửi báo giá phù hợp với website của bạn.</p>
+          <p class="intro">${FORM_LIVE
+            ? 'Để lại thông tin, chúng tôi sẽ liên hệ lại để trao đổi nhu cầu và gửi báo giá phù hợp với website của bạn.'
+            : 'Chúng tôi tư vấn và gửi báo giá dịch vụ GEO theo đúng website của bạn. Trang này đang là bản thử nghiệm: biểu mẫu bên cạnh mới kiểm tra thông tin bạn nhập, <b>chưa gửi đến đội ngũ</b>.'}</p>
 
           <div>
             <div class="c-prev" aria-hidden="true">
@@ -53,11 +58,11 @@ export function renderContactPage() {
               <div class="cp-note"><i></i>Bạn nhận bản đầy đủ sau buổi audit, kèm danh sách vấn đề và lộ trình.</div>
             </div>
 
-            <h2 class="sr-only">Sau khi gửi yêu cầu</h2>
+            <h2 class="sr-only">Quy trình tư vấn</h2>
             <ol class="next">
-              <li><div><b>Chúng tôi nhận yêu cầu</b><span>Thông tin của bạn được chuyển tới người phụ trách tư vấn.</span></div></li>
-              <li><div><b>Liên hệ lại để trao đổi</b><span>Hỏi về mục tiêu, ngành hàng và đối thủ của bạn.</span></div></li>
-              <li><div><b>Gửi đề xuất và báo giá</b><span>Phù hợp với quy mô website và nhu cầu thực tế.</span></div></li>
+              <li><div><b>Trao đổi nhu cầu</b><span>Mục tiêu, ngành hàng và đối thủ bạn quan tâm.</span></div></li>
+              <li><div><b>Xem hiện trạng website</b><span>Chúng tôi xem nhanh website trước khi đề xuất.</span></div></li>
+              <li><div><b>Gửi đề xuất và báo giá</b><span>Theo quy mô website và nhu cầu thực tế của bạn.</span></div></li>
             </ol>
           </div>
         </div>
@@ -67,7 +72,7 @@ export function renderContactPage() {
             <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg></i>
             <h2 id="h-form">Gửi yêu cầu tư vấn</h2>
           </div>
-          <p class="formsub">Ba ô dưới đây, mất chưa đến một phút.</p>
+          <p class="formsub">${FORM_LIVE ? 'Ba ô dưới đây, mất chưa đến một phút.' : 'Bản thử nghiệm: thông tin chỉ được kiểm tra trên trình duyệt của bạn, chưa được gửi hay lưu lại.'}</p>
 
           <div class="field">
             <label for="name">Họ và tên <em aria-hidden="true">*</em></label>
@@ -96,11 +101,13 @@ export function renderContactPage() {
             <div class="error" id="contact-err">Vui lòng nhập email hợp lệ.</div>
           </div>
 
-          <button class="tbtn block" type="submit">Gửi yêu cầu tư vấn <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <button class="tbtn block" type="submit">${FORM_LIVE ? 'Gửi yêu cầu tư vấn' : 'Kiểm tra thông tin'} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
 
           <div class="form-ok" id="form-ok" role="status">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg>
-            <div>Đã kiểm tra thông tin hợp lệ. Biểu mẫu đang ở chế độ xem trước nên thông tin chưa được gửi đi. Bạn có thể liên hệ trực tiếp qua email hoặc số điện thoại ở cuối trang.</div>
+            <div>${FORM_LIVE
+              ? 'Đã gửi yêu cầu. Chúng tôi sẽ liên hệ lại với bạn.'
+              : 'Thông tin hợp lệ. Đây là bản thử nghiệm nên thông tin <b>chưa được gửi đi</b> và đội ngũ chưa nhận được yêu cầu này.'}</div>
           </div>
         </form>
       </div>
@@ -120,7 +127,7 @@ export function renderContactPage() {
 
   return renderLayout({
     title: `Liên hệ & đặt lịch tư vấn GEO | ${brand}`,
-    description: `Để lại tên, website và email để nhận tư vấn và báo giá dịch vụ GEO, audit AI visibility từ ${brand}.`,
+    description: `Trang liên hệ để nhận tư vấn và báo giá dịch vụ GEO, Audit AI Visibility từ ${brand}: quy trình tư vấn và những câu hỏi thường gặp trước khi bắt đầu.`,
     canonicalPath: '/lien-he/',
     activePath: '/lien-he/',
     breadcrumbs: [

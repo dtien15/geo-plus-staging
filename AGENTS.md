@@ -30,7 +30,8 @@ Khi build trên Pages, `BASE_PATH=/geo-plus-staging` và `SITE_URL` được wor
 | Danh sách trang đang phát hành | `src/data/site.mjs` → `LIVE_ROUTES` |
 | Cấu trúc 6 Silo, menu, footer, breadcrumb | `src/data/site.mjs` → `SILO_GROUPS`, `SUPPORT_PAGES`; render ở `src/components/layout.mjs` |
 | Danh mục 7 dịch vụ GEO | `src/data/site.mjs` → `GEO_SERVICES` |
-| Giá, gói, FAQ giá | `src/data/pricing.mjs` (nguồn **duy nhất** cho mọi con số giá) |
+| Giá, gói, FAQ giá | `src/data/pricing.mjs` (nguồn **duy nhất** cho mọi con số giá). Giá/thời hạn/điều khoản **chờ duyệt**: `PRICING_APPROVED = false` → trang hiện "Nhận báo giá"; nội dung loại này luôn đi qua `pending()` |
+| `noindex` cho staging | `src/data/deployment.mjs` → `ROBOTS_META`. Mặc định `noindex, nofollow`; chỉ build với `ALLOW_INDEX=1` khi lên domain thật |
 | Layout, `<head>`, meta, OG, JSON-LD helper | `src/components/layout.mjs` → `renderLayout`, `buildBreadcrumbSchema`, `buildFaqSchema`, `buildOrganizationSchema` |
 | Nội dung từng trang | `src/pages/*.mjs` (mỗi file xuất hàm `render…Page()`) |
 | Build, sitemap, llms.txt, robots.txt | `scripts/build.mjs` |
@@ -83,7 +84,7 @@ Không tạo trang mà không có route trong `LIVE_ROUTES` — build chỉ xu�
 - **Link:** anchor text mô tả đích đến ("Xem bảng giá Audit AI Visibility"), không dùng "bấm vào đây".
 - **Nút/CTA chính** luôn dẫn về `/lien-he/` (form tư vấn).
 - **Không** có trang cụt: mọi trang phải có đường đi tiếp (hub ↔ con ↔ liên hệ).
-- **Không** thêm `noindex` cho trang công khai; **không** thêm trang trùng nội dung.
+- **Không** thêm `noindex` thủ công vào từng trang; bản staging đã `noindex` toàn bộ qua `ROBOTS_META` (`verify` kiểm tra). **Không** thêm trang trùng nội dung.
 
 ## 5. GEO — viết nội dung để AI trích dẫn được
 
@@ -111,7 +112,7 @@ Dùng helper trong `layout.mjs`; không viết tay chuỗi JSON trong từng tra
 | Trang chủ | `Organization`, `WebSite` (+ `ProfessionalService` nếu có) |
 | Hub (`/dich-vu-geo/`, silo) | `CollectionPage` + `ItemList` chỉ chứa **URL đang phát hành** |
 | Trang dịch vụ | `Service` (+ `provider` là Organization), `FAQPage` nếu có FAQ |
-| Trang bảng giá | `Offer` với `price` đúng `pricing.mjs`, `priceCurrency: "VND"` |
+| Trang bảng giá | `Offer` với `price` đúng `pricing.mjs`, `priceCurrency: "VND"` — chỉ khi `PRICING_APPROVED = true`; khi chờ duyệt thì không xuất `Offer` |
 | Bài kiến thức | `Article`/`TechArticle` có `author`, `datePublished`, `dateModified` |
 | Trang liên hệ | `ContactPage` |
 
@@ -145,7 +146,7 @@ Quy tắc: dữ liệu trong schema **phải khớp nội dung hiển thị** (g
 - Không thêm trang ngoài `LIVE_ROUTES`; không để link chết (build sẽ gỡ link CTA chết và biến link thường thành chữ — đó là lưới an toàn, không phải cách làm).
 - Không hardcode giá ngoài `pricing.mjs`; không lặp bảng giá ở Trang chủ (verify chặn).
 - Không nhồi từ khóa, không ẩn chữ, không cloaking (nội dung cho bot khác người dùng).
-- Không thêm tracking, form gửi dữ liệu ra ngoài hoặc dịch vụ bên thứ ba khi chưa có yêu cầu. Form tư vấn hiện chỉ xác thực phía trình duyệt, **chưa có backend**; đừng giả vờ đã gửi dữ liệu thật.
+- Không thêm tracking, form gửi dữ liệu ra ngoài hoặc dịch vụ bên thứ ba khi chưa có yêu cầu. Form tư vấn hiện chỉ xác thực phía trình duyệt, **chưa có backend**; đừng giả vờ đã gửi dữ liệu thật. Mọi câu chữ quanh form (trang Liên hệ, CTA dẫn về form) không được nói "đã nhận yêu cầu" khi `FORM_LIVE = false` (`src/pages/contact.mjs`).
 - Không commit `dist/`, `.env`, khóa API.
 
 ## 11. Định nghĩa "xong" cho một thay đổi SEO/GEO

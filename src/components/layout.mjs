@@ -1,5 +1,6 @@
 import { SITE, SILO_GROUPS as ALL_SILO_GROUPS, SUPPORT_PAGES as ALL_SUPPORT_PAGES, isLiveHref } from '../data/site.mjs';
 import { TIEN_HEAD, LOGO_SVG } from '../pages/tien-assets.mjs';
+import { ROBOTS_META } from '../data/deployment.mjs';
 
 // Menu va footer hien du 6 nhom; trang chua phat hanh hien ten binh thuong, khong dan toi trang 404.
 
@@ -247,7 +248,7 @@ export function renderLayout({
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${escapeHtml(title)}</title>
   <meta name="description" content="${escapeHtml(description)}">
-  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="robots" content="${ROBOTS_META}">
   <link rel="canonical" href="${escapeHtml(canonicalUrl)}">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="${escapeHtml(SITE.locale)}">

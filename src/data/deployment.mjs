@@ -4,6 +4,12 @@ if (raw && (!raw.startsWith('/') || /[?#\\]/.test(raw) || raw.includes('..'))) {
   throw new Error('BASE_PATH must be an absolute URL path without query, fragment or traversal');
 }
 export const BASE_PATH = raw.replace(/\/+$/, '');
+// Ban staging/demo mac dinh gan noindex cho moi trang. Chi dat ALLOW_INDEX=1 khi len domain that
+// va gia, thoi han, dieu khoan da duoc duyet (xem AGENTS.md).
+export const ALLOW_INDEX = process.env.ALLOW_INDEX === '1';
+export const ROBOTS_META = ALLOW_INDEX
+  ? 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'
+  : 'noindex, nofollow';
 export function publicPath(href) {
   return href.startsWith('/') && !href.startsWith('//') ? `${BASE_PATH}${href}` : href;
 }
