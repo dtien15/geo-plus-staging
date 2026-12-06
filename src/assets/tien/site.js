@@ -57,3 +57,41 @@
     }
   });
 })();
+
+/* Header tu an khi cuon xuong, hien lai khi cuon len (truot muot).
+   Luon hien: gan dau trang, khi menu/menu con dang mo, khi chuot dang o tren header, khi focus ban phim trong header.
+   Them html.hdr-hidden de cac khoi sticky ben duoi (muc luc, FAQ...) dich len, khong de khoang trong. */
+(function () {
+  'use strict';
+  var header = document.querySelector('.th');
+  if (!header) return;
+  var root = document.documentElement;
+  var lastY = window.scrollY, hidden = false, ticking = false;
+  var DELTA = 8, TOP_ZONE = 120;
+
+  function setHidden(h) {
+    if (h === hidden) return;
+    hidden = h;
+    header.classList.toggle('is-hidden', h);
+    root.classList.toggle('hdr-hidden', h);
+  }
+  function busy() {
+    return header.classList.contains('open') || !!header.querySelector('.nav-item.open') ||
+      header.matches(':hover') || header.contains(document.activeElement);
+  }
+  function update() {
+    ticking = false;
+    var y = Math.max(0, window.scrollY);
+    header.classList.toggle('is-scrolled', y > 8);
+    if (y < TOP_ZONE || busy()) { setHidden(false); lastY = y; return; }
+    var dy = y - lastY;
+    if (Math.abs(dy) < DELTA) return; // gom cac lan cuon nho, tranh giat
+    setHidden(dy > 0);
+    lastY = y;
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  header.addEventListener('focusin', function () { setHidden(false); });
+  update();
+})();

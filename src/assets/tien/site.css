@@ -314,3 +314,13 @@
 @media (prefers-reduced-motion:reduce){
   .tp .rm-bar i,.tp .rm-float,.tp .rm-steps li.run .dot{animation:none}
 }
+
+/* Header tu an khi cuon xuong, hien khi cuon len (assets/tien/site.js them .is-hidden / html.hdr-hidden) */
+.tp.th{transition:transform .38s cubic-bezier(.22,1,.36,1),box-shadow .3s}
+.tp.th.is-hidden{transform:translateY(calc(-100% - 2px))}
+.tp.th.is-scrolled{box-shadow:0 10px 28px -20px rgba(15,34,48,.45)}
+/* Khoi sticky ben duoi header dich len cung luc de khong ho khoang trong */
+.pxf-side,.pxart-toc,.tp .scope-view,.tp .dlist,.tp .faq-side{transition:top .38s cubic-bezier(.22,1,.36,1)}
+html.hdr-hidden .pxart-toc,html.hdr-hidden .tp .scope-view{top:28px}
+html.hdr-hidden .pxf-side,html.hdr-hidden .tp .dlist,html.hdr-hidden .tp .faq-side{top:42px}
+@media (prefers-reduced-motion:reduce){.tp.th,.pxf-side,.pxart-toc,.tp .scope-view,.tp .dlist,.tp .faq-side{transition:none}}
