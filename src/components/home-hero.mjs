@@ -64,7 +64,7 @@ export function renderHomeHero() {
 
   <div class="hx-stage">
     <figure class="hx-shot" data-scenes="${esc(JSON.stringify(SCENES))}">
-      <div class="hx-bar"><span class="hx-example-label">MẪU MINH HỌA</span>
+      <div class="hx-bar">
         <span class="hx-dots" aria-hidden="true"><i></i><i></i><i></i></span>
         <div class="hx-tabs" aria-hidden="true">${AI_ENGINE_KEYS.map((k, i) => `<span${i === first.e ? ' class="is-on"' : ''}>${aiLogo(k)}${aiName(k)}</span>`).join('')}<b class="hx-tab-ink"></b></div>
       </div>
