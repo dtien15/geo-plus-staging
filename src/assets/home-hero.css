@@ -31,8 +31,10 @@
 .hx-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s var(--ease)}
 .hx-btn:hover{transform:translateY(-3px);box-shadow:0 20px 44px rgba(18,85,220,.42)}.hx-btn:hover svg{transform:translateX(4px)}
 .hx-btn:focus-visible,.hx-link:focus-visible{outline:3px solid #9bc4ff;outline-offset:3px}
-.hx-link{font-weight:700;font-size:16px;color:var(--ink)!important;text-decoration:none!important;background:linear-gradient(currentColor,currentColor) 0 100%/100% 2px no-repeat;padding-bottom:4px;transition:background-size .35s var(--ease)}
-.hx-link:hover{background-size:40% 2px}
+.hx-link{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:15px 26px;border-radius:16px;border:1.5px solid rgba(18,85,220,.3);background:#fff;font-weight:700;font-size:16px;color:var(--blue)!important;text-decoration:none!important;box-shadow:0 10px 26px rgba(18,85,220,.12);transition:transform .35s var(--ease),box-shadow .35s var(--ease),background-color .3s,border-color .3s}
+.hx-link svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s var(--ease)}
+.hx-link:hover{transform:translateY(-3px);border-color:var(--blue);background:#eef4ff;box-shadow:0 16px 34px rgba(18,85,220,.2)}
+.hx-link:hover svg{transform:translateX(4px)}
 /* ---------- o logo gia 3D quanh tieu de (chi trang tri) ---------- */
 .hx-orbs{position:absolute;left:50%;top:0;z-index:0;width:min(1400px,100%);height:640px;transform:translateX(-50%);pointer-events:none;display:none}
 .hx-orb{position:absolute;display:block;will-change:transform}
@@ -130,7 +132,8 @@
 }
 @media (max-width:560px){
   .hx{padding-inline:16px}
-  .hx-actions{flex-direction:column;gap:18px}
+  .hx-actions{flex-direction:column;gap:12px}
+  .hx-btn,.hx-link{width:min(100%,360px);justify-content:center}
   .hx-btn{width:100%;justify-content:center}
   .hx-bar{padding:12px 14px;gap:12px}.hx-dots{display:none}
   .hx-tabs span{padding:6px 10px 6px 8px;font-size:12px;gap:6px}

@@ -58,7 +58,7 @@ export function renderHomeHero() {
     <p class="hx-lead">GEO PLUS giúp doanh nghiệp được ChatGPT, Google AI Overviews, Perplexity và Gemini hiểu đúng và nhắc đến khi khách hàng hỏi về sản phẩm, dịch vụ của bạn.</p>
     <div class="hx-actions">
       <a class="hx-btn" href="/dich-vu-geo/">Xem Dịch vụ GEO<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <a class="hx-link" href="/dich-vu-geo/audit-ai-visibility/">Bắt đầu với Audit AI Visibility</a>
+      <a class="hx-link" href="/dich-vu-geo/audit-ai-visibility/">Bắt đầu với Audit AI Visibility<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
   </div>
 

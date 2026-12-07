@@ -255,7 +255,7 @@ export function pxCta({ eyebrow = 'Bắt đầu', title, text, actions = [], for
       <div class="pxcta-input"><span aria-hidden="true">https://</span><input id="pxcta-site" name="website" type="text" inputmode="url" autocomplete="url" placeholder="${e(form.placeholder || 'website-cua-ban.vn')}"><button class="pxb pxb--light" type="submit">${e(form.button || 'Nhận tư vấn')}${ARROW}</button></div>
       ${form.noteHtml ? `<small>${form.noteHtml}</small>` : ''}
     </form>` : ''}
-    ${actions.length ? `<div class="px-actions">${actions.map((a, i) => `<a class="${i === 0 ? 'pxb pxb--light' : 'pxb pxb--line'}" href="${e(a.href)}">${e(a.label)}${i === 0 ? ARROW : ''}</a>`).join('')}</div>` : ''}
+    ${actions.length ? `<div class="px-actions">${actions.map((a, i) => `<a class="${i === 0 ? 'pxb pxb--light' : 'pxb pxb--line'}" href="${e(a.href)}">${e(a.label)}${ARROW}</a>`).join('')}</div>` : ''}
   </div></div></section>`;
 }
 
