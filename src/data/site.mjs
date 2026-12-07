@@ -172,7 +172,7 @@ export const SILO_GROUPS = [
     children: [
       { label: 'Tình huống theo ngành', href: '/case-study/theo-nganh/' },
       { label: 'Triển khai theo thị trường', href: '/case-study/thi-truong/' },
-      { label: 'Testimonial', href: '/case-study/danh-gia/' },
+      { label: 'Tiêu chí đánh giá dự án', href: '/case-study/danh-gia/' },
     ],
   },
   {

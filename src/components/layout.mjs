@@ -235,7 +235,7 @@ export function renderFooter() {
         <div class="foot-top">
           <div class="foot-brand">
             <a class="logo" href="/" aria-label="${escapeHtml(SITE.brandName)}, về trang chủ">${LOGO_SVG}<span>GEO <b>PLUS</b></span></a>
-            <p>Dịch vụ GEO giúp thương hiệu được ChatGPT, Google AI Overviews, Perplexity và Gemini nhắc tên và trích dẫn.</p>
+            <p>GEO PLUS kiểm tra thương hiệu trên AI, cải thiện nội dung và thông tin website, rồi báo cáo những thay đổi có thể đối chiếu.</p>
           </div>
           <div class="foot-reach">
             <ul class="foot-contact">
