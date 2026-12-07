@@ -1,0 +1,33 @@
+/* Shared vertical rhythm. Loaded last; card and article spacing stay local. */
+:root{--section-space:80px}
+@media(max-width:760px){:root{--section-space:48px}}
+
+/* Each page family keeps its own layout, with the same outer section spacing. */
+#main-content .gp-section,
+#main-content .px-sec,
+#main-content .tp>.sec,
+#main-content .tp>.summary,
+#main-content .gp>.section{
+  padding-block:var(--section-space);
+  margin-block:0;
+}
+
+/* Hero spacing belongs to the section, not both the section and its grid. */
+#main-content .hx,
+#main-content .pxh,
+#main-content .thero,
+#main-content .c-hero,
+#main-content .gx-service-hero{
+  padding-block:var(--section-space);
+  margin-block:0;
+}
+#main-content .pxh-grid,
+#main-content .thero .hero-grid,
+#main-content .c-hero .contact,
+#main-content .gx-service-hero .gx-hero-grid{
+  padding-block:0;
+  min-height:0;
+}
+
+/* No outside margin between a full-width color band and adjacent sections. */
+#main-content .gx-industries{margin:0;border-radius:0}

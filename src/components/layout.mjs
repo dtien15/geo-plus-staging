@@ -309,6 +309,7 @@ export function renderLayout({
   <link rel="stylesheet" href="/assets/styles.css">${TIEN_HEAD}${head}
   <link rel="stylesheet" href="/assets/premium.css">
   <link rel="stylesheet" href="/assets/px.css">
+  <link rel="stylesheet" href="/assets/section-spacing.css">
   ${schemaTags}
 </head>
 <body>
