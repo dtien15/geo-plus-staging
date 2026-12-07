@@ -18,7 +18,7 @@
 
 /* ---------- chu ---------- */
 .hx-copy{position:relative;max-width:920px;margin:0 auto}
-.hx h1{margin:0;font-family:"Bricolage Grotesque","Be Vietnam Pro",system-ui,sans-serif;font-weight:800;font-size:clamp(42px,6.6vw,92px);line-height:1.02;letter-spacing:-.05em;color:var(--ink);text-wrap:balance}
+.hx h1{margin:0;font-family:"Bricolage Grotesque","Be Vietnam Pro",system-ui,sans-serif;font-weight:700;font-size:clamp(40px,5.4vw,76px);line-height:1.08;letter-spacing:-.025em;color:var(--ink);text-wrap:balance}
 .hx h1 .hx-l{display:inline-block}
 .hx h1 em{display:block;font-style:normal;padding-bottom:.06em}
 /* gradient dat tren tung dong (khong dat tren em): phan tu con co transform se khong duoc to neu clip o cha */

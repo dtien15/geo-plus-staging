@@ -138,6 +138,7 @@ Quy tắc: dữ liệu trong schema **phải khớp nội dung hiển thị** (g
 - Nền trắng, chữ xanh/than, một font hiển thị + một font nội dung. Không thêm bảng màu mới.
 - Có hai nhóm CSS riêng, **đừng trộn class**: `styles.css` (nền tảng), `geo-pages.css`/`geo-motion.css` (nhóm trang của Hiếu), `tien/audit.css` + `tien/site.css` (nhóm trang `.tp` của Tiến — header, footer, trang Trang chủ/Dịch vụ/Audit/Liên hệ).
 - Header/footer dùng chung từ `layout.mjs` (menu đủ 6 nhóm, trang chưa phát hành hiện "Sắp có", không có link). Sửa menu ở **một** chỗ.
+- Nút dùng chung một kiểu cho toàn site, khai báo ở cuối `px.css` (khối "He nut chung toan site"): nút chính bo tròn, vòng tròn trắng mũi tên chéo bên trái, rê chuột thì nền trắng viền xanh, mũi tên xoay ngang; nút phụ bo tròn viền xanh, mũi tên bên phải. Thêm loại nút mới thì thêm class vào khối đó, không viết kiểu nút riêng.
 
 ## 10. Việc KHÔNG được làm
 
