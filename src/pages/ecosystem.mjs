@@ -6,7 +6,7 @@ import { pxHero, pxVisual, pxAnswer, pxHead, pxSection, pxCards, pxScope, pxCta,
 
 const INDUSTRY_MATRIX = [
   {
-    href: '/giai-phap/thuong-mai-dien-tu/',
+    href: '/he-sinh-thai/thuong-mai-dien-tu/',
     name: 'Thương mại điện tử',
     icon: 'shopping-bag',
     platform: 'ChatGPT',
@@ -17,7 +17,7 @@ const INDUSTRY_MATRIX = [
     serviceLabel: 'Gói GEO trọn gói',
   },
   {
-    href: '/giai-phap/du-lich-khach-san/',
+    href: '/he-sinh-thai/du-lich-khach-san/',
     name: 'Du lịch – khách sạn',
     icon: 'map-pin',
     platform: 'Google AI Overviews',
@@ -28,7 +28,7 @@ const INDUSTRY_MATRIX = [
     serviceLabel: 'Audit AI Visibility',
   },
   {
-    href: '/giai-phap/giao-duc-y-te/',
+    href: '/he-sinh-thai/giao-duc-y-te/',
     name: 'Giáo dục · Y tế',
     icon: 'graduation-cap',
     platform: 'Perplexity',
@@ -39,7 +39,7 @@ const INDUSTRY_MATRIX = [
     serviceLabel: 'Schema & Entity',
   },
   {
-    href: '/giai-phap/b2b-saas/',
+    href: '/he-sinh-thai/b2b-saas/',
     name: 'B2B / SaaS',
     icon: 'cloud',
     platform: 'ChatGPT',
@@ -50,7 +50,7 @@ const INDUSTRY_MATRIX = [
     serviceLabel: 'llms.txt & crawl AI',
   },
   {
-    href: '/giai-phap/bat-dong-san-tai-chinh/',
+    href: '/he-sinh-thai/bat-dong-san-tai-chinh/',
     name: 'Bất động sản · Tài chính',
     icon: 'landmark',
     platform: 'Gemini',

@@ -38,11 +38,11 @@ export const LIVE_ROUTES = [
   '/bang-gia-geo/audit-ai-visibility/',
   // Silo 3: He sinh thai
   '/he-sinh-thai/',
-  '/giai-phap/thuong-mai-dien-tu/',
-  '/giai-phap/du-lich-khach-san/',
-  '/giai-phap/giao-duc-y-te/',
-  '/giai-phap/b2b-saas/',
-  '/giai-phap/bat-dong-san-tai-chinh/',
+  '/he-sinh-thai/thuong-mai-dien-tu/',
+  '/he-sinh-thai/du-lich-khach-san/',
+  '/he-sinh-thai/giao-duc-y-te/',
+  '/he-sinh-thai/b2b-saas/',
+  '/he-sinh-thai/bat-dong-san-tai-chinh/',
   // Silo 4: Kien thuc GEO
   '/kien-thuc/',
   '/kien-thuc/geo-co-ban/',
@@ -68,6 +68,18 @@ export const LIVE_ROUTES = [
   '/ve-chung-toi/',
   '/chinh-sach/',
 ];
+
+/**
+ * URL cu da doi -> URL moi. Build sinh trang chuyen huong tai URL cu (GitHub Pages khong co 301).
+ * Khi len domain that: cau hinh redirect 301 tuong ung o hosting/CDN.
+ */
+export const REDIRECTS = {
+  '/giai-phap/thuong-mai-dien-tu/': '/he-sinh-thai/thuong-mai-dien-tu/',
+  '/giai-phap/du-lich-khach-san/': '/he-sinh-thai/du-lich-khach-san/',
+  '/giai-phap/giao-duc-y-te/': '/he-sinh-thai/giao-duc-y-te/',
+  '/giai-phap/b2b-saas/': '/he-sinh-thai/b2b-saas/',
+  '/giai-phap/bat-dong-san-tai-chinh/': '/he-sinh-thai/bat-dong-san-tai-chinh/',
+};
 
 /** Link noi bo co dan toi trang dang phat hanh (hoac tep tinh nhu /llms.txt) khong. */
 export function isLiveHref(href = '') {
@@ -128,11 +140,11 @@ export const SILO_GROUPS = [
     hubKeyword: 'hệ sinh thái GEO',
     description: 'Hệ sinh thái giải pháp GEO chuyên sâu theo 5 lĩnh vực trọng điểm.',
     children: [
-      { label: 'Thương mại điện tử', href: '/giai-phap/thuong-mai-dien-tu/' },
-      { label: 'Du lịch – khách sạn', href: '/giai-phap/du-lich-khach-san/' },
-      { label: 'Giáo dục · Y tế', href: '/giai-phap/giao-duc-y-te/' },
-      { label: 'B2B / SaaS', href: '/giai-phap/b2b-saas/' },
-      { label: 'Bất động sản · Tài chính', href: '/giai-phap/bat-dong-san-tai-chinh/' },
+      { label: 'Thương mại điện tử', href: '/he-sinh-thai/thuong-mai-dien-tu/' },
+      { label: 'Du lịch – khách sạn', href: '/he-sinh-thai/du-lich-khach-san/' },
+      { label: 'Giáo dục · Y tế', href: '/he-sinh-thai/giao-duc-y-te/' },
+      { label: 'B2B / SaaS', href: '/he-sinh-thai/b2b-saas/' },
+      { label: 'Bất động sản · Tài chính', href: '/he-sinh-thai/bat-dong-san-tai-chinh/' },
     ],
   },
   {

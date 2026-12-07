@@ -193,7 +193,7 @@ export const AUDIT_TIERS = [
 ];
 
 export const ECOSYSTEM_INDUSTRIES = {
-  '/giai-phap/thuong-mai-dien-tu/': {
+  '/he-sinh-thai/thuong-mai-dien-tu/': {
     name: 'Thương mại điện tử',
     headline: 'GEO cho sàn & website Thương mại điện tử',
     summary: 'Giúp sản phẩm, danh mục và đánh giá khách hàng được AI Search gợi ý khi người mua hỏi so sánh hoặc chọn mua.',
@@ -208,7 +208,7 @@ export const ECOSYSTEM_INDUSTRIES = {
     recommendedServiceHref: '/dich-vu-geo/goi-geo-tron-goi/',
     recommendedPriceHref: '/bang-gia-geo/goi-geo-tron-goi/',
   },
-  '/giai-phap/du-lich-khach-san/': {
+  '/he-sinh-thai/du-lich-khach-san/': {
     name: 'Du lịch – khách sạn',
     headline: 'GEO cho ngành Du lịch – Khách sạn & Lưu trú',
     summary: 'Đưa khách sạn, tour và điểm đến của bạn vào lịch trình gợi ý trực tiếp trên AI Search.',
@@ -223,7 +223,7 @@ export const ECOSYSTEM_INDUSTRIES = {
     recommendedServiceHref: '/dich-vu-geo/audit-ai-visibility/',
     recommendedPriceHref: '/bang-gia-geo/audit-ai-visibility/',
   },
-  '/giai-phap/giao-duc-y-te/': {
+  '/he-sinh-thai/giao-duc-y-te/': {
     name: 'Giáo dục · Y tế',
     headline: 'GEO chuẩn E-E-A-T cho Giáo dục & Y tế',
     summary: 'Đáp ứng tiêu chuẩn xác thực chuyên gia cao nhất để AI Search tin cậy trích dẫn thông tin đào tạo và sức khỏe.',
@@ -238,7 +238,7 @@ export const ECOSYSTEM_INDUSTRIES = {
     recommendedServiceHref: '/dich-vu-geo/goi-geo-tron-goi/',
     recommendedPriceHref: '/bang-gia-geo/goi-geo-tron-goi/',
   },
-  '/giai-phap/b2b-saas/': {
+  '/he-sinh-thai/b2b-saas/': {
     name: 'B2B / SaaS',
     headline: 'GEO cho doanh nghiệp B2B & Phần mềm SaaS',
     summary: 'Chiếm vị trí đề xuất hàng đầu khi quản lý và đội ngũ kỹ thuật hỏi AI so sánh giải pháp phần mềm.',
@@ -253,7 +253,7 @@ export const ECOSYSTEM_INDUSTRIES = {
     recommendedServiceHref: '/dich-vu-geo/audit-ai-visibility/',
     recommendedPriceHref: '/bang-gia-geo/audit-ai-visibility/',
   },
-  '/giai-phap/bat-dong-san-tai-chinh/': {
+  '/he-sinh-thai/bat-dong-san-tai-chinh/': {
     name: 'Bất động sản · Tài chính',
     headline: 'GEO cho Bất động sản & Dịch vụ Tài chính',
     summary: 'Chuẩn hóa dữ liệu dự án, pháp lý và sản phẩm tài chính minh bạch để AI tổng hợp chính xác không sai số.',

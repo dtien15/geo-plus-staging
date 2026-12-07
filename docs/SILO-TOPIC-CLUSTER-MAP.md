@@ -9,7 +9,7 @@
 Trang chủ  /
 ├── Silo 1  Dịch vụ GEO        /dich-vu-geo/             hub; 7 trang dịch vụ, mỗi trang là PILLAR của một cụm
 ├── Silo 2  Bảng giá GEO       /bang-gia-geo/            hub; 2 trang giá cặp với dịch vụ
-├── Silo 3  Hệ sinh thái       /he-sinh-thai/            hub; 5 trang ngành (hiện ở /giai-phap/<nganh>/)
+├── Silo 3  Hệ sinh thái       /he-sinh-thai/            hub; 5 trang ngành /he-sinh-thai/<nganh>/
 ├── Silo 4  Kiến thức GEO      /kien-thuc/               hub; nơi đặt các bài CLUSTER (/kien-thuc/<nhom>/<bai>/)
 ├── Silo 5  Case study         /case-study/              hub; theo ngành, thị trường, đánh giá
 └── Silo 6  Công cụ miễn phí   /cong-cu/                 hub; 3 công cụ (lead magnet)
@@ -27,22 +27,14 @@ Quy tắc silo: tối đa **3 cấp**; liên kết dày *trong* một silo, liê
 | Breadcrumb hiển thị + schema `BreadcrumbList` ở mọi trang | Đạt (`verify.mjs` kiểm tra) |
 | Mỗi trang dịch vụ là pillar của một cụm bài | Đạt về thiết kế, **chưa đạt về nội dung** |
 | Bài cluster đã viết | **3/25** URL trong `GEO_SERVICES.clusters` đã có trang |
-| URL của silo Hệ sinh thái | **Lệch:** hub là `/he-sinh-thai/` nhưng 5 trang con nằm ở `/giai-phap/…`, không nằm dưới URL hub |
+| URL của silo Hệ sinh thái | Đạt: hub `/he-sinh-thai/` và 5 trang ngành `/he-sinh-thai/<nganh>/` (URL cũ `/giai-phap/…` chuyển hướng) |
 | Cặp trang dịch vụ ↔ bảng giá | Đạt cho 2 dịch vụ chính; 5 dịch vụ còn lại có giá nhúng trong trang dịch vụ |
 | Link pillar ↔ cluster | 22 URL cluster chưa tồn tại nên chưa liên kết được |
 
-**Đề xuất thống nhất URL nhóm Giải pháp theo ngành (chờ duyệt, chưa đổi):**
+**Đã chốt URL nhóm ngành (07/12/2026):** cả hub và 5 trang ngành nằm dưới `/he-sinh-thai/`, đúng quy tắc URL theo silo.
 
-| Phương án | Hub | 5 trang ngành | Số URL phải đổi | Nhận xét |
-| --- | --- | --- | --- | --- |
-| **A. Dùng `/giai-phap/` (khuyến nghị)** | `/giai-phap/` | giữ nguyên `/giai-phap/<nganh>/` | 1 (hub) | Từ "giải pháp" là cách khách hàng tự gọi; "hệ sinh thái" là từ nội bộ. Ít thay đổi nhất. |
-| B. Dùng `/he-sinh-thai/` | giữ `/he-sinh-thai/` | đổi thành `/he-sinh-thai/<nganh>/` | 5 | Đúng tên silo hiện tại, nhưng tên silo khó hiểu với khách và phải đổi 5 URL. |
-
-Nếu duyệt phương án A, việc cần làm:
-1. Đổi hub `/he-sinh-thai/` → `/giai-phap/`; đổi nhãn menu/breadcrumb "Hệ sinh thái" → "Giải pháp ngành" (không dùng lại nhãn cũ "Giải pháp theo ngành", `verify.mjs` đang chặn).
-2. Cập nhật `LIVE_ROUTES`, `SILO_GROUPS`, `scripts/build.mjs`, các link nội bộ trỏ `/he-sinh-thai/`; sitemap, `llms.txt`, schema tự sinh lại khi build.
-3. Redirect `/he-sinh-thai/` → `/giai-phap/`: trên staging (GitHub Pages) dùng trang chuyển hướng tạm; khi lên domain thật cấu hình 301 ở hosting/CDN.
-4. Làm **trước** khi domain thật được lập chỉ mục (staging đang `noindex` nên đổi lúc này không ảnh hưởng SEO).
+- 5 URL cũ `/giai-phap/<nganh>/` được giữ bằng trang chuyển hướng (khai báo ở `REDIRECTS` trong `src/data/site.mjs`; build tự sinh, trang chuyển hướng có `noindex` và canonical về URL mới).
+- GitHub Pages không hỗ trợ redirect 301 máy chủ. Khi lên domain thật: cấu hình 301 `/giai-phap/<nganh>/` → `/he-sinh-thai/<nganh>/` ở hosting/CDN.
 
 ## 3. Topic Cluster theo từng dịch vụ
 

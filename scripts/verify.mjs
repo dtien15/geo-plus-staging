@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
-import { SITE, SILO_GROUPS, LIVE_ROUTES, isLiveHref } from '../src/data/site.mjs';
+import { SITE, SILO_GROUPS, LIVE_ROUTES, REDIRECTS, isLiveHref } from '../src/data/site.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST = path.resolve(__dirname, '..', 'dist');
@@ -41,8 +41,14 @@ function run() {
     assert.ok(fs.existsSync(path.join(DIST, rel)), `Missing required output file: ${rel}`);
   }
 
-  // Chi xuat dung cac trang trong LIVE_ROUTES
-  const htmlFiles = walkHtmlFiles(DIST);
+  // Chi xuat dung cac trang trong LIVE_ROUTES (+ trang chuyen huong tu URL cu)
+  const redirectFiles = new Set(Object.keys(REDIRECTS).map((r) => path.join(DIST, r.slice(1), 'index.html')));
+  for (const [from, to] of Object.entries(REDIRECTS)) {
+    assert.ok(LIVE_ROUTES.includes(to), `Redirect target not live: ${from} -> ${to}`);
+    const html = fs.readFileSync(path.join(DIST, from.slice(1), 'index.html'), 'utf8');
+    assert.ok(html.includes('http-equiv="refresh"') && html.includes(`<link rel="canonical" href="${SITE.domain.replace(/\/+$/, '')}${to}">`), `Bad redirect page ${from}`);
+  }
+  const htmlFiles = walkHtmlFiles(DIST).filter((f) => !redirectFiles.has(f));
   assert.equal(htmlFiles.length, LIVE_ROUTES.length, `Expected ${LIVE_ROUTES.length} HTML files, got ${htmlFiles.length}`);
 
   // Moi URL tuyet doi cua site trong JSON-LD, llms.txt va sitemap phai tro toi trang dang phat hanh

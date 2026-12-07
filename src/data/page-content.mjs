@@ -167,35 +167,35 @@ export const SERVICE_CONTENT = {
 };
 
 export const INDUSTRY_CONTENT = {
-  '/giai-phap/thuong-mai-dien-tu/': {
+  '/he-sinh-thai/thuong-mai-dien-tu/': {
     titleHtml: 'GEO cho <em>Thương mại điện tử</em>',
     prompt: 'Nên mua máy lọc không khí nào cho phòng 30m²?',
     answer: 'Với thương mại điện tử, AI thường trả lời câu hỏi so sánh và chọn mua. Để sản phẩm được gợi ý, website cần thông số rõ ràng, bảng so sánh, chính sách bảo hành, đánh giá thật và schema Product/Offer khớp với giá đang bán.',
     signs: ['Mô tả sản phẩm copy từ nhà sản xuất, trùng nhiều nơi', 'Trang danh mục chỉ có lưới sản phẩm, không có nội dung tư vấn', 'Giá và tình trạng hàng trong schema không khớp trang'],
     prompts: ['So sánh hai dòng sản phẩm cùng tầm giá', 'Sản phẩm nào phù hợp nhu cầu cụ thể', 'Cửa hàng nào bán chính hãng, bảo hành tốt'],
   },
-  '/giai-phap/du-lich-khach-san/': {
+  '/he-sinh-thai/du-lich-khach-san/': {
     titleHtml: 'GEO cho <em>Du lịch – Khách sạn</em>',
     prompt: 'Gợi ý khách sạn gần biển ở Đà Nẵng cho gia đình có trẻ nhỏ',
     answer: 'Trong du lịch, AI hay trả lời câu hỏi lịch trình và chọn nơi ở. Website cần thông tin chính thức về vị trí, tiện ích, chính sách, nội dung điểm đến hữu ích và schema Hotel/LocalBusiness, thay vì phụ thuộc hoàn toàn vào các trang đặt phòng trung gian.',
     signs: ['AI dẫn thông tin từ trang đặt phòng thay vì website chính', 'Thiếu nội dung về điểm đến, khoảng cách, tiện ích cụ thể', 'Giá, chính sách hủy không rõ ràng trên website'],
     prompts: ['Khách sạn phù hợp gia đình, cặp đôi, công tác', 'Lịch trình 3 ngày kèm nơi ở gợi ý', 'Nơi nào gần điểm tham quan, có hồ bơi'],
   },
-  '/giai-phap/giao-duc-y-te/': {
+  '/he-sinh-thai/giao-duc-y-te/': {
     titleHtml: 'GEO chuẩn E-E-A-T cho <em>Giáo dục · Y tế</em>',
     prompt: 'Trung tâm nào dạy IELTS uy tín cho người mất gốc ở TP.HCM?',
     answer: 'Giáo dục và y tế là nhóm nội dung ảnh hưởng lớn đến người dùng, nên AI ưu tiên nguồn có chuyên môn rõ ràng. Website cần hồ sơ chuyên gia thật, quy trình minh bạch, nội dung được người có chuyên môn kiểm duyệt và schema Person/Organization nhất quán.',
     signs: ['Bài viết không ghi người viết, người duyệt chuyên môn', 'Thiếu thông tin giấy phép, chứng nhận, đội ngũ', 'Nội dung chung chung, không trả lời câu hỏi cụ thể của học viên, bệnh nhân'],
     prompts: ['Cơ sở nào uy tín cho nhu cầu cụ thể', 'Chi phí và quy trình như thế nào', 'Đội ngũ chuyên môn là ai'],
   },
-  '/giai-phap/b2b-saas/': {
+  '/he-sinh-thai/b2b-saas/': {
     titleHtml: 'GEO cho <em>B2B / SaaS</em>',
     prompt: 'Phần mềm CRM nào phù hợp doanh nghiệp 50 nhân sự, có tích hợp Zalo?',
     answer: 'Khách B2B hỏi AI để lập danh sách nhà cung cấp và so sánh tính năng. Website SaaS cần trang tính năng, tích hợp, bảng giá và tài liệu đọc được không cần JavaScript, kèm trang so sánh trung thực và schema SoftwareApplication.',
     signs: ['Tài liệu sản phẩm nằm trong ứng dụng, bot không đọc được', 'Không có trang so sánh hoặc trang cho từng nhóm khách hàng', 'Giá ẩn hoàn toàn, AI không có thông tin để gợi ý'],
     prompts: ['Công cụ nào phù hợp quy mô và ngành của tôi', 'So sánh tính năng giữa các nhà cung cấp', 'Có tích hợp với hệ thống đang dùng không'],
   },
-  '/giai-phap/bat-dong-san-tai-chinh/': {
+  '/he-sinh-thai/bat-dong-san-tai-chinh/': {
     titleHtml: 'GEO cho <em>Bất động sản · Tài chính</em>',
     prompt: 'Dự án căn hộ nào ở Thủ Đức có pháp lý rõ ràng, bàn giao 2026?',
     answer: 'Trong bất động sản và tài chính, sai một con số có thể gây thiệt hại. AI cần nguồn có số liệu chuẩn: thông số dự án, pháp lý, điều kiện sản phẩm tài chính, cập nhật theo ngày. Website nên có bảng dữ liệu rõ ràng, nguồn trích dẫn và được báo chí uy tín nhắc đến.',
@@ -234,27 +234,27 @@ export const SERVICE_FIT = {
 
 /* FAQ theo nganh: tra loi 40-80 tu, dong bo voi FAQPage tren trang nganh. */
 export const INDUSTRY_FAQ = {
-  '/giai-phap/thuong-mai-dien-tu/': [
+  '/he-sinh-thai/thuong-mai-dien-tu/': [
     { question: 'Cửa hàng online nhỏ có làm GEO được không?', answer: 'Được. Cửa hàng nhỏ nên tập trung vào danh mục bán chạy: mô tả sản phẩm riêng, bảng thông số, chính sách đổi trả rõ ràng và schema Product khớp giá đang bán. Làm tốt vài danh mục trọng tâm hiệu quả hơn dàn trải toàn bộ.' },
     { question: 'Sàn thương mại điện tử có ảnh hưởng đến việc AI gợi ý website không?', answer: 'Có. AI thường dẫn sàn vì thông tin sản phẩm đầy đủ. Website chính cần có dữ liệu ít nhất bằng sàn, cộng thêm nội dung tư vấn chọn mua và chính sách riêng để có lý do được dẫn trực tiếp.' },
     { question: 'Có nên khai báo đánh giá sao trong schema?', answer: 'Chỉ khi đánh giá là thật, hiển thị trên trang và tuân thủ hướng dẫn của Google. Không tự tạo đánh giá hay khai báo số sao không có trên trang.' },
   ],
-  '/giai-phap/du-lich-khach-san/': [
+  '/he-sinh-thai/du-lich-khach-san/': [
     { question: 'Khách sạn có cần GEO khi đã có trên trang đặt phòng?', answer: 'Nên có. Trang đặt phòng giúp bán phòng, nhưng AI cũng cần nguồn chính thức về vị trí, tiện ích, chính sách và trải nghiệm riêng. Website chính đầy đủ giúp thông tin AI đưa ra chính xác và có cơ hội dẫn khách về đặt trực tiếp.' },
     { question: 'Nội dung điểm đến có giúp được AI gợi ý không?', answer: 'Có, nếu nội dung hữu ích thật: khoảng cách, thời gian di chuyển, gợi ý lịch trình theo nhóm khách. Nội dung chung chung sao chép từ nơi khác ít có giá trị trích dẫn.' },
     { question: 'Schema nào quan trọng cho khách sạn?', answer: 'Thường là Hotel hoặc LodgingBusiness, kèm địa chỉ, tọa độ, tiện ích, giờ nhận trả phòng và FAQPage cho câu hỏi về chính sách. Thông tin phải khớp với nội dung hiển thị.' },
   ],
-  '/giai-phap/giao-duc-y-te/': [
+  '/he-sinh-thai/giao-duc-y-te/': [
     { question: 'Vì sao giáo dục và y tế khó được AI trích dẫn hơn?', answer: 'Vì nội dung ảnh hưởng đến sức khỏe và quyết định học tập, nên AI ưu tiên nguồn có chuyên môn rõ ràng. Website cần hồ sơ chuyên gia thật, người duyệt nội dung, ngày cập nhật và nguồn tham khảo đáng tin.' },
     { question: 'Có cần bác sĩ hoặc giáo viên đứng tên bài viết không?', answer: 'Nên có người có chuyên môn viết hoặc duyệt, ghi rõ tên, chức danh và trang hồ sơ. Không dùng tên hay chức danh khi chưa được người đó đồng ý.' },
     { question: 'Có được đưa kết quả điều trị hoặc tỷ lệ đỗ lên website không?', answer: 'Chỉ khi số liệu có thật, có nguồn, đúng quy định ngành và được trình bày kèm điều kiện. Số liệu chưa kiểm chứng làm giảm độ tin cậy và có thể vi phạm quy định quảng cáo.' },
   ],
-  '/giai-phap/b2b-saas/': [
+  '/he-sinh-thai/b2b-saas/': [
     { question: 'Phần mềm SaaS nên ưu tiên trang nào cho GEO?', answer: 'Trang tính năng, trang tích hợp, bảng giá và trang so sánh với giải pháp khác. Đây là những trang AI hay dùng khi người mua hỏi nên chọn công cụ nào cho quy mô và nhu cầu cụ thể.' },
     { question: 'Website dựng bằng React hoặc Vue có vấn đề gì với AI?', answer: 'Nếu nội dung chỉ xuất hiện sau khi chạy JavaScript, nhiều bot có thể không đọc được. Nên dựng sẵn HTML (SSR hoặc tạo tĩnh) cho trang marketing và tài liệu quan trọng.' },
     { question: 'Có nên viết trang so sánh với đối thủ?', answer: 'Có, nếu trung thực: nêu rõ điểm mạnh, điểm yếu và trường hợp mỗi bên phù hợp. Trang so sánh thiên vị hoặc sai thông tin dễ làm giảm uy tín với cả người đọc và AI.' },
   ],
-  '/giai-phap/bat-dong-san-tai-chinh/': [
+  '/he-sinh-thai/bat-dong-san-tai-chinh/': [
     { question: 'Làm sao để AI không nêu sai số liệu dự án hay lãi suất?', answer: 'Đưa số liệu chính thức lên website dưới dạng bảng rõ ràng, ghi ngày cập nhật và nguồn, cập nhật ngay khi thay đổi. Đồng bộ thông tin trên các kênh chính thức để AI không lấy dữ liệu cũ.' },
     { question: 'Thông tin pháp lý nên trình bày thế nào?', answer: 'Trình bày ngắn gọn, có số văn bản, ngày ban hành và cơ quan cấp nếu được phép công bố. Tránh câu chung chung như “pháp lý hoàn chỉnh” mà không có căn cứ.' },
     { question: 'Báo chí nhắc tên có quan trọng với ngành này không?', answer: 'Rất quan trọng. Với nhóm ngành tài chính và bất động sản, AI thường tham khảo nguồn báo chí và tổ chức uy tín. Bài đưa tin chính xác giúp tăng độ tin cậy của thương hiệu.' },

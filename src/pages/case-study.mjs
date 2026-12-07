@@ -5,7 +5,7 @@ import { pxHero, pxVisual, pxAnswer, pxHead, pxSection, pxCards, pxSteps, pxCta 
 const CASE_PATTERNS = [
   {
     sector: 'B2B / SaaS',
-    href: '/giai-phap/b2b-saas/',
+    href: '/he-sinh-thai/b2b-saas/',
     situation: 'Trang tính năng dựng bằng JavaScript nặng, chưa có llms.txt và chưa có bảng so sánh tính năng.',
     action: 'Dựng sẵn HTML cho các trang chính, thêm /llms.txt, chuẩn hóa schema SoftwareApplication và bảng so sánh.',
     verify: 'Kiểm tra bot AI đọc được nội dung trang dịch vụ, theo dõi trích dẫn trên bộ câu hỏi so sánh nhà cung cấp.',
@@ -13,7 +13,7 @@ const CASE_PATTERNS = [
   },
   {
     sector: 'Thương mại điện tử',
-    href: '/giai-phap/thuong-mai-dien-tu/',
+    href: '/he-sinh-thai/thuong-mai-dien-tu/',
     situation: 'Danh mục sản phẩm thiếu đoạn tư vấn chọn mua, thông số rời rạc nên khó tổng hợp.',
     action: 'Thêm đoạn hướng dẫn chọn mua 40–60 từ ở đầu danh mục, đồng bộ schema Product/Offer và bài hướng dẫn liên quan.',
     verify: 'Đối chiếu độ chính xác thông số, giá và chính sách mà AI nêu khi trả lời câu hỏi chọn mua.',
@@ -21,7 +21,7 @@ const CASE_PATTERNS = [
   },
   {
     sector: 'Giáo dục · Y tế',
-    href: '/giai-phap/giao-duc-y-te/',
+    href: '/he-sinh-thai/giao-duc-y-te/',
     situation: 'Bài chuyên môn dài nhưng thiếu hồ sơ tác giả, ngày cập nhật và nguồn tham khảo.',
     action: 'Gắn schema Person cho chuyên gia phụ trách, tách câu hỏi thường gặp, liên kết về trang dịch vụ chính.',
     verify: 'Kiểm tra dữ liệu có cấu trúc hợp lệ và theo dõi bộ câu hỏi tư vấn chuyên ngành hằng tháng.',
@@ -148,11 +148,11 @@ export function renderCaseStudyHubPage() {
 
 export function renderCaseStudySectorPage() {
   const rows = [
-    ['/giai-phap/thuong-mai-dien-tu/', 'Thương mại điện tử', 'Thiếu schema sản phẩm chi tiết và bảng so sánh chọn mua', [['/dich-vu-geo/schema-entity/', 'Schema & Entity'], ['/dich-vu-geo/toi-uu-noi-dung-cho-ai/', 'Tối ưu nội dung cho AI']]],
-    ['/giai-phap/b2b-saas/', 'B2B / SaaS', 'Tài liệu kỹ thuật khó thu thập hoặc thiếu trang so sánh giải pháp', [['/dich-vu-geo/llms-txt-crawl-ai/', 'llms.txt & crawl AI'], ['/dich-vu-geo/audit-ai-visibility/', 'Audit AI Visibility']]],
-    ['/giai-phap/giao-duc-y-te/', 'Giáo dục · Y tế', 'Thiếu hồ sơ chuyên gia và nguồn tham khảo rõ ràng', [['/dich-vu-geo/schema-entity/', 'Schema & Entity'], ['/dich-vu-geo/digital-pr-brand-mentions/', 'Digital PR & brand mentions']]],
-    ['/giai-phap/du-lich-khach-san/', 'Du lịch – khách sạn', 'Thông tin phụ thuộc trang đặt phòng trung gian, thiếu dữ liệu địa điểm đồng bộ', [['/dich-vu-geo/goi-geo-tron-goi/', 'Gói GEO trọn gói']]],
-    ['/giai-phap/bat-dong-san-tai-chinh/', 'Bất động sản · Tài chính', 'Thông số dự án, điều kiện sản phẩm thiếu bảng chuẩn nên dễ bị nêu sai', [['/dich-vu-geo/toi-uu-noi-dung-cho-ai/', 'Tối ưu nội dung cho AI']]],
+    ['/he-sinh-thai/thuong-mai-dien-tu/', 'Thương mại điện tử', 'Thiếu schema sản phẩm chi tiết và bảng so sánh chọn mua', [['/dich-vu-geo/schema-entity/', 'Schema & Entity'], ['/dich-vu-geo/toi-uu-noi-dung-cho-ai/', 'Tối ưu nội dung cho AI']]],
+    ['/he-sinh-thai/b2b-saas/', 'B2B / SaaS', 'Tài liệu kỹ thuật khó thu thập hoặc thiếu trang so sánh giải pháp', [['/dich-vu-geo/llms-txt-crawl-ai/', 'llms.txt & crawl AI'], ['/dich-vu-geo/audit-ai-visibility/', 'Audit AI Visibility']]],
+    ['/he-sinh-thai/giao-duc-y-te/', 'Giáo dục · Y tế', 'Thiếu hồ sơ chuyên gia và nguồn tham khảo rõ ràng', [['/dich-vu-geo/schema-entity/', 'Schema & Entity'], ['/dich-vu-geo/digital-pr-brand-mentions/', 'Digital PR & brand mentions']]],
+    ['/he-sinh-thai/du-lich-khach-san/', 'Du lịch – khách sạn', 'Thông tin phụ thuộc trang đặt phòng trung gian, thiếu dữ liệu địa điểm đồng bộ', [['/dich-vu-geo/goi-geo-tron-goi/', 'Gói GEO trọn gói']]],
+    ['/he-sinh-thai/bat-dong-san-tai-chinh/', 'Bất động sản · Tài chính', 'Thông số dự án, điều kiện sản phẩm thiếu bảng chuẩn nên dễ bị nêu sai', [['/dich-vu-geo/toi-uu-noi-dung-cho-ai/', 'Tối ưu nội dung cho AI']]],
   ];
 
   const content = `<div class="px">

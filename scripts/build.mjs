@@ -1,4 +1,4 @@
-import { prepareHtml, ALLOW_INDEX } from '../src/data/deployment.mjs';
+import { prepareHtml, publicPath, ALLOW_INDEX } from '../src/data/deployment.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -9,6 +9,7 @@ import {
   GEO_SERVICES,
   SUPPORT_PAGES,
   LIVE_ROUTES,
+  REDIRECTS,
   isLiveHref,
 } from '../src/data/site.mjs';
 import { ARTICLES } from '../src/data/articles.mjs';
@@ -100,6 +101,25 @@ function writeRouteHtml(routePath, html) {
   const targetDir = normalized ? path.join(DIST, normalized) : DIST;
   fs.mkdirSync(targetDir, { recursive: true });
   fs.writeFileSync(path.join(targetDir, 'index.html'), html, 'utf8');
+}
+
+// Trang chuyen huong tai URL cu: khong index, tro canonical ve URL moi
+function renderRedirectPage(from, to) {
+  const target = absoluteUrl(to);
+  return `<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <title>Trang đã chuyển | ${SITE.brandName}</title>
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="${target}">
+  <meta http-equiv="refresh" content="0; url=${publicPath(to)}">
+</head>
+<body>
+  <p>Trang này đã chuyển sang <a href="${to}">địa chỉ mới</a>.</p>
+</body>
+</html>
+`;
 }
 
 function buildRobotsTxt() {
@@ -221,11 +241,11 @@ function build() {
     { path: '/bang-gia-geo/audit-ai-visibility/', render: renderAuditPricingPage },
     { path: '/bang-gia-geo/goi-geo-tron-goi/', render: renderFullPackagePricingPage },
     { path: '/he-sinh-thai/', render: renderEcosystemHubPage },
-    { path: '/giai-phap/thuong-mai-dien-tu/', render: () => renderIndustryPage('/giai-phap/thuong-mai-dien-tu/') },
-    { path: '/giai-phap/du-lich-khach-san/', render: () => renderIndustryPage('/giai-phap/du-lich-khach-san/') },
-    { path: '/giai-phap/giao-duc-y-te/', render: () => renderIndustryPage('/giai-phap/giao-duc-y-te/') },
-    { path: '/giai-phap/b2b-saas/', render: () => renderIndustryPage('/giai-phap/b2b-saas/') },
-    { path: '/giai-phap/bat-dong-san-tai-chinh/', render: () => renderIndustryPage('/giai-phap/bat-dong-san-tai-chinh/') },
+    { path: '/he-sinh-thai/thuong-mai-dien-tu/', render: () => renderIndustryPage('/he-sinh-thai/thuong-mai-dien-tu/') },
+    { path: '/he-sinh-thai/du-lich-khach-san/', render: () => renderIndustryPage('/he-sinh-thai/du-lich-khach-san/') },
+    { path: '/he-sinh-thai/giao-duc-y-te/', render: () => renderIndustryPage('/he-sinh-thai/giao-duc-y-te/') },
+    { path: '/he-sinh-thai/b2b-saas/', render: () => renderIndustryPage('/he-sinh-thai/b2b-saas/') },
+    { path: '/he-sinh-thai/bat-dong-san-tai-chinh/', render: () => renderIndustryPage('/he-sinh-thai/bat-dong-san-tai-chinh/') },
     { path: '/kien-thuc/', render: renderKnowledgeHubPage },
     { path: '/kien-thuc/geo-co-ban/', render: renderKnowledgeBasicsPage },
     { path: '/kien-thuc/nen-tang-ai/', render: renderKnowledgePlatformsPage },
@@ -264,6 +284,12 @@ function build() {
   if (DEAD_LINKS.size) {
     console.warn(`Canh bao: ${DEAD_LINKS.size} trang co link toi trang chua phat hanh:`);
     for (const [p, hrefs] of DEAD_LINKS) console.warn(`  ${p} -> ${[...hrefs].join(', ')}`);
+  }
+
+  for (const [from, to] of Object.entries(REDIRECTS)) {
+    if (!LIVE_ROUTES.includes(to)) throw new Error(`Redirect ${from} -> ${to}: dich khong phat hanh`);
+    if (LIVE_ROUTES.includes(from)) throw new Error(`Redirect ${from}: URL cu van con trong LIVE_ROUTES`);
+    writeRouteHtml(from, prepareHtml(renderRedirectPage(from, to)));
   }
 
   fs.writeFileSync(path.join(DIST, '.nojekyll'), '');
