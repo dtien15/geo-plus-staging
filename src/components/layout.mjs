@@ -163,7 +163,7 @@ export function renderHeader(currentPath = '/') {
   const groupsHtml = ALL_SILO_GROUPS.map((group) => {
     const id = `nav-${group.id}`;
     const mega = Array.isArray(group.menuSections);
-    const top = `<div class="nav-trigger"><a class="nav-top" href="${escapeHtml(group.href)}"${group.href === currentPath ? ' aria-current="page"' : ''}>${escapeHtml(group.label)}</a><button class="nav-expand" type="button" aria-label="Mở danh mục ${escapeHtml(group.label)}" aria-expanded="false" aria-controls="${id}">${CHEVRON}</button></div>`;
+    const top = `<div class="nav-trigger"><a class="nav-top" href="${escapeHtml(group.href)}${ROBOTS_META.startsWith('noindex') ? '?v=frame-1360-r2' : ''}"${group.href === currentPath ? ' aria-current="page"' : ''}>${escapeHtml(group.label)}</a><button class="nav-expand" type="button" aria-label="Mở danh mục ${escapeHtml(group.label)}" aria-expanded="false" aria-controls="${id}">${CHEVRON}</button></div>`;
     const drop = mega
       ? renderMegaDrop(group, id, currentPath)
       : `<div class="nav-drop" id="${id}">
