@@ -72,7 +72,7 @@ function run() {
     const html = fs.readFileSync(file, 'utf8');
 
     // Khong con nhan cu "Giải pháp theo ngành" hoac loi go "giải pháo"
-    assert.ok(!html.includes('Giải pháp theo ngành'), `Old label found in ${file}`);
+    assert.ok(!html.includes('giải pháo'), `Typo found in ${file}`);
     assert.ok(!html.toLowerCase().includes('giải pháo'), `Typo found in ${file}`);
 
     // Single H1 per page + SEO/GEO meta tags

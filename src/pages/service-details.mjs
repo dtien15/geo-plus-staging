@@ -18,22 +18,22 @@ import {
   pxFit,
 } from '../components/px.mjs';
 
-const UPDATED = '2026-12-05';
-const UPDATED_VI = '05/12/2026';
+const UPDATED = '2026-12-07';
+const UPDATED_VI = '07/12/2026';
 
 /* Cong cu mien phi lien quan tung dich vu (chi trang dang phat hanh). */
 const SERVICE_TOOLS = {
   'llms-txt-crawl-ai': { title: 'Kiểm tra llms.txt miễn phí', href: '/cong-cu/kiem-tra-llms-txt/' },
   'schema-entity': { title: 'Tạo schema JSON-LD miễn phí', href: '/cong-cu/tao-schema/' },
-  'theo-doi-trich-dan-ai': { title: 'Kiểm tra AI Visibility miễn phí', href: '/cong-cu/kiem-tra-ai-visibility/' },
-  'toi-uu-noi-dung-cho-ai': { title: 'Kiểm tra AI Visibility miễn phí', href: '/cong-cu/kiem-tra-ai-visibility/' },
+  'theo-doi-trich-dan-ai': { title: 'Tự đánh giá website cho AI miễn phí', href: '/cong-cu/kiem-tra-ai-visibility/' },
+  'toi-uu-noi-dung-cho-ai': { title: 'Tự đánh giá website cho AI miễn phí', href: '/cong-cu/kiem-tra-ai-visibility/' },
 };
 
 const isLive = (href) => LIVE_ROUTES.includes(href);
 
 // Tieu de muc "khi nao can" viet theo noi dau cua khach, khong dung thuat ngu.
 const SIGN_TITLE = {
-  'goi-geo-tron-goi': 'Nhiều việc phải làm mà <em>không ai lo trọn?</em>',
+  'goi-geo-tron-goi': 'Nhiều việc cần làm nhưng <em>thiếu người điều phối?</em>',
   'toi-uu-noi-dung-cho-ai': 'Viết nhiều bài mà <em>AI vẫn không trích?</em>',
   'schema-entity': 'AI đang <em>hiểu sai</em> về doanh nghiệp bạn?',
   'llms-txt-crawl-ai': 'AI có <em>vào đọc được</em> website của bạn không?',
@@ -105,7 +105,7 @@ export function renderServiceDetailPage(service) {
         ],
       })
     : pxPrice({
-        name: `Làm ${service.name} tốn bao nhiêu?`,
+        name: `Chi phí dịch vụ ${service.name}`,
         price: priceOf(inlinePrice),
         unit: unitOf(inlinePrice),
         note: pending(
@@ -115,7 +115,7 @@ export function renderServiceDetailPage(service) {
         items: inlinePrice.whatWeDo,
         actions: [
           { label: 'Nhận báo giá', href: '/lien-he/' },
-          { label: 'Làm Audit', href: '/dich-vu-geo/audit-ai-visibility/', primary: false },
+          { label: 'Xem dịch vụ kiểm tra', href: '/dich-vu-geo/audit-ai-visibility/', primary: false },
         ],
       });
 
@@ -139,10 +139,10 @@ export function renderServiceDetailPage(service) {
     ${pxSection({
       id: 'pham-vi',
       tone: 'soft',
-      inner: `${pxHead({ eyebrow: 'Phạm vi & bàn giao', title: 'Chúng tôi làm gì, bạn nhận được gì?', lead: 'Phạm vi được ghi rõ trong đề xuất trước khi bắt đầu. Việc nằm ngoài phạm vi sẽ được báo trước, không phát sinh âm thầm.' })}
+      inner: `${pxHead({ eyebrow: 'Phạm vi & bàn giao', title: 'Chúng tôi làm gì, bạn nhận được gì?', lead: 'Phạm vi được ghi rõ trong đề xuất trước khi bắt đầu. Phần việc ngoài phạm vi sẽ được trao đổi và xác nhận trước khi thực hiện.' })}
       ${pxScope({
         doItems: priceData ? priceData.whatWeDo : service.deliverables,
-        getItems: [...service.deliverables, ...(priceData ? priceData.outcomes.slice(0, 1) : [])],
+        getItems: service.deliverables,
         note: 'Không cam kết thứ hạng hay số lần được AI nhắc tên — câu trả lời của AI thay đổi theo thời điểm và ngữ cảnh. Chúng tôi cam kết khối lượng việc, tài liệu bàn giao và báo cáo đo trung thực.',
       })}`,
     })}
@@ -168,7 +168,7 @@ export function renderServiceDetailPage(service) {
     ${pxSection({
       id: 'dich-vu-khac',
       tone: 'soft',
-      inner: `${pxHead({ eyebrow: 'Dịch vụ liên quan', title: 'Nên làm kèm <em>với việc gì?</em>', lead: 'Kỹ thuật, nội dung và uy tín đi cùng nhau thì AI mới hiểu và tin bạn.' })}
+      inner: `${pxHead({ eyebrow: 'Dịch vụ liên quan', title: 'Nên làm kèm <em>với việc gì?</em>', lead: 'Các hạng mục có thể hỗ trợ nhau. Chỉ chọn thêm phần việc phù hợp với hiện trạng và nguồn lực của doanh nghiệp.' })}
       ${pxCards(siblings.map((s) => ({ thumb: s.slug, tag: s.priorityTag, title: s.name, text: s.shortDesc, href: s.href, more: 'Xem dịch vụ' })), { cols: 3 })}
       <p class="px-byline">Đơn vị chịu trách nhiệm nội dung: đội ngũ ${escapeHtml(SITE.brandName)} · Cập nhật ${UPDATED_VI} · <a href="/dich-vu-geo/">Xem tất cả dịch vụ GEO</a></p>`,
     })}
@@ -178,7 +178,7 @@ export function renderServiceDetailPage(service) {
       title: 'Chưa chắc website của bạn <em>cần làm đến đâu?</em>',
       text: `Gửi website và lĩnh vực kinh doanh. Đội ngũ xem hiện trạng rồi cho bạn biết có cần ${escapeHtml(service.name)} không, làm phần nào và chi phí bao nhiêu.`,
       actions: [
-        { label: 'Đặt lịch tư vấn', href: '/lien-he/' },
+        { label: 'Trao đổi nhu cầu', href: '/lien-he/' },
         { label: 'Xem dịch vụ Audit', href: '/dich-vu-geo/audit-ai-visibility/' },
       ],
     })}
@@ -218,14 +218,14 @@ export function renderServiceDetailPage(service) {
 export function renderAboutPage() {
   const principles = [
     { icon: 'shield', title: 'Trung thực dữ liệu', text: 'Không cam kết vị trí trên AI. Mọi đề xuất gắn với công việc cụ thể và chỉ số kiểm chứng được.' },
-    { icon: 'code', title: 'Kỹ thuật đi cùng nội dung', text: 'Người làm dữ liệu có cấu trúc (schema, llms.txt) làm việc cùng biên tập viên hiểu ngành của bạn.' },
+    { icon: 'code', title: 'Kỹ thuật đi cùng nội dung', text: 'Người phụ trách website và biên tập viên phối hợp với người có chuyên môn của doanh nghiệp để xử lý cả nội dung lẫn cài đặt.' },
     { icon: 'doc', title: 'Bàn giao để bạn tự làm tiếp', text: 'Mỗi dự án có tài liệu, bộ câu hỏi đo lường và quy trình để đội ngũ của bạn tiếp tục.' },
   ];
   const notDo = [
     'Không mua bán backlink hay đánh giá',
     'Không viết đánh giá, lời chứng thực giả',
     'Không cam kết "top 1" hay "chắc chắn được AI nhắc tên"',
-    'Không giữ tài khoản, dữ liệu của khách hàng sau khi kết thúc',
+    'Bàn giao quyền quản lý tài khoản và dữ liệu theo thỏa thuận',
   ];
   const services = GEO_SERVICES.slice(0, 6).map((s) => ({ thumb: s.slug, tag: s.priorityTag, title: s.name, text: s.shortDesc, href: s.href, more: 'Xem dịch vụ' }));
 
@@ -265,7 +265,7 @@ export function renderAboutPage() {
 
     ${pxSection({
       tone: 'soft',
-      inner: `${pxHead({ eyebrow: 'Dịch vụ', title: 'GEO PLUS làm <em>những việc gì?</em>', lead: 'Bắt đầu bằng Audit AI Visibility hoặc chọn đúng hạng mục đang là điểm nghẽn.' })}
+      inner: `${pxHead({ eyebrow: 'Dịch vụ', title: 'GEO PLUS làm <em>những việc gì?</em>', lead: 'Bắt đầu bằng Audit AI Visibility hoặc chọn đúng hạng mục đang là vấn đề cần xử lý.' })}
       ${pxCards(services, { cols: 3 })}`,
     })}
 
@@ -274,7 +274,7 @@ export function renderAboutPage() {
       title: 'Bạn muốn biết AI đang nói gì <em>về thương hiệu</em>?',
       text: 'Gửi website và lĩnh vực, đội ngũ sẽ đề xuất bước bắt đầu phù hợp.',
       actions: [
-        { label: 'Đặt lịch tư vấn', href: '/lien-he/' },
+        { label: 'Trao đổi nhu cầu', href: '/lien-he/' },
         { label: 'Bảng giá GEO', href: '/bang-gia-geo/' },
       ],
     })}

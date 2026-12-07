@@ -14,19 +14,19 @@ const brand = SITE.brandName;
 const CONTACT_FAQS = [
   {
     question: 'Cần chuẩn bị gì trước buổi trao đổi?',
-    answerHtml: 'Website, mục tiêu kinh doanh, nhóm sản phẩm hoặc dịch vụ ưu tiên, thị trường và người phụ trách phía doanh nghiệp. Nếu đã có báo cáo SEO, dữ liệu Search Console hoặc danh sách đối thủ, hãy gửi kèm để buổi trao đổi đi thẳng vào vấn đề của website.',
+    answerHtml: 'Website, mục tiêu kinh doanh, nhóm sản phẩm hoặc dịch vụ ưu tiên, thị trường và người phụ trách phía doanh nghiệp. Nếu có báo cáo tìm kiếm hoặc danh sách đối thủ, bạn có thể chuẩn bị trước cho buổi trao đổi; chưa có vẫn có thể bắt đầu.',
   },
   {
     question: 'Chưa biết nên làm hạng mục nào thì bắt đầu từ đâu?',
     answerHtml: 'Nếu chưa rõ hiện trạng, nên bắt đầu bằng <a href="/dich-vu-geo/audit-ai-visibility/">dịch vụ Audit AI Visibility</a> để biết thương hiệu đang được AI mô tả thế nào và website có rào cản gì. Kết quả audit giúp chọn hạng mục ưu tiên thay vì triển khai dàn trải.',
   },
   {
-    question: 'Báo giá được tính theo yếu tố nào?',
+    question: 'Chi phí phụ thuộc vào những yếu tố nào?',
     answerHtml: 'Theo số trang cần xử lý, nền tảng kỹ thuật, khối lượng nội dung, số thị trường và phần việc đội ngũ của bạn tự làm. Bạn có thể xem <a href="/bang-gia-geo/">bảng giá GEO</a> để biết mỗi gói gồm những việc gì trước khi trao đổi.',
   },
   {
     question: `${brand} có cam kết thương hiệu được AI nhắc tên không?`,
-    answerHtml: `Không. Câu trả lời của AI thay đổi theo câu hỏi, nguồn dữ liệu và thời điểm. ${brand} cam kết phạm vi công việc, đầu ra bàn giao và cách đo nhất quán trên cùng một bộ câu hỏi, để bạn thấy rõ thay đổi qua từng kỳ.`,
+    answerHtml: `Không. Câu trả lời của AI thay đổi theo câu hỏi, nguồn dữ liệu và thời điểm. ${brand} cam kết phạm vi công việc, tài liệu bàn giao và cách đo nhất quán trên cùng một bộ câu hỏi, để bạn thấy rõ thay đổi qua từng kỳ.`,
   },
 ].map((f) => ({ ...f, answer: f.answerHtml.replace(/<[^>]+>/g, '') }));
 
@@ -57,7 +57,7 @@ export function renderContactPage() {
               <div class="cp-note"><i></i>Bạn nhận bản đầy đủ sau buổi audit, kèm danh sách vấn đề và lộ trình.</div>
             </div>
 
-            <h2 class="sr-only">Gửi yêu cầu xong thì sao?</h2>
+            <h2 class="sr-only">Khi dịch vụ được tiếp nhận chính thức, các bước tiếp theo là gì?</h2>
             <ol class="next">
               <li><div><b>Trao đổi nhu cầu</b><span>Mục tiêu, ngành hàng và đối thủ bạn quan tâm.</span></div></li>
               <li><div><b>Xem hiện trạng website</b><span>Chúng tôi xem nhanh website trước khi đề xuất.</span></div></li>
@@ -69,7 +69,7 @@ export function renderContactPage() {
         <form class="lead-form" id="lead-form" novalidate aria-labelledby="h-form">
           <div class="form-head">
             <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg></i>
-            <h2 id="h-form">Gửi yêu cầu tư vấn</h2>
+            <h2 id="h-form">Thông tin để trao đổi tư vấn</h2>
           </div>
           <p class="formsub">${FORM_LIVE ? 'Ba ô dưới đây, mất chưa đến một phút.' : 'Bản thử nghiệm: thông tin chỉ được kiểm tra trên trình duyệt của bạn, chưa được gửi hay lưu lại.'}</p>
 

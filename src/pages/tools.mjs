@@ -3,9 +3,9 @@ import { renderLayout, escapeHtml, absoluteUrl, buildFaqSchema } from '../compon
 import { pxHero, pxVisual, pxAnswer, pxHead, pxSection, pxCards, pxSteps, pxFaq, pxCta } from '../components/px.mjs';
 
 const TOOLS_LIST = [
-  { href: '/cong-cu/kiem-tra-ai-visibility/', icon: 'search', title: 'Kiểm tra AI Visibility', desc: 'Tự chấm mức sẵn sàng của website và nhận bộ câu hỏi để thử trên ChatGPT, Perplexity, Gemini.' },
+  { href: '/cong-cu/kiem-tra-ai-visibility/', icon: 'search', title: 'Tự đánh giá website cho AI', desc: 'Tự chấm mức sẵn sàng của website và nhận bộ câu hỏi để thử trên ChatGPT, Perplexity, Gemini.' },
   { href: '/cong-cu/kiem-tra-llms-txt/', icon: 'bot', title: 'Kiểm tra llms.txt & robots.txt', desc: 'Xem bot AI nào đang bị chặn trong robots.txt và tạo nhanh tệp /llms.txt chuẩn Markdown.' },
-  { href: '/cong-cu/tao-schema/', icon: 'code', title: 'Tạo schema JSON-LD', desc: 'Tạo mã schema Organization và Service để gắn vào thẻ head của website.' },
+  { href: '/cong-cu/tao-schema/', icon: 'code', title: 'Tạo schema JSON-LD', desc: 'Tạo mã mô tả doanh nghiệp và dịch vụ để người quản trị rà soát, cài vào website.' },
 ];
 
 const TOOL_NAV = TOOLS_LIST.map((t) => ({ label: t.title, href: t.href }));
@@ -16,7 +16,7 @@ const TOOL_CTA = pxCta({
   title: 'Để đội ngũ <em>audit đầy đủ</em> cho website của bạn',
   text: 'Công cụ miễn phí giúp rà soát bước đầu. Audit AI Visibility đo trên bộ câu hỏi thật, so sánh với đối thủ và đưa ra lộ trình ưu tiên.',
   actions: [
-    { label: 'Đặt lịch tư vấn', href: '/lien-he/' },
+    { label: 'Trao đổi nhu cầu', href: '/lien-he/' },
     { label: 'Bảng giá Audit', href: '/bang-gia-geo/audit-ai-visibility/' },
   ],
 });
@@ -78,7 +78,7 @@ export function renderToolsHubPage() {
 
     ${pxAnswer({
       question: 'Nên dùng công cụ nào trước?',
-      answer: 'Bắt đầu với <b>Kiểm tra AI Visibility</b> để biết website đang thiếu nền tảng nào và lấy bộ câu hỏi thử trên AI. Nếu bot AI có thể đang bị chặn, dùng <b>Kiểm tra llms.txt & robots.txt</b>. Nếu website chưa có dữ liệu có cấu trúc, dùng <b>Tạo schema JSON-LD</b> để có mã mẫu.',
+      answer: 'Bắt đầu với <b>Tự đánh giá website cho AI</b> để biết website đang thiếu nền tảng nào và lấy bộ câu hỏi thử trên AI. Nếu bot AI có thể đang bị chặn, dùng <b>Kiểm tra llms.txt & robots.txt</b>. Nếu website chưa có dữ liệu có cấu trúc, dùng <b>Tạo schema JSON-LD</b> để có mã mẫu.',
       facts: [['Số công cụ', '3 công cụ'], ['Chi phí', 'Miễn phí, không cần đăng ký'], ['Dữ liệu', 'Không gửi ra ngoài trình duyệt']],
     })}
 
@@ -93,7 +93,7 @@ export function renderToolsHubPage() {
   </div>`;
 
   return renderLayout({
-    title: `${group.label} | Kiểm tra AI Visibility, llms.txt & Schema - ${SITE.brandName}`,
+    title: `Công cụ GEO miễn phí | ${SITE.brandName}`,
     description: group.description,
     canonicalPath: group.href,
     activePath: group.href,
@@ -128,8 +128,8 @@ export function renderVisibilityToolPage() {
   const content = `<div class="px">
     ${pxHero({
       eyebrow: 'Công cụ · AI Visibility',
-      title: 'Kiểm tra <em>AI Visibility</em> miễn phí',
-      lead: 'Nhập tên thương hiệu, chọn lĩnh vực và đánh dấu những gì website đã có để nhận điểm sẵn sàng cùng bộ câu hỏi tự kiểm tra trên ChatGPT, Perplexity, Gemini.',
+      title: 'Tự đánh giá <em>website cho AI</em>',
+      lead: 'Đánh dấu thông tin bạn đã xác nhận về website để nhận điểm tự đánh giá và câu hỏi gợi ý. Công cụ không truy cập website hoặc tự hỏi ChatGPT, Perplexity, Gemini; bạn cần thử các câu hỏi đó riêng.',
       actions: [{ label: 'Bắt đầu kiểm tra', href: '#tool-visibility' }],
       chips: ['Miễn phí', 'Không cần đăng ký', 'Không lưu dữ liệu'],
       nav: TOOL_NAV.filter((n) => n.href !== '/cong-cu/kiem-tra-ai-visibility/'),
@@ -148,24 +148,24 @@ export function renderVisibilityToolPage() {
             <label for="vis-industry">Lĩnh vực</label>
             <select id="vis-industry">
               <option value="Thương mại điện tử">Thương mại điện tử</option>
-              <option value="B2B / SaaS">B2B / SaaS</option>
+              <option value="B2B và phần mềm SaaS">B2B và phần mềm SaaS</option>
               <option value="Du lịch – khách sạn">Du lịch – khách sạn</option>
               <option value="Giáo dục · Y tế">Giáo dục · Y tế</option>
               <option value="Bất động sản · Tài chính">Bất động sản · Tài chính</option>
             </select>
           </div>
           <div class="tool-checks">
-            <label><input type="checkbox" class="vis-check" checked> Nội dung chính có trong HTML, không phụ thuộc JavaScript nặng</label>
+            <label><input type="checkbox" class="vis-check" checked> Người quản trị xác nhận công cụ tìm kiếm đọc được nội dung chính</label>
             <label><input type="checkbox" class="vis-check" checked> Cho phép GPTBot, PerplexityBot trong <code>robots.txt</code></label>
             <label><input type="checkbox" class="vis-check"> Đã có tệp <code>/llms.txt</code> ở thư mục gốc</label>
-            <label><input type="checkbox" class="vis-check"> Đã gắn schema Organization, Service và FAQPage</label>
-            <label><input type="checkbox" class="vis-check"> Trang chính có đoạn trả lời trực diện 40–60 từ</label>
+            <label><input type="checkbox" class="vis-check"> Đã nhờ người quản trị kiểm tra phần mô tả doanh nghiệp, dịch vụ và hỏi đáp cho máy đọc</label>
+            <label><input type="checkbox" class="vis-check"> Trang quan trọng trả lời rõ câu khách hàng thường hỏi</label>
           </div>
         </div>
         <div class="pxtool-panel pxtool-panel--out">
           <div class="pxtool-score"><p class="pxtool-step">Kết quả đánh giá nhanh</p><strong id="vis-score">40%</strong></div>
           <div class="tool-meter" aria-hidden="true"><span id="vis-meter" style="width:40%"></span></div>
-          <p id="vis-status" class="pxtool-status">Website mới đáp ứng một phần nền tảng cơ bản; nên bổ sung llms.txt và Schema.</p>
+          <p id="vis-status" class="pxtool-status">Bạn đã tự xác nhận một phần tiêu chí. Điểm này không đo AI có nhắc thương hiệu hay không.</p>
           <h3>Bộ câu hỏi thử trên AI</h3>
           <ol id="vis-prompts" class="tool-prompt-list"></ol>
           <button type="button" class="pxb pxb--ghost" id="vis-copy">Sao chép bộ câu hỏi</button>
@@ -178,7 +178,7 @@ export function renderVisibilityToolPage() {
       tone: 'dark',
       inner: `${pxHead({ eyebrow: 'Cách dùng kết quả', title: 'Từ điểm số đến <em>việc cần làm</em>' })}
       ${pxSteps([
-        { title: 'Đánh dấu trung thực', text: 'Chỉ tick tiêu chí website thực sự đã có; nếu chưa chắc, dùng công cụ kiểm tra llms.txt và schema.' },
+        { title: 'Đánh dấu trung thực', text: 'Chỉ đánh dấu tiêu chí đã xác minh. Nếu chưa rõ phần kỹ thuật, hỏi người quản trị trước khi chọn.' },
         { title: 'Chạy bộ câu hỏi', text: 'Thử từng câu trên ChatGPT, Perplexity, Gemini và ghi lại thương hiệu được nhắc.' },
         { title: 'So với đối thủ', text: 'Xem đối thủ nào được nhắc nhiều và trang nào của họ được dẫn link.' },
         { title: 'Ưu tiên sửa', text: 'Bắt đầu từ tiêu chí còn thiếu ảnh hưởng nhiều trang nhất.' },
@@ -191,10 +191,10 @@ export function renderVisibilityToolPage() {
   </div>`;
 
   return toolLayout({
-    title: `Công cụ kiểm tra AI Visibility miễn phí | ${SITE.brandName}`,
-    description: 'Tự đánh giá độ sẵn sàng AI Visibility và tạo bộ câu hỏi kiểm tra thương hiệu trên ChatGPT, Perplexity, AI Overviews.',
+    title: `Tự đánh giá website cho AI | ${SITE.brandName}`,
+    description: 'Tự đánh dấu các tiêu chí website và nhận câu hỏi gợi ý để thử trên AI. Công cụ không quét website hoặc tự đo mức độ thương hiệu được nhắc tên.',
     path: '/cong-cu/kiem-tra-ai-visibility/',
-    label: 'Kiểm tra AI Visibility',
+    label: 'Tự đánh giá website cho AI',
     toolName: 'Công cụ kiểm tra AI Visibility',
     faqs,
     content,
@@ -264,7 +264,7 @@ export function renderLlmsToolPage() {
 
   return toolLayout({
     title: `Kiểm tra llms.txt & robots.txt miễn phí | ${SITE.brandName}`,
-    description: 'Kiểm tra quyền truy cập của GPTBot, PerplexityBot, ClaudeBot trong robots.txt và tạo nhanh tệp llms.txt chuẩn Markdown.',
+    description: 'Dán nội dung robots.txt để xem hướng dẫn truy cập cho công cụ tự động, hoặc chuẩn bị tệp llms.txt mẫu. Công cụ không quét website trực tiếp.',
     path: '/cong-cu/kiem-tra-llms-txt/',
     label: 'Kiểm tra llms.txt / robots',
     toolName: 'Công cụ kiểm tra robots.txt và tạo llms.txt',
@@ -284,7 +284,7 @@ export function renderSchemaToolPage() {
     ${pxHero({
       eyebrow: 'Công cụ · Schema JSON-LD',
       title: 'Tạo <em>schema JSON-LD</em> cho doanh nghiệp',
-      lead: 'Điền thông tin doanh nghiệp và dịch vụ chính để tạo đoạn mã JSON-LD Organization và Service, sẵn sàng dán vào thẻ head của website.',
+      lead: 'Điền thông tin để tạo mẫu mã mô tả doanh nghiệp và dịch vụ (schema JSON-LD). Bạn có thể gửi mẫu cho người quản trị kiểm tra và cài đặt; công cụ không tự sửa website.',
       actions: [{ label: 'Bắt đầu tạo mã', href: '#cong-cu-schema' }],
       chips: ['Organization', 'Service', 'JSON-LD'],
       nav: TOOL_NAV.filter((n) => n.href !== '/cong-cu/tao-schema/'),
@@ -301,7 +301,7 @@ export function renderSchemaToolPage() {
             <input id="sc-name" type="text" value="${escapeHtml(SITE.brandName)}">
           </div>
           <div class="tool-field">
-            <label for="sc-url">Website URL</label>
+            <label for="sc-url">Địa chỉ website</label>
             <input id="sc-url" type="url" value="https://example.vn/">
           </div>
           <div class="tool-field">
@@ -319,12 +319,12 @@ export function renderSchemaToolPage() {
         </div>
         <div class="pxtool-panel pxtool-panel--code">
           <p class="pxtool-step">Bước 2</p>
-          <h2>Mã JSON-LD đầu ra</h2>
+          <h2>Mã JSON-LD được tạo</h2>
           <pre class="tool-code" id="sc-output"></pre>
           <button type="button" class="pxb pxb--pri" id="sc-copy">Sao chép mã JSON-LD</button>
         </div>
       </div>
-      <p class="px-byline">${PRIVACY} Cần đồ thị schema đầy đủ? Xem <a href="/dich-vu-geo/schema-entity/">dịch vụ Schema &amp; Entity</a>.</p>`,
+      <p class="px-byline">${PRIVACY} Cần chuẩn hóa thông tin trên nhiều trang? Xem <a href="/dich-vu-geo/schema-entity/">dịch vụ Schema &amp; Entity</a>.</p>`,
     })}
 
     ${pxSection({ id: 'cau-hoi', tone: 'soft', inner: pxFaq(faqs) })}
@@ -334,7 +334,7 @@ export function renderSchemaToolPage() {
 
   return toolLayout({
     title: `Trình tạo Schema JSON-LD miễn phí | ${SITE.brandName}`,
-    description: 'Tạo nhanh Schema Organization và Service chuẩn JSON-LD giúp AI Search nhận diện chính xác thực thể doanh nghiệp.',
+    description: 'Tạo nhanh Schema Organization và Service chuẩn JSON-LD giúp AI Search mô tả doanh nghiệp theo mẫu để người quản trị kiểm tra.',
     path: '/cong-cu/tao-schema/',
     label: 'Trình tạo schema',
     toolName: 'Trình tạo schema JSON-LD',

@@ -42,7 +42,7 @@ export function pxHero({ eyebrow, title, lead, actions = [], visual = '', meta =
 }
 
 /* --------------------------------------------------------- MINH HOA HERO */
-function frame(title, body, note = '') {
+function frame(title, body, note = 'MẪU MINH HỌA — không phải kết quả đo của khách hàng') {
   return `<figure class="pxv" aria-hidden="true">
     <div class="pxv-top"><i></i><i></i><i></i><span>${e(title)}</span></div>
     <div class="pxv-body">${body}</div>
@@ -68,17 +68,17 @@ export function pxVisual(kind, opts = {}) {
     case 'content':
       return frame('Câu trả lời AI', `<div class="pxv-chat">
         <p class="pxv-q">${e(opts.question || 'Nên chọn đơn vị nào để làm GEO?')}</p>
-        <div class="pxv-a"><span class="pxv-spark">✦</span><p>Đoạn trả lời <mark>40–60 từ</mark>, nêu rõ ai làm, làm gì, cho ai — dễ được AI trích nguyên văn.</p></div>
+        <div class="pxv-a"><span class="pxv-spark">✦</span><p>Câu trả lời nên <mark>rõ ý ngay từ đầu</mark>, rồi bổ sung giải thích, ví dụ và nguồn tham khảo để người đọc kiểm chứng.</p></div>
         <div class="pxv-cites"><span>Nguồn 1 · website của bạn</span><span>Nguồn 2 · bài chuyên gia</span></div>
       </div>`);
     case 'pr':
       return frame('Nguồn nhắc tên thương hiệu', `<svg class="pxv-net" viewBox="0 0 320 210">
         <g class="lines">${[[60, 40], [270, 50], [40, 160], [280, 170], [160, 20]].map(([x, y]) => `<line x1="160" y1="110" x2="${x}" y2="${y}"/>`).join('')}</g>
-        <circle class="core" cx="160" cy="110" r="30"/><text x="160" y="115" text-anchor="middle" class="core-t">Brand</text>
+        <circle class="core" cx="160" cy="110" r="30"/><text x="160" y="115" text-anchor="middle" class="core-t">Thương hiệu</text>
         ${[['Báo ngành', 60, 40], ['Danh bạ', 270, 50], ['Diễn đàn', 40, 160], ['Nghiên cứu', 280, 170], ['Website', 160, 20]].map(([t, x, y], i) => `<g class="node" style="--d:${i * 0.4}s"><circle cx="${x}" cy="${y}" r="7"/><text x="${x}" y="${y + 22}" text-anchor="middle">${t}</text></g>`).join('')}
       </svg>`);
     case 'track':
-      return frame('Share of Voice theo tháng', `<svg class="pxv-chart" viewBox="0 0 320 180">
+      return frame('Tỷ lệ được nhắc tên qua các kỳ', `<svg class="pxv-chart" viewBox="0 0 320 180">
         <g class="grid">${[30, 70, 110, 150].map((y) => `<line x1="20" x2="310" y1="${y}" y2="${y}"/>`).join('')}</g>
         <path class="area" d="M20 150 L70 138 L120 128 L170 104 L220 92 L270 70 L310 58 L310 160 L20 160Z"/>
         <path class="line" d="M20 150 L70 138 L120 128 L170 104 L220 92 L270 70 L310 58"/>
@@ -98,7 +98,7 @@ export function pxVisual(kind, opts = {}) {
       </div>`);
     case 'about':
       return frame('Nguyên tắc làm việc', `<ul class="pxv-principles">
-        ${['Không hứa thứ hạng trên AI', 'Đo bằng bộ câu hỏi cố định', 'Bàn giao tài liệu, không khóa khách hàng'].map((t, i) => `<li style="--d:${i * 0.3}s"><span>0${i + 1}</span>${t}</li>`).join('')}
+        ${['Không hứa thứ hạng trên AI', 'Đo bằng bộ câu hỏi cố định', 'Bàn giao tài liệu, để khách hàng tự quản lý'].map((t, i) => `<li style="--d:${i * 0.3}s"><span>0${i + 1}</span>${t}</li>`).join('')}
       </ul>`, 'Cam kết làm việc của đội ngũ');
     default:
       return '';

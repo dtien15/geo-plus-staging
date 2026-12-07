@@ -4,7 +4,7 @@ import { pxHero, pxVisual, pxAnswer, pxHead, pxSection, pxCards, pxSteps, pxCta 
 
 const CASE_PATTERNS = [
   {
-    sector: 'B2B / SaaS',
+    sector: 'B2B và phần mềm SaaS',
     href: '/he-sinh-thai/b2b-saas/',
     situation: 'Trang tính năng dựng bằng JavaScript nặng, chưa có llms.txt và chưa có bảng so sánh tính năng.',
     action: 'Dựng sẵn HTML cho các trang chính, thêm /llms.txt, chuẩn hóa schema SoftwareApplication và bảng so sánh.',
@@ -15,7 +15,7 @@ const CASE_PATTERNS = [
     sector: 'Thương mại điện tử',
     href: '/he-sinh-thai/thuong-mai-dien-tu/',
     situation: 'Danh mục sản phẩm thiếu đoạn tư vấn chọn mua, thông số rời rạc nên khó tổng hợp.',
-    action: 'Thêm đoạn hướng dẫn chọn mua 40–60 từ ở đầu danh mục, đồng bộ schema Product/Offer và bài hướng dẫn liên quan.',
+    action: 'Thêm đoạn hướng dẫn chọn mua ngắn gọn, đủ ý ở đầu danh mục, đồng bộ schema Product/Offer và bài hướng dẫn liên quan.',
     verify: 'Đối chiếu độ chính xác thông số, giá và chính sách mà AI nêu khi trả lời câu hỏi chọn mua.',
     serviceHref: '/dich-vu-geo/toi-uu-noi-dung-cho-ai/',
   },
@@ -39,9 +39,9 @@ const CASE_NAV = [
 const CASE_CTA = pxCta({
   eyebrow: 'Bắt đầu từ dữ liệu của bạn',
   title: 'Muốn kiểm tra hiện trạng <em>trước khi triển khai</em>?',
-  text: 'Audit AI Visibility đo thương hiệu trên chính bộ câu hỏi của khách hàng bạn và chỉ ra điểm nghẽn ưu tiên.',
+  text: 'Audit AI Visibility đo thương hiệu trên chính bộ câu hỏi của khách hàng bạn và chỉ ra vấn đề cần xử lý ưu tiên.',
   actions: [
-    { label: 'Đặt lịch tư vấn', href: '/lien-he/' },
+    { label: 'Trao đổi nhu cầu', href: '/lien-he/' },
     { label: 'Xem dịch vụ Audit', href: '/dich-vu-geo/audit-ai-visibility/' },
   ],
 });
@@ -54,7 +54,7 @@ function caseLayout({ title, description, path, label, content, schemas = [] }) 
     activePath: '/case-study/',
     breadcrumbs: [
       { label: 'Trang chủ', href: '/' },
-      { label: 'Case study', href: '/case-study/' },
+      { label: 'Tình huống triển khai', href: '/case-study/' },
       { label, href: path },
     ],
     schemas: [{ '@context': 'https://schema.org', '@type': 'WebPage', name: label, url: absoluteUrl(path), description, inLanguage: 'vi' }, ...schemas],
@@ -81,8 +81,8 @@ export function renderCaseStudyHubPage() {
 
   const content = `<div class="px">
     ${pxHero({
-      eyebrow: 'Case study GEO',
-      title: 'Case study GEO: <em>bài toán, cách làm, cách đo</em>',
+      eyebrow: 'Tình huống triển khai GEO',
+      title: 'Tình huống triển khai GEO: <em>vấn đề và cách xử lý</em>',
       lead: 'Các tình huống điển hình theo ngành và thị trường, trình bày rõ hiện trạng, hạng mục xử lý và cách kiểm chứng. Kết quả khách hàng thật sẽ chỉ được công bố khi có số liệu đo và sự đồng ý.',
       actions: [
         { label: 'Kiểm tra website', href: '/lien-he/' },
@@ -101,7 +101,7 @@ export function renderCaseStudyHubPage() {
     ${pxSection({
       id: 'tinh-huong',
       tone: 'soft',
-      inner: `${pxHead({ eyebrow: 'Tình huống điển hình', title: '3 bài toán <em>thường gặp</em> khi làm GEO', lead: 'Mỗi tình huống cho thấy hiện trạng, hạng mục can thiệp và tiêu chí kiểm tra đầu ra.' })}
+      inner: `${pxHead({ eyebrow: 'Tình huống điển hình', title: '3 bài toán <em>thường gặp</em> khi làm GEO', lead: 'Mỗi tình huống cho thấy hiện trạng, hạng mục can thiệp và tiêu chí kiểm tra tài liệu bàn giao.' })}
       ${renderCaseBlocks()}`,
     })}
 
@@ -109,8 +109,8 @@ export function renderCaseStudyHubPage() {
       inner: `${pxHead({ eyebrow: 'Xem thêm', title: 'Đọc case study theo góc nhìn khác' })}
       ${pxCards(
         [
-          { icon: 'layers', title: 'Case study theo ngành', text: 'Điểm nghẽn thường gặp và dịch vụ ưu tiên cho 5 nhóm ngành.', href: '/case-study/theo-nganh/', more: 'Xem theo ngành' },
-          { icon: 'net', title: 'Case study theo thị trường', text: 'Lộ trình mở rộng GEO từ tiếng Việt sang các thị trường khác.', href: '/case-study/thi-truong/', more: 'Xem theo thị trường' },
+          { icon: 'layers', title: 'Tình huống theo ngành', text: 'Vấn đề cần xử lý thường gặp và dịch vụ ưu tiên cho 5 nhóm ngành.', href: '/case-study/theo-nganh/', more: 'Xem theo ngành' },
+          { icon: 'net', title: 'Triển khai theo thị trường', text: 'Lộ trình mở rộng GEO từ tiếng Việt sang các thị trường khác.', href: '/case-study/thi-truong/', more: 'Xem theo thị trường' },
           { icon: 'shield', title: 'Tiêu chí đánh giá dự án', text: 'Bộ tiêu chí bàn giao và đo lường mà khách hàng tự kiểm chứng được.', href: '/case-study/danh-gia/', more: 'Xem tiêu chí' },
         ],
         { cols: 3 }
@@ -121,7 +121,7 @@ export function renderCaseStudyHubPage() {
   </div>`;
 
   return renderLayout({
-    title: `${group.label} | Khung triển khai & Kiểm chứng - ${SITE.brandName}`,
+    title: `Tình huống triển khai GEO | ${SITE.brandName}`,
     description: group.description,
     canonicalPath: group.href,
     activePath: group.href,
@@ -149,7 +149,7 @@ export function renderCaseStudyHubPage() {
 export function renderCaseStudySectorPage() {
   const rows = [
     ['/he-sinh-thai/thuong-mai-dien-tu/', 'Thương mại điện tử', 'Thiếu schema sản phẩm chi tiết và bảng so sánh chọn mua', [['/dich-vu-geo/schema-entity/', 'Schema & Entity'], ['/dich-vu-geo/toi-uu-noi-dung-cho-ai/', 'Tối ưu nội dung cho AI']]],
-    ['/he-sinh-thai/b2b-saas/', 'B2B / SaaS', 'Tài liệu kỹ thuật khó thu thập hoặc thiếu trang so sánh giải pháp', [['/dich-vu-geo/llms-txt-crawl-ai/', 'llms.txt & crawl AI'], ['/dich-vu-geo/audit-ai-visibility/', 'Audit AI Visibility']]],
+    ['/he-sinh-thai/b2b-saas/', 'B2B và phần mềm SaaS', 'Tài liệu kỹ thuật khó thu thập hoặc thiếu trang so sánh giải pháp', [['/dich-vu-geo/llms-txt-crawl-ai/', 'llms.txt & crawl AI'], ['/dich-vu-geo/audit-ai-visibility/', 'Audit AI Visibility']]],
     ['/he-sinh-thai/giao-duc-y-te/', 'Giáo dục · Y tế', 'Thiếu hồ sơ chuyên gia và nguồn tham khảo rõ ràng', [['/dich-vu-geo/schema-entity/', 'Schema & Entity'], ['/dich-vu-geo/digital-pr-brand-mentions/', 'Digital PR & brand mentions']]],
     ['/he-sinh-thai/du-lich-khach-san/', 'Du lịch – khách sạn', 'Thông tin phụ thuộc trang đặt phòng trung gian, thiếu dữ liệu địa điểm đồng bộ', [['/dich-vu-geo/goi-geo-tron-goi/', 'Gói GEO trọn gói']]],
     ['/he-sinh-thai/bat-dong-san-tai-chinh/', 'Bất động sản · Tài chính', 'Thông số dự án, điều kiện sản phẩm thiếu bảng chuẩn nên dễ bị nêu sai', [['/dich-vu-geo/toi-uu-noi-dung-cho-ai/', 'Tối ưu nội dung cho AI']]],
@@ -159,7 +159,7 @@ export function renderCaseStudySectorPage() {
     ${pxHero({
       eyebrow: 'Case study · Theo ngành',
       title: 'Triển khai GEO <em>theo đặc thù ngành</em>',
-      lead: 'Đối chiếu điểm nghẽn thường gặp và hạng mục nên ưu tiên cho 5 nhóm ngành. Dùng bảng này để chọn bước bắt đầu phù hợp.',
+      lead: 'Đối chiếu vấn đề cần xử lý thường gặp và hạng mục nên ưu tiên cho 5 nhóm ngành. Dùng bảng này để chọn bước bắt đầu phù hợp.',
       actions: [
         { label: 'Nhận tư vấn', href: '/lien-he/' },
         { label: 'Xem giải pháp ngành', href: '/he-sinh-thai/', primary: false },
@@ -170,15 +170,15 @@ export function renderCaseStudySectorPage() {
 
     ${pxAnswer({
       question: 'Ngành nào nên ưu tiên hạng mục GEO nào?',
-      answer: 'Thương mại điện tử nên ưu tiên schema sản phẩm và nội dung tư vấn chọn mua. B2B/SaaS cần mở đường cho AI crawler đọc tài liệu. Giáo dục – y tế cần hồ sơ chuyên gia và nguồn uy tín. Du lịch cần dữ liệu địa điểm đồng bộ. Bất động sản – tài chính cần bảng số liệu chuẩn, cập nhật.',
+      answer: 'Thương mại điện tử nên ưu tiên schema sản phẩm và nội dung tư vấn chọn mua. Doanh nghiệp B2B cần nêu rõ năng lực, điều kiện hợp tác; phần mềm SaaS cần tài liệu sử dụng dễ truy cập. Giáo dục – y tế cần hồ sơ chuyên gia và nguồn uy tín. Du lịch cần dữ liệu địa điểm đồng bộ. Bất động sản – tài chính cần bảng số liệu chuẩn, cập nhật.',
     })}
 
     ${pxSection({
       id: 'bang-nganh',
       tone: 'soft',
-      inner: `${pxHead({ eyebrow: 'Đối chiếu', title: 'Điểm nghẽn và <em>dịch vụ ưu tiên</em>', lead: 'Tổng hợp từ các vấn đề thường gặp; mức độ thực tế được xác định sau khi audit website của bạn.' })}
+      inner: `${pxHead({ eyebrow: 'Đối chiếu', title: 'Vấn đề cần xử lý và <em>dịch vụ ưu tiên</em>', lead: 'Tổng hợp từ các vấn đề thường gặp; mức độ thực tế được xác định sau khi audit website của bạn.' })}
       <div class="px-table-wrap"><table class="px-table">
-        <thead><tr><th scope="col">Ngành</th><th scope="col">Điểm nghẽn thường gặp</th><th scope="col">Dịch vụ ưu tiên</th></tr></thead>
+        <thead><tr><th scope="col">Ngành</th><th scope="col">Vấn đề cần xử lý thường gặp</th><th scope="col">Dịch vụ ưu tiên</th></tr></thead>
         <tbody>${rows
           .map(([href, name, pain, svcs]) => `<tr><th scope="row"><a href="${href}">${escapeHtml(name)}</a></th><td>${escapeHtml(pain)}</td><td>${svcs.map(([h, l]) => `<a href="${h}">${escapeHtml(l)}</a>`).join(' · ')}</td></tr>`)
           .join('')}</tbody>
@@ -194,10 +194,10 @@ export function renderCaseStudySectorPage() {
   </div>`;
 
   return caseLayout({
-    title: `Case study theo ngành | Case study GEO - ${SITE.brandName}`,
-    description: 'Điểm nghẽn GEO thường gặp và dịch vụ nên ưu tiên cho 5 nhóm ngành: TMĐT, B2B/SaaS, Giáo dục - Y tế, Du lịch, Bất động sản - Tài chính.',
+    title: `Tình huống theo ngành | Tình huống triển khai GEO - ${SITE.brandName}`,
+    description: 'Vấn đề cần xử lý GEO thường gặp và dịch vụ nên ưu tiên cho 5 nhóm ngành: TMĐT, B2B/SaaS, Giáo dục - Y tế, Du lịch, Bất động sản - Tài chính.',
     path: '/case-study/theo-nganh/',
-    label: 'Case study theo ngành',
+    label: 'Tình huống theo ngành',
     content,
   });
 }
@@ -214,7 +214,7 @@ export function renderCaseStudyMarketPage() {
     ${pxHero({
       eyebrow: 'Case study · Theo thị trường',
       title: 'Mở rộng GEO <em>theo thị trường & ngôn ngữ</em>',
-      lead: 'Chỉ nhân bản sang ngôn ngữ khác khi cấu trúc nội dung và dữ liệu tiếng Việt đã ổn định. Mỗi thị trường cần bộ câu hỏi và nguồn uy tín riêng.',
+      lead: 'Chọn ngôn ngữ và thị trường theo khách hàng mục tiêu, năng lực phục vụ và nguồn lực nội dung. Mỗi thị trường cần bộ câu hỏi và nguồn uy tín riêng.',
       actions: [
         { label: 'Nhận tư vấn', href: '/lien-he/' },
         { label: 'Bảng giá gói', href: '/bang-gia-geo/goi-geo-tron-goi/', primary: false },
@@ -225,7 +225,7 @@ export function renderCaseStudyMarketPage() {
 
     ${pxAnswer({
       question: 'Khi nào nên làm GEO cho thị trường nước ngoài?',
-      answer: 'Nên mở rộng khi website tiếng Việt đã có cấu trúc rõ ràng, schema đúng và được đo ổn định. Khi đó, mỗi thị trường mới được bản địa hóa nội dung, xây nguồn nhắc tên tại chỗ và đo bằng bộ câu hỏi riêng, thay vì chỉ dịch máy toàn bộ website.',
+      answer: 'Nên mở rộng khi đã xác định rõ khách hàng, sản phẩm và khả năng phục vụ tại thị trường mới. Khi đó, mỗi thị trường mới được bản địa hóa nội dung, xây nguồn nhắc tên tại chỗ và đo bằng bộ câu hỏi riêng, thay vì chỉ dịch máy toàn bộ website.',
     })}
 
     ${pxSection({
@@ -251,10 +251,10 @@ export function renderCaseStudyMarketPage() {
   </div>`;
 
   return caseLayout({
-    title: `Case study theo thị trường | Case study GEO - ${SITE.brandName}`,
+    title: `Triển khai GEO theo thị trường | ${SITE.brandName}`,
     description: 'Lộ trình mở rộng GEO từ thị trường Việt Nam sang tiếng Anh, Nhật, Hàn, Trung: khi nào nên làm, làm theo thứ tự nào và đo ra sao.',
     path: '/case-study/thi-truong/',
-    label: 'Case study theo thị trường',
+    label: 'Triển khai theo thị trường',
     content,
   });
 }
@@ -273,7 +273,7 @@ export function renderCaseStudyReviewPage() {
       title: 'Tiêu chí <em>đánh giá dự án</em> GEO',
       lead: 'Thay vì lời khen chung chung, chúng tôi công khai bộ tiêu chí mà khách hàng có thể tự kiểm chứng trong suốt quá trình làm việc.',
       actions: [
-        { label: 'Đặt lịch tư vấn', href: '/lien-he/' },
+        { label: 'Trao đổi nhu cầu', href: '/lien-he/' },
         { label: 'Xem dịch vụ Audit', href: '/dich-vu-geo/audit-ai-visibility/', primary: false },
       ],
       visual: pxVisual('about'),
@@ -298,7 +298,7 @@ export function renderCaseStudyReviewPage() {
   </div>`;
 
   return caseLayout({
-    title: `Tiêu chí đánh giá dự án | Case study GEO - ${SITE.brandName}`,
+    title: `Tiêu chí đánh giá dự án GEO | ${SITE.brandName}`,
     description: 'Bốn tiêu chí đánh giá dự án GEO mà khách hàng tự kiểm chứng được: bàn giao, đo lường cố định, chuyển giao và báo cáo trung thực.',
     path: '/case-study/danh-gia/',
     label: 'Tiêu chí đánh giá',

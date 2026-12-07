@@ -20,15 +20,15 @@ const AUDIT_FAQS = [
   },
   {
     question: 'Audit AI Visibility khác gì audit SEO thông thường?',
-    answer: 'Audit SEO tập trung vào thứ hạng trên trang kết quả Google. Audit AI Visibility kiểm tra thương hiệu có xuất hiện trong câu trả lời do AI tạo ra hay không, và rà soát thêm các yếu tố riêng của AI như quyền truy cập của AI crawler, llms.txt, entity và brand mention.',
+    answer: 'Kiểm tra SEO xem website có vấn đề gì khi được tìm trên công cụ tìm kiếm. Audit AI Visibility bổ sung việc ghi nhận câu trả lời AI: thương hiệu có tên, có đường dẫn và thông tin có đúng không. Hai phạm vi có phần chung và cần được mô tả rõ trong đề xuất.',
   },
   {
     question: 'Tôi cần chuẩn bị gì để bắt đầu?',
-    answer: 'Chỉ cần địa chỉ website và email. Nếu có, bạn gửi thêm danh sách đối thủ và những câu hỏi khách hàng hay hỏi để bộ câu hỏi kiểm tra sát thực tế hơn.',
+    answer: 'Bạn chuẩn bị địa chỉ website, email và nhóm sản phẩm hoặc dịch vụ muốn ưu tiên. Nếu có, bổ sung câu hỏi khách thường đặt và đối thủ cần so sánh. Chưa có dữ liệu kỹ thuật vẫn có thể trao đổi; quyền truy cập chỉ được yêu cầu khi phạm vi thực tế cần.',
   },
   {
     question: 'Audit kiểm tra trên những nền tảng AI nào?',
-    answer: 'Audit kiểm tra trên ChatGPT, Google AI Overviews, Perplexity và Gemini.',
+    answer: 'Phạm vi có thể gồm ChatGPT, Google AI Overviews, Perplexity và Gemini. Đề xuất cần ghi rõ nền tảng, bộ câu hỏi, số lượt và điều kiện kiểm tra. Câu trả lời thay đổi theo thời điểm nên kết quả chỉ đại diện cho các lượt đã thực hiện, không phải mọi người dùng.',
   },
   {
     question: 'Chi phí audit AI visibility là bao nhiêu?',
@@ -45,12 +45,12 @@ const AUDIT_FAQS = [
   {
     question: `Sau khi audit, ${brand} có hỗ trợ triển khai không?`,
     answer: `Có. Bạn có thể tự triển khai theo lộ trình trong báo cáo, hoặc để ${brand} thực hiện qua gói GEO trọn gói hay từng dịch vụ riêng như tối ưu nội dung cho AI, schema và entity, llms.txt và crawl AI.`,
-    answerHtml: `Có. Bạn có thể tự triển khai theo lộ trình trong báo cáo, hoặc để ${escapeHtml(brand)} thực hiện qua <a href="/dich-vu-geo/goi-geo-tron-goi/">gói GEO trọn gói</a> hay từng dịch vụ riêng như <a href="/dich-vu-geo/toi-uu-noi-dung-cho-ai/">tối ưu nội dung cho AI</a>, <a href="/dich-vu-geo/schema-entity/">schema và entity</a>, <a href="/dich-vu-geo/llms-txt-crawl-ai/">llms.txt và crawl AI</a>.`,
+    answerHtml: `Có. Bạn có thể tự triển khai theo lộ trình trong báo cáo, hoặc để ${escapeHtml(brand)} thực hiện qua <a href="/dich-vu-geo/goi-geo-tron-goi/">gói GEO trọn gói</a> hay từng dịch vụ riêng như <a href="/dich-vu-geo/toi-uu-noi-dung-cho-ai/">tối ưu nội dung cho AI</a>, <a href="/dich-vu-geo/schema-entity/">chuẩn hóa thông tin doanh nghiệp</a>, <a href="/dich-vu-geo/llms-txt-crawl-ai/">kiểm tra quyền truy cập website</a>.`,
   },
-];
+].map(f => ({ ...f, answer: f.answerHtml ? f.answerHtml.replace(/<[^>]+>/g, '') : f.answer }));
 
 const SCOPE_ITEMS = [
-  'Kiểm tra hiện diện trên các AI engine',
+  'Kiểm tra hiện diện trên các nền tảng AI',
   'Kiểm tra khả năng crawl của AI (robots.txt, llms.txt)',
   'Đánh giá nội dung dễ được trích dẫn',
   'Kiểm tra schema và entity',
@@ -81,7 +81,7 @@ ${TIEN_SPRITE}
       <div class="hero-grid">
         <div class="hero-copy">
           <h1 id="h1">Audit AI Visibility: xem AI <span class="hl">nói gì về bạn<svg viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14C90 4 260 2 396 10"/></svg></span></h1>
-          <p class="sub">Khách hỏi ChatGPT, Google AI Overviews hay Perplexity: thương hiệu của bạn có được nhắc tên không? Chúng tôi kiểm tra, chỉ ra nguyên nhân và đưa lộ trình khắc phục.</p>
+          <p class="sub">Khách hỏi ChatGPT, Google AI Overviews hay Perplexity: thương hiệu của bạn có được nhắc tên không? Chúng tôi kiểm tra, ghi nhận vấn đề, nêu bằng chứng và đề xuất việc nên làm trước.</p>
           <div class="hero-actions">
             <a class="tbtn" href="/lien-he/">Nhận báo giá <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
             <a class="tbtn line" href="#pham-vi">Xem phạm vi</a>
@@ -119,7 +119,7 @@ ${TIEN_SPRITE}
         <div>
           <h2 id="vi-sao">Khách hàng đang hỏi AI, <em>không chỉ tìm trên Google</em></h2>
         </div>
-        <p>Trang kết quả tìm kiếm cho khách mười đường link để tự chọn. AI đưa ra một câu trả lời và chỉ nhắc vài thương hiệu. Nếu bạn không nằm trong đó, khách gần như không biết đến bạn.</p>
+        <p>Trang kết quả tìm kiếm cho khách mười đường link để tự chọn. AI đưa ra một câu trả lời và chỉ nhắc vài thương hiệu. Đó có thể là một điểm khách khám phá nhà cung cấp, bên cạnh tìm kiếm, giới thiệu và các kênh khác.</p>
       </div>
       <div class="duo" id="duo" aria-hidden="true">
         <article class="panel reveal">
@@ -161,7 +161,7 @@ ${TIEN_SPRITE}
       <div class="statement">
         <p class="big reveal">Đứng <span>thứ 4</span> trên Google. <em>Vắng mặt</em> trong câu trả lời của AI.</p>
         <div class="side reveal">
-          <p>Thứ hạng tìm kiếm không bảo đảm AI sẽ nhắc tên bạn. AI chọn nguồn theo cách khác: nội dung trả lời thẳng câu hỏi, dữ liệu có cấu trúc rõ ràng và việc thương hiệu được nơi khác nhắc đến. Audit AI Visibility chỉ ra bạn đang thiếu ở đâu.</p>
+          <p>Thứ hạng tìm kiếm không bảo đảm AI sẽ nhắc tên bạn. Thứ hạng Google và sự xuất hiện trong câu trả lời AI là hai cách quan sát khác nhau; không thể suy ra nguyên nhân chỉ từ một lượt hỏi. Audit AI Visibility chỉ ra bạn đang thiếu ở đâu.</p>
           <a class="tbtn line" href="#pham-vi">Xem audit kiểm tra những gì <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
       </div>
@@ -175,16 +175,16 @@ ${TIEN_SPRITE}
         <div>
           <h2 id="h-pham-vi">Buổi audit <em>kiểm tra những gì?</em></h2>
         </div>
-        <p>Mỗi nhóm được rà soát riêng và chấm điểm, để bạn thấy rõ điểm yếu nằm ở đâu thay vì một con số chung chung.</p>
+        <p>Mỗi nhóm có ghi nhận và bằng chứng riêng. Điểm tổng chỉ là cách tóm tắt theo tiêu chí trong báo cáo, không phải điểm do nền tảng AI cấp.</p>
       </div>
 
       <div class="scope" id="scope">
         <ol class="scope-list">
-          <li class="on"><h3><button type="button" aria-pressed="true">Hiện diện trên các AI engine</button></h3><p>Chạy bộ câu hỏi khách thường dùng trên ChatGPT, Google AI Overviews, Perplexity và Gemini. Ghi lại thương hiệu có được nhắc tới không, ở vị trí nào và kèm nguồn nào.</p><span class="prog"></span></li>
-          <li><h3><button type="button" aria-pressed="false">Khả năng crawl của AI</button></h3><p>robots.txt, llms.txt và việc cho phép các AI crawler như GPTBot truy cập nội dung quan trọng của website.</p><span class="prog"></span></li>
-          <li><h3><button type="button" aria-pressed="false">Nội dung dễ được trích dẫn</button></h3><p>Đoạn trả lời ngắn, số liệu, nguồn dẫn và tín hiệu E-E-A-T trên các trang chính.</p><span class="prog"></span></li>
-          <li><h3><button type="button" aria-pressed="false">Schema và entity</button></h3><p>Organization, Service, FAQ, Breadcrumb và cách thương hiệu được nhận diện như một thực thể.</p><span class="prog"></span></li>
-          <li><h3><button type="button" aria-pressed="false">Brand mention bên ngoài</button></h3><p>Mức độ thương hiệu được báo chí, thư mục doanh nghiệp và đối tác nhắc tên.</p><span class="prog"></span></li>
+          <li class="on"><h3><button type="button" aria-pressed="true">Thương hiệu xuất hiện trên AI thế nào</button></h3><p>Chạy bộ câu hỏi khách thường dùng trên ChatGPT, Google AI Overviews, Perplexity và Gemini. Ghi lại thương hiệu có được nhắc tới không, ở vị trí nào và kèm nguồn nào.</p><span class="prog"></span></li>
+          <li><h3><button type="button" aria-pressed="false">AI có truy cập và đọc được trang không</button></h3><p>Kiểm tra quyền truy cập, nội dung đọc được và các cài đặt liên quan. Phân biệt công cụ tìm kiếm với công cụ dùng nội dung để huấn luyện.</p><span class="prog"></span></li>
+          <li><h3><button type="button" aria-pressed="false">Nội dung dễ được trích dẫn</button></h3><p>Trang có trả lời rõ câu khách hỏi, nêu nguồn thông tin và người chịu trách nhiệm chuyên môn không.</p><span class="prog"></span></li>
+          <li><h3><button type="button" aria-pressed="false">Thông tin doanh nghiệp và mã mô tả cho máy đọc</button></h3><p>Tên, lĩnh vực, dịch vụ và hồ sơ chính thức có khớp nhau không; phần mô tả cho máy đọc có phù hợp nội dung trên trang không.</p><span class="prog"></span></li>
+          <li><h3><button type="button" aria-pressed="false">Nguồn bên ngoài nhắc tên</button></h3><p>Mức độ thương hiệu được báo chí, thư mục doanh nghiệp và đối tác nhắc tên.</p><span class="prog"></span></li>
           <li><h3><button type="button" aria-pressed="false">So sánh với đối thủ</button></h3><p>Đối thủ nào đang được AI nhắc đến thay cho bạn, họ xuất hiện nhờ nguồn nào và làm khác bạn điều gì.</p><span class="prog"></span></li>
         </ol>
 
@@ -280,13 +280,13 @@ ${TIEN_SPRITE}
         <div>
           <h2 id="h-quy-trinh">Từ lúc gửi yêu cầu <em>đến khi nhận báo cáo</em></h2>
         </div>
-        <p>Mỗi bước có đầu ra rõ ràng, bạn luôn biết chúng tôi đang làm gì và tiếp theo là gì.</p>
+        <p>Mỗi bước có tài liệu bàn giao rõ ràng, bạn luôn biết chúng tôi đang làm gì và tiếp theo là gì.</p>
       </div>
       <ol class="flow">
-        <li class="reveal"><span class="fn" aria-hidden="true"></span><h3>Tiếp nhận và trao đổi</h3><p>Bạn gửi website và thông tin liên hệ. Chúng tôi xác nhận mục tiêu, ngành hàng, đối thủ và các câu hỏi khách hay hỏi.</p><div class="out"><small>Đầu ra</small><b>Bộ câu hỏi kiểm tra theo ngành</b></div></li>
-        <li class="reveal"><span class="fn" aria-hidden="true"></span><h3>Thu thập dữ liệu</h3><p>Chạy bộ câu hỏi thử trên các AI engine, đồng thời rà soát kỹ thuật và nội dung website.</p><div class="out"><small>Đầu ra</small><b>Dữ liệu câu trả lời từ 4 nền tảng</b></div></li>
-        <li class="reveal"><span class="fn" aria-hidden="true"></span><h3>Phân tích và đánh giá</h3><p>Chấm điểm từng nhóm yếu tố, so sánh với đối thủ và xác định vì sao thương hiệu chưa được nhắc đến.</p><div class="out"><small>Đầu ra</small><b>Bảng điểm 6 nhóm yếu tố</b></div></li>
-        <li class="reveal"><span class="fn" aria-hidden="true"></span><h3>Bàn giao và trình bày</h3><p>Gửi báo cáo, cùng bạn đi qua từng phát hiện và thống nhất việc nên làm trước.</p><div class="out"><small>Đầu ra</small><b>Báo cáo và lộ trình hành động</b></div></li>
+        <li class="reveal"><span class="fn" aria-hidden="true"></span><h3>Tiếp nhận và trao đổi</h3><p>Bạn gửi website và thông tin liên hệ. Chúng tôi xác nhận mục tiêu, ngành hàng, đối thủ và các câu hỏi khách hay hỏi.</p><div class="out"><small>Tài liệu bàn giao</small><b>Bộ câu hỏi kiểm tra theo ngành</b></div></li>
+        <li class="reveal"><span class="fn" aria-hidden="true"></span><h3>Thu thập dữ liệu</h3><p>Chạy bộ câu hỏi thử trên các nền tảng AI, đồng thời rà soát kỹ thuật và nội dung website.</p><div class="out"><small>Tài liệu bàn giao</small><b>Dữ liệu câu trả lời từ 4 nền tảng</b></div></li>
+        <li class="reveal"><span class="fn" aria-hidden="true"></span><h3>Phân tích và đánh giá</h3><p>Chấm điểm từng nhóm yếu tố, so sánh với đối thủ và nêu các vấn đề có bằng chứng và những nguyên nhân cần kiểm tra thêm.</p><div class="out"><small>Tài liệu bàn giao</small><b>Bảng điểm 6 nhóm yếu tố</b></div></li>
+        <li class="reveal"><span class="fn" aria-hidden="true"></span><h3>Bàn giao và trình bày</h3><p>Gửi báo cáo, cùng bạn đi qua từng phát hiện và thống nhất việc nên làm trước.</p><div class="out"><small>Tài liệu bàn giao</small><b>Báo cáo và lộ trình hành động</b></div></li>
       </ol>
     </div>
   </section>
@@ -303,7 +303,7 @@ ${TIEN_SPRITE}
 
       <div class="deliver" id="deliver">
         <ol class="dlist">
-          <li class="on reveal" data-k="score"><span class="dn">01</span><div><h3>Báo cáo AI Visibility</h3><p>Hiện trạng thương hiệu trên từng AI engine, điểm theo sáu nhóm yếu tố, kèm ví dụ câu trả lời thực tế.</p></div></li>
+          <li class="on reveal" data-k="score"><span class="dn">01</span><div><h3>Báo cáo AI Visibility</h3><p>Hiện trạng thương hiệu trên từng nền tảng AI, điểm theo sáu nhóm yếu tố, kèm ví dụ câu trả lời thực tế.</p></div></li>
           <li class="reveal" data-k="issues"><span class="dn">02</span><div><h3>Danh sách vấn đề theo mức ưu tiên</h3><p>Mỗi vấn đề có nguyên nhân, mức ảnh hưởng và cách khắc phục cụ thể.</p></div></li>
           <li class="reveal" data-k="road"><span class="dn">03</span><div><h3>Lộ trình hành động</h3><p>Việc nên làm trước, người phụ trách gợi ý và thứ tự triển khai theo từng giai đoạn.</p></div></li>
         </ol>
@@ -353,7 +353,7 @@ ${TIEN_SPRITE}
         </div>
         <div class="acts">
           <a class="tbtn" href="/lien-he/">Nhận tư vấn / báo giá <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <a class="tbtn line" href="/case-study/">Xem kết quả thực tế</a>
+          <a class="tbtn line" href="/case-study/">Xem tình huống minh họa</a>
         </div>
       </div>
     </div>
@@ -361,7 +361,7 @@ ${TIEN_SPRITE}
 
   <!-- ============ FAQ, doc them, CTA: khoi dung chung (px) ============ -->
   <div class="px px-embed">
-  ${pxSection({ id: 'cau-hoi', inner: pxFaq(AUDIT_FAQS, { title: 'Những điều khách hay hỏi trước khi audit', lead: 'Sáu câu hỏi chúng tôi nhận nhiều nhất trước khi khách quyết định audit.', ask: 'Đặt câu hỏi cho đội ngũ' }) })}
+  ${pxSection({ id: 'cau-hoi', inner: pxFaq(AUDIT_FAQS, { title: 'Những điều khách hay hỏi trước khi audit', lead: 'Các câu hỏi giúp bạn hiểu phạm vi trước khi yêu cầu tư vấn.', ask: 'Đặt câu hỏi cho đội ngũ' }) })}
   ${showLearn ? pxSection({ id: 'tim-hieu-them', tone: 'soft', inner: `${pxHead({ eyebrow: 'Đọc thêm', title: 'Đọc thêm <em>trước khi audit</em>', lead: 'Các bài viết giúp bạn hiểu rõ hơn trước khi quyết định audit.' })}${renderArticleCards(learnArticles, { cols: learnArticles.length >= 3 ? 3 : 2 })}` }) : ''}
   ${pxCta({
     eyebrow: 'Tư vấn và báo giá',
@@ -380,8 +380,7 @@ ${TIEN_SPRITE}
     serviceType: 'Audit AI visibility',
     url: absoluteUrl('/dich-vu-geo/audit-ai-visibility/'),
     image: absoluteUrl('/assets/images/audit-ai.jpg'),
-    description:
-      'Kiểm tra mức độ thương hiệu được ChatGPT, Google AI Overviews, Perplexity và Gemini nhắc đến và trích dẫn; rà soát khả năng crawl của AI, nội dung, schema, entity và brand mention; bàn giao báo cáo, danh sách vấn đề theo mức ưu tiên và lộ trình hành động.',
+    description: 'Kiểm tra thương hiệu trên AI, đối chiếu thông tin và website. Xem phạm vi, báo cáo bàn giao và cách chọn việc ưu tiên trước khi triển khai GEO.',
     provider: { '@type': 'Organization', name: brand, url: absoluteUrl('/') },
     areaServed: { '@type': 'Country', name: 'Việt Nam' },
     category: 'Generative Engine Optimization (GEO)',
@@ -399,7 +398,7 @@ ${TIEN_SPRITE}
   return renderLayout({
     title: `Dịch vụ Audit AI Visibility | ${brand}`,
     description:
-      'Dịch vụ audit AI visibility: kiểm tra thương hiệu có được ChatGPT, Google AI Overviews, Perplexity, Gemini nhắc đến không, chỉ ra nguyên nhân và lộ trình khắc phục.',
+      'Audit AI Visibility: kiểm tra thương hiệu được AI nhắc đến thế nào. Xem phạm vi, tài liệu bàn giao và cách chọn việc ưu tiên trước khi triển khai.',
     canonicalPath: '/dich-vu-geo/audit-ai-visibility/',
     activePath: '/dich-vu-geo/',
     ogImage: '/assets/images/audit-ai.jpg',

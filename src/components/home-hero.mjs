@@ -8,7 +8,7 @@ import { pxGlyph } from './px.mjs';
 import { aiLogo, aiName, AI_ENGINE_KEYS } from './ai-logos.mjs';
 
 const SOURCES = [
-  { n: 1, icon: 'globe', title: 'website-cua-ban.vn', meta: 'Trang dịch vụ · dữ liệu Organization', brand: true },
+  { n: 1, icon: 'globe', title: 'website-cua-ban.vn', meta: 'Trang dịch vụ · thông tin doanh nghiệp', brand: true },
   { n: 2, icon: 'badge-check', title: 'Hồ sơ chuyên gia', meta: 'Tác giả · kinh nghiệm thực tế' },
   { n: 3, icon: 'link', title: 'Báo ngành', meta: 'Nguồn độc lập nhắc tên' },
 ];
@@ -55,16 +55,16 @@ export function renderHomeHero() {
   <div class="hx-orbs" aria-hidden="true">${ORBS.map((o) => `<span class="hx-orb ${o.cls}" data-depth="${o.depth}"><span class="hx-orb-t">${aiLogo(o.key)}</span></span>`).join('')}</div>
   <div class="hx-copy">
     <h1 id="h1"><span class="hx-l">Khách đang hỏi AI.</span> <em><span class="hx-l">AI có nhắc tên</span> <span class="hx-l">doanh nghiệp bạn?</span></em></h1>
-    <p class="hx-lead">GEO PLUS giúp doanh nghiệp được ChatGPT, Google AI Overviews, Perplexity và Gemini hiểu đúng và nhắc đến khi khách hàng hỏi về sản phẩm, dịch vụ của bạn.</p>
+    <p class="hx-lead">GEO PLUS kiểm tra thương hiệu trên ChatGPT, Google AI Overviews, Perplexity và Gemini, rồi cải thiện nội dung và thông tin website. Bạn biết doanh nghiệp đang được mô tả thế nào, website cần sửa gì và nên ưu tiên việc nào. Cách làm này gọi là tối ưu cho tìm kiếm tạo sinh (GEO).</p>
     <div class="hx-actions">
       <a class="hx-btn" href="/dich-vu-geo/">Xem Dịch vụ GEO<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <a class="hx-link" href="/dich-vu-geo/audit-ai-visibility/">Bắt đầu với Audit<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="hx-link" href="/dich-vu-geo/audit-ai-visibility/">Bắt đầu bằng kiểm tra<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
   </div>
 
   <div class="hx-stage">
     <figure class="hx-shot" data-scenes="${esc(JSON.stringify(SCENES))}">
-      <div class="hx-bar">
+      <div class="hx-bar"><span class="hx-example-label">MẪU MINH HỌA</span>
         <span class="hx-dots" aria-hidden="true"><i></i><i></i><i></i></span>
         <div class="hx-tabs" aria-hidden="true">${AI_ENGINE_KEYS.map((k, i) => `<span${i === first.e ? ' class="is-on"' : ''}>${aiLogo(k)}${aiName(k)}</span>`).join('')}<b class="hx-tab-ink"></b></div>
       </div>
@@ -86,7 +86,7 @@ export function renderHomeHero() {
           <ol>${SOURCES.map(
             (s) => `<li class="hx-src${s.brand ? ' is-brand' : ''}${cited.includes(s.n) ? ' is-hit' : ''}" data-n="${s.n}"><b>${s.n}</b><span class="hx-src-ico">${pxGlyph(s.icon)}</span><span class="hx-src-txt"><strong>${s.title}</strong><small>${s.meta}</small></span>${s.brand ? '<em>Thương hiệu của bạn</em>' : ''}<span class="hx-src-ok" aria-hidden="true">${pxGlyph('check')}</span></li>`
           ).join('')}</ol>
-          <div class="hx-signals"><span>Tín hiệu AI cần</span><ul>${SIGNALS.map((s) => `<li class="is-on">${pxGlyph('check')}${s}</li>`).join('')}</ul></div>
+          <div class="hx-signals"><span>Thông tin để đối chiếu</span><ul>${SIGNALS.map((s) => `<li class="is-on">${pxGlyph('check')}${s}</li>`).join('')}</ul></div>
         </div>
       </div>
     </figure>

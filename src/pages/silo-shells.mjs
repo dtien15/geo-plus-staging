@@ -172,7 +172,7 @@ export function getShellPages() {
           path: child.href,
           render: () =>
             renderLayout({
-              title: `${industry.name} | Hệ sinh thái GEO - ${SITE.brandName}`,
+              title: `${industry.name} | GEO theo ngành - ${SITE.brandName}`,
               description: industry.summary,
               canonicalPath: child.href,
               activePath: group.href,
@@ -208,13 +208,13 @@ export function getShellPages() {
                     <article class="card" data-reveal data-delay="70">
                       <div>
                         <span class="card__tag">Bạn nhận được gì</span>
-                        <h2 style="margin-top:10px">Giá trị đầu ra thực tế</h2>
+                        <h2 style="margin-top:10px">Giá trị tài liệu bàn giao thực tế</h2>
                         <ul class="outcome-list" style="margin-top:12px">
                           ${industry.outcomes.map((o) => `<li>${escapeHtml(o)}</li>`).join('')}
                         </ul>
                       </div>
                       <div class="card__actions" style="margin-top:14px">
-                        <a class="btn btn--primary btn--sm" href="/lien-he/">Đặt lịch tư vấn</a>
+                        <a class="btn btn--primary btn--sm" href="/lien-he/">Trao đổi nhu cầu</a>
                         <a class="btn btn--outline btn--sm" href="/he-sinh-thai/">Về Hệ sinh thái</a>
                       </div>
                     </article>
@@ -247,7 +247,7 @@ export function getShellPages() {
                     Nội dung thuộc nhóm <strong>${escapeHtml(group.label)}</strong>, kết nối đồng bộ với <a href="/dich-vu-geo/">Dịch vụ GEO</a> và <a href="/dich-vu-geo/audit-ai-visibility/">Audit AI Visibility</a>.
                   </p>
                   <div class="btn-group">
-                    <a class="btn btn--primary" href="/lien-he/">Đặt lịch tư vấn</a>
+                    <a class="btn btn--primary" href="/lien-he/">Trao đổi nhu cầu</a>
                     <a class="btn btn--outline" href="${escapeHtml(group.href)}">Về ${escapeHtml(group.label)}</a>
                   </div>
                 </div>
@@ -307,7 +307,7 @@ export function getShellPages() {
                   ${service.deliverables.map((d) => `<li>${escapeHtml(d)}</li>`).join('')}
                 </ul>
                 <div class="btn-group">
-                  <a class="btn btn--primary" href="/lien-he/">Đặt lịch tư vấn</a>
+                  <a class="btn btn--primary" href="/lien-he/">Trao đổi nhu cầu</a>
                   ${
                     service.hasSeparatePricePage
                       ? `<a class="btn btn--outline" href="${escapeHtml(service.priceHref)}">${escapeHtml(service.priceLabel)}</a>`
@@ -350,7 +350,7 @@ export function getShellPages() {
                   </div>
                   <div class="card__actions">
                     <a class="btn btn--primary btn--sm" href="/lien-he/">Nhận báo giá chi tiết</a>
-                    <a class="btn btn--outline btn--sm" href="/case-study/">Xem kết quả thực tế</a>
+                    <a class="btn btn--outline btn--sm" href="/case-study/">Xem tình huống minh họa</a>
                   </div>
                 </div>
               </div>

@@ -90,8 +90,8 @@ export function isLiveHref(href = '') {
 }
 
 export const SUPPORT_PAGES = [
-  { label: 'Về chúng tôi', href: '/ve-chung-toi/', summary: 'Đội ngũ chuyên gia SEO, Schema và GEO.' },
-  { label: 'Liên hệ & đặt lịch', href: '/lien-he/', summary: 'Đặt lịch tư vấn 1:1 và nhận đề xuất lộ trình GEO.' },
+  { label: 'Về chúng tôi', href: '/ve-chung-toi/', summary: 'Cách GEO PLUS tổ chức công việc, báo cáo và bàn giao cho doanh nghiệp.' },
+  { label: 'Liên hệ & đặt lịch', href: '/lien-he/', summary: 'Trao đổi nhu cầu 1:1 và nhận đề xuất lộ trình GEO.' },
   { label: 'Chính sách & điều khoản', href: '/chinh-sach/', summary: 'Chính sách bảo mật, điều khoản dịch vụ và minh bạch dữ liệu.' },
 ];
 
@@ -102,7 +102,7 @@ export const SILO_GROUPS = [
     label: 'Dịch vụ GEO',
     href: '/dich-vu-geo/',
     hubKeyword: 'dịch vụ GEO',
-    description: 'Triển khai toàn diện từ Audit AI Visibility, tối ưu nội dung, Schema & Entity đến theo dõi trích dẫn AI.',
+    description: 'Xem các dịch vụ kiểm tra thương hiệu trên AI, cải thiện nội dung và cài đặt website. Chọn phạm vi phù hợp và trao đổi nhu cầu với GEO PLUS.',
     /* Mega menu: cac dich vu xep theo nhom (section = chi so trong menuSections). Them dich vu moi chi can them vao children. */
     menuSections: [
       { title: 'Bắt đầu', featured: true },
@@ -111,13 +111,13 @@ export const SILO_GROUPS = [
       { title: 'Đo lường' },
     ],
     children: [
-      { label: 'Audit AI Visibility', href: '/dich-vu-geo/audit-ai-visibility/', featured: true, badge: 'Khởi điểm', section: 0, icon: 'scan-search', desc: 'Đo mức độ thương hiệu được 4 nền tảng AI nhắc tên, chỉ ra điểm nghẽn.' },
-      { label: 'Gói GEO trọn gói', href: '/dich-vu-geo/goi-geo-tron-goi/', featured: true, badge: 'Chủ lực', section: 0, icon: 'layers', desc: 'Triển khai đồng bộ kỹ thuật, nội dung, Schema và tín hiệu thương hiệu.' },
-      { label: 'Tối ưu nội dung cho AI', href: '/dich-vu-geo/toi-uu-noi-dung-cho-ai/', section: 1, icon: 'file-text', desc: 'Viết lại nội dung dạng trả lời trực diện để AI dễ trích dẫn.' },
-      { label: 'Schema & Entity', href: '/dich-vu-geo/schema-entity/', section: 2, icon: 'braces', desc: 'Dữ liệu có cấu trúc JSON-LD giúp AI hiểu đúng thực thể thương hiệu.' },
-      { label: 'llms.txt & crawl AI', href: '/dich-vu-geo/llms-txt-crawl-ai/', section: 2, icon: 'bot', desc: 'Cấu hình robots.txt, llms.txt, sitemap để bot AI đọc trọn nội dung.' },
-      { label: 'Digital PR & brand mentions', href: '/dich-vu-geo/digital-pr-brand-mentions/', section: 1, icon: 'megaphone', desc: 'Tăng tần suất được nhắc tên trên báo ngành và nguồn uy tín.' },
-      { label: 'Theo dõi trích dẫn AI', href: '/dich-vu-geo/theo-doi-trich-dan-ai/', section: 3, icon: 'trending-up', desc: 'Giám sát tỷ lệ xuất hiện, sắc thái câu trả lời và nguồn được trích.' },
+      { label: 'Audit AI Visibility', href: '/dich-vu-geo/audit-ai-visibility/', featured: true, badge: 'Khởi điểm', section: 0, icon: 'scan-search', desc: 'Xem thương hiệu có được nhắc tên, dẫn website và mô tả đúng không.' },
+      { label: 'Gói GEO trọn gói', href: '/dich-vu-geo/goi-geo-tron-goi/', featured: true, badge: 'Chủ lực', section: 0, icon: 'layers', desc: 'Một kế hoạch chung cho nội dung, cài đặt website và thông tin doanh nghiệp.' },
+      { label: 'Tối ưu nội dung cho AI', href: '/dich-vu-geo/toi-uu-noi-dung-cho-ai/', section: 1, icon: 'file-text', desc: 'Viết hoặc sửa bài để trả lời rõ câu khách hàng cần biết trước khi mua.' },
+      { label: 'Schema & Entity', href: '/dich-vu-geo/schema-entity/', section: 2, icon: 'braces', desc: 'Thống nhất thông tin doanh nghiệp và cài phần mô tả cho máy đọc.' },
+      { label: 'llms.txt & crawl AI', href: '/dich-vu-geo/llms-txt-crawl-ai/', section: 2, icon: 'bot', desc: 'Kiểm tra cài đặt truy cập và nội dung công cụ tìm kiếm đọc được.' },
+      { label: 'Digital PR & brand mentions', href: '/dich-vu-geo/digital-pr-brand-mentions/', section: 1, icon: 'megaphone', desc: 'Chuẩn bị nội dung để giới thiệu tới báo ngành và nguồn liên quan.' },
+      { label: 'Theo dõi trích dẫn AI', href: '/dich-vu-geo/theo-doi-trich-dan-ai/', section: 3, icon: 'trending-up', desc: 'Giám sát tỷ lệ xuất hiện, cách AI mô tả thương hiệu và nguồn được trích.' },
     ],
   },
   {
@@ -135,15 +135,15 @@ export const SILO_GROUPS = [
   {
     id: 'he-sinh-thai',
     order: 3,
-    label: 'Hệ sinh thái',
+    label: 'Giải pháp theo ngành',
     href: '/he-sinh-thai/',
     hubKeyword: 'hệ sinh thái GEO',
-    description: 'Hệ sinh thái giải pháp GEO chuyên sâu theo 5 lĩnh vực trọng điểm.',
+    description: 'Tìm cách cải thiện nội dung và thông tin website theo ngành kinh doanh. Xem câu hỏi khách hàng thường đặt, việc cần chuẩn bị và dịch vụ liên quan.',
     children: [
       { label: 'Thương mại điện tử', href: '/he-sinh-thai/thuong-mai-dien-tu/' },
       { label: 'Du lịch – khách sạn', href: '/he-sinh-thai/du-lich-khach-san/' },
       { label: 'Giáo dục · Y tế', href: '/he-sinh-thai/giao-duc-y-te/' },
-      { label: 'B2B / SaaS', href: '/he-sinh-thai/b2b-saas/' },
+      { label: 'B2B và phần mềm SaaS', href: '/he-sinh-thai/b2b-saas/' },
       { label: 'Bất động sản · Tài chính', href: '/he-sinh-thai/bat-dong-san-tai-chinh/' },
     ],
   },
@@ -153,7 +153,7 @@ export const SILO_GROUPS = [
     label: 'Kiến thức GEO',
     href: '/kien-thuc/',
     hubKeyword: 'kiến thức GEO',
-    description: 'Hệ thống tài liệu nền tảng, hướng dẫn thực hành, nền tảng AI và nghiên cứu dữ liệu về GEO.',
+    description: 'Hiểu GEO qua ví dụ, cách tự kiểm tra website và đọc báo cáo AI. Chọn bài nhập môn hoặc hướng dẫn phối hợp với người quản trị theo nhu cầu.',
     children: [
       { label: 'GEO là gì', href: '/kien-thuc/geo-co-ban/geo-la-gi/' },
       { label: 'GEO cơ bản', href: '/kien-thuc/geo-co-ban/' },
@@ -165,13 +165,13 @@ export const SILO_GROUPS = [
   {
     id: 'case-study',
     order: 5,
-    label: 'Case study',
+    label: 'Tình huống triển khai',
     href: '/case-study/',
     hubKeyword: 'case study GEO',
-    description: 'Bằng chứng triển khai thực tế theo ngành, theo thị trường và đánh giá từ khách hàng.',
+    description: 'Xem tình huống minh họa về website, cách xử lý và tiêu chí kiểm tra. Chưa công bố kết quả dự án khách hàng; ví dụ giúp bạn đối chiếu nhu cầu.',
     children: [
-      { label: 'Case study theo ngành', href: '/case-study/theo-nganh/' },
-      { label: 'Case study theo thị trường', href: '/case-study/thi-truong/' },
+      { label: 'Tình huống theo ngành', href: '/case-study/theo-nganh/' },
+      { label: 'Triển khai theo thị trường', href: '/case-study/thi-truong/' },
       { label: 'Testimonial', href: '/case-study/danh-gia/' },
     ],
   },
@@ -181,9 +181,9 @@ export const SILO_GROUPS = [
     label: 'Công cụ miễn phí',
     href: '/cong-cu/',
     hubKeyword: 'kiểm tra AI visibility',
-    description: 'Bộ công cụ tự kiểm tra nhanh AI Visibility, tệp llms.txt / robots.txt và tạo Schema JSON-LD.',
+    description: 'Tự đánh giá website, xem hướng dẫn truy cập trong robots.txt hoặc tạo mẫu thông tin doanh nghiệp. Đọc rõ phạm vi từng công cụ trước khi sử dụng.',
     children: [
-      { label: 'Kiểm tra AI Visibility', href: '/cong-cu/kiem-tra-ai-visibility/' },
+      { label: 'Tự đánh giá website cho AI', href: '/cong-cu/kiem-tra-ai-visibility/' },
       { label: 'Kiểm tra llms.txt / robots', href: '/cong-cu/kiem-tra-llms-txt/' },
       { label: 'Trình tạo schema', href: '/cong-cu/tao-schema/' },
     ],
@@ -202,13 +202,8 @@ export const GEO_SERVICES = [
     priorityTag: 'Bước khởi đầu đề xuất',
     keyword: 'dịch vụ audit AI visibility',
     shortDesc:
-      'Đo lường chính xác mức độ thương hiệu được ChatGPT, Perplexity, Google AI Overviews và Gemini nhắc tên, chỉ ra điểm nghẽn crawl AI, Schema và nội dung.',
-    deliverables: [
-      'Báo cáo tỷ lệ xuất hiện thương hiệu trên 4 nhóm AI Search theo bộ prompt ngành',
-      'Kiểm tra khả năng thu thập dữ liệu của GPTBot, PerplexityBot, Google-Extended, llms.txt',
-      'Đánh giá cấu trúc Schema.org, thực thể (Entity) và khoảng trống nội dung so với đối thủ',
-      'Kế hoạch hành động ưu tiên theo tác động trong 30–90 ngày',
-    ],
+      "Kiểm tra thương hiệu được AI nhắc đến thế nào trên bộ câu hỏi của khách hàng. Bạn nhận báo cáo hiện trạng, vấn đề cần xử lý và việc nên ưu tiên.",
+    deliverables: ["Báo cáo câu trả lời và nguồn dẫn trên các nền tảng đã thống nhất", "Danh sách vấn đề của website, kèm bằng chứng và mức ưu tiên", "Kế hoạch xử lý để đội ngũ của bạn hoặc GEO PLUS tiếp tục thực hiện"],
     clusters: [
       { title: 'Cách kiểm tra thương hiệu có được ChatGPT nhắc đến', href: '/kien-thuc/huong-dan/kiem-tra-thuong-hieu-tren-chatgpt/' },
       { title: 'AI visibility là gì và đo thế nào', href: '/kien-thuc/huong-dan/ai-visibility-la-gi/' },
@@ -226,13 +221,8 @@ export const GEO_SERVICES = [
     priorityTag: 'Dịch vụ chủ lực',
     keyword: 'dịch vụ GEO trọn gói',
     shortDesc:
-      'Triển khai đồng bộ kỹ thuật crawl AI, cấu trúc nội dung, Schema & Entity, tối ưu nội dung trích dẫn và xây dựng tín hiệu thương hiệu trong 90+ ngày.',
-    deliverables: [
-      'Audit nền tảng, thiết kế kiến trúc nội dung và cụm chủ đề theo hành trình tìm kiếm AI',
-      'Chuẩn hóa Schema.org, Entity và tệp llms.txt / robots.txt cho toàn bộ website',
-      'Biên tập nội dung Answer-First, số liệu và nguồn trích dẫn đáng tin cậy',
-      'Theo dõi tần suất trích dẫn AI và báo cáo tăng trưởng định kỳ hàng tháng',
-    ],
+      "Một kế hoạch chung để kiểm tra website, cải thiện nội dung, chuẩn hóa thông tin doanh nghiệp và theo dõi thay đổi trong câu trả lời AI.",
+    deliverables: ["Kế hoạch triển khai, danh sách trang ưu tiên và đầu mối phụ trách", "Nội dung và cấu hình website đã thực hiện theo phạm vi thống nhất", "Hướng dẫn sử dụng, kết quả kiểm tra và báo cáo so sánh giữa các kỳ"],
     clusters: [
       { title: 'Lộ trình làm GEO trong 90 ngày', href: '/kien-thuc/huong-dan/lo-trinh-geo-90-ngay/' },
       { title: 'Chi phí làm GEO gồm những gì', href: '/kien-thuc/huong-dan/chi-phi-lam-geo/' },
@@ -246,18 +236,14 @@ export const GEO_SERVICES = [
     priceHref: '/dich-vu-geo/toi-uu-noi-dung-cho-ai/#bang-gia',
     priceLabel: 'Bảng giá tích hợp trong trang dịch vụ',
     hasSeparatePricePage: false,
-    priorityTag: 'Nội dung & E-E-A-T',
+    priorityTag: 'Nội dung và chuyên môn',
     keyword: 'tối ưu nội dung cho AI',
     shortDesc:
-      'Tái cấu trúc bài viết theo mẫu trả lời trực diện 40–60 từ, bổ sung bảng so sánh, số liệu gốc và tín hiệu E-E-A-T để LLM dễ trích xuất.',
-    deliverables: [
-      'Chuẩn hóa cấu trúc Heading dạng câu hỏi – trả lời ngắn rõ ràng',
-      'Bổ sung dữ liệu định lượng, trích nguồn uy tín và hồ sơ tác giả E-E-A-T',
-      'Xây dựng cụm bài hỗ trợ (cụm chủ đề) gắn kết về trang đích',
-    ],
+      "Viết mới hoặc sửa các trang quan trọng để trả lời rõ câu khách hàng thường hỏi. Nội dung được bổ sung ví dụ, nguồn tham khảo và người duyệt chuyên môn.",
+    deliverables: ["Danh sách câu hỏi khách hàng và đề cương cho từng trang", "Bài viết đã duyệt, kèm nguồn tham khảo và thông tin người phụ trách", "Sơ đồ liên kết bài viết với trang dịch vụ cùng hướng dẫn cập nhật"],
     clusters: [
       { title: 'Cách viết nội dung để AI trích dẫn', href: '/kien-thuc/huong-dan/viet-noi-dung-de-ai-trich-dan/' },
-      { title: 'Cách viết đoạn trả lời ngắn 40–60 từ', href: '/kien-thuc/huong-dan/doan-tra-loi-ngan/' },
+      { title: 'Cách viết đoạn trả lời ngắn ngắn gọn, đủ ý', href: '/kien-thuc/huong-dan/doan-tra-loi-ngan/' },
       { title: 'Thêm số liệu và nguồn vào bài viết', href: '/kien-thuc/huong-dan/them-so-lieu-va-nguon/' },
       { title: 'E-E-A-T là gì', href: '/kien-thuc/huong-dan/e-e-a-t-la-gi/' },
     ],
@@ -272,12 +258,8 @@ export const GEO_SERVICES = [
     priorityTag: 'Dữ liệu có cấu trúc',
     keyword: 'schema và entity cho GEO',
     shortDesc:
-      'Xây dựng đồ thị dữ liệu có cấu trúc JSON-LD (Organization, Service, FAQPage, BreadcrumbList, Person) giúp AI hiểu đúng thực thể thương hiệu.',
-    deliverables: [
-      'Thiết lập Schema JSON-LD lồng ghép thực thể (sameAs, knowsAbout, areaServed)',
-      'Đồng bộ thực thể doanh nghiệp trên website và các nguồn Knowledge Graph',
-      'Kiểm định hợp lệ không lỗi trên Schema Validator và Rich Results',
-    ],
+      "Chuẩn hóa thông tin về doanh nghiệp, dịch vụ và chuyên gia, rồi thêm phần mô tả cho máy đọc trên website để giảm thông tin mâu thuẫn.",
+    deliverables: ["Bảng thông tin doanh nghiệp đã thống nhất và các hồ sơ cần đối chiếu", "Mã mô tả thông tin doanh nghiệp, dịch vụ và người phụ trách (schema)", "Danh sách trang đã cài đặt, kết quả kiểm tra và hướng dẫn cập nhật"],
     clusters: [
       { title: 'Schema markup là gì', href: '/kien-thuc/huong-dan/schema-markup-la-gi/' },
       { title: 'Cách thêm schema FAQ cho website', href: '/kien-thuc/huong-dan/them-schema-faq/' },
@@ -292,15 +274,11 @@ export const GEO_SERVICES = [
     priceHref: '/dich-vu-geo/llms-txt-crawl-ai/#bang-gia',
     priceLabel: 'Bảng giá tích hợp trong trang dịch vụ',
     hasSeparatePricePage: false,
-    priorityTag: 'Kỹ thuật AI Crawler',
+    priorityTag: 'Khả năng truy cập website',
     keyword: 'llms.txt và crawl AI',
     shortDesc:
-      'Cấu hình robots.txt, tệp llms.txt, sitemap và HTML tĩnh ngữ nghĩa để GPTBot, ClaudeBot, PerplexityBot đọc trọn vẹn nội dung quan trọng.',
-    deliverables: [
-      'Khởi tạo tệp /llms.txt chuẩn hóa bản đồ nội dung cho mô hình ngôn ngữ lớn',
-      'Rà soát robots.txt, tường lửa/CDN tránh chặn nhầm AI crawler hợp lệ',
-      'Tối ưu render HTML sạch để bot đọc nội dung không phụ thuộc JavaScript nặng',
-    ],
+      "Kiểm tra và xử lý các cài đặt đang cản công cụ tìm kiếm AI đọc website. Bạn nhận cấu hình đã chỉnh, kết quả kiểm tra và hướng dẫn quản lý.",
+    deliverables: ["Danh sách trang và cài đặt đang hạn chế truy cập, kèm kết quả kiểm tra", "Các tệp và cấu hình đã chỉnh theo quyền truy cập doanh nghiệp cho phép", "Hướng dẫn kiểm tra lại; tệp tóm tắt llms.txt nếu thuộc phạm vi"],
     clusters: [
       { title: 'llms.txt là gì', href: '/kien-thuc/huong-dan/llms-txt-la-gi/' },
       { title: 'Cách tạo file llms.txt', href: '/kien-thuc/huong-dan/cach-tao-llms-txt/' },
@@ -318,12 +296,8 @@ export const GEO_SERVICES = [
     priorityTag: 'Uy tín ngoài website',
     keyword: 'digital PR và brand mentions',
     shortDesc:
-      'Gia tăng tần suất thương hiệu được nhắc tên trên báo chí chuyên ngành, nghiên cứu gốc và danh bạ uy tín để AI tăng độ tin cậy khi đề xuất.',
-    deliverables: [
-      'Chiến lược phủ nhắc tên thương hiệu (co-occurrence & brand mention) trên nguồn uy tín',
-      'Xuất bản tài sản dữ liệu gốc và bài chuyên gia dễ được AI tham chiếu',
-      'Đồng bộ NAP và hồ sơ doanh nghiệp đa nền tảng',
-    ],
+      "Chuẩn bị nội dung chuyên gia và thông tin doanh nghiệp để giới thiệu tới báo ngành, đối tác và nguồn liên quan; theo dõi nơi thương hiệu được nhắc đến.",
+    deliverables: ["Danh sách nguồn phù hợp và kế hoạch nội dung được thống nhất", "Bài viết, hồ sơ và dữ liệu được doanh nghiệp duyệt để công bố", "Báo cáo nơi đã tiếp cận, bài đã xuất bản và thông tin cần theo dõi"],
     clusters: [
       { title: 'Brand mention là gì', href: '/kien-thuc/huong-dan/brand-mention-la-gi/' },
       { title: 'Cách được báo chí nhắc tên thương hiệu', href: '/kien-thuc/huong-dan/duoc-bao-chi-nhac-ten/' },
@@ -340,12 +314,8 @@ export const GEO_SERVICES = [
     priorityTag: 'Đo lường & Báo cáo',
     keyword: 'theo dõi trích dẫn AI',
     shortDesc:
-      'Giám sát định kỳ tỷ lệ xuất hiện thương hiệu, sắc thái câu trả lời và đường dẫn được trích nguồn trên các công cụ tìm kiếm AI.',
-    deliverables: [
-      'Bộ câu hỏi kiểm chuẩn (prompt benchmark) cố định theo hành trình mua hàng',
-      'Theo dõi Share of Voice trên ChatGPT, Perplexity, Google AI Overviews',
-      'Báo cáo biến động hàng tháng và đề xuất điều chỉnh nội dung kịp thời',
-    ],
+      "Kiểm tra định kỳ trên cùng bộ câu hỏi để biết AI có nhắc tên, dẫn website và mô tả đúng doanh nghiệp không. Báo cáo chỉ ra thay đổi và việc cần xem lại.",
+    deliverables: ["Bộ câu hỏi, nền tảng và lịch kiểm tra đã thống nhất", "Dữ liệu câu trả lời, nguồn dẫn và báo cáo so sánh các kỳ", "Danh sách nội dung cần xem lại cùng đề xuất cho kỳ tiếp theo"],
     clusters: [
       { title: 'AI citation là gì', href: '/kien-thuc/huong-dan/ai-citation-la-gi/' },
       { title: 'Công cụ theo dõi AI citation', href: '/kien-thuc/huong-dan/cong-cu-theo-doi-ai-citation/' },

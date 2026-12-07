@@ -4,10 +4,10 @@ import { renderLayout, escapeHtml, absoluteUrl, buildFaqSchema } from '../compon
 import { pxHero, pxVisual, pxAnswer, pxHead, pxSection, pxCards, pxFaq, pxCta, PX_ARROW } from '../components/px.mjs';
 
 const KNOWLEDGE_CATEGORIES = [
-  { href: '/kien-thuc/geo-co-ban/', icon: 'spark', title: 'GEO cơ bản', desc: 'Khái niệm cốt lõi, phân biệt GEO, SEO, AEO và thuật ngữ cần biết trước khi bắt đầu.' },
+  { href: '/kien-thuc/geo-co-ban/', icon: 'spark', title: 'GEO cơ bản', desc: 'Khái niệm bằng ví dụ: GEO khác gì tối ưu tìm kiếm, khách hàng được lợi gì và nên hỏi nhà cung cấp điều nào.' },
   { href: '/kien-thuc/nen-tang-ai/', icon: 'bot', title: 'Nền tảng AI', desc: 'Cách ChatGPT, Google AI Overviews, Perplexity và Gemini đọc website và chọn nguồn để trích dẫn.' },
-  { href: '/kien-thuc/huong-dan/', icon: 'doc', title: 'Hướng dẫn thực hành', desc: 'Checklist audit, cấu hình llms.txt, viết đoạn trả lời 40–60 từ và đo AI Visibility.' },
-  { href: '/kien-thuc/nghien-cuu/', icon: 'chart', title: 'Nghiên cứu & dữ liệu', desc: 'Phương pháp đo bằng bộ câu hỏi cố định và các yếu tố kỹ thuật ảnh hưởng đến trích dẫn AI.' },
+  { href: '/kien-thuc/huong-dan/', icon: 'doc', title: 'Hướng dẫn thực hành', desc: 'Các bước tự xem nội dung và thông tin website; có hướng dẫn phần nào cần người quản trị hỗ trợ.' },
+  { href: '/kien-thuc/nghien-cuu/', icon: 'chart', title: 'Nghiên cứu & dữ liệu', desc: 'Cách lưu câu trả lời, tính tỷ lệ được nhắc tên và hiểu giới hạn của dữ liệu trước khi kết luận.' },
 ];
 
 const STYLE = '';
@@ -64,7 +64,7 @@ const KNOWLEDGE_CTA = pxCta({
   title: 'Muốn biết website của bạn <em>đang ở đâu</em> trên AI?',
   text: 'Audit AI Visibility đo thương hiệu trên bộ câu hỏi thật của khách hàng và chỉ ra việc cần làm trước.',
   actions: [
-    { label: 'Đặt lịch tư vấn', href: '/lien-he/' },
+    { label: 'Trao đổi nhu cầu', href: '/lien-he/' },
     { label: 'Xem dịch vụ Audit', href: '/dich-vu-geo/audit-ai-visibility/' },
   ],
 });
@@ -135,11 +135,11 @@ export function renderKnowledgeHubPage() {
 
 export function renderKnowledgeBasicsPage() {
   const glossary = [
-    { icon: 'spark', title: 'GEO (Generative Engine Optimization)', text: 'Tối ưu nội dung, khả năng đọc của AI crawler và thông tin thực thể để công cụ AI hiểu đúng và có cơ sở trích dẫn thương hiệu.' },
+    { icon: 'spark', title: 'GEO (Generative Engine Optimization)', text: 'Cải thiện nội dung và thông tin doanh nghiệp trong môi trường tìm kiếm tạo sinh; theo dõi thương hiệu được nhắc đến thế nào.' },
     { icon: 'search', title: 'AI Visibility', text: 'Mức độ thương hiệu xuất hiện, và xuất hiện chính xác, trong câu trả lời của ChatGPT, Perplexity, AI Overviews, Gemini.' },
-    { icon: 'doc', title: 'Trả lời trực diện (40–60 từ)', text: 'Đoạn trả lời ngắn đặt ngay dưới tiêu đề, đọc riêng vẫn hiểu, giúp AI trích xuất chính xác.' },
-    { icon: 'code', title: 'llms.txt', text: 'Tệp Markdown ở gốc website tóm tắt thương hiệu và các trang quan trọng cho mô hình ngôn ngữ.' },
-    { icon: 'net', title: 'Entity (thực thể)', text: 'Một đối tượng được máy nhận diện rõ ràng: tổ chức, người, sản phẩm, dịch vụ, địa điểm.' },
+    { icon: 'doc', title: 'Trả lời trực diện (ngắn gọn, đủ ý)', text: 'Trả lời ngay điều người đọc đang hỏi, sau đó mới giải thích và đưa ví dụ. Độ dài phụ thuộc điều cần nói, không phải công thức bảo đảm được trích dẫn.' },
+    { icon: 'code', title: 'llms.txt', text: 'Tệp văn bản tóm tắt website và liên kết trang chính. Không phải mọi nền tảng AI đều cam kết sử dụng.' },
+    { icon: 'net', title: 'Entity (thực thể)', text: 'Một đối tượng được mô tả nhất quán, như công ty, người hoặc sản phẩm. Ví dụ: tên dịch vụ trên website khớp hồ sơ chính thức.' },
     { icon: 'chart', title: 'Share of Voice trên AI', text: 'Tỷ lệ số lần thương hiệu được nhắc trên tổng số lượt chạy một bộ câu hỏi cố định.' },
   ];
   const ownArticles = ARTICLES.filter((a) => a.categoryHref === '/kien-thuc/geo-co-ban/');
@@ -148,7 +148,7 @@ export function renderKnowledgeBasicsPage() {
     ${pxHero({
       eyebrow: 'Kiến thức GEO · Cơ bản',
       title: 'GEO cơ bản: <em>nền tảng</em> để AI hiểu đúng',
-      lead: 'Khái niệm cốt lõi, bảng phân biệt GEO với SEO và AEO, cùng các thuật ngữ bạn sẽ gặp khi làm việc với đội ngũ GEO.',
+      lead: 'Dành cho người mới: hiểu GEO qua ví dụ, phân biệt với tối ưu tìm kiếm (SEO) và biết cách trao đổi với nhà cung cấp mà chưa cần kiến thức lập trình.',
       actions: [
         { label: 'Đọc GEO là gì', href: '/kien-thuc/geo-co-ban/geo-la-gi/' },
         { label: 'Xem dịch vụ GEO', href: '/dich-vu-geo/', primary: false },
@@ -199,17 +199,17 @@ export function renderKnowledgeBasicsPage() {
 
 export function renderKnowledgePlatformsPage() {
   const platforms = [
-    { name: 'Google AI Overviews', crawler: 'Googlebot · Google-Extended', how: 'Dựa trên chỉ mục tìm kiếm của Google, ưu tiên trang uy tín có đoạn trả lời ngắn dễ trích.', action: 'Tiêu đề dạng câu hỏi, schema FAQ/Service, HTML đọc được không cần JavaScript.' },
-    { name: 'ChatGPT Search', crawler: 'OAI-SearchBot · GPTBot · ChatGPT-User', how: 'Tìm nguồn có câu trả lời trực diện, bảng thông số rõ ràng và thương hiệu được nhắc nhất quán.', action: 'Cho phép OAI-SearchBot trong robots.txt, tạo /llms.txt, củng cố nhắc tên bên ngoài.' },
-    { name: 'Perplexity', crawler: 'PerplexityBot', how: 'Hiển thị nguồn theo từng ý, thường chọn bài có số liệu cụ thể và ngày cập nhật rõ.', action: 'Đưa số liệu có nguồn, ngày cập nhật và tác giả vào nội dung trọng tâm.' },
-    { name: 'Google Gemini', crawler: 'Google-Extended', how: 'Tận dụng dữ liệu của Google, gồm thông tin thực thể và hồ sơ doanh nghiệp.', action: 'Đồng bộ schema Organization, sameAs và thông tin liên hệ trên các nguồn.' },
+    { name: 'Google AI Overviews', crawler: 'Googlebot (thu thập cho Google Search)', how: 'Lựa chọn nội dung trong hệ thống tìm kiếm của Google để trả lời từng truy vấn; không có bảo đảm được hiển thị.', action: 'Giữ trang truy cập được, thông tin hữu ích và nhất quán. Không cần tệp AI riêng để xuất hiện trong Google Search.' },
+    { name: 'ChatGPT Search', crawler: 'OAI-SearchBot (tìm kiếm)', how: 'OAI-SearchBot phục vụ tìm kiếm; GPTBot có mục đích huấn luyện khác. Quyền cho phép từng loại cần được doanh nghiệp lựa chọn.', action: 'Kiểm tra quyền truy cập cho tìm kiếm và đối chiếu thông tin từ trang chính thức. Không đồng nhất mở quyền huấn luyện với được dẫn nguồn.' },
+    { name: 'Perplexity', crawler: 'PerplexityBot (công cụ tự động)', how: 'Câu trả lời có thể kèm nguồn tham khảo. Sự có mặt của một trang thay đổi theo câu hỏi và thời điểm.', action: 'Kiểm tra khả năng truy cập, thông tin trên trang và đường dẫn thực tế trong các lượt đo.' },
+    { name: 'Google Gemini', crawler: 'Google-Extended là hướng dẫn sử dụng nội dung', how: 'Google-Extended liên quan cách nội dung được sử dụng trong một số sản phẩm AI; không phải bot thu thập riêng cho thứ hạng Google Search.', action: 'Đọc hướng dẫn của Google và xác nhận lựa chọn với người quản trị trước khi thay đổi quyền.' },
   ];
 
   const content = `<div class="px">
     ${pxHero({
       eyebrow: 'Kiến thức GEO · Nền tảng AI',
       title: '4 nền tảng AI: <em>đọc và trích nguồn</em> thế nào?',
-      lead: 'Mỗi công cụ dùng bot thu thập và cách chọn nguồn khác nhau. Hiểu cơ chế giúp bạn ưu tiên đúng việc thay vì làm dàn trải.',
+      lead: 'Phân biệt cách nền tảng truy cập website và cách sử dụng nội dung. Trang này dành cho người phụ trách marketing phối hợp với quản trị website; không cần biết lập trình để đọc phần tổng quan.',
       actions: [
         { label: 'Kiểm tra llms.txt', href: '/cong-cu/kiem-tra-llms-txt/' },
         { label: 'Dịch vụ llms.txt', href: '/dich-vu-geo/llms-txt-crawl-ai/', primary: false },
@@ -220,7 +220,7 @@ export function renderKnowledgePlatformsPage() {
 
     ${pxAnswer({
       question: 'Các nền tảng AI chọn nguồn để trích dẫn như thế nào?',
-      answer: 'Các nền tảng AI tìm kiếm thường thu thập trang bằng bot riêng, sau đó chọn đoạn nội dung trả lời đúng câu hỏi từ nguồn đáng tin. Website cần cho bot truy cập, có nội dung trong HTML, đoạn trả lời rõ ràng, thông tin thực thể nhất quán và được nguồn khác nhắc đến. Cơ chế cụ thể của mỗi nền tảng không được công bố đầy đủ.',
+      answer: 'Mỗi nền tảng có cách truy cập và sử dụng nguồn riêng. Chủ website cần biết trang có được đọc, thông tin có đúng và quyền nào đã cho phép. Không thể suy ra nguyên nhân được chọn chỉ từ một câu trả lời; cơ chế lựa chọn nguồn không được công bố đầy đủ.',
     })}
 
     ${pxSection({
@@ -228,10 +228,10 @@ export function renderKnowledgePlatformsPage() {
       tone: 'soft',
       inner: `${pxHead({ eyebrow: 'So sánh', title: 'Mỗi nền tảng AI <em>đọc website của bạn ra sao?</em>', lead: 'Tổng hợp từ tài liệu công khai của các nền tảng và quan sát thực tế; có thể thay đổi theo thời gian.' })}
       <div class="px-table-wrap"><table class="px-table">
-        <thead><tr><th scope="col">Nền tảng</th><th scope="col">Bot thu thập</th><th scope="col">Cách chọn nguồn</th><th scope="col">Việc nên làm</th></tr></thead>
+        <thead><tr><th scope="col">Nền tảng</th><th scope="col">Bot thu thập</th><th scope="col">Điều cần hiểu</th><th scope="col">Việc nên làm</th></tr></thead>
         <tbody>${platforms.map((p) => `<tr><th scope="row">${escapeHtml(p.name)}</th><td><code>${escapeHtml(p.crawler)}</code></td><td>${escapeHtml(p.how)}</td><td>${escapeHtml(p.action)}</td></tr>`).join('')}</tbody>
       </table></div>
-      <p class="px-byline">Đọc thêm: <a href="/kien-thuc/huong-dan/llms-txt-la-gi/">llms.txt là gì</a> · <a href="/dich-vu-geo/llms-txt-crawl-ai/">dịch vụ mở đường cho AI crawler</a></p>`,
+      <p class="px-byline">Nguồn đối chiếu 07/12/2026: <a href="https://developers.google.com/search/docs/appearance/ai-features">Google Search Central</a> · <a href="https://developers.openai.com/api/docs/bots">Tài liệu công cụ truy cập của OpenAI</a>. Đọc thêm: <a href="/kien-thuc/huong-dan/llms-txt-la-gi/">llms.txt là gì</a> · <a href="/dich-vu-geo/llms-txt-crawl-ai/">dịch vụ mở đường cho AI crawler</a></p>`,
     })}
 
     ${otherCats('/kien-thuc/nen-tang-ai/')}
@@ -274,7 +274,7 @@ export function renderKnowledgeGuidesPage() {
 
   return catLayout({
     title: `Hướng dẫn thực hành GEO | Kiến thức GEO - ${SITE.brandName}`,
-    description: 'Bài hướng dẫn thực hành GEO từng bước: đo AI Visibility, checklist audit website và cấu hình llms.txt cho AI crawler.',
+    description: 'Hướng dẫn tự kiểm tra nội dung, thông tin website và cách ghi nhận câu trả lời AI. Xem phần có thể tự làm và phần cần người quản trị hỗ trợ.',
     path: '/kien-thuc/huong-dan/',
     label: 'Hướng dẫn thực hành',
     content,
@@ -284,15 +284,15 @@ export function renderKnowledgeGuidesPage() {
 export function renderKnowledgeResearchPage() {
   const observations = [
     { icon: 'code', title: 'Nội dung có trong HTML', text: 'Trang chỉ hiển thị nội dung sau khi chạy JavaScript có nguy cơ bị bot bỏ sót nội dung chính nếu không dựng sẵn HTML.' },
-    { icon: 'doc', title: 'Đoạn trả lời 40–60 từ', text: 'Trang mở đầu trực diện bằng định nghĩa, phạm vi và đối tượng giúp AI trích xuất chính xác hơn so với phần mở đầu dài.' },
+    { icon: 'doc', title: 'Đoạn trả lời ngắn gọn, đủ ý', text: 'Đoạn đầu nêu rõ ý chính để người đọc hiểu nhanh. Đây là cách biên tập dễ đọc, không phải tiêu chí xếp hạng đã được xác nhận.' },
     { icon: 'net', title: 'Thông tin thực thể nhất quán', text: 'Tên, dịch vụ, FAQ và hồ sơ bên ngoài thống nhất giúp giảm sai lệch khi AI tổng hợp từ nhiều nguồn.' },
-    { icon: 'layers', title: 'Cấu trúc tối đa 3 cấp', text: 'Đường dẫn ngắn kèm breadcrumb giúp bot khám phá đủ cụm nội dung mà không bỏ sót trang con.' },
+    { icon: 'layers', title: 'Đường đi giữa các trang rõ ràng', text: 'Menu, liên kết trong bài và đường dẫn điều hướng giúp người đọc tìm trang liên quan. Cần kiểm tra thực tế để biết công cụ tìm kiếm có truy cập đủ nội dung hay không.' },
   ];
   const method = [
     { title: 'Chọn bộ câu hỏi', text: 'Từ 50 câu theo hành trình mua: tìm hiểu, so sánh, chọn nhà cung cấp.' },
     { title: 'Chạy lặp lại', text: 'Mỗi câu chạy nhiều lần trên từng nền tảng để giảm sai lệch do câu trả lời thay đổi.' },
-    { title: 'Ghi nhận', text: 'Có nhắc tên không, có dẫn link không, sắc thái và đối thủ xuất hiện.' },
-    { title: 'So sánh giữa các kỳ', text: 'Giữ nguyên bộ câu hỏi để thấy thay đổi thật sau mỗi đợt tối ưu.' },
+    { title: 'Ghi nhận', text: 'Có nhắc tên không, có dẫn link không, thông tin đúng hoặc sai và đối thủ xuất hiện.' },
+    { title: 'So sánh giữa các kỳ', text: 'Giữ nguyên bộ câu hỏi để đối chiếu thay đổi, đồng thời ghi nhận các yếu tố khác có thể ảnh hưởng.' },
   ];
   const faqs = [
     { question: 'Nghiên cứu dữ liệu trong GEO tập trung vào điều gì?', answer: 'Tập trung đo sự thay đổi tỷ lệ nhắc tên thương hiệu, trang được trích dẫn và lỗi truy cập của AI crawler trên cùng một bộ câu hỏi cố định qua các mốc thời gian, thay vì thử ngẫu nhiên từng câu.' },
@@ -315,7 +315,7 @@ export function renderKnowledgeResearchPage() {
 
     ${pxAnswer({
       question: 'Đo hiệu quả GEO bằng cách nào?',
-      answer: 'Cách đáng tin nhất là dùng một bộ câu hỏi cố định theo hành trình mua của khách hàng, chạy lặp lại trên từng nền tảng AI và ghi nhận thương hiệu có được nhắc tên, dẫn link hay không. Giữ nguyên bộ câu hỏi giữa các kỳ để so sánh thay đổi sau mỗi đợt tối ưu.',
+      answer: 'Có thể bắt đầu bằng một bộ câu hỏi cố định theo hành trình mua của khách hàng, chạy lặp lại trên từng nền tảng AI và ghi nhận thương hiệu có được nhắc tên, dẫn link hay không. Giữ nguyên bộ câu hỏi giữa các kỳ để so sánh thay đổi sau mỗi đợt tối ưu.',
     })}
 
     ${pxSection({
@@ -339,7 +339,7 @@ export function renderKnowledgeResearchPage() {
 
   return catLayout({
     title: `Nghiên cứu & dữ liệu GEO | Kiến thức GEO - ${SITE.brandName}`,
-    description: 'Phương pháp đo GEO bằng bộ câu hỏi cố định và 4 yếu tố kỹ thuật, nội dung ảnh hưởng đến khả năng AI trích dẫn website.',
+    description: 'Hiểu cách ghi nhận thương hiệu trên AI, so sánh dữ liệu giữa các kỳ và giới hạn của từng phép đo. Xem ví dụ trước khi đánh giá hiệu quả dự án.',
     path: '/kien-thuc/nghien-cuu/',
     label: 'Nghiên cứu & dữ liệu',
     schemas: [buildFaqSchema(faqs)],

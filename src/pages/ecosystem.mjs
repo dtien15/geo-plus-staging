@@ -40,7 +40,7 @@ const INDUSTRY_MATRIX = [
   },
   {
     href: '/he-sinh-thai/b2b-saas/',
-    name: 'B2B / SaaS',
+    name: 'B2B và phần mềm SaaS',
     icon: 'cloud',
     platform: 'ChatGPT',
     aiNeed: 'So sánh tính năng, tích hợp API, tài liệu kỹ thuật và ví dụ sử dụng',
@@ -73,9 +73,9 @@ export function renderEcosystemHubPage() {
   const group = SILO_GROUPS.find((g) => g.id === 'he-sinh-thai');
 
   const table = `<div class="px-table-wrap"><table class="px-table">
-    <thead><tr><th scope="col">Lĩnh vực</th><th scope="col">AI cần thông tin gì</th><th scope="col">Schema trọng tâm</th><th scope="col">Nên bắt đầu từ</th></tr></thead>
+    <thead><tr><th scope="col">Lĩnh vực</th><th scope="col">AI cần thông tin gì</th><th scope="col">Thông tin cần làm rõ</th><th scope="col">Nên bắt đầu từ</th></tr></thead>
     <tbody>${INDUSTRY_MATRIX.map(
-      (i) => `<tr><th scope="row"><a href="${escapeHtml(i.href)}">${escapeHtml(i.name)}</a></th><td>${escapeHtml(i.aiNeed)}</td><td><code>${escapeHtml(i.schemaFocus)}</code></td><td><a href="${escapeHtml(i.serviceHref)}">${escapeHtml(i.serviceLabel)}</a></td></tr>`
+      (i) => `<tr><th scope="row"><a href="${escapeHtml(i.href)}">${escapeHtml(i.name)}</a></th><td>${escapeHtml(i.aiNeed)}</td><td><code>${escapeHtml(i.aiNeed)}</code></td><td><a href="${escapeHtml(i.serviceHref)}">${escapeHtml(i.serviceLabel)}</a></td></tr>`
     ).join('')}</tbody>
   </table></div>`;
 
@@ -94,7 +94,7 @@ export function renderEcosystemHubPage() {
 
     ${pxAnswer({
       question: 'Vì sao GEO cần làm khác nhau theo từng ngành?',
-      answer: 'Vì mỗi ngành có loại câu hỏi và tiêu chuẩn tin cậy riêng. Thương mại điện tử cần thông số và giá, du lịch cần vị trí và tiện ích, giáo dục – y tế cần chuyên môn được xác thực, B2B cần tài liệu đọc được, bất động sản – tài chính cần số liệu chính xác. Ưu tiên đúng giúp tránh đầu tư dàn trải.',
+      answer: 'Vì mỗi ngành có loại câu hỏi và tiêu chuẩn tin cậy riêng. Thương mại điện tử cần thông số và giá, du lịch cần vị trí và tiện ích, giáo dục – y tế cần chuyên môn được xác thực, B2B cần thông tin năng lực và điều kiện hợp tác rõ ràng, bất động sản – tài chính cần số liệu chính xác. Ưu tiên đúng giúp tránh đầu tư dàn trải.',
       facts: [['Số lĩnh vực', '5 nhóm ngành'], ['Đo lường', 'Bộ câu hỏi riêng cho từng ngành'], ['Bắt đầu', 'Audit AI Visibility']],
     })}
 
@@ -107,7 +107,7 @@ export function renderEcosystemHubPage() {
     ${pxSection({
       inner: `${pxHead({ eyebrow: 'So sánh nhanh', title: 'AI cần gì ở mỗi ngành?', lead: 'Bảng tóm tắt giúp bạn biết nên chuẩn bị dữ liệu gì và bắt đầu từ hạng mục nào.' })}
       ${table}
-      <p class="px-byline">Xem thêm <a href="/case-study/theo-nganh/">khung case study theo ngành</a> và <a href="/dich-vu-geo/">toàn bộ dịch vụ GEO</a>.</p>`,
+      <p class="px-byline">Xem thêm <a href="/case-study/theo-nganh/">tình huống minh họa theo ngành</a> và <a href="/dich-vu-geo/">toàn bộ dịch vụ GEO</a>.</p>`,
     })}
 
     ${pxCta({
@@ -163,8 +163,8 @@ export function renderIndustryPage(href) {
         { label: 'Nhận tư vấn', href: '/lien-he/' },
         { label: SHORT_SERVICE_LABEL[meta.serviceHref] || `Xem ${meta.serviceLabel}`, href: meta.serviceHref, primary: false },
       ],
-      chips: meta.schemaFocus.split(',').map((s) => s.trim()),
-      visual: pxVisual('industry', { platform: meta.platform, question: c.prompt, need: meta.aiNeed, schema: meta.schemaFocus }),
+      chips: [],
+      visual: pxVisual('industry', { platform: meta.platform, question: c.prompt, need: meta.aiNeed, schema: 'Website chính thức, Hồ sơ chuyên môn, Nguồn tham khảo' }),
       nav: [
         { label: 'Trả lời nhanh', href: '#tra-loi-nhanh' },
         { label: 'Dấu hiệu', href: '#dau-hieu' },
@@ -178,7 +178,7 @@ export function renderIndustryPage(href) {
     ${pxAnswer({
       question: `GEO cho ${industry.name} cần tập trung vào đâu?`,
       answer: c.answer,
-      facts: [['AI cần', meta.aiNeed], ['Schema trọng tâm', meta.schemaFocus], ['Nên bắt đầu', meta.serviceLabel]],
+      facts: [['AI cần', meta.aiNeed], ['Cần xác nhận', 'Thông tin chính thức và người phụ trách'], ['Nên bắt đầu', meta.serviceLabel]],
     })}
 
     ${pxSection({
@@ -210,13 +210,13 @@ export function renderIndustryPage(href) {
       id: 'pham-vi',
       inner: `${pxHead({ eyebrow: 'Triển khai', title: `Ngành ${escapeHtml(industry.name)} <em>nên làm gì trước?</em>`, lead: 'Phạm vi cụ thể được chốt sau khi đo hiện trạng bằng bộ câu hỏi đặc thù ngành.' })}
       ${pxScope({
-        doItems: [...industry.whatWeDo, `Chuẩn hóa schema đặc thù: ${meta.schemaFocus}`],
+        doItems: [...industry.whatWeDo, `Loại mã mô tả thông tin dành cho kỹ thuật: ${meta.schemaFocus}`],
         getItems: [...industry.outcomes, 'Báo cáo định kỳ trên bộ câu hỏi riêng của ngành'],
         note: 'Không cam kết vị trí trên AI. Kết quả được đo và báo cáo trung thực trên cùng một bộ câu hỏi giữa các kỳ.',
       })}
       <div class="px-actions" style="margin-top:28px">
         <a class="pxb pxb--pri" href="${escapeHtml(industry.recommendedServiceHref)}">Dịch vụ đề xuất</a>
-        <a class="pxb pxb--ghost" href="${escapeHtml(industry.recommendedPriceHref)}">Bảng giá tương ứng</a>
+        <a class="pxb pxb--ghost" href="${escapeHtml(industry.recommendedPriceHref)}">Xem phạm vi và cách báo giá</a>
       </div>`,
     })}
 
@@ -226,7 +226,7 @@ export function renderIndustryPage(href) {
       id: 'linh-vuc-khac',
       inner: `${pxHead({ eyebrow: 'Lĩnh vực khác', title: 'Xem cách làm <em>ở ngành khác</em>' })}
       ${pxCards(siblings.map((s) => ({ icon: s.icon, tag: s.serviceLabel, title: s.name, text: s.aiNeed, href: s.href, more: 'Xem giải pháp' })), { cols: 4 })}
-      <p class="px-byline">Xem <a href="/he-sinh-thai/">tổng quan giải pháp theo ngành</a> hoặc <a href="/case-study/theo-nganh/">khung case study theo ngành</a>.</p>`,
+      <p class="px-byline">Xem <a href="/he-sinh-thai/">tổng quan giải pháp theo ngành</a> hoặc <a href="/case-study/theo-nganh/">tình huống minh họa theo ngành</a>.</p>`,
     })}
 
     ${pxCta({
@@ -234,20 +234,20 @@ export function renderIndustryPage(href) {
       title: 'Muốn biết AI đang gợi ý <em>ai trong ngành bạn</em>?',
       text: 'Gửi website, đội ngũ sẽ chạy thử bộ câu hỏi đặc thù ngành và đề xuất bước bắt đầu.',
       actions: [
-        { label: 'Đặt lịch tư vấn', href: '/lien-he/' },
+        { label: 'Trao đổi nhu cầu', href: '/lien-he/' },
         { label: 'Xem dịch vụ Audit', href: '/dich-vu-geo/audit-ai-visibility/' },
       ],
     })}
   </div>`;
 
   return renderLayout({
-    title: `${industry.name} | Hệ sinh thái GEO - ${SITE.brandName}`,
+    title: `${industry.name} | GEO theo ngành - ${SITE.brandName}`,
     description: industry.summary,
     canonicalPath: href,
     activePath: '/he-sinh-thai/',
     breadcrumbs: [
       { label: 'Trang chủ', href: '/' },
-      { label: 'Hệ sinh thái', href: '/he-sinh-thai/' },
+      { label: 'Giải pháp theo ngành', href: '/he-sinh-thai/' },
       { label: industry.name, href: href },
     ],
     schemas: [

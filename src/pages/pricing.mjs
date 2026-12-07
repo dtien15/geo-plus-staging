@@ -35,7 +35,7 @@ const PRICING_FAQS = [
     ),
   },
   {
-    question: 'Làm Audit AI Visibility xong rồi chuyển sang Gói GEO trọn gói thì sao?',
+    question: 'Xem dịch vụ kiểm tra AI Visibility xong rồi chuyển sang Gói GEO trọn gói thì sao?',
     answer: pending(
       'Doanh nghiệp được khấu trừ 100% chi phí Audit vào tháng đầu tiên khi ký tiếp Gói GEO trọn gói trong vòng 30 ngày.',
       'Kết quả Audit được dùng làm điểm xuất phát cho Gói GEO trọn gói, nên bạn không phải kiểm tra lại từ đầu. Cách tính chi phí khi chuyển gói sẽ được ghi rõ trong báo giá gửi cho bạn.'
@@ -107,9 +107,9 @@ export function renderPricingCardsGrid({ compact = false } = {}) {
         </div>
 
         <div class="pricing-card__footer">
-          <a class="btn ${pkg.featured ? 'btn--primary' : 'btn--outline'}" href="/lien-he/">Đặt lịch tư vấn</a>
+          <a class="btn ${pkg.featured ? 'btn--primary' : 'btn--outline'}" href="/lien-he/">Trao đổi nhu cầu</a>
           ${renderSublinks([
-            { href: pkg.priceHref, label: 'Chi tiết bảng giá' },
+            { href: pkg.priceHref, label: 'Xem phạm vi và cách báo giá' },
             { href: pkg.serviceHref, label: 'Xem dịch vụ' },
           ])}
         </div>
@@ -146,7 +146,7 @@ export function renderPricingHubPage() {
       title: pending('Bảng giá dịch vụ GEO <em>minh bạch</em>', 'Bảng giá dịch vụ GEO <em>theo website</em>'),
       lead: pending(
         'Mỗi gói công khai chi phí, phạm vi công việc và tài liệu bàn giao. Không phát sinh ngoài phạm vi đã chốt trong đề xuất.',
-        'Mỗi gói ghi rõ chúng tôi làm gì và bạn nhận được gì. Chi phí được báo riêng sau khi xem website của bạn, vì mỗi website có số trang và hiện trạng khác nhau.'
+        'Trang này giúp bạn so sánh phạm vi và cách tính chi phí, chưa công bố mức giá cố định. GEO PLUS xem website và trao đổi nhu cầu trước khi gửi báo giá ghi rõ công việc, tài liệu bàn giao và trách nhiệm từng bên.'
       ),
       actions: [
         { label: 'Nhận báo giá', href: '/lien-he/' },
@@ -179,11 +179,11 @@ export function renderPricingHubPage() {
       eyebrow: 'Chưa chắc chọn gói nào?',
       title: 'Chưa chắc chọn gói nào? <em>Kiểm tra website trước</em>',
       text: pending(
-        `Đặt lịch tư vấn 1:1 hoặc bắt đầu với ${audit.name} từ ${audit.price} để biết nên đầu tư vào hạng mục nào trước.`,
-        `Đặt lịch tư vấn hoặc bắt đầu với ${audit.name} để biết website của bạn nên ưu tiên làm gì trước.`
+        `Trao đổi nhu cầu 1:1 hoặc bắt đầu với ${audit.name} từ ${audit.price} để biết nên đầu tư vào hạng mục nào trước.`,
+        `Trao đổi nhu cầu hoặc bắt đầu với ${audit.name} để biết website của bạn nên ưu tiên làm gì trước.`
       ),
       actions: [
-        { label: 'Đặt lịch tư vấn', href: '/lien-he/' },
+        { label: 'Trao đổi nhu cầu', href: '/lien-he/' },
         { label: 'Bảng giá Audit', href: '/bang-gia-geo/audit-ai-visibility/' },
       ],
     })}
@@ -237,7 +237,7 @@ export function renderPricingHubPage() {
   return renderLayout({
     title: `Bảng giá dịch vụ GEO: các gói & báo giá | ${SITE.brandName}`,
     description: pending(
-      `Bảng giá dịch vụ GEO minh bạch: ${audit.name} từ ${audit.price}, ${growth.name} ${growth.price}/tháng và 5 hạng mục chuyên sâu kèm đầu ra cụ thể.`,
+      `Bảng giá dịch vụ GEO minh bạch: ${audit.name} từ ${audit.price}, ${growth.name} ${growth.price}/tháng và 5 hạng mục chuyên sâu kèm tài liệu bàn giao cụ thể.`,
       `Các gói dịch vụ GEO: ${audit.name}, ${growth.name}, ${enterprise.name} và 5 dịch vụ lẻ, ghi rõ việc làm và kết quả. Gửi website để nhận báo giá.`
     ),
     canonicalPath: '/bang-gia-geo/',
@@ -287,7 +287,7 @@ export function renderAuditPricingPage() {
         </div>
 
         <div class="pricing-card__footer">
-          <a class="btn ${tier.featured ? 'btn--primary' : 'btn--outline'}" href="/lien-he/">Đặt lịch tư vấn Audit</a>
+          <a class="btn ${tier.featured ? 'btn--primary' : 'btn--outline'}" href="/lien-he/">Trao đổi nhu cầu Audit</a>
         </div>
       </article>
     `
@@ -303,7 +303,7 @@ export function renderAuditPricingPage() {
         'Kiểm tra thương hiệu của bạn trên ChatGPT, Google AI Overviews, Perplexity và Gemini, rà soát kỹ thuật cho AI crawler và nhận lộ trình ưu tiên. Chi phí được báo theo quy mô website.'
       ),
       actions: [
-        { label: 'Đặt lịch tư vấn', href: '/lien-he/' },
+        { label: 'Trao đổi nhu cầu', href: '/lien-he/' },
         { label: 'Xem dịch vụ Audit', href: '/dich-vu-geo/audit-ai-visibility/', primary: false },
       ],
       visual: pxVisual('track'),
@@ -322,10 +322,10 @@ export function renderAuditPricingPage() {
     ${pxSection({ id: 'cau-hoi', tone: 'soft', inner: pxFaq(PRICING_FAQS, { title: 'Câu hỏi về chi phí' }) })}
     ${pxCta({
       eyebrow: 'Bắt đầu',
-      title: pending('Kiểm tra AI Visibility <em>trong 5–7 ngày</em>', 'Biết thương hiệu của bạn <em>đang ở đâu trên AI</em>'),
-      text: 'Nhận báo cáo tỷ lệ được AI nhắc tên, danh sách lỗi cần sửa để AI đọc được website và lộ trình việc cần làm.',
+      title: pending('Tự đánh giá website cho AI <em>trong 5–7 ngày</em>', 'Biết thương hiệu của bạn <em>đang ở đâu trên AI</em>'),
+      text: 'Nhận báo cáo tỷ lệ được AI nhắc tên, danh sách lỗi cần sửa để AI đọc được website và kế hoạch việc cần làm.',
       actions: [
-        { label: 'Đặt lịch tư vấn', href: '/lien-he/' },
+        { label: 'Trao đổi nhu cầu', href: '/lien-he/' },
         { label: 'Bảng giá GEO', href: '/bang-gia-geo/' },
       ],
     })}
@@ -351,7 +351,7 @@ export function renderAuditPricingPage() {
     title: `Báo giá Audit AI Visibility | Bảng giá GEO - ${SITE.brandName}`,
     description: pending(
       `Báo giá dịch vụ Audit AI Visibility từ ${t1.price}: kiểm thử câu hỏi trên AI Search, rà soát llms.txt, schema & entity và bàn giao lộ trình 30–90 ngày.`,
-      'Báo giá Audit AI Visibility theo quy mô website: kiểm tra câu hỏi trên AI Search, rà soát llms.txt, schema và bàn giao lộ trình việc cần làm.'
+      'Báo giá Audit AI Visibility theo quy mô website: kiểm tra câu hỏi trên AI Search, rà soát llms.txt, schema và bàn giao kế hoạch việc cần làm.'
     ),
     canonicalPath: '/bang-gia-geo/audit-ai-visibility/',
     activePath: '/bang-gia-geo/',
@@ -404,7 +404,7 @@ export function renderFullPackagePricingPage() {
         </div>
 
         <div class="pricing-card__footer">
-          <a class="btn ${pkg.featured ? 'btn--primary' : 'btn--outline'}" href="/lien-he/">Đặt lịch tư vấn gói này</a>
+          <a class="btn ${pkg.featured ? 'btn--primary' : 'btn--outline'}" href="/lien-he/">Trao đổi nhu cầu gói này</a>
         </div>
       </article>
     `
@@ -451,7 +451,7 @@ export function renderFullPackagePricingPage() {
       title: 'Nhận lộ trình và ngân sách <em>theo ngành của bạn</em>',
       text: 'Đặt lịch trao đổi để nhận đề xuất phạm vi, mốc bàn giao và chi phí phù hợp.',
       actions: [
-        { label: 'Đặt lịch tư vấn', href: '/lien-he/' },
+        { label: 'Trao đổi nhu cầu', href: '/lien-he/' },
         { label: 'Bảng giá GEO', href: '/bang-gia-geo/' },
       ],
     })}
@@ -462,7 +462,7 @@ export function renderFullPackagePricingPage() {
       <div class="container">
         <div class="section__header" data-reveal>
           <div>
-            <h2 id="full-tiers-title">So sánh gói GEO Growth &amp; GEO Enterprise</h2>
+            <h2 id="full-tiers-title">So sánh Gói GEO trọn gói và GEO Enterprise</h2>
           </div>
         </div>
         <div class="grid-2">

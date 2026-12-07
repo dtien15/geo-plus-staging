@@ -68,11 +68,12 @@ export function renderArticlePage(article) {
             <p>${escapeHtml(article.directAnswer)}</p>
           </div>
           ${body}
+          ${(article.sources || []).length ? `<section><h2>Nguồn tham khảo</h2><ul>${article.sources.map(source => `<li><a href="${escapeHtml(source.url)}">${escapeHtml(source.title)}</a> · Đối chiếu ${escapeHtml(source.checkedAt)}</li>`).join('')}</ul></section>` : ''}
           <div class="pxart-next">
             <div>
               <p>Xem chi tiết <a href="${escapeHtml(article.targetServiceHref)}">${escapeHtml(article.targetServiceLabel)}</a> hoặc bắt đầu bằng <a href="/dich-vu-geo/audit-ai-visibility/">Audit AI Visibility</a> để biết thương hiệu đang ở đâu trên AI.</p>
             </div>
-            <a class="pxb pxb--pri" href="/lien-he/">Đặt lịch tư vấn${PX_ARROW}</a>
+            <a class="pxb pxb--pri" href="/lien-he/">Trao đổi nhu cầu${PX_ARROW}</a>
           </div>
           <div class="pxart-author">
             <span class="pxart-avatar" aria-hidden="true">${escapeHtml(SITE.brandName.slice(0, 2))}</span>
@@ -99,7 +100,7 @@ export function renderArticlePage(article) {
       title: 'Kiểm tra thương hiệu của bạn <em>trên AI</em>',
       text: 'Đội ngũ sẽ chạy thử bộ câu hỏi của ngành bạn và đề xuất việc cần làm trước.',
       actions: [
-        { label: 'Đặt lịch tư vấn', href: '/lien-he/' },
+        { label: 'Trao đổi nhu cầu', href: '/lien-he/' },
         { label: 'Công cụ miễn phí', href: '/cong-cu/' },
       ],
     })}

@@ -20,11 +20,11 @@
       meterEl.style.width = `${pct}%`;
 
       if (pct >= 80) {
-        statusEl.textContent = 'Nền tảng kỹ thuật tốt. Hãy kiểm thử thêm bộ câu hỏi ngành và đối thủ.';
+        statusEl.textContent = 'Bạn đã đánh dấu phần lớn tiêu chí. Đây là tự đánh giá; hãy xác minh thông tin và thử bộ câu hỏi riêng.';
       } else if (pct >= 40) {
-        statusEl.textContent = 'Đáp ứng mức cơ bản. Nên bổ sung llms.txt, Schema và đoạn trả lời 40–60 từ.';
+        statusEl.textContent = 'Bạn đã đánh dấu một phần tiêu chí. Hãy xác minh mục chưa rõ với người quản trị website.';
       } else {
-        statusEl.textContent = 'Còn nhiều rào cản khiến AI crawler khó đọc. Nên ưu tiên xử lý kỹ thuật ngay.';
+        statusEl.textContent = 'Bạn chưa xác nhận nhiều tiêu chí. Công cụ không tự kết luận website có lỗi; cần kiểm tra thêm.';
       }
 
       const prompts = [
@@ -55,7 +55,7 @@
             copyBtn.textContent = 'Sao chép bộ câu hỏi';
           }, 1800);
         } catch {
-          copyBtn.textContent = 'Hãy bôi đen và copy danh sách';
+          copyBtn.textContent = 'Hãy chọn và sao chép danh sách';
         }
       });
     }
