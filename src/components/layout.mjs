@@ -110,79 +110,79 @@ function isCurrentGroup(group, currentPath) {
   return group.href === currentPath || group.children.some((child) => child.href === currentPath);
 }
 
+/** Mui ten nho hien khi re chuot / focus vao mot muc menu con (bao hieu bam de di thang toi trang). */
+const NAV_ARROW =
+  '<svg class="nav-go" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const SOON_TAG = '<em class="nav-soon">Sắp có</em>';
+
 /**
- * Mot muc trong menu con: trang dang co thi la link, trang chua co thi hien ten binh thuong.
+ * Mot muc trong menu con: chi ten trang (khong mo ta dai). Trang dang co la link kem mui ten hien khi hover;
+ * trang chua phat hanh hien ten mo + nhan "Sắp có", khong co link.
  */
-function renderDropItem(item, currentPath, { hub = false, description = '' } = {}) {
-  const cls = hub ? 'nav-hub' : 'nav-sub';
-  const inner = hub
-    ? `<b>${escapeHtml(item.label)}</b>${description ? `<small>${escapeHtml(description)}</small>` : ''}`
-    : escapeHtml(item.label);
+function renderDropItem(item, currentPath, { hub = false, label = item.label } = {}) {
+  const cls = hub ? 'nav-sub nav-hub' : 'nav-sub';
+  const text = `<span class="nav-lbl">${escapeHtml(label)}</span>`;
   if (!isLiveHref(item.href)) {
-    return `<span class="${cls}">${inner}</span>`;
+    return `<span class="${cls} is-soon">${text}${SOON_TAG}</span>`;
   }
   const current = item.href === currentPath ? ' aria-current="page"' : '';
-  return `<a class="${cls}" href="${escapeHtml(item.href)}"${current}>${inner}</a>`;
+  return `<a class="${cls}" href="${escapeHtml(item.href)}"${current}>${text}${NAV_ARROW}</a>`;
 }
 
-/** The dich vu trong mega menu: icon + ten + nhan + mo ta ngan. Trang chua phat hanh hien "Sắp có", khong co link. */
+/** Mot dich vu trong mega menu: icon nho + ten (+ nhan ngan), khong mo ta. Trang chua phat hanh hien "Sắp có", khong co link. */
 function renderMegaCard(item, currentPath) {
   const live = isLiveHref(item.href);
+  const icon = item.icon && ICONS[item.icon] ? `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICONS[item.icon]}</svg>` : '';
   const badge = item.badge ? `<em class="mega-badge">${escapeHtml(item.badge)}</em>` : '';
-  const soon = live ? '' : '<em class="mega-soon">Sắp có</em>';
-  const inner = `<span class="mega-ico">${item.icon && ICONS[item.icon] ? `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICONS[item.icon]}</svg>` : ''}</span><span class="mega-txt"><b>${escapeHtml(item.label)}${badge}${soon}</b>${item.desc ? `<small>${escapeHtml(item.desc)}</small>` : ''}</span>`;
+  const inner = `<span class="mega-ico">${icon}</span><span class="nav-lbl">${escapeHtml(item.label)}</span>${live ? badge + NAV_ARROW : SOON_TAG}`;
   if (!live) return `<span class="mega-card is-soon">${inner}</span>`;
   const current = item.href === currentPath ? ' aria-current="page"' : '';
   return `<a class="mega-card" href="${escapeHtml(item.href)}"${current}>${inner}</a>`;
 }
 
-/** Mega menu cho nhom co menuSections (hien chi Dich vu GEO): dich vu xep theo nhom, du cho nhieu dich vu ve sau. */
+/** Mega menu gon cho nhom co menuSections (hien chi Dich vu GEO): luoi 2 cot theo nhom dich vu, dong cuoi dan toi hub va bang gia. */
 function renderMegaDrop(group, id, currentPath) {
   const sections = group.menuSections
     .map((sec, i) => {
       const items = group.children.filter((child) => (child.section ?? 0) === i);
       if (!items.length) return '';
-      return `<div class="mega-col${sec.featured ? ' is-featured' : ''}"><p class="mega-t">${escapeHtml(sec.title)}</p><ul>${items
+      return `<div class="mega-col"><p class="mega-t">${escapeHtml(sec.title)}</p><ul>${items
         .map((child) => `<li>${renderMegaCard(child, currentPath)}</li>`)
         .join('')}</ul></div>`;
     })
     .join('');
-  const hubLive = isLiveHref(group.href);
-  const all = hubLive ? `<a class="mega-all" href="${escapeHtml(group.href)}">Xem tất cả ${escapeHtml(group.label)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>` : '';
-  const price = isLiveHref('/bang-gia-geo/') ? `<a href="/bang-gia-geo/">Xem Bảng giá GEO</a>` : '';
+  const links = [
+    isLiveHref(group.href) ? renderDropItem(group, currentPath, { hub: true, label: `Xem tất cả ${group.label}` }) : '',
+    isLiveHref('/bang-gia-geo/') ? renderDropItem({ label: 'Xem Bảng giá GEO', href: '/bang-gia-geo/' }, currentPath) : '',
+  ].join('');
   return `<div class="nav-drop nav-mega" id="${id}">
-            <div class="mega-head">${renderDropItem(group, currentPath, { hub: true, description: group.description })}${all}</div>
             <div class="mega-grid">${sections}</div>
-            <div class="mega-foot"><span>Chưa rõ nên bắt đầu từ đâu? Kể cho chúng tôi tình hình hiện tại của thương hiệu.</span><span class="mega-foot-links">${price}<a class="mega-cta" href="${CONTACT_HREF}">Nhận tư vấn</a></span></div>
+            ${links ? `<div class="mega-foot">${links}</div>` : ''}
           </div>`;
 }
 
 /**
  * Header dung chung (giao dien ban Audit): logo, du 6 nhom menu (moi nhom co menu con), nut Lien he.
- * Tren man hinh hep menu thu vao nut "Menu"; cac nhom mo/dong bang assets/tien/site.js.
+ * Desktop: menu con gon tha xuong duoi tung muc. Man hinh hep: nut "Menu" mo ngan keo truot tu phai sang,
+ * phan con ho ben trai la lop nen mo (.nav-scrim), bam vao do de dong. Dieu khien bang assets/tien/site.js.
  */
 export function renderHeader(currentPath = '/') {
   const groupsHtml = ALL_SILO_GROUPS.map((group) => {
     const id = `nav-${group.id}`;
-    const children = group.children
-      .map((child) => `<li>${renderDropItem(child, currentPath)}</li>`)
-      .join('');
     const mega = Array.isArray(group.menuSections);
     const top = `<button class="nav-top" type="button" aria-expanded="false" aria-controls="${id}">${escapeHtml(group.label)}${CHEVRON}</button>`;
-    if (mega) {
-      return `
-        <div class="nav-item is-mega${isCurrentGroup(group, currentPath) ? ' is-current' : ''}">
-          ${top}
-          ${renderMegaDrop(group, id, currentPath)}
-        </div>`;
-    }
+    const drop = mega
+      ? renderMegaDrop(group, id, currentPath)
+      : `<div class="nav-drop" id="${id}">
+            <ul>${[
+              `<li>${renderDropItem(group, currentPath, { hub: true, label: `Tổng quan ${group.label}` })}</li>`,
+              ...group.children.map((child) => `<li>${renderDropItem(child, currentPath)}</li>`),
+            ].join('')}</ul>
+          </div>`;
     return `
-        <div class="nav-item${isCurrentGroup(group, currentPath) ? ' is-current' : ''}">
+        <div class="nav-item${mega ? ' is-mega' : ''}${isCurrentGroup(group, currentPath) ? ' is-current' : ''}">
           ${top}
-          <div class="nav-drop" id="${id}">
-            ${renderDropItem(group, currentPath, { hub: true, description: group.description })}
-            <ul>${children}</ul>
-          </div>
+          ${drop}
         </div>`;
   }).join('');
 
@@ -192,9 +192,11 @@ export function renderHeader(currentPath = '/') {
       <div class="wrap">
         <a class="logo" href="/" aria-label="${escapeHtml(SITE.brandName)}, về trang chủ">${LOGO_SVG}<span>GEO <b>PLUS</b></span></a>
         <nav class="nav" id="site-nav" aria-label="Menu chính">
+        <div class="nav-head"><span>Menu</span><button class="nav-close" type="button" aria-label="Đóng menu"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
         <a class="nav-home" href="/"${currentPath === '/' ? ' aria-current="page"' : ''}>Trang chủ</a>${groupsHtml}
         <a class="nav-cta" href="${CONTACT_HREF}"${currentPath === CONTACT_HREF ? ' aria-current="page"' : ''}>Liên hệ</a>
         </nav>
+        <div class="nav-scrim" aria-hidden="true"></div>
         <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><i aria-hidden="true"></i>Menu</button>
       </div>
     </header>

@@ -1,13 +1,20 @@
 /* Header dung chung:
-   - Nut "Menu" (man hinh hep) mo/dong menu.
-   - Moi nhom co menu con: bam ten nhom de mo/dong; tren desktop di chuot vao cung mo.
-   - Bam ra ngoai hoac Esc de dong. */
+   - Desktop: moi nhom co menu con gon; di chuot vao hoac bam ten nhom de mo, roi chuot / focus ra ngoai thi dong.
+   - Man hinh hep: nut "Menu" mo ngan keo truot tu phai sang. Bam lop nen mo ben trai, nut X hoac Esc de dong;
+     dong xong focus tro ve nut "Menu". Khi ngan keo mo, Tab chi chay vong trong menu va trang khong cuon.
+   - Bam ra ngoai hoac Esc de dong menu con. */
 (function () {
   'use strict';
   var header = document.querySelector('.th');
   if (!header) return;
+  var root = document.documentElement;
   var btn = header.querySelector('.menu-btn');
+  var nav = header.querySelector('.nav');
+  var closeBtn = header.querySelector('.nav-close');
+  var scrim = header.querySelector('.nav-scrim');
   var items = Array.prototype.slice.call(header.querySelectorAll('.nav-item'));
+  var drawerMQ = window.matchMedia('(max-width: 1180px)');
+  var hoverMQ = window.matchMedia('(hover: hover) and (min-width: 1181px)');
 
   function setItem(item, open) {
     item.classList.toggle('open', open);
@@ -17,14 +24,29 @@
   function closeItems(except) {
     items.forEach(function (item) { if (item !== except) setItem(item, false); });
   }
-  function setMenu(open) {
+  function menuOpen() { return header.classList.contains('open'); }
+  function setMenu(open, returnFocus) {
     if (!btn) return;
     header.classList.toggle('open', open);
+    root.classList.toggle('nav-lock', open);
     btn.setAttribute('aria-expanded', String(open));
-    if (!open) closeItems();
+    if (open) {
+      if (closeBtn) closeBtn.focus();
+    } else {
+      closeItems();
+      if (returnFocus) btn.focus();
+    }
+  }
+  // Cac phan tu focus duoc dang hien trong ngan keo (bo qua menu con dang dong)
+  function focusables() {
+    return Array.prototype.filter.call(nav.querySelectorAll('a[href], button:not([disabled])'), function (el) {
+      return el.getClientRects().length > 0;
+    });
   }
 
-  if (btn) btn.addEventListener('click', function () { setMenu(!header.classList.contains('open')); });
+  if (btn) btn.addEventListener('click', function () { setMenu(!menuOpen(), false); });
+  if (closeBtn) closeBtn.addEventListener('click', function () { setMenu(false, true); });
+  if (scrim) scrim.addEventListener('click', function () { setMenu(false, true); });
 
   items.forEach(function (item) {
     var top = item.querySelector('.nav-top');
@@ -34,28 +56,44 @@
       closeItems(item);
       setItem(item, open);
     });
-    // Tren desktop, roi chuot khoi nhom thi dong menu con da mo bang click
+    // Desktop: roi chuot khoi nhom, hoac focus ban phim roi khoi nhom, thi dong menu con
     item.addEventListener('mouseleave', function () {
-      if (window.matchMedia('(hover: hover) and (min-width: 1181px)').matches) setItem(item, false);
+      if (hoverMQ.matches) setItem(item, false);
+    });
+    item.addEventListener('focusout', function (e) {
+      if (!drawerMQ.matches && !item.contains(e.relatedTarget)) setItem(item, false);
     });
   });
 
   document.addEventListener('click', function (e) {
     if (header.contains(e.target)) return;
     closeItems();
-    if (header.classList.contains('open')) setMenu(false);
+    if (menuOpen()) setMenu(false, false);
   });
   document.addEventListener('keydown', function (e) {
-    if (e.key !== 'Escape') return;
-    var openItem = items.filter(function (item) { return item.classList.contains('open'); })[0];
-    if (openItem) {
-      setItem(openItem, false);
-      openItem.querySelector('.nav-top').focus();
-    } else if (header.classList.contains('open')) {
-      setMenu(false);
-      btn.focus();
+    if (e.key === 'Escape') {
+      if (menuOpen()) { setMenu(false, true); return; }
+      var openItem = items.filter(function (item) { return item.classList.contains('open'); })[0];
+      if (openItem) {
+        setItem(openItem, false);
+        openItem.querySelector('.nav-top').focus();
+      }
+      return;
+    }
+    // Giu focus trong ngan keo khi dang mo
+    if (e.key === 'Tab' && menuOpen()) {
+      var list = focusables();
+      if (!list.length) return;
+      var first = list[0], last = list[list.length - 1];
+      if (!nav.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+      else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     }
   });
+  // Doi sang man hinh rong khi ngan keo dang mo: dong lai de khong ket class khoa cuon
+  function onMQ() { if (!drawerMQ.matches && menuOpen()) setMenu(false, false); }
+  if (drawerMQ.addEventListener) drawerMQ.addEventListener('change', onMQ);
+  else if (drawerMQ.addListener) drawerMQ.addListener(onMQ);
 })();
 
 /* Header tu an khi cuon xuong, hien lai khi cuon len (truot muot).
