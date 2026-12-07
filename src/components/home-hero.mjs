@@ -54,11 +54,11 @@ export function renderHomeHero() {
   <div class="hx-bg" aria-hidden="true"><span class="hx-grid"></span><span class="hx-glow g1"></span><span class="hx-glow g2"></span><span class="hx-beam"></span></div>
   <div class="hx-orbs" aria-hidden="true">${ORBS.map((o) => `<span class="hx-orb ${o.cls}" data-depth="${o.depth}"><span class="hx-orb-t">${aiLogo(o.key)}</span></span>`).join('')}</div>
   <div class="hx-copy">
-    <h1 id="h1"><span class="hx-l">Thương hiệu của bạn.</span> <em><span class="hx-l">Một vị thế mới</span> <span class="hx-l">trong thế giới AI.</span></em></h1>
+    <h1 id="h1"><span class="hx-l">Khách đang hỏi AI.</span> <em><span class="hx-l">AI có nhắc tên</span> <span class="hx-l">doanh nghiệp bạn?</span></em></h1>
     <p class="hx-lead">GEO PLUS giúp doanh nghiệp được ChatGPT, Google AI Overviews, Perplexity và Gemini hiểu đúng và nhắc đến khi khách hàng hỏi về sản phẩm, dịch vụ của bạn.</p>
     <div class="hx-actions">
       <a class="hx-btn" href="/dich-vu-geo/">Xem Dịch vụ GEO<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <a class="hx-link" href="/dich-vu-geo/audit-ai-visibility/">Bắt đầu với Audit AI Visibility<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="hx-link" href="/dich-vu-geo/audit-ai-visibility/">Bắt đầu với Audit<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
   </div>
 

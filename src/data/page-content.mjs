@@ -11,7 +11,7 @@ const BY_QUOTE = 'Chốt trong báo giá';
 export const SERVICE_CONTENT = {
   'goi-geo-tron-goi': {
     visual: 'package',
-    titleHtml: pending('Gói GEO trọn gói <em>90 ngày</em>', 'Gói GEO <em>trọn gói</em>'),
+    titleHtml: pending('Gói GEO trọn gói <em>90 ngày</em>', 'Gói GEO trọn gói: <em>một đầu mối lo toàn bộ</em>'),
     question: 'Gói GEO trọn gói là gì?',
     answer:
       `<b>Gói GEO trọn gói</b> là chương trình triển khai đồng bộ${pending(' trong khoảng 90 ngày', '')}: kiểm tra hiện trạng, mở đường cho AI crawler, chuẩn hóa schema và thực thể, viết lại nội dung trọng tâm theo kiểu trả lời trực diện, xây dựng nhắc tên từ nguồn bên ngoài và đo kết quả hằng tháng trên ChatGPT, Google AI Overviews, Perplexity và Gemini.`,
@@ -37,7 +37,7 @@ export const SERVICE_CONTENT = {
 
   'toi-uu-noi-dung-cho-ai': {
     visual: 'content',
-    titleHtml: 'Tối ưu nội dung để <em>AI trích dẫn</em>',
+    titleHtml: 'Viết lại nội dung để <em>AI lấy làm câu trả lời</em>',
     question: 'Tối ưu nội dung cho AI là gì?',
     answer:
       '<b>Tối ưu nội dung cho AI</b> là viết lại các trang quan trọng để mô hình ngôn ngữ dễ hiểu và dễ trích: đặt câu trả lời 40–60 từ ngay đầu mục, dùng tiêu đề dạng câu hỏi, thêm bảng so sánh, số liệu có nguồn, hồ sơ tác giả và liên kết các bài trong cùng một chủ đề.',
@@ -63,7 +63,7 @@ export const SERVICE_CONTENT = {
 
   'schema-entity': {
     visual: 'schema',
-    titleHtml: 'Schema & Entity giúp AI <em>hiểu đúng bạn</em>',
+    titleHtml: 'Giúp AI <em>hiểu đúng</em> bạn là ai, làm gì',
     question: 'Schema và Entity là gì trong GEO?',
     answer:
       '<b>Schema</b> là dữ liệu có cấu trúc (JSON-LD) mô tả doanh nghiệp, dịch vụ, bảng giá, câu hỏi thường gặp theo chuẩn schema.org. <b>Entity</b> là cách máy nhận diện bạn như một thực thể rõ ràng. Làm đúng hai phần này giúp AI hiểu đúng bạn là ai, làm gì và không nhầm với tổ chức khác.',
@@ -89,7 +89,7 @@ export const SERVICE_CONTENT = {
 
   'llms-txt-crawl-ai': {
     visual: 'crawl',
-    titleHtml: 'Mở đường cho <em>AI crawler</em> đọc website',
+    titleHtml: 'Để AI <em>vào đọc được</em> website của bạn',
     question: 'llms.txt và crawl AI là gì?',
     answer:
       '<b>Crawl AI</b> là việc các bot như GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot truy cập và đọc website. <b>llms.txt</b> là tệp Markdown đặt ở gốc website, tóm tắt thương hiệu và các trang quan trọng cho mô hình ngôn ngữ. Dịch vụ này đảm bảo bot không bị chặn nhầm và đọc được nội dung chính.',
@@ -115,7 +115,7 @@ export const SERVICE_CONTENT = {
 
   'digital-pr-brand-mentions': {
     visual: 'pr',
-    titleHtml: 'Được nhắc tên ở <em>nguồn AI tin cậy</em>',
+    titleHtml: 'Để báo chí, đối tác <em>nhắc tên bạn</em>',
     question: 'Digital PR và brand mentions trong GEO là gì?',
     answer:
       '<b>Brand mention</b> là việc thương hiệu được nhắc tên trên các nguồn bên ngoài như báo ngành, danh bạ, diễn đàn, nghiên cứu. <b>Digital PR</b> là cách chủ động tạo ra những lần nhắc tên đó bằng nội dung chuyên gia và dữ liệu gốc. AI thường tham khảo các nguồn này khi chọn thương hiệu để giới thiệu.',
@@ -141,7 +141,7 @@ export const SERVICE_CONTENT = {
 
   'theo-doi-trich-dan-ai': {
     visual: 'track',
-    titleHtml: 'Đo thương hiệu trong <em>câu trả lời AI</em>',
+    titleHtml: 'Mỗi tháng biết rõ <em>AI có nhắc tên bạn không</em>',
     question: 'Theo dõi trích dẫn AI là gì?',
     answer:
       '<b>Theo dõi trích dẫn AI</b> là đo định kỳ xem thương hiệu có được ChatGPT, Google AI Overviews, Perplexity và Gemini nhắc tên hay dẫn link không, trên một bộ câu hỏi cố định theo hành trình mua hàng. Kết quả cho bạn tỷ lệ Share of Voice, sắc thái và đối thủ đang xuất hiện, để quyết định việc cần làm tiếp.',
@@ -182,7 +182,7 @@ export const INDUSTRY_CONTENT = {
     prompts: ['Khách sạn phù hợp gia đình, cặp đôi, công tác', 'Lịch trình 3 ngày kèm nơi ở gợi ý', 'Nơi nào gần điểm tham quan, có hồ bơi'],
   },
   '/he-sinh-thai/giao-duc-y-te/': {
-    titleHtml: 'GEO chuẩn E-E-A-T cho <em>Giáo dục · Y tế</em>',
+    titleHtml: 'GEO cho <em>Giáo dục · Y tế</em>',
     prompt: 'Trung tâm nào dạy IELTS uy tín cho người mất gốc ở TP.HCM?',
     answer: 'Giáo dục và y tế là nhóm nội dung ảnh hưởng lớn đến người dùng, nên AI ưu tiên nguồn có chuyên môn rõ ràng. Website cần hồ sơ chuyên gia thật, quy trình minh bạch, nội dung được người có chuyên môn kiểm duyệt và schema Person/Organization nhất quán.',
     signs: ['Bài viết không ghi người viết, người duyệt chuyên môn', 'Thiếu thông tin giấy phép, chứng nhận, đội ngũ', 'Nội dung chung chung, không trả lời câu hỏi cụ thể của học viên, bệnh nhân'],

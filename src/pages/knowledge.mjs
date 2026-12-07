@@ -65,7 +65,7 @@ const KNOWLEDGE_CTA = pxCta({
   text: 'Audit AI Visibility đo thương hiệu trên bộ câu hỏi thật của khách hàng và chỉ ra việc cần làm trước.',
   actions: [
     { label: 'Đặt lịch tư vấn', href: '/lien-he/' },
-    { label: 'Xem dịch vụ Audit AI Visibility', href: '/dich-vu-geo/audit-ai-visibility/' },
+    { label: 'Xem dịch vụ Audit', href: '/dich-vu-geo/audit-ai-visibility/' },
   ],
 });
 
@@ -78,8 +78,8 @@ export function renderKnowledgeHubPage() {
       title: 'Thư viện kiến thức <em>GEO & AI Search</em>',
       lead: 'Giải thích rõ ràng, có ví dụ và các bước làm được ngay: từ GEO là gì, AI chọn nguồn thế nào, đến cách tự kiểm tra website của bạn.',
       actions: [
-        { label: 'Đọc bài: GEO là gì', href: '/kien-thuc/geo-co-ban/geo-la-gi/' },
-        { label: 'Dùng công cụ miễn phí', href: '/cong-cu/', primary: false },
+        { label: 'Đọc GEO là gì', href: '/kien-thuc/geo-co-ban/geo-la-gi/' },
+        { label: 'Công cụ miễn phí', href: '/cong-cu/', primary: false },
       ],
       visual: pxVisual('content', { question: 'GEO là gì và khác SEO thế nào?' }),
       nav: CAT_NAV,
@@ -150,7 +150,7 @@ export function renderKnowledgeBasicsPage() {
       title: 'GEO cơ bản: <em>nền tảng</em> để AI hiểu đúng',
       lead: 'Khái niệm cốt lõi, bảng phân biệt GEO với SEO và AEO, cùng các thuật ngữ bạn sẽ gặp khi làm việc với đội ngũ GEO.',
       actions: [
-        { label: 'Đọc bài: GEO là gì', href: '/kien-thuc/geo-co-ban/geo-la-gi/' },
+        { label: 'Đọc GEO là gì', href: '/kien-thuc/geo-co-ban/geo-la-gi/' },
         { label: 'Xem dịch vụ GEO', href: '/dich-vu-geo/', primary: false },
       ],
       visual: pxVisual('content', { question: 'GEO khác SEO ở điểm nào?' }),
@@ -211,8 +211,8 @@ export function renderKnowledgePlatformsPage() {
       title: '4 nền tảng AI: <em>đọc và trích nguồn</em> thế nào?',
       lead: 'Mỗi công cụ dùng bot thu thập và cách chọn nguồn khác nhau. Hiểu cơ chế giúp bạn ưu tiên đúng việc thay vì làm dàn trải.',
       actions: [
-        { label: 'Kiểm tra robots.txt & llms.txt', href: '/cong-cu/kiem-tra-llms-txt/' },
-        { label: 'Xem dịch vụ llms.txt & crawl AI', href: '/dich-vu-geo/llms-txt-crawl-ai/', primary: false },
+        { label: 'Kiểm tra llms.txt', href: '/cong-cu/kiem-tra-llms-txt/' },
+        { label: 'Dịch vụ llms.txt', href: '/dich-vu-geo/llms-txt-crawl-ai/', primary: false },
       ],
       visual: pxVisual('crawl'),
       nav: CAT_NAV,
@@ -226,7 +226,7 @@ export function renderKnowledgePlatformsPage() {
     ${pxSection({
       id: 'bang-so-sanh',
       tone: 'soft',
-      inner: `${pxHead({ eyebrow: 'So sánh', title: 'Bot, cách chọn nguồn và việc cần làm', lead: 'Tổng hợp từ tài liệu công khai của các nền tảng và quan sát thực tế; có thể thay đổi theo thời gian.' })}
+      inner: `${pxHead({ eyebrow: 'So sánh', title: 'Mỗi nền tảng AI <em>đọc website của bạn ra sao?</em>', lead: 'Tổng hợp từ tài liệu công khai của các nền tảng và quan sát thực tế; có thể thay đổi theo thời gian.' })}
       <div class="px-table-wrap"><table class="px-table">
         <thead><tr><th scope="col">Nền tảng</th><th scope="col">Bot thu thập</th><th scope="col">Cách chọn nguồn</th><th scope="col">Việc nên làm</th></tr></thead>
         <tbody>${platforms.map((p) => `<tr><th scope="row">${escapeHtml(p.name)}</th><td><code>${escapeHtml(p.crawler)}</code></td><td>${escapeHtml(p.how)}</td><td>${escapeHtml(p.action)}</td></tr>`).join('')}</tbody>
@@ -255,7 +255,7 @@ export function renderKnowledgeGuidesPage() {
       title: 'Hướng dẫn GEO <em>từng bước</em>',
       lead: 'Bài hướng dẫn cho đội kỹ thuật và nội dung: đo AI Visibility, checklist audit website, cấu hình llms.txt. Mỗi bài có các bước làm được ngay.',
       actions: [
-        { label: 'Mở công cụ miễn phí', href: '/cong-cu/' },
+        { label: 'Công cụ miễn phí', href: '/cong-cu/' },
         { label: 'Xem dịch vụ GEO', href: '/dich-vu-geo/', primary: false },
       ],
       visual: pxVisual('schema'),
@@ -306,8 +306,8 @@ export function renderKnowledgeResearchPage() {
       title: 'Đo lường GEO <em>có cơ sở</em>',
       lead: 'Phương pháp đo bằng bộ câu hỏi cố định và các yếu tố kỹ thuật, nội dung đáng theo dõi khi đánh giá khả năng AI trích dẫn website.',
       actions: [
-        { label: 'Dịch vụ theo dõi trích dẫn AI', href: '/dich-vu-geo/theo-doi-trich-dan-ai/' },
-        { label: 'Xem Audit AI Visibility', href: '/dich-vu-geo/audit-ai-visibility/', primary: false },
+        { label: 'Dịch vụ theo dõi', href: '/dich-vu-geo/theo-doi-trich-dan-ai/' },
+        { label: 'Xem dịch vụ Audit', href: '/dich-vu-geo/audit-ai-visibility/', primary: false },
       ],
       visual: pxVisual('track'),
       nav: CAT_NAV,

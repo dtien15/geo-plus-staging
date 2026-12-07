@@ -62,6 +62,13 @@ const INDUSTRY_MATRIX = [
   },
 ];
 
+// Nhan ngan cho nut thu hai o hero trang nganh (de 2 nut dung cung hang tren dien thoai)
+const SHORT_SERVICE_LABEL = {
+  '/dich-vu-geo/llms-txt-crawl-ai/': 'Dịch vụ llms.txt',
+  '/dich-vu-geo/digital-pr-brand-mentions/': 'Xem Digital PR',
+  '/dich-vu-geo/audit-ai-visibility/': 'Xem dịch vụ Audit',
+};
+
 export function renderEcosystemHubPage() {
   const group = SILO_GROUPS.find((g) => g.id === 'he-sinh-thai');
 
@@ -75,11 +82,11 @@ export function renderEcosystemHubPage() {
   const content = `<div class="px">
     ${pxHero({
       eyebrow: 'GEO theo ngành',
-      title: 'Giải pháp GEO cho <em>5 lĩnh vực</em> trọng điểm',
+      title: 'Mỗi ngành, <em>khách hỏi AI một kiểu</em>',
       lead: 'Mỗi ngành có cách khách hàng đặt câu hỏi cho AI và tiêu chuẩn tin cậy khác nhau. Chọn lĩnh vực của bạn để xem AI cần thông tin gì và nên ưu tiên hạng mục nào.',
       actions: [
-        { label: 'Nhận tư vấn theo ngành', href: '/lien-he/' },
-        { label: 'Xem bảng giá GEO', href: '/bang-gia-geo/', primary: false },
+        { label: 'Nhận tư vấn', href: '/lien-he/' },
+        { label: 'Bảng giá GEO', href: '/bang-gia-geo/', primary: false },
       ],
       visual: pxVisual('industry', { platform: 'ChatGPT', question: 'Đơn vị nào uy tín trong lĩnh vực này?', need: 'dữ liệu rõ ràng, nguồn đáng tin', schema: 'Website chính thức, Báo ngành, Hồ sơ chuyên gia' }),
       nav: INDUSTRY_MATRIX.map((i) => ({ label: i.name, href: i.href })),
@@ -108,8 +115,8 @@ export function renderEcosystemHubPage() {
       title: 'AI đang nhắc tên ai <em>trong ngành của bạn</em>?',
       text: 'Bắt đầu bằng bộ câu hỏi đặc thù ngành để biết vị trí hiện tại và đối thủ đang được gợi ý.',
       actions: [
-        { label: 'Nhận tư vấn theo ngành', href: '/lien-he/' },
-        { label: 'Xem dịch vụ Audit AI Visibility', href: '/dich-vu-geo/audit-ai-visibility/' },
+        { label: 'Nhận tư vấn', href: '/lien-he/' },
+        { label: 'Xem dịch vụ Audit', href: '/dich-vu-geo/audit-ai-visibility/' },
       ],
     })}
   </div>`;
@@ -153,8 +160,8 @@ export function renderIndustryPage(href) {
       title: c.titleHtml,
       lead: industry.summary,
       actions: [
-        { label: 'Nhận tư vấn cho ngành', href: '/lien-he/' },
-        { label: `Xem ${meta.serviceLabel}`, href: meta.serviceHref, primary: false },
+        { label: 'Nhận tư vấn', href: '/lien-he/' },
+        { label: SHORT_SERVICE_LABEL[meta.serviceHref] || `Xem ${meta.serviceLabel}`, href: meta.serviceHref, primary: false },
       ],
       chips: meta.schemaFocus.split(',').map((s) => s.trim()),
       visual: pxVisual('industry', { platform: meta.platform, question: c.prompt, need: meta.aiNeed, schema: meta.schemaFocus }),
@@ -201,15 +208,15 @@ export function renderIndustryPage(href) {
 
     ${pxSection({
       id: 'pham-vi',
-      inner: `${pxHead({ eyebrow: 'Triển khai', title: `Hạng mục trọng tâm cho ${escapeHtml(industry.name)}`, lead: 'Phạm vi cụ thể được chốt sau khi đo hiện trạng bằng bộ câu hỏi đặc thù ngành.' })}
+      inner: `${pxHead({ eyebrow: 'Triển khai', title: `Ngành ${escapeHtml(industry.name)} <em>nên làm gì trước?</em>`, lead: 'Phạm vi cụ thể được chốt sau khi đo hiện trạng bằng bộ câu hỏi đặc thù ngành.' })}
       ${pxScope({
         doItems: [...industry.whatWeDo, `Chuẩn hóa schema đặc thù: ${meta.schemaFocus}`],
         getItems: [...industry.outcomes, 'Báo cáo định kỳ trên bộ câu hỏi riêng của ngành'],
         note: 'Không cam kết vị trí trên AI. Kết quả được đo và báo cáo trung thực trên cùng một bộ câu hỏi giữa các kỳ.',
       })}
       <div class="px-actions" style="margin-top:28px">
-        <a class="pxb pxb--pri" href="${escapeHtml(industry.recommendedServiceHref)}">Xem dịch vụ đề xuất</a>
-        <a class="pxb pxb--ghost" href="${escapeHtml(industry.recommendedPriceHref)}">Xem bảng giá tương ứng</a>
+        <a class="pxb pxb--pri" href="${escapeHtml(industry.recommendedServiceHref)}">Dịch vụ đề xuất</a>
+        <a class="pxb pxb--ghost" href="${escapeHtml(industry.recommendedPriceHref)}">Bảng giá tương ứng</a>
       </div>`,
     })}
 
@@ -217,7 +224,7 @@ export function renderIndustryPage(href) {
 
     ${pxSection({
       id: 'linh-vuc-khac',
-      inner: `${pxHead({ eyebrow: 'Lĩnh vực khác', title: 'Giải pháp GEO cho ngành khác' })}
+      inner: `${pxHead({ eyebrow: 'Lĩnh vực khác', title: 'Xem cách làm <em>ở ngành khác</em>' })}
       ${pxCards(siblings.map((s) => ({ icon: s.icon, tag: s.serviceLabel, title: s.name, text: s.aiNeed, href: s.href, more: 'Xem giải pháp' })), { cols: 4 })}
       <p class="px-byline">Xem <a href="/he-sinh-thai/">tổng quan giải pháp theo ngành</a> hoặc <a href="/case-study/theo-nganh/">khung case study theo ngành</a>.</p>`,
     })}
@@ -228,7 +235,7 @@ export function renderIndustryPage(href) {
       text: 'Gửi website, đội ngũ sẽ chạy thử bộ câu hỏi đặc thù ngành và đề xuất bước bắt đầu.',
       actions: [
         { label: 'Đặt lịch tư vấn', href: '/lien-he/' },
-        { label: 'Xem dịch vụ Audit AI Visibility', href: '/dich-vu-geo/audit-ai-visibility/' },
+        { label: 'Xem dịch vụ Audit', href: '/dich-vu-geo/audit-ai-visibility/' },
       ],
     })}
   </div>`;

@@ -100,7 +100,7 @@ export function renderArticlePage(article) {
       text: 'Đội ngũ sẽ chạy thử bộ câu hỏi của ngành bạn và đề xuất việc cần làm trước.',
       actions: [
         { label: 'Đặt lịch tư vấn', href: '/lien-he/' },
-        { label: 'Dùng công cụ miễn phí', href: '/cong-cu/' },
+        { label: 'Công cụ miễn phí', href: '/cong-cu/' },
       ],
     })}
   </div>`;

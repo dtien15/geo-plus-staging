@@ -468,11 +468,13 @@ button.pxb--ghost{border:1.5px solid rgba(10,28,46,.18)}
 .gx .gx-next-cards a:hover{background:#23475b}
 .pxcta-input .pxb--pri{--cd:36px;--pd:6px;padding-right:22px!important}
 @media (prefers-reduced-motion:reduce){:is(.hx-btn,.pxb--pri,.gp .gp-button,.btn--primary,.tbtn:not(.line):not(.light))::before,:is(.hx-link,.pxb--ghost,.gp a.gp-text-link,.btn--outline,.tbtn.line,.pxb--light,.tbtn.light,.gx .gx-next-cards a b)::before,.pxb--line::before,:is(.hx-btn,.pxb--pri,.gp .gp-button,.btn--primary,.tbtn:not(.line):not(.light))::after,:is(.hx-link,.pxb--ghost,.gp a.gp-text-link,.btn--outline,.tbtn.line,.pxb--light,.tbtn.light,.gx .gx-next-cards a b)::after,.pxb--line::after{transition:none!important}}
-@media (max-width:560px){:is(.hx-btn,.pxb--pri,.gp .gp-button,.btn--primary,.tbtn:not(.line):not(.light)),:is(.hx-link,.pxb--ghost,.gp a.gp-text-link,.btn--outline,.tbtn.line,.pxb--light,.tbtn.light,.gx .gx-next-cards a b),.pxb--line{--cd:32px;--pd:5px;font-size:13.5px!important;padding-left:calc(var(--cd) + var(--pd) + 8px)!important;padding-right:14px!important}}
-@media (max-width:420px){.gx .gx-next-cards a b,.pxcta .px-actions :is(.pxb--line,.pxb--light){font-size:14px!important}}
+@media (max-width:560px){:is(.hx-btn,.pxb--pri,.gp .gp-button,.btn--primary,.tbtn:not(.line):not(.light)),:is(.hx-link,.pxb--ghost,.gp a.gp-text-link,.btn--outline,.tbtn.line,.pxb--light,.tbtn.light,.gx .gx-next-cards a b),.pxb--line{--cd:28px;--pd:4px;font-size:13px!important;padding-left:calc(var(--cd) + var(--pd) + 7px)!important;padding-right:12px!important}}
+@media (max-width:420px){.gx .gx-next-cards a b{font-size:14px!important}}
 @media (min-width:761px){.gx .gx-next{grid-template-columns:.7fr 1.3fr}}@media (min-width:761px) and (max-width:1200px){.gx .gx-next-cards{grid-template-columns:1fr}}
 @media (max-width:420px){.gp .gp-audit-entry{padding:22px 20px!important}.gp-audit-entry a.gp-button{font-size:14px!important;padding-right:16px!important}}
 /* Cap nut luon cung mot hang; chi xuong hang khi that su khong du cho */
 :is(.hero-actions,.px-actions,.hx-actions,.gp-actions){flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;gap:10px!important}:is(.hero-actions,.px-actions,.hx-actions,.gp-actions)>:is(a,button){width:auto!important;flex:0 0 auto}
 @media (max-width:560px){:is(.hero-actions,.px-actions,.hx-actions,.gp-actions){gap:8px!important}:is(.hero-actions,.px-actions,.hx-actions,.gp-actions)>:is(a,button){flex:1 1 auto}}
 @media (min-width:1081px){.pxh-grid{grid-template-columns:1.22fr .78fr}.pxpr{grid-template-columns:1.2fr .8fr}}
+@media (max-width:560px){.pxcta{padding-left:12px;padding-right:12px}}
+@media (max-width:380px){:is(.hero-actions,.px-actions,.hx-actions,.gp-actions)>:is(a,button){font-size:12px!important;padding-right:10px!important}}

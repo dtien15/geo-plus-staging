@@ -31,6 +31,16 @@ const SERVICE_TOOLS = {
 
 const isLive = (href) => LIVE_ROUTES.includes(href);
 
+// Tieu de muc "khi nao can" viet theo noi dau cua khach, khong dung thuat ngu.
+const SIGN_TITLE = {
+  'goi-geo-tron-goi': 'Nhiều việc phải làm mà <em>không ai lo trọn?</em>',
+  'toi-uu-noi-dung-cho-ai': 'Viết nhiều bài mà <em>AI vẫn không trích?</em>',
+  'schema-entity': 'AI đang <em>hiểu sai</em> về doanh nghiệp bạn?',
+  'llms-txt-crawl-ai': 'AI có <em>vào đọc được</em> website của bạn không?',
+  'digital-pr-brand-mentions': 'Ngoài website, <em>còn ai nói về bạn?</em>',
+  'theo-doi-trich-dan-ai': 'Làm GEO rồi, <em>sao biết có hiệu quả?</em>',
+};
+
 export function renderServiceDetailPage(service) {
   const c = SERVICE_CONTENT[service.slug];
   const isFullPackage = service.slug === 'goi-geo-tron-goi';
@@ -63,8 +73,8 @@ export function renderServiceDetailPage(service) {
     title: c.titleHtml,
     lead: service.shortDesc,
     actions: [
-      { label: 'Nhận đề xuất & báo giá', href: '/lien-he/' },
-      { label: isFullPackage ? 'Xem bảng giá gói' : 'Xem chi phí', href: priceHref, primary: false },
+      { label: 'Nhận báo giá', href: '/lien-he/' },
+      { label: isFullPackage ? 'Bảng giá gói' : 'Xem chi phí', href: priceHref, primary: false },
     ],
     chips: [priceData ? pending(`Từ ${priceData.price}`, '') : '', ...(c.facts || []).slice(0, 1).map(([, v]) => v)].filter(Boolean),
     visual: pxVisual(c.visual, { question: c.question }),
@@ -90,12 +100,12 @@ export function renderServiceDetailPage(service) {
         ),
         items: pkg.whatWeDo,
         actions: [
-          { label: 'Xem bảng giá gói GEO trọn gói', href: '/bang-gia-geo/goi-geo-tron-goi/' },
-          { label: 'Nhận đề xuất riêng', href: '/lien-he/', primary: false },
+          { label: 'Bảng giá gói', href: '/bang-gia-geo/goi-geo-tron-goi/' },
+          { label: 'Nhận đề xuất', href: '/lien-he/', primary: false },
         ],
       })
     : pxPrice({
-        name: `Chi phí ${service.name}`,
+        name: `Làm ${service.name} tốn bao nhiêu?`,
         price: priceOf(inlinePrice),
         unit: unitOf(inlinePrice),
         note: pending(
@@ -104,8 +114,8 @@ export function renderServiceDetailPage(service) {
         ),
         items: inlinePrice.whatWeDo,
         actions: [
-          { label: 'Nhận báo giá chính xác', href: '/lien-he/' },
-          { label: 'Làm Audit trước', href: '/dich-vu-geo/audit-ai-visibility/', primary: false },
+          { label: 'Nhận báo giá', href: '/lien-he/' },
+          { label: 'Làm Audit', href: '/dich-vu-geo/audit-ai-visibility/', primary: false },
         ],
       });
 
@@ -116,13 +126,13 @@ export function renderServiceDetailPage(service) {
     ${pxSection({
       id: 'dau-hieu',
       tone: 'soft',
-      inner: `${pxHead({ eyebrow: 'Khi nào cần', title: `Dấu hiệu doanh nghiệp nên làm <em>${escapeHtml(service.name)}</em>`, lead: 'Nếu bạn gặp một trong các tình huống dưới đây, đây là hạng mục nên ưu tiên.' })}
+      inner: `${pxHead({ eyebrow: 'Khi nào cần', title: SIGN_TITLE[service.slug] || `Khi nào nên làm <em>${escapeHtml(service.name)}</em>?`, lead: 'Nếu bạn thấy mình trong một trong các tình huống dưới đây, đây là việc nên làm trước.' })}
       ${pxCards(c.signs, { cols: 3 })}`,
     })}
 
     ${SERVICE_FIT[service.slug] ? pxSection({
       id: 'phu-hop',
-      inner: `${pxHead({ eyebrow: 'Phù hợp với ai', title: 'Dịch vụ này <em>có dành cho bạn?</em>', lead: 'Tự kiểm tra nhanh trước khi liên hệ. Nếu chưa phù hợp, chúng tôi sẽ gợi ý hạng mục nên làm trước.' })}
+      inner: `${pxHead({ eyebrow: 'Phù hợp với ai', title: 'Dịch vụ này <em>có hợp với bạn không?</em>', lead: 'Tự kiểm tra nhanh trước khi liên hệ. Nếu chưa phù hợp, chúng tôi sẽ gợi ý hạng mục nên làm trước.' })}
       ${pxFit(SERVICE_FIT[service.slug])}`,
     }) : ''}
 
@@ -140,7 +150,7 @@ export function renderServiceDetailPage(service) {
     ${pxSection({
       id: 'quy-trinh',
       tone: 'dark',
-      inner: `${pxHead({ eyebrow: 'Quy trình', title: 'Triển khai theo <em>4 bước</em> rõ ràng', lead: 'Mốc thời gian là ước tính cho phạm vi thông thường; lịch cụ thể được chốt trong đề xuất.' })}
+      inner: `${pxHead({ eyebrow: 'Quy trình', title: 'Làm theo những bước nào, <em>mất bao lâu?</em>', lead: 'Mốc thời gian là ước tính cho phạm vi thông thường; lịch cụ thể được chốt trong đề xuất.' })}
       ${pxSteps(c.steps)}`,
     })}
 
@@ -149,7 +159,7 @@ export function renderServiceDetailPage(service) {
     ${pxSection({
       id: 'tim-hieu-them',
       tone: 'soft',
-      inner: `${pxHead({ eyebrow: 'Tìm hiểu thêm', title: 'Tài liệu liên quan', lead: 'Đọc thêm trước khi trao đổi với đội ngũ để tận dụng tốt buổi tư vấn.' })}
+      inner: `${pxHead({ eyebrow: 'Tìm hiểu thêm', title: 'Đọc thêm <em>trước khi quyết định</em>', lead: 'Hiểu rõ vấn đề trước, buổi trao đổi với đội ngũ sẽ đi thẳng vào việc của bạn.' })}
       ${pxCards(learnMore.slice(0, 3), { cols: 3 })}`,
     })}
 
@@ -158,18 +168,18 @@ export function renderServiceDetailPage(service) {
     ${pxSection({
       id: 'dich-vu-khac',
       tone: 'soft',
-      inner: `${pxHead({ eyebrow: 'Dịch vụ liên quan', title: 'Kết hợp với các hạng mục khác', lead: 'GEO hiệu quả nhất khi kỹ thuật, nội dung và uy tín đi cùng nhau.' })}
+      inner: `${pxHead({ eyebrow: 'Dịch vụ liên quan', title: 'Nên làm kèm <em>với việc gì?</em>', lead: 'Kỹ thuật, nội dung và uy tín đi cùng nhau thì AI mới hiểu và tin bạn.' })}
       ${pxCards(siblings.map((s) => ({ thumb: s.slug, tag: s.priorityTag, title: s.name, text: s.shortDesc, href: s.href, more: 'Xem dịch vụ' })), { cols: 3 })}
       <p class="px-byline">Đơn vị chịu trách nhiệm nội dung: đội ngũ ${escapeHtml(SITE.brandName)} · Cập nhật ${UPDATED_VI} · <a href="/dich-vu-geo/">Xem tất cả dịch vụ GEO</a></p>`,
     })}
 
     ${pxCta({
       eyebrow: 'Bắt đầu từ hiện trạng',
-      title: `Muốn biết website của bạn cần <em>${escapeHtml(service.name)}</em> đến mức nào?`,
-      text: 'Gửi website và lĩnh vực kinh doanh, đội ngũ sẽ phản hồi phạm vi đề xuất và chi phí phù hợp.',
+      title: 'Chưa chắc website của bạn <em>cần làm đến đâu?</em>',
+      text: `Gửi website và lĩnh vực kinh doanh. Đội ngũ xem hiện trạng rồi cho bạn biết có cần ${escapeHtml(service.name)} không, làm phần nào và chi phí bao nhiêu.`,
       actions: [
         { label: 'Đặt lịch tư vấn', href: '/lien-he/' },
-        { label: 'Xem dịch vụ Audit AI Visibility', href: '/dich-vu-geo/audit-ai-visibility/' },
+        { label: 'Xem dịch vụ Audit', href: '/dich-vu-geo/audit-ai-visibility/' },
       ],
     })}
   </div>`;
@@ -255,7 +265,7 @@ export function renderAboutPage() {
 
     ${pxSection({
       tone: 'soft',
-      inner: `${pxHead({ eyebrow: 'Dịch vụ', title: 'Các hạng mục GEO', lead: 'Bắt đầu bằng Audit AI Visibility hoặc chọn đúng hạng mục đang là điểm nghẽn.' })}
+      inner: `${pxHead({ eyebrow: 'Dịch vụ', title: 'GEO PLUS làm <em>những việc gì?</em>', lead: 'Bắt đầu bằng Audit AI Visibility hoặc chọn đúng hạng mục đang là điểm nghẽn.' })}
       ${pxCards(services, { cols: 3 })}`,
     })}
 
@@ -265,7 +275,7 @@ export function renderAboutPage() {
       text: 'Gửi website và lĩnh vực, đội ngũ sẽ đề xuất bước bắt đầu phù hợp.',
       actions: [
         { label: 'Đặt lịch tư vấn', href: '/lien-he/' },
-        { label: 'Xem bảng giá GEO', href: '/bang-gia-geo/' },
+        { label: 'Bảng giá GEO', href: '/bang-gia-geo/' },
       ],
     })}
   </div>`;

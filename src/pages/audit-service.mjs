@@ -80,11 +80,11 @@ ${TIEN_SPRITE}
 
       <div class="hero-grid">
         <div class="hero-copy">
-          <h1 id="h1">Dịch vụ audit <span class="hl">AI Visibility<svg viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14C90 4 260 2 396 10"/></svg></span></h1>
+          <h1 id="h1">Audit AI Visibility: xem AI <span class="hl">nói gì về bạn<svg viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14C90 4 260 2 396 10"/></svg></span></h1>
           <p class="sub">Khách hỏi ChatGPT, Google AI Overviews hay Perplexity: thương hiệu của bạn có được nhắc tên không? Chúng tôi kiểm tra, chỉ ra nguyên nhân và đưa lộ trình khắc phục.</p>
           <div class="hero-actions">
-            <a class="tbtn" href="/lien-he/">Nhận tư vấn / báo giá <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            <a class="tbtn line" href="#pham-vi">Xem phạm vi kiểm tra</a>
+            <a class="tbtn" href="/lien-he/">Nhận báo giá <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="tbtn line" href="#pham-vi">Xem phạm vi</a>
           </div>
           ${renderEngineDock()}
         </div>
@@ -173,7 +173,7 @@ ${TIEN_SPRITE}
     <div class="wrap">
       <div class="sec-head reveal">
         <div>
-          <h2 id="h-pham-vi">Sáu nhóm yếu tố quyết định <em>AI có nhắc đến bạn</em> hay không</h2>
+          <h2 id="h-pham-vi">Buổi audit <em>kiểm tra những gì?</em></h2>
         </div>
         <p>Mỗi nhóm được rà soát riêng và chấm điểm, để bạn thấy rõ điểm yếu nằm ở đâu thay vì một con số chung chung.</p>
       </div>
@@ -278,7 +278,7 @@ ${TIEN_SPRITE}
     <div class="wrap">
       <div class="sec-head reveal">
         <div>
-          <h2 id="h-quy-trinh">Bốn bước từ lúc gửi yêu cầu <em>đến khi nhận báo cáo</em></h2>
+          <h2 id="h-quy-trinh">Từ lúc gửi yêu cầu <em>đến khi nhận báo cáo</em></h2>
         </div>
         <p>Mỗi bước có đầu ra rõ ràng, bạn luôn biết chúng tôi đang làm gì và tiếp theo là gì.</p>
       </div>
@@ -296,7 +296,7 @@ ${TIEN_SPRITE}
     <div class="wrap">
       <div class="sec-head reveal">
         <div>
-          <h2 id="h-ket-qua">Ba tài liệu <em>dùng được ngay</em> sau buổi bàn giao</h2>
+          <h2 id="h-ket-qua">Audit xong, <em>bạn cầm về những gì?</em></h2>
         </div>
         <p>Bạn biết mình đang ở đâu, vướng ở đâu và nên làm gì trước, kể cả khi đội của bạn tự triển khai.</p>
       </div>
@@ -362,7 +362,7 @@ ${TIEN_SPRITE}
   <!-- ============ FAQ, doc them, CTA: khoi dung chung (px) ============ -->
   <div class="px px-embed">
   ${pxSection({ id: 'cau-hoi', inner: pxFaq(AUDIT_FAQS, { title: 'Những điều khách hay hỏi trước khi audit', lead: 'Sáu câu hỏi chúng tôi nhận nhiều nhất trước khi khách quyết định audit.', ask: 'Đặt câu hỏi cho đội ngũ' }) })}
-  ${showLearn ? pxSection({ id: 'tim-hieu-them', tone: 'soft', inner: `${pxHead({ eyebrow: 'Đọc thêm', title: 'Hướng dẫn liên quan đến <em>AI visibility</em>', lead: 'Các bài viết giúp bạn hiểu rõ hơn trước khi quyết định audit.' })}${renderArticleCards(learnArticles, { cols: learnArticles.length >= 3 ? 3 : 2 })}` }) : ''}
+  ${showLearn ? pxSection({ id: 'tim-hieu-them', tone: 'soft', inner: `${pxHead({ eyebrow: 'Đọc thêm', title: 'Đọc thêm <em>trước khi audit</em>', lead: 'Các bài viết giúp bạn hiểu rõ hơn trước khi quyết định audit.' })}${renderArticleCards(learnArticles, { cols: learnArticles.length >= 3 ? 3 : 2 })}` }) : ''}
   ${pxCta({
     eyebrow: 'Tư vấn và báo giá',
     title: 'Biết thương hiệu của bạn đang đứng ở đâu <em>trong câu trả lời của AI</em>',

@@ -57,7 +57,7 @@ export function renderContactPage() {
               <div class="cp-note"><i></i>Bạn nhận bản đầy đủ sau buổi audit, kèm danh sách vấn đề và lộ trình.</div>
             </div>
 
-            <h2 class="sr-only">Quy trình tư vấn</h2>
+            <h2 class="sr-only">Gửi yêu cầu xong thì sao?</h2>
             <ol class="next">
               <li><div><b>Trao đổi nhu cầu</b><span>Mục tiêu, ngành hàng và đối thủ bạn quan tâm.</span></div></li>
               <li><div><b>Xem hiện trạng website</b><span>Chúng tôi xem nhanh website trước khi đề xuất.</span></div></li>

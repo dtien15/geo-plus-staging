@@ -17,7 +17,7 @@ const TOOL_CTA = pxCta({
   text: 'Công cụ miễn phí giúp rà soát bước đầu. Audit AI Visibility đo trên bộ câu hỏi thật, so sánh với đối thủ và đưa ra lộ trình ưu tiên.',
   actions: [
     { label: 'Đặt lịch tư vấn', href: '/lien-he/' },
-    { label: 'Xem bảng giá Audit AI Visibility', href: '/bang-gia-geo/audit-ai-visibility/' },
+    { label: 'Bảng giá Audit', href: '/bang-gia-geo/audit-ai-visibility/' },
   ],
 });
 
@@ -69,8 +69,8 @@ export function renderToolsHubPage() {
       title: 'Công cụ <em>kiểm tra GEO</em> miễn phí',
       lead: `${group.description} ${PRIVACY}`,
       actions: [
-        { label: 'Kiểm tra AI Visibility', href: '/cong-cu/kiem-tra-ai-visibility/' },
-        { label: 'Xem dịch vụ Audit AI Visibility', href: '/dich-vu-geo/audit-ai-visibility/', primary: false },
+        { label: 'Kiểm tra miễn phí', href: '/cong-cu/kiem-tra-ai-visibility/' },
+        { label: 'Xem dịch vụ Audit', href: '/dich-vu-geo/audit-ai-visibility/', primary: false },
       ],
       visual: pxVisual('crawl'),
       nav: TOOL_NAV,
@@ -231,7 +231,7 @@ export function renderLlmsToolPage() {
           </div>
           <div class="px-actions">
             <button type="button" class="pxb pxb--pri" id="robots-check">Kiểm tra ngay</button>
-            <button type="button" class="pxb pxb--ghost" id="robots-sample">Nạp mẫu chuẩn</button>
+            <button type="button" class="pxb pxb--ghost" id="robots-sample">Dùng mẫu</button>
           </div>
           <ul id="robots-result" class="tool-bot-list"></ul>
         </div>

@@ -42,7 +42,7 @@ const CASE_CTA = pxCta({
   text: 'Audit AI Visibility đo thương hiệu trên chính bộ câu hỏi của khách hàng bạn và chỉ ra điểm nghẽn ưu tiên.',
   actions: [
     { label: 'Đặt lịch tư vấn', href: '/lien-he/' },
-    { label: 'Xem dịch vụ Audit AI Visibility', href: '/dich-vu-geo/audit-ai-visibility/' },
+    { label: 'Xem dịch vụ Audit', href: '/dich-vu-geo/audit-ai-visibility/' },
   ],
 });
 
@@ -85,7 +85,7 @@ export function renderCaseStudyHubPage() {
       title: 'Case study GEO: <em>bài toán, cách làm, cách đo</em>',
       lead: 'Các tình huống điển hình theo ngành và thị trường, trình bày rõ hiện trạng, hạng mục xử lý và cách kiểm chứng. Kết quả khách hàng thật sẽ chỉ được công bố khi có số liệu đo và sự đồng ý.',
       actions: [
-        { label: 'Kiểm tra website của bạn', href: '/lien-he/' },
+        { label: 'Kiểm tra website', href: '/lien-he/' },
         { label: 'Xem theo ngành', href: '/case-study/theo-nganh/', primary: false },
       ],
       visual: pxVisual('track'),
@@ -161,8 +161,8 @@ export function renderCaseStudySectorPage() {
       title: 'Triển khai GEO <em>theo đặc thù ngành</em>',
       lead: 'Đối chiếu điểm nghẽn thường gặp và hạng mục nên ưu tiên cho 5 nhóm ngành. Dùng bảng này để chọn bước bắt đầu phù hợp.',
       actions: [
-        { label: 'Nhận tư vấn theo ngành', href: '/lien-he/' },
-        { label: 'Xem giải pháp theo ngành', href: '/he-sinh-thai/', primary: false },
+        { label: 'Nhận tư vấn', href: '/lien-he/' },
+        { label: 'Xem giải pháp ngành', href: '/he-sinh-thai/', primary: false },
       ],
       visual: pxVisual('industry', { platform: 'Perplexity', question: 'Đơn vị nào phù hợp ngành của tôi?', need: 'dữ liệu chuẩn theo ngành', schema: 'Product, SoftwareApplication, Person' }),
       nav: CASE_NAV.filter((n) => n.href !== '/case-study/theo-nganh/'),
@@ -216,8 +216,8 @@ export function renderCaseStudyMarketPage() {
       title: 'Mở rộng GEO <em>theo thị trường & ngôn ngữ</em>',
       lead: 'Chỉ nhân bản sang ngôn ngữ khác khi cấu trúc nội dung và dữ liệu tiếng Việt đã ổn định. Mỗi thị trường cần bộ câu hỏi và nguồn uy tín riêng.',
       actions: [
-        { label: 'Trao đổi kế hoạch thị trường', href: '/lien-he/' },
-        { label: 'Xem bảng giá gói GEO trọn gói', href: '/bang-gia-geo/goi-geo-tron-goi/', primary: false },
+        { label: 'Nhận tư vấn', href: '/lien-he/' },
+        { label: 'Bảng giá gói', href: '/bang-gia-geo/goi-geo-tron-goi/', primary: false },
       ],
       visual: pxVisual('pr'),
       nav: CASE_NAV.filter((n) => n.href !== '/case-study/thi-truong/'),
@@ -273,8 +273,8 @@ export function renderCaseStudyReviewPage() {
       title: 'Tiêu chí <em>đánh giá dự án</em> GEO',
       lead: 'Thay vì lời khen chung chung, chúng tôi công khai bộ tiêu chí mà khách hàng có thể tự kiểm chứng trong suốt quá trình làm việc.',
       actions: [
-        { label: 'Đặt lịch trao đổi', href: '/lien-he/' },
-        { label: 'Xem dịch vụ Audit AI Visibility', href: '/dich-vu-geo/audit-ai-visibility/', primary: false },
+        { label: 'Đặt lịch tư vấn', href: '/lien-he/' },
+        { label: 'Xem dịch vụ Audit', href: '/dich-vu-geo/audit-ai-visibility/', primary: false },
       ],
       visual: pxVisual('about'),
       nav: CASE_NAV.filter((n) => n.href !== '/case-study/danh-gia/'),

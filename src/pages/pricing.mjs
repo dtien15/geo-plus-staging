@@ -149,8 +149,8 @@ export function renderPricingHubPage() {
         'Mỗi gói ghi rõ chúng tôi làm gì và bạn nhận được gì. Chi phí được báo riêng sau khi xem website của bạn, vì mỗi website có số trang và hiện trạng khác nhau.'
       ),
       actions: [
-        { label: 'Nhận báo giá theo website', href: '/lien-he/' },
-        { label: 'Xem dịch vụ Audit AI Visibility', href: '/dich-vu-geo/audit-ai-visibility/', primary: false },
+        { label: 'Nhận báo giá', href: '/lien-he/' },
+        { label: 'Xem dịch vụ Audit', href: '/dich-vu-geo/audit-ai-visibility/', primary: false },
       ],
       visual: pxVisual('package'),
       chips: pending([`${audit.name} ${audit.price}`, `${growth.name} ${growth.price}/tháng`], [`${audit.name}: ${QUOTE_LABEL}`, `${growth.name}: ${QUOTE_LABEL}`]),
@@ -177,14 +177,14 @@ export function renderPricingHubPage() {
     ${pxSection({ id: 'cau-hoi', tone: 'soft', inner: pxFaq(PRICING_FAQS, { title: 'Câu hỏi về chi phí' }) })}
     ${pxCta({
       eyebrow: 'Chưa chắc chọn gói nào?',
-      title: 'Bắt đầu bằng <em>Audit AI Visibility</em>',
+      title: 'Chưa chắc chọn gói nào? <em>Kiểm tra website trước</em>',
       text: pending(
         `Đặt lịch tư vấn 1:1 hoặc bắt đầu với ${audit.name} từ ${audit.price} để biết nên đầu tư vào hạng mục nào trước.`,
         `Đặt lịch tư vấn hoặc bắt đầu với ${audit.name} để biết website của bạn nên ưu tiên làm gì trước.`
       ),
       actions: [
         { label: 'Đặt lịch tư vấn', href: '/lien-he/' },
-        { label: 'Xem báo giá Audit chi tiết', href: '/bang-gia-geo/audit-ai-visibility/' },
+        { label: 'Bảng giá Audit', href: '/bang-gia-geo/audit-ai-visibility/' },
       ],
     })}
   </div>`;
@@ -194,7 +194,7 @@ export function renderPricingHubPage() {
       <div class="container">
         <div class="section__header" data-reveal>
           <div>
-            <h2 id="packages-heading">Chi tiết gói dịch vụ &amp; kết quả đạt được</h2>
+            <h2 id="packages-heading">Mỗi gói làm gì cho bạn?</h2>
           </div>
           <p>${pending('Khấu trừ 100% phí Audit khi nâng cấp lên Gói GEO trọn gói.', 'Mỗi gói ghi rõ việc chúng tôi làm và kết quả bạn nhận được. Chi phí được báo theo website.')}</p>
         </div>
@@ -209,7 +209,7 @@ export function renderPricingHubPage() {
       <div class="container">
         <div class="section__header" data-reveal>
           <div>
-            <h2 id="specialized-pricing-heading">Bảng giá 5 dịch vụ chuyên sâu (tích hợp trong trang dịch vụ)</h2>
+            <h2 id="specialized-pricing-heading">Chỉ cần một phần việc? Xem giá từng dịch vụ</h2>
           </div>
           <a class="card__more" href="/dich-vu-geo/">Xem tất cả Dịch vụ GEO →</a>
         </div>
@@ -304,7 +304,7 @@ export function renderAuditPricingPage() {
       ),
       actions: [
         { label: 'Đặt lịch tư vấn', href: '/lien-he/' },
-        { label: 'Xem dịch vụ Audit AI Visibility', href: '/dich-vu-geo/audit-ai-visibility/', primary: false },
+        { label: 'Xem dịch vụ Audit', href: '/dich-vu-geo/audit-ai-visibility/', primary: false },
       ],
       visual: pxVisual('track'),
       chips: AUDIT_TIERS.map((t) => pending(`${t.name} ${t.price}`, t.name)),
@@ -326,7 +326,7 @@ export function renderAuditPricingPage() {
       text: 'Nhận báo cáo tỷ lệ được AI nhắc tên, danh sách lỗi cần sửa để AI đọc được website và lộ trình việc cần làm.',
       actions: [
         { label: 'Đặt lịch tư vấn', href: '/lien-he/' },
-        { label: 'Xem toàn bộ bảng giá GEO', href: '/bang-gia-geo/' },
+        { label: 'Bảng giá GEO', href: '/bang-gia-geo/' },
       ],
     })}
   </div>`;
@@ -418,8 +418,8 @@ export function renderFullPackagePricingPage() {
       title: pending('Báo giá <em>GEO trọn gói</em> 90 ngày', 'Báo giá <em>GEO trọn gói</em>'),
       lead: 'Một lộ trình làm đồng bộ: sửa kỹ thuật để AI đọc được website, làm rõ thông tin doanh nghiệp, viết lại nội dung trả lời đúng câu khách hay hỏi, tăng nguồn bên ngoài nhắc tên và đo kết quả định kỳ.',
       actions: [
-        { label: 'Nhận đề xuất lộ trình', href: '/lien-he/' },
-        { label: 'Xem dịch vụ Gói GEO trọn gói', href: '/dich-vu-geo/goi-geo-tron-goi/', primary: false },
+        { label: 'Nhận đề xuất', href: '/lien-he/' },
+        { label: 'Xem dịch vụ trọn gói', href: '/dich-vu-geo/goi-geo-tron-goi/', primary: false },
       ],
       visual: pxVisual('package'),
       chips: fullPackages.map((p) => pending(`${p.name} ${p.price}/tháng`, p.name)),
@@ -452,7 +452,7 @@ export function renderFullPackagePricingPage() {
       text: 'Đặt lịch trao đổi để nhận đề xuất phạm vi, mốc bàn giao và chi phí phù hợp.',
       actions: [
         { label: 'Đặt lịch tư vấn', href: '/lien-he/' },
-        { label: 'Xem toàn bộ bảng giá GEO', href: '/bang-gia-geo/' },
+        { label: 'Bảng giá GEO', href: '/bang-gia-geo/' },
       ],
     })}
   </div>`;
