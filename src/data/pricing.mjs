@@ -131,7 +131,7 @@ export const AUDIT_TIERS = [
 ];
 
 export const ECOSYSTEM_INDUSTRIES = {
-  '/he-sinh-thai/thuong-mai-dien-tu/': {
+  '/giai-phap-theo-nganh/thuong-mai-dien-tu/': {
     name: 'Thương mại điện tử',
     headline: 'GEO cho sàn & website Thương mại điện tử',
     summary: 'Làm rõ thông số, giá và chính sách trên website bán hàng để khách dễ so sánh sản phẩm và công cụ tìm kiếm có nguồn thông tin nhất quán.',
@@ -146,7 +146,7 @@ export const ECOSYSTEM_INDUSTRIES = {
     recommendedServiceHref: '/dich-vu-geo/goi-geo-tron-goi/',
     recommendedPriceHref: '/bang-gia-geo/goi-geo-tron-goi/',
   },
-  '/he-sinh-thai/du-lich-khach-san/': {
+  '/giai-phap-theo-nganh/du-lich-khach-san/': {
     name: 'Du lịch – khách sạn',
     headline: 'GEO cho ngành Du lịch – Khách sạn & Lưu trú',
     summary: 'Bổ sung thông tin chính thức về khách sạn, tour và điểm đến để người tìm hiểu có cơ sở so sánh, thay vì chỉ dựa vào trang đặt phòng trung gian.',
@@ -161,7 +161,7 @@ export const ECOSYSTEM_INDUSTRIES = {
     recommendedServiceHref: '/dich-vu-geo/audit-ai-visibility/',
     recommendedPriceHref: '/bang-gia-geo/audit-ai-visibility/',
   },
-  '/he-sinh-thai/giao-duc-y-te/': {
+  '/giai-phap-theo-nganh/giao-duc-y-te/': {
     name: 'Giáo dục · Y tế',
     headline: 'GEO cho Giáo dục và Y tế: rõ chuyên môn, rõ nguồn',
     summary: 'Làm rõ đội ngũ chuyên môn, người duyệt nội dung và nguồn tham khảo về đào tạo hoặc sức khỏe. Chỉ sử dụng thông tin đã được xác nhận và được phép công bố.',
@@ -176,7 +176,7 @@ export const ECOSYSTEM_INDUSTRIES = {
     recommendedServiceHref: '/dich-vu-geo/goi-geo-tron-goi/',
     recommendedPriceHref: '/bang-gia-geo/goi-geo-tron-goi/',
   },
-  '/he-sinh-thai/b2b-saas/': {
+  '/giai-phap-theo-nganh/b2b-saas/': {
     name: 'B2B và phần mềm SaaS',
     headline: 'GEO cho doanh nghiệp B2B & Phần mềm SaaS',
     summary: 'Làm rõ năng lực, điều kiện hợp tác và thông tin sản phẩm cho khách B2B. Với phần mềm SaaS, bổ sung tính năng, cách kết nối và tài liệu sử dụng.',
@@ -191,7 +191,7 @@ export const ECOSYSTEM_INDUSTRIES = {
     recommendedServiceHref: '/dich-vu-geo/audit-ai-visibility/',
     recommendedPriceHref: '/bang-gia-geo/audit-ai-visibility/',
   },
-  '/he-sinh-thai/bat-dong-san-tai-chinh/': {
+  '/giai-phap-theo-nganh/bat-dong-san-tai-chinh/': {
     name: 'Bất động sản · Tài chính',
     headline: 'GEO cho Bất động sản & Dịch vụ Tài chính',
     summary: 'Trình bày rõ thông số dự án, nguồn dữ liệu và điều kiện sản phẩm tài chính. Đối chiếu thông tin AI nêu với nguồn chính thức và ngày cập nhật.',

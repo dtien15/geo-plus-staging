@@ -215,7 +215,7 @@ export function getShellPages() {
                       </div>
                       <div class="card__actions" style="margin-top:14px">
                         <a class="btn btn--primary btn--sm" href="/lien-he/">Trao đổi nhu cầu</a>
-                        <a class="btn btn--outline btn--sm" href="/he-sinh-thai/">Về Hệ sinh thái</a>
+                        <a class="btn btn--outline btn--sm" href="/giai-phap-theo-nganh/">Về Hệ sinh thái</a>
                       </div>
                     </article>
                   </div>

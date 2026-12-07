@@ -1,12 +1,12 @@
 import { escapeHtml as e } from './layout.mjs';
 
 const industries = [
-  { image: 'retail', label: 'Bán lẻ & thương mại điện tử', href: '/he-sinh-thai/thuong-mai-dien-tu/', alt: 'Mẫu minh họa người bán hàng quản lý cửa hàng trực tuyến' },
-  { image: 'hospitality', label: 'Du lịch & khách sạn', href: '/he-sinh-thai/du-lich-khach-san/', alt: 'Mẫu minh họa sảnh khách sạn ven biển và hồ bơi' },
-  { image: 'education', label: 'Giáo dục & đào tạo', href: '/he-sinh-thai/giao-duc-y-te/', alt: 'Mẫu minh họa giảng viên hướng dẫn học viên trưởng thành' },
-  { image: 'b2b', label: 'Dịch vụ B2B & phần mềm', href: '/he-sinh-thai/b2b-saas/', alt: 'Mẫu minh họa đội ngũ doanh nghiệp trao đổi về phần mềm' },
-  { image: 'healthcare', label: 'Y tế & chăm sóc sức khỏe', href: '/he-sinh-thai/giao-duc-y-te/', alt: 'Mẫu minh họa bác sĩ trao đổi với người đến tư vấn' },
-  { image: 'property', label: 'Bất động sản', href: '/he-sinh-thai/bat-dong-san-tai-chinh/', alt: 'Mẫu minh họa khu căn hộ với sân vườn và lối đi' },
+  { image: 'retail', label: 'Bán lẻ & thương mại điện tử', href: '/giai-phap-theo-nganh/thuong-mai-dien-tu/', alt: 'Mẫu minh họa người bán hàng quản lý cửa hàng trực tuyến' },
+  { image: 'hospitality', label: 'Du lịch & khách sạn', href: '/giai-phap-theo-nganh/du-lich-khach-san/', alt: 'Mẫu minh họa sảnh khách sạn ven biển và hồ bơi' },
+  { image: 'education', label: 'Giáo dục & đào tạo', href: '/giai-phap-theo-nganh/giao-duc-y-te/', alt: 'Mẫu minh họa giảng viên hướng dẫn học viên trưởng thành' },
+  { image: 'b2b', label: 'Dịch vụ B2B & phần mềm', href: '/giai-phap-theo-nganh/b2b-saas/', alt: 'Mẫu minh họa đội ngũ doanh nghiệp trao đổi về phần mềm' },
+  { image: 'healthcare', label: 'Y tế & chăm sóc sức khỏe', href: '/giai-phap-theo-nganh/giao-duc-y-te/', alt: 'Mẫu minh họa bác sĩ trao đổi với người đến tư vấn' },
+  { image: 'property', label: 'Bất động sản', href: '/giai-phap-theo-nganh/bat-dong-san-tai-chinh/', alt: 'Mẫu minh họa khu căn hộ với sân vườn và lối đi' },
 ];
 
 function card(item) {
@@ -18,6 +18,6 @@ export function renderHomeIndustries() {
   return `<section class="gp-section gx-industries" id="geo-theo-nganh" aria-labelledby="home-industries" data-industries>
     <div class="gp-shell gx-industry-heading"><p class="gp-eyebrow">GEO THEO NGÀNH KINH DOANH</p><h2 id="home-industries">Khách mỗi ngành hỏi khác nhau.<br>Cách làm GEO cũng cần phù hợp.</h2><p>GEO PLUS xây bộ câu hỏi và chọn nội dung cần cải thiện theo sản phẩm, dịch vụ và cách khách hàng ra quyết định. Chọn lĩnh vực gần với doanh nghiệp bạn để xem thông tin nên làm rõ, nguồn cần kiểm chứng và hướng triển khai.</p></div>
     <div class="gx-industry-rails">${[industries, second].map((row, i) => `<div class="gx-industry-row" data-industry-row="${i}" role="region" aria-label="${i ? 'Thêm các lĩnh vực ứng dụng GEO' : 'Các lĩnh vực ứng dụng GEO'}" tabindex="0"><div class="gx-industry-track"><ul class="gx-industry-group">${row.map(card).join('')}</ul></div></div>`).join('')}</div>
-    <div class="gp-shell gx-industry-bottom"><div class="gp-actions"><a class="gp-button" href="/lien-he/">Trao đổi về ngành của bạn</a><a class="gp-text-link" href="/he-sinh-thai/">Xem giải pháp theo ngành</a></div></div>
+    <div class="gp-shell gx-industry-bottom"><div class="gp-actions"><a class="gp-button" href="/lien-he/">Trao đổi về ngành của bạn</a><a class="gp-text-link" href="/giai-phap-theo-nganh/">Xem giải pháp theo ngành</a></div></div>
   </section>`;
 }

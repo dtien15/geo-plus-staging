@@ -257,35 +257,35 @@ export const SERVICE_CONTENT = {
 };
 
 export const INDUSTRY_CONTENT = {
-  '/he-sinh-thai/thuong-mai-dien-tu/': {
+  '/giai-phap-theo-nganh/thuong-mai-dien-tu/': {
     titleHtml: 'GEO cho <em>Thương mại điện tử</em>',
     prompt: 'Nên mua máy lọc không khí nào cho phòng 30m²?',
     answer: 'Với website bán hàng, GEO tập trung làm rõ sản phẩm phù hợp với ai, thông số, giá và điều kiện mua. GEO PLUS đối chiếu thông tin giữa trang sản phẩm, danh mục và nguồn liên quan, bổ sung nội dung tư vấn chọn mua. Mục tiêu là có thông tin nhất quán để khách hàng so sánh.',
     signs: ['Mô tả sản phẩm copy từ nhà sản xuất, trùng nhiều nơi', 'Trang danh mục chỉ có lưới sản phẩm, không có nội dung tư vấn', 'Giá và tình trạng hàng trong schema không khớp trang'],
     prompts: ['So sánh hai dòng sản phẩm cùng tầm giá', 'Sản phẩm nào phù hợp nhu cầu cụ thể', 'Cửa hàng nào bán chính hãng, bảo hành tốt'],
   },
-  '/he-sinh-thai/du-lich-khach-san/': {
+  '/giai-phap-theo-nganh/du-lich-khach-san/': {
     titleHtml: 'GEO cho <em>Du lịch – Khách sạn</em>',
     prompt: 'Gợi ý khách sạn gần biển ở Đà Nẵng cho gia đình có trẻ nhỏ',
     answer: 'Khách tìm khách sạn hoặc tour thường hỏi về vị trí, tiện ích, lịch trình và điều kiện đặt dịch vụ. GEO PLUS giúp website chính trả lời rõ các câu hỏi này, đối chiếu thông tin với kênh liên quan và ghi nhận cách AI mô tả. Không bảo đảm lượt đặt phòng hay vị trí giới thiệu.',
     signs: ['AI dẫn thông tin từ trang đặt phòng thay vì website chính', 'Thiếu nội dung về điểm đến, khoảng cách, tiện ích cụ thể', 'Giá, chính sách hủy không rõ ràng trên website'],
     prompts: ['Khách sạn phù hợp gia đình, cặp đôi, công tác', 'Lịch trình 3 ngày kèm nơi ở gợi ý', 'Nơi nào gần điểm tham quan, có hồ bơi'],
   },
-  '/he-sinh-thai/giao-duc-y-te/': {
+  '/giai-phap-theo-nganh/giao-duc-y-te/': {
     titleHtml: 'GEO cho <em>Giáo dục · Y tế</em>',
     prompt: 'Trung tâm nào dạy IELTS uy tín cho người mất gốc ở TP.HCM?',
     answer: 'Với giáo dục và y tế, trước hết cần xác nhận thông tin cơ sở, người có chuyên môn và nguồn tham khảo. GEO PLUS hỗ trợ tổ chức nội dung, ghi người duyệt và ngày cập nhật. Nội dung đào tạo và sức khỏe cần được người có thẩm quyền của đơn vị kiểm tra trước khi công bố.',
     signs: ['Bài viết không ghi người viết, người duyệt chuyên môn', 'Thiếu thông tin giấy phép, chứng nhận, đội ngũ', 'Nội dung chung chung, không trả lời câu hỏi cụ thể của học viên, bệnh nhân'],
     prompts: ['Cơ sở nào uy tín cho nhu cầu cụ thể', 'Chi phí và quy trình như thế nào', 'Đội ngũ chuyên môn là ai'],
   },
-  '/he-sinh-thai/b2b-saas/': {
+  '/giai-phap-theo-nganh/b2b-saas/': {
     titleHtml: 'GEO cho <em>B2B và phần mềm SaaS</em>',
     prompt: 'Phần mềm CRM nào phù hợp doanh nghiệp 50 nhân sự, có tích hợp Zalo?',
     answer: 'Khách B2B cần hiểu nhà cung cấp phục vụ ai, có năng lực gì và điều kiện hợp tác thế nào. GEO PLUS làm rõ thông tin này trên website. Với doanh nghiệp phần mềm SaaS, có thể bổ sung tính năng, kết nối hệ thống và tài liệu sử dụng để người mua dễ so sánh.',
     signs: ['Thông tin năng lực hoặc tài liệu sản phẩm khó tìm, cần đăng nhập mới xem được', 'Không có trang so sánh hoặc trang cho từng nhóm khách hàng', 'Thiếu cách nhận báo giá hoặc điều kiện hợp tác để khách hàng đánh giá'],
     prompts: ['Công cụ nào phù hợp quy mô và ngành của tôi', 'So sánh tính năng giữa các nhà cung cấp', 'Có tích hợp với hệ thống đang dùng không'],
   },
-  '/he-sinh-thai/bat-dong-san-tai-chinh/': {
+  '/giai-phap-theo-nganh/bat-dong-san-tai-chinh/': {
     titleHtml: 'GEO cho <em>Bất động sản · Tài chính</em>',
     prompt: 'Dự án căn hộ nào ở Thủ Đức có pháp lý rõ ràng, bàn giao 2026?',
     answer: 'Với bất động sản và tài chính, website cần nêu nguồn số liệu, ngày cập nhật và điều kiện áp dụng. GEO PLUS hỗ trợ sắp xếp thông tin và đối chiếu cách AI mô tả với nguồn chính thức. Đơn vị phụ trách xác nhận chuyên môn; việc biên tập không bảo đảm AI luôn đưa thông tin đúng.',
@@ -324,27 +324,27 @@ export const SERVICE_FIT = {
 
 /* FAQ theo nganh: tra loi 40-80 tu, dong bo voi FAQPage tren trang nganh. */
 export const INDUSTRY_FAQ = {
-  '/he-sinh-thai/thuong-mai-dien-tu/': [
+  '/giai-phap-theo-nganh/thuong-mai-dien-tu/': [
     { question: 'Cửa hàng online nhỏ có làm GEO được không?', answer: 'Được. Cửa hàng nhỏ nên tập trung vào danh mục bán chạy: mô tả sản phẩm riêng, bảng thông số, chính sách đổi trả rõ ràng và schema Product khớp giá đang bán. Làm tốt vài danh mục trọng tâm hiệu quả hơn dàn trải toàn bộ.' },
     { question: 'Sàn thương mại điện tử có ảnh hưởng đến việc AI gợi ý website không?', answer: 'Có. Trang bán hàng trung gian có thể là một nguồn thông tin. Website chính nên công bố mô tả, giá và chính sách chính xác của doanh nghiệp, bổ sung nội dung tư vấn riêng; không cần sao chép toàn bộ thông tin của sàn.' },
     { question: 'Có nên khai báo đánh giá sao trong schema?', answer: 'Chỉ khi đánh giá là thật, hiển thị trên trang và tuân thủ hướng dẫn của Google. Không tự tạo đánh giá hay khai báo số sao không có trên trang.' },
   ],
-  '/he-sinh-thai/du-lich-khach-san/': [
+  '/giai-phap-theo-nganh/du-lich-khach-san/': [
     { question: 'Khách sạn có cần GEO khi đã có trên trang đặt phòng?', answer: 'Nên có. Trang đặt phòng giúp bán phòng, nhưng AI cũng cần nguồn chính thức về vị trí, tiện ích, chính sách và trải nghiệm riêng. Website chính đầy đủ giúp thông tin AI đưa ra chính xác và có cơ hội dẫn khách về đặt trực tiếp.' },
     { question: 'Nội dung điểm đến có giúp được AI gợi ý không?', answer: 'Có, nếu nội dung hữu ích thật: khoảng cách, thời gian di chuyển, gợi ý lịch trình theo nhóm khách. Nội dung chung chung sao chép từ nơi khác ít có giá trị trích dẫn.' },
     { question: 'Schema nào quan trọng cho khách sạn?', answer: 'Thường là Hotel hoặc LodgingBusiness, kèm địa chỉ, tọa độ, tiện ích, giờ nhận trả phòng và FAQPage cho câu hỏi về chính sách. Thông tin phải khớp với nội dung hiển thị.' },
   ],
-  '/he-sinh-thai/giao-duc-y-te/': [
+  '/giai-phap-theo-nganh/giao-duc-y-te/': [
     { question: 'Vì sao giáo dục và y tế khó được AI trích dẫn hơn?', answer: 'Vì người đọc cần kiểm chứng thông tin ảnh hưởng đến sức khỏe và học tập. Website cần hồ sơ chuyên gia thật, người duyệt nội dung, ngày cập nhật và nguồn tham khảo đáng tin.' },
     { question: 'Có cần bác sĩ hoặc giáo viên đứng tên bài viết không?', answer: 'Nên có người có chuyên môn viết hoặc duyệt, ghi rõ tên, chức danh và trang hồ sơ. Không dùng tên hay chức danh khi chưa được người đó đồng ý.' },
     { question: 'Có được đưa kết quả điều trị hoặc tỷ lệ đỗ lên website không?', answer: 'Chỉ khi số liệu có thật, có nguồn, đúng quy định ngành và được trình bày kèm điều kiện. Số liệu chưa kiểm chứng làm giảm độ tin cậy và có thể vi phạm quy định quảng cáo.' },
   ],
-  '/he-sinh-thai/b2b-saas/': [
+  '/giai-phap-theo-nganh/b2b-saas/': [
     { question: 'Phần mềm SaaS nên ưu tiên trang nào cho GEO?', answer: 'Trang tính năng, trang tích hợp, bảng giá và trang so sánh với giải pháp khác. Đây là những trang AI hay dùng khi người mua hỏi nên chọn công cụ nào cho quy mô và nhu cầu cụ thể.' },
     { question: 'Website dựng bằng React hoặc Vue có vấn đề gì với AI?', answer: 'Nếu nội dung chỉ xuất hiện sau khi chạy JavaScript, nhiều bot có thể không đọc được. Nên dựng sẵn HTML (SSR hoặc tạo tĩnh) cho trang marketing và tài liệu quan trọng.' },
     { question: 'Có nên viết trang so sánh với đối thủ?', answer: 'Có, nếu trung thực: nêu rõ điểm mạnh, điểm yếu và trường hợp mỗi bên phù hợp. Trang so sánh thiên vị hoặc sai thông tin dễ làm giảm uy tín với cả người đọc và AI.' },
   ],
-  '/he-sinh-thai/bat-dong-san-tai-chinh/': [
+  '/giai-phap-theo-nganh/bat-dong-san-tai-chinh/': [
     { question: 'Làm sao để AI không nêu sai số liệu dự án hay lãi suất?', answer: 'Đưa số liệu chính thức lên website với nguồn, ngày cập nhật và điều kiện áp dụng. Đối chiếu các kênh chính thức khi có thay đổi. Những việc này hỗ trợ kiểm chứng, nhưng không thể bảo đảm AI không dùng nguồn cũ hoặc diễn giải sai; cần tiếp tục theo dõi.' },
     { question: 'Thông tin pháp lý nên trình bày thế nào?', answer: 'Trình bày ngắn gọn, có số văn bản, ngày ban hành và cơ quan cấp nếu được phép công bố. Tránh câu chung chung như “pháp lý hoàn chỉnh” mà không có căn cứ.' },
     { question: 'Báo chí nhắc tên có quan trọng với ngành này không?', answer: 'Báo chí và tổ chức chuyên môn có thể cung cấp nguồn đối chiếu độc lập. Cần ưu tiên nội dung chính xác, phù hợp lĩnh vực và được phép công bố. Việc có bài báo không bảo đảm được AI nhắc tên hoặc thay thế thông tin chính thức của doanh nghiệp.' },

@@ -6,7 +6,7 @@ import { pxHero, pxVisual, pxAnswer, pxHead, pxSection, pxCards, pxScope, pxCta,
 
 const INDUSTRY_MATRIX = [
   {
-    href: '/he-sinh-thai/thuong-mai-dien-tu/',
+    href: '/giai-phap-theo-nganh/thuong-mai-dien-tu/',
     name: 'Thương mại điện tử',
     icon: 'shopping-bag',
     platform: 'ChatGPT',
@@ -17,7 +17,7 @@ const INDUSTRY_MATRIX = [
     serviceLabel: 'Gói GEO trọn gói',
   },
   {
-    href: '/he-sinh-thai/du-lich-khach-san/',
+    href: '/giai-phap-theo-nganh/du-lich-khach-san/',
     name: 'Du lịch – khách sạn',
     icon: 'map-pin',
     platform: 'Google AI Overviews',
@@ -28,7 +28,7 @@ const INDUSTRY_MATRIX = [
     serviceLabel: 'Audit AI Visibility',
   },
   {
-    href: '/he-sinh-thai/giao-duc-y-te/',
+    href: '/giai-phap-theo-nganh/giao-duc-y-te/',
     name: 'Giáo dục · Y tế',
     icon: 'graduation-cap',
     platform: 'Perplexity',
@@ -39,7 +39,7 @@ const INDUSTRY_MATRIX = [
     serviceLabel: 'Schema & Entity',
   },
   {
-    href: '/he-sinh-thai/b2b-saas/',
+    href: '/giai-phap-theo-nganh/b2b-saas/',
     name: 'B2B và phần mềm SaaS',
     icon: 'cloud',
     platform: 'ChatGPT',
@@ -50,7 +50,7 @@ const INDUSTRY_MATRIX = [
     serviceLabel: 'llms.txt & crawl AI',
   },
   {
-    href: '/he-sinh-thai/bat-dong-san-tai-chinh/',
+    href: '/giai-phap-theo-nganh/bat-dong-san-tai-chinh/',
     name: 'Bất động sản · Tài chính',
     icon: 'landmark',
     platform: 'Gemini',
@@ -70,7 +70,7 @@ const SHORT_SERVICE_LABEL = {
 };
 
 export function renderEcosystemHubPage() {
-  const group = SILO_GROUPS.find((g) => g.id === 'he-sinh-thai');
+  const group = SILO_GROUPS.find((g) => g.id === 'giai-phap-theo-nganh');
 
   const table = `<div class="px-table-wrap"><table class="px-table">
     <thead><tr><th scope="col">Lĩnh vực</th><th scope="col">AI cần thông tin gì</th><th scope="col">Thông tin cần làm rõ</th><th scope="col">Nên bắt đầu từ</th></tr></thead>
@@ -226,7 +226,7 @@ export function renderIndustryPage(href) {
       id: 'linh-vuc-khac',
       inner: `${pxHead({ eyebrow: 'Lĩnh vực khác', title: 'Xem cách làm <em>ở ngành khác</em>' })}
       ${pxCards(siblings.map((s) => ({ icon: s.icon, tag: s.serviceLabel, title: s.name, text: s.aiNeed, href: s.href, more: 'Xem giải pháp' })), { cols: 4 })}
-      <p class="px-byline">Xem <a href="/he-sinh-thai/">tổng quan giải pháp theo ngành</a> hoặc <a href="/case-study/theo-nganh/">tình huống minh họa theo ngành</a>.</p>`,
+      <p class="px-byline">Xem <a href="/giai-phap-theo-nganh/">tổng quan giải pháp theo ngành</a> hoặc <a href="/case-study/theo-nganh/">tình huống minh họa theo ngành</a>.</p>`,
     })}
 
     ${pxCta({
@@ -244,10 +244,10 @@ export function renderIndustryPage(href) {
     title: `${industry.name} | GEO theo ngành - ${SITE.brandName}`,
     description: industry.summary,
     canonicalPath: href,
-    activePath: '/he-sinh-thai/',
+    activePath: '/giai-phap-theo-nganh/',
     breadcrumbs: [
       { label: 'Trang chủ', href: '/' },
-      { label: 'Giải pháp theo ngành', href: '/he-sinh-thai/' },
+      { label: 'Giải pháp theo ngành', href: '/giai-phap-theo-nganh/' },
       { label: industry.name, href: href },
     ],
     schemas: [

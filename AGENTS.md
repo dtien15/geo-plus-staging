@@ -59,7 +59,7 @@ Không tạo trang mà không có route trong `LIVE_ROUTES` — build chỉ xu�
 
 ### 3b. Silo, Topic Cluster và liên kết nội bộ
 
-- Mỗi trang thuộc **đúng một silo** trong `SILO_GROUPS`; URL nằm dưới URL hub của silo đó, tối đa 3 cấp. (5 trang ngành nằm ở `/he-sinh-thai/<nganh>/`; URL cũ `/giai-phap/<nganh>/` có trang chuyển hướng qua `REDIRECTS` trong `site.mjs`.)
+- Mỗi trang thuộc **đúng một silo** trong `SILO_GROUPS`; URL nằm dưới URL hub của silo đó, tối đa 3 cấp. (5 trang ngành nằm ở `/giai-phap-theo-nganh/<nganh>/`; URL cũ `/he-sinh-thai/…` và `/giai-phap/<nganh>/` có trang chuyển hướng qua `REDIRECTS` trong `site.mjs`.)
 - Bài kiến thức là **cluster**: phải thuộc một cụm trong `GEO_SERVICES[].clusters`, nằm ở `/kien-thuc/<nhom>/<slug>/`. Trước khi viết bài, kiểm tra bản đồ cluster để dùng đúng URL, tiêu đề và pillar đã định; không tạo bài trùng ý định với bài có sẵn.
 - Mỗi bài cluster: link **lên** trang dịch vụ pillar, 2–3 link ngang cùng cụm, link về bài "GEO là gì" ở lần nhắc khái niệm đầu tiên, CTA cuối bài tới `/lien-he/`.
 - Mỗi trang dịch vụ (pillar): có mục "Tìm hiểu thêm" liệt kê bài cluster **đã phát hành** (không link tới bài chưa có).

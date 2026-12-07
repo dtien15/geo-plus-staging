@@ -9,7 +9,7 @@
 Trang chủ  /
 ├── Silo 1  Dịch vụ GEO        /dich-vu-geo/             hub; 7 trang dịch vụ, mỗi trang là PILLAR của một cụm
 ├── Silo 2  Bảng giá GEO       /bang-gia-geo/            hub; 2 trang giá cặp với dịch vụ
-├── Silo 3  Hệ sinh thái       /he-sinh-thai/            hub; 5 trang ngành /he-sinh-thai/<nganh>/
+├── Silo 3  Giải pháp theo ngành       /giai-phap-theo-nganh/            hub; 5 trang ngành /giai-phap-theo-nganh/<nganh>/
 ├── Silo 4  Kiến thức GEO      /kien-thuc/               hub; nơi đặt các bài CLUSTER (/kien-thuc/<nhom>/<bai>/)
 ├── Silo 5  Case study         /case-study/              hub; theo ngành, thị trường, đánh giá
 └── Silo 6  Công cụ miễn phí   /cong-cu/                 hub; 3 công cụ (lead magnet)
@@ -27,14 +27,14 @@ Quy tắc silo: tối đa **3 cấp**; liên kết dày *trong* một silo, liê
 | Breadcrumb hiển thị + schema `BreadcrumbList` ở mọi trang | Đạt (`verify.mjs` kiểm tra) |
 | Mỗi trang dịch vụ là pillar của một cụm bài | Đạt về thiết kế, **chưa đạt về nội dung** |
 | Bài cluster đã viết | **3/25** URL trong `GEO_SERVICES.clusters` đã có trang |
-| URL của silo Hệ sinh thái | Đạt: hub `/he-sinh-thai/` và 5 trang ngành `/he-sinh-thai/<nganh>/` (URL cũ `/giai-phap/…` chuyển hướng) |
+| URL của silo Giải pháp theo ngành | Đạt: hub `/giai-phap-theo-nganh/` và 5 trang ngành `/giai-phap-theo-nganh/<nganh>/` (URL cũ `/giai-phap/…` chuyển hướng) |
 | Cặp trang dịch vụ ↔ bảng giá | Đạt cho 2 dịch vụ chính; 5 dịch vụ còn lại có giá nhúng trong trang dịch vụ |
 | Link pillar ↔ cluster | 22 URL cluster chưa tồn tại nên chưa liên kết được |
 
-**Đã chốt URL nhóm ngành (07/12/2026):** cả hub và 5 trang ngành nằm dưới `/he-sinh-thai/`, đúng quy tắc URL theo silo.
+**Cập nhật URL nhóm ngành theo tên menu (07/12/2026):** cả hub và 5 trang ngành nằm dưới `/giai-phap-theo-nganh/`, đúng quy tắc URL theo silo.
 
-- 5 URL cũ `/giai-phap/<nganh>/` được giữ bằng trang chuyển hướng (khai báo ở `REDIRECTS` trong `src/data/site.mjs`; build tự sinh, trang chuyển hướng có `noindex` và canonical về URL mới).
-- GitHub Pages không hỗ trợ redirect 301 máy chủ. Khi lên domain thật: cấu hình 301 `/giai-phap/<nganh>/` → `/he-sinh-thai/<nganh>/` ở hosting/CDN.
+- Hub và 5 URL cũ `/he-sinh-thai/…`, cùng 5 URL `/giai-phap/<nganh>/` được giữ bằng trang chuyển hướng (khai báo ở `REDIRECTS` trong `src/data/site.mjs`; build tự sinh, trang chuyển hướng có `noindex` và canonical về URL mới).
+- GitHub Pages không hỗ trợ redirect 301 máy chủ. Khi lên domain thật: cấu hình 301 `/giai-phap/<nganh>/` → `/giai-phap-theo-nganh/<nganh>/` ở hosting/CDN.
 
 ## 3. Topic Cluster theo từng dịch vụ
 

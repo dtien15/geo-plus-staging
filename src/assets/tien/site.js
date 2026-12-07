@@ -1,5 +1,5 @@
 /* Header dung chung:
-   - Desktop: moi nhom co menu con gon; di chuot vao hoac bam ten nhom de mo, roi chuot / focus ra ngoai thi dong.
+   - Desktop: moi nhom co menu con gon; di chuot vao hoac bam mui ten de mo; bam ten nhom de vao trang tong quan, roi chuot / focus ra ngoai thi dong.
    - Man hinh hep: nut "Menu" mo ngan keo truot tu phai sang. Bam lop nen mo ben trai, nut X hoac Esc de dong;
      dong xong focus tro ve nut "Menu". Khi ngan keo mo, Tab chi chay vong trong menu va trang khong cuon.
    - Bam ra ngoai hoac Esc de dong menu con. */
@@ -18,7 +18,7 @@
 
   function setItem(item, open) {
     item.classList.toggle('open', open);
-    var top = item.querySelector('.nav-top');
+    var top = item.querySelector('.nav-expand');
     if (top) top.setAttribute('aria-expanded', String(open));
   }
   function closeItems(except) {
@@ -49,7 +49,7 @@
   if (scrim) scrim.addEventListener('click', function () { setMenu(false, true); });
 
   items.forEach(function (item) {
-    var top = item.querySelector('.nav-top');
+    var top = item.querySelector('.nav-expand');
     if (!top) return;
     top.addEventListener('click', function () {
       var open = !item.classList.contains('open');
@@ -76,7 +76,7 @@
       var openItem = items.filter(function (item) { return item.classList.contains('open'); })[0];
       if (openItem) {
         setItem(openItem, false);
-        openItem.querySelector('.nav-top').focus();
+        openItem.querySelector('.nav-expand').focus();
       }
       return;
     }

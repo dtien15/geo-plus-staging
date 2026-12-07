@@ -151,14 +151,7 @@ function renderMegaDrop(group, id, currentPath) {
         .join('')}</ul></div>`;
     })
     .join('');
-  const links = [
-    isLiveHref(group.href) ? renderDropItem(group, currentPath, { hub: true, label: `Xem tất cả ${group.label}` }) : '',
-    isLiveHref('/bang-gia-geo/') ? renderDropItem({ label: 'Xem Bảng giá GEO', href: '/bang-gia-geo/' }, currentPath) : '',
-  ].join('');
-  return `<div class="nav-drop nav-mega" id="${id}">
-            <div class="mega-grid">${sections}</div>
-            ${links ? `<div class="mega-foot">${links}</div>` : ''}
-          </div>`;
+  return `<div class="nav-drop nav-mega" id="${id}"><div class="mega-grid">${sections}</div></div>`;
 }
 
 /**
@@ -170,12 +163,11 @@ export function renderHeader(currentPath = '/') {
   const groupsHtml = ALL_SILO_GROUPS.map((group) => {
     const id = `nav-${group.id}`;
     const mega = Array.isArray(group.menuSections);
-    const top = `<button class="nav-top" type="button" aria-expanded="false" aria-controls="${id}">${escapeHtml(group.label)}${CHEVRON}</button>`;
+    const top = `<div class="nav-trigger"><a class="nav-top" href="${escapeHtml(group.href)}"${group.href === currentPath ? ' aria-current="page"' : ''}>${escapeHtml(group.label)}</a><button class="nav-expand" type="button" aria-label="Mở danh mục ${escapeHtml(group.label)}" aria-expanded="false" aria-controls="${id}">${CHEVRON}</button></div>`;
     const drop = mega
       ? renderMegaDrop(group, id, currentPath)
       : `<div class="nav-drop" id="${id}">
             <ul>${[
-              `<li>${renderDropItem(group, currentPath, { hub: true, label: `Tổng quan ${group.label}` })}</li>`,
               ...group.children.map((child) => `<li>${renderDropItem(child, currentPath)}</li>`),
             ].join('')}</ul>
           </div>`;

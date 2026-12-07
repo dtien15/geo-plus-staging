@@ -65,7 +65,7 @@ Sáu silo, tối đa 3 cấp URL:
 | --- | --- | --- | --- |
 | 1 | Dịch vụ GEO | `/dich-vu-geo/` | Thương mại: 7 dịch vụ, lối vào Audit |
 | 2 | Bảng giá GEO | `/bang-gia-geo/` | Giao dịch: minh bạch chi phí, cặp với dịch vụ |
-| 3 | Hệ sinh thái | `/he-sinh-thai/` | Thương mại theo ngành (5 ngành) |
+| 3 | Hệ sinh thái | `/giai-phap-theo-nganh/` | Thương mại theo ngành (5 ngành) |
 | 4 | Kiến thức GEO | `/kien-thuc/` | Thông tin: nơi đặt bài cluster |
 | 5 | Case study | `/case-study/` | Bằng chứng: theo ngành, thị trường, đánh giá |
 | 6 | Công cụ miễn phí | `/cong-cu/` | Lead magnet |
@@ -78,7 +78,7 @@ Sáu silo, tối đa 3 cấp URL:
 
 **Kết quả rà soát hiện trạng** (chi tiết trong bản đồ):
 - Đạt: 6 hub có trang, độ sâu ≤ 3 cấp, breadcrumb + schema đầy đủ, menu/footer đủ 6 nhóm.
-- Đã sửa (07/12/2026): 5 trang ngành chuyển từ `/giai-phap/…` về dưới `/he-sinh-thai/<nganh>/`; URL cũ có trang chuyển hướng (`REDIRECTS`).
+- Đã sửa (07/12/2026): 5 trang ngành chuyển từ `/giai-phap/…` về dưới `/giai-phap-theo-nganh/<nganh>/`; URL cũ có trang chuyển hướng (`REDIRECTS`).
 - Thiếu: mới 3/25 bài cluster đã viết.
 
 ## 4. Topic Cluster và liên kết nội bộ
@@ -278,7 +278,7 @@ Mục tiêu: để AI và công cụ tìm kiếm thấy thương hiệu được
 ## 14. Quyết định cần quản lý duyệt
 
 1. Domain chính thức và tên pháp nhân hiển thị.
-2. ~~URL nhóm ngành~~: đã chốt `/he-sinh-thai/<nganh>/` (07/12/2026). Khi lên domain thật cần cấu hình 301 từ `/giai-phap/<nganh>/`.
+2. ~~URL nhóm ngành~~: đã chốt `/giai-phap-theo-nganh/<nganh>/` (07/12/2026). Khi lên domain thật cần cấu hình 301 từ `/giai-phap/<nganh>/`.
 3. Duyệt mức giá, thời hạn và điều khoản các gói. Trong lúc chờ, staging hiện "Nhận báo giá" (`PRICING_APPROVED = false` trong `src/data/pricing.mjs`).
 4. Nguồn case study thật và quy trình xin phép khách.
 5. Người đứng tên tác giả cho bài kiến thức.

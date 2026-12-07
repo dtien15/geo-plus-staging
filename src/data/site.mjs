@@ -37,12 +37,12 @@ export const LIVE_ROUTES = [
   '/bang-gia-geo/goi-geo-tron-goi/',
   '/bang-gia-geo/audit-ai-visibility/',
   // Silo 3: He sinh thai
-  '/he-sinh-thai/',
-  '/he-sinh-thai/thuong-mai-dien-tu/',
-  '/he-sinh-thai/du-lich-khach-san/',
-  '/he-sinh-thai/giao-duc-y-te/',
-  '/he-sinh-thai/b2b-saas/',
-  '/he-sinh-thai/bat-dong-san-tai-chinh/',
+  '/giai-phap-theo-nganh/',
+  '/giai-phap-theo-nganh/thuong-mai-dien-tu/',
+  '/giai-phap-theo-nganh/du-lich-khach-san/',
+  '/giai-phap-theo-nganh/giao-duc-y-te/',
+  '/giai-phap-theo-nganh/b2b-saas/',
+  '/giai-phap-theo-nganh/bat-dong-san-tai-chinh/',
   // Silo 4: Kien thuc GEO
   '/kien-thuc/',
   '/kien-thuc/geo-co-ban/',
@@ -74,11 +74,18 @@ export const LIVE_ROUTES = [
  * Khi len domain that: cau hinh redirect 301 tuong ung o hosting/CDN.
  */
 export const REDIRECTS = {
-  '/giai-phap/thuong-mai-dien-tu/': '/he-sinh-thai/thuong-mai-dien-tu/',
-  '/giai-phap/du-lich-khach-san/': '/he-sinh-thai/du-lich-khach-san/',
-  '/giai-phap/giao-duc-y-te/': '/he-sinh-thai/giao-duc-y-te/',
-  '/giai-phap/b2b-saas/': '/he-sinh-thai/b2b-saas/',
-  '/giai-phap/bat-dong-san-tai-chinh/': '/he-sinh-thai/bat-dong-san-tai-chinh/',
+  '/he-sinh-thai/': '/giai-phap-theo-nganh/',
+  '/he-sinh-thai/thuong-mai-dien-tu/': '/giai-phap-theo-nganh/thuong-mai-dien-tu/',
+  '/he-sinh-thai/du-lich-khach-san/': '/giai-phap-theo-nganh/du-lich-khach-san/',
+  '/he-sinh-thai/giao-duc-y-te/': '/giai-phap-theo-nganh/giao-duc-y-te/',
+  '/he-sinh-thai/b2b-saas/': '/giai-phap-theo-nganh/b2b-saas/',
+  '/he-sinh-thai/bat-dong-san-tai-chinh/': '/giai-phap-theo-nganh/bat-dong-san-tai-chinh/',
+
+  '/giai-phap/thuong-mai-dien-tu/': '/giai-phap-theo-nganh/thuong-mai-dien-tu/',
+  '/giai-phap/du-lich-khach-san/': '/giai-phap-theo-nganh/du-lich-khach-san/',
+  '/giai-phap/giao-duc-y-te/': '/giai-phap-theo-nganh/giao-duc-y-te/',
+  '/giai-phap/b2b-saas/': '/giai-phap-theo-nganh/b2b-saas/',
+  '/giai-phap/bat-dong-san-tai-chinh/': '/giai-phap-theo-nganh/bat-dong-san-tai-chinh/',
 };
 
 /** Link noi bo co dan toi trang dang phat hanh (hoac tep tinh nhu /llms.txt) khong. */
@@ -133,18 +140,18 @@ export const SILO_GROUPS = [
     ],
   },
   {
-    id: 'he-sinh-thai',
+    id: 'giai-phap-theo-nganh',
     order: 3,
     label: 'Giải pháp theo ngành',
-    href: '/he-sinh-thai/',
-    hubKeyword: 'hệ sinh thái GEO',
+    href: '/giai-phap-theo-nganh/',
+    hubKeyword: 'giải pháp GEO theo ngành',
     description: 'Tìm cách cải thiện nội dung và thông tin website theo ngành kinh doanh. Xem câu hỏi khách hàng thường đặt, việc cần chuẩn bị và dịch vụ liên quan.',
     children: [
-      { label: 'Thương mại điện tử', href: '/he-sinh-thai/thuong-mai-dien-tu/' },
-      { label: 'Du lịch – khách sạn', href: '/he-sinh-thai/du-lich-khach-san/' },
-      { label: 'Giáo dục · Y tế', href: '/he-sinh-thai/giao-duc-y-te/' },
-      { label: 'B2B và phần mềm SaaS', href: '/he-sinh-thai/b2b-saas/' },
-      { label: 'Bất động sản · Tài chính', href: '/he-sinh-thai/bat-dong-san-tai-chinh/' },
+      { label: 'Thương mại điện tử', href: '/giai-phap-theo-nganh/thuong-mai-dien-tu/' },
+      { label: 'Du lịch – khách sạn', href: '/giai-phap-theo-nganh/du-lich-khach-san/' },
+      { label: 'Giáo dục · Y tế', href: '/giai-phap-theo-nganh/giao-duc-y-te/' },
+      { label: 'B2B và phần mềm SaaS', href: '/giai-phap-theo-nganh/b2b-saas/' },
+      { label: 'Bất động sản · Tài chính', href: '/giai-phap-theo-nganh/bat-dong-san-tai-chinh/' },
     ],
   },
   {
