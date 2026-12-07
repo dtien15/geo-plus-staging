@@ -172,7 +172,7 @@ export const SILO_GROUPS = [
   {
     id: 'case-study',
     order: 5,
-    label: 'Tình huống triển khai',
+    label: 'Case study',
     href: '/case-study/',
     hubKeyword: 'case study GEO',
     description: 'Xem tình huống minh họa về website, cách xử lý và tiêu chí kiểm tra. Chưa công bố kết quả dự án khách hàng; ví dụ giúp bạn đối chiếu nhu cầu.',

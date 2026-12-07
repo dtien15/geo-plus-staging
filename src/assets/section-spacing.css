@@ -31,3 +31,8 @@
 
 /* No outside margin between a full-width color band and adjacent sections. */
 #main-content .gx-industries{margin:0;border-radius:0}
+
+/* Shared wider content frame; prose and compact headings keep local limits. */
+:root{--site-frame:1360px;--container-max:1360px}
+.tp .wrap,.gp .gp-shell:not(.gx-industry-heading),.px .px-shell,.breadcrumb .container{width:100%;max-width:var(--site-frame);margin-inline:auto;padding-inline:32px;box-sizing:border-box}
+@media(max-width:760px){.tp .wrap,.gp .gp-shell:not(.gx-industry-heading),.px .px-shell,.breadcrumb .container{padding-inline:20px}}

@@ -54,7 +54,7 @@ function caseLayout({ title, description, path, label, content, schemas = [] }) 
     activePath: '/case-study/',
     breadcrumbs: [
       { label: 'Trang chủ', href: '/' },
-      { label: 'Tình huống triển khai', href: '/case-study/' },
+      { label: 'Case study', href: '/case-study/' },
       { label, href: path },
     ],
     schemas: [{ '@context': 'https://schema.org', '@type': 'WebPage', name: label, url: absoluteUrl(path), description, inLanguage: 'vi' }, ...schemas],
@@ -81,8 +81,8 @@ export function renderCaseStudyHubPage() {
 
   const content = `<div class="px">
     ${pxHero({
-      eyebrow: 'Tình huống triển khai GEO',
-      title: 'Tình huống triển khai GEO: <em>vấn đề và cách xử lý</em>',
+      eyebrow: 'Case study GEO',
+      title: 'Case study GEO: <em>vấn đề và cách xử lý</em>',
       lead: 'Các tình huống điển hình theo ngành và thị trường, trình bày rõ hiện trạng, hạng mục xử lý và cách kiểm chứng. Kết quả khách hàng thật sẽ chỉ được công bố khi có số liệu đo và sự đồng ý.',
       actions: [
         { label: 'Kiểm tra website', href: '/lien-he/' },
@@ -121,7 +121,7 @@ export function renderCaseStudyHubPage() {
   </div>`;
 
   return renderLayout({
-    title: `Tình huống triển khai GEO | ${SITE.brandName}`,
+    title: `Case study GEO | ${SITE.brandName}`,
     description: group.description,
     canonicalPath: group.href,
     activePath: group.href,
@@ -194,7 +194,7 @@ export function renderCaseStudySectorPage() {
   </div>`;
 
   return caseLayout({
-    title: `Tình huống theo ngành | Tình huống triển khai GEO - ${SITE.brandName}`,
+    title: `Tình huống theo ngành | Case study GEO - ${SITE.brandName}`,
     description: 'Vấn đề cần xử lý GEO thường gặp và dịch vụ nên ưu tiên cho 5 nhóm ngành: TMĐT, B2B/SaaS, Giáo dục - Y tế, Du lịch, Bất động sản - Tài chính.',
     path: '/case-study/theo-nganh/',
     label: 'Tình huống theo ngành',
