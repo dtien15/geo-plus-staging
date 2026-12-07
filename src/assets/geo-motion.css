@@ -35,12 +35,8 @@
 .gx .gx-industry-heading h2 em{color:#fff;font-style:normal}
 .gx .gx-industry-heading>.gp-eyebrow{color:#fff;opacity:.8;letter-spacing:.14em;font-size:12px;margin-bottom:20px}
 .gx .gx-industry-heading>p:not(.gp-eyebrow){color:#e9f1ff;max-width:730px;margin:24px auto 0;font-size:17px}
-.gx-industry-toolbar{display:flex;justify-content:center;align-items:center;gap:20px;margin:26px 0 30px;color:#fff;font-size:13px}
-.gx .gx-industry-toggle{border:1px solid #b9d2ff;color:#fff;background:transparent;border-radius:8px;padding:8px 13px;font:inherit;cursor:pointer}
-.gx .gx-industry-toggle[hidden]{display:none}
-.gx .gx-industry-toggle:hover{background:#0642a5}
-.gx-industry-rails{display:grid;gap:18px}
-.gx-industry-row{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#c4d9fc #0b57d0}
+.gx-industry-rails{display:grid;gap:18px;margin-top:38px}.gx-industry-row::-webkit-scrollbar{display:none;width:0;height:0}
+.gx-industry-row{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-ms-overflow-style:none}
 .gx-industry-track{display:flex;width:max-content;will-change:transform}
 .gx-industry-group{display:flex;gap:18px;list-style:none;padding:0 18px 0 0;margin:0}
 .gx-industry-group>li{width:240px;flex:none}.gx-industry-group>li:nth-child(3n+2){width:350px}.gx-industry-group>li:nth-child(3n){width:280px}
@@ -54,9 +50,9 @@
 .gx-industries.is-enhanced .gx-industry-track{animation:gx-industry-drift 65s linear infinite;animation-play-state:paused}
 .gx-industries.is-enhanced [data-industry-row="1"] .gx-industry-track{animation-direction:reverse;animation-duration:72s}
 .gx-industries[data-running="true"] .gx-industry-track{animation-play-state:running}
-.gx-industries:hover .gx-industry-track,.gx-industry-row:focus-within .gx-industry-track{animation-play-state:paused}
-.gx-industries .gx-industry-row:focus-within{overflow-x:auto}
-.gx-industry-row:focus-within .gx-industry-track{animation:none;transform:none}
+.gx-industry-row:hover .gx-industry-track,.gx-industry-row:focus-visible .gx-industry-track,.gx-industry-row:has(:focus-visible) .gx-industry-track{animation-play-state:paused}
+.gx-industries .gx-industry-row:focus-visible,.gx-industries .gx-industry-row:has(:focus-visible){overflow-x:auto}
+.gx-industry-row:focus-visible .gx-industry-track,.gx-industry-row:has(:focus-visible) .gx-industry-track{animation:none;transform:none}
 .gx-industry-bottom{text-align:center;margin-top:28px}
 .gx .gx-industry-bottom>p{font-size:11px;color:#e1ebff;margin:0 0 24px}
 .gx-industry-bottom .gp-actions{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:24px}
@@ -67,4 +63,4 @@
 .gx-industries[data-reduced="true"] .gx-industry-row{overflow-x:auto}
 .gx-industries[data-reduced="true"] .gx-industry-clone{display:none}
 @media(prefers-reduced-motion:reduce){.gx-industries.is-enhanced .gx-industry-track{animation:none;transform:none;will-change:auto}.gx-industries.is-enhanced .gx-industry-row{overflow-x:auto}.gx-industry-clone{display:none}}
-@media(max-width:760px){.gx .gx-industries{margin:12px 0;border-radius:0;padding-block:42px}.gx .gx-industry-heading{padding-inline:20px}.gx .gx-industry-heading>p:not(.gp-eyebrow){font-size:15px}.gx-industry-toolbar{flex-wrap:wrap;gap:10px;margin:22px 0}.gx-industry-group>li{width:190px}.gx-industry-group>li:nth-child(3n+2){width:275px}.gx-industry-group>li:nth-child(3n){width:225px}.gx .gx-industry-card{height:195px;border-radius:20px}.gx .gx-industry-card h3{font-size:14px;min-height:54px;padding:12px 10px}.gx-industry-group{gap:14px;padding-right:14px}.gx-industry-rails{gap:14px}.gx .gx-industry-bottom{padding-inline:20px}}
+@media(max-width:760px){.gx .gx-industries{margin:12px 0;border-radius:0;padding-block:42px}.gx .gx-industry-heading{padding-inline:20px}.gx .gx-industry-heading>p:not(.gp-eyebrow){font-size:15px}.gx-industry-group>li{width:190px}.gx-industry-group>li:nth-child(3n+2){width:275px}.gx-industry-group>li:nth-child(3n){width:225px}.gx .gx-industry-card{height:195px;border-radius:20px}.gx .gx-industry-card h3{font-size:14px;min-height:54px;padding:12px 10px}.gx-industry-group{gap:14px;padding-right:14px}.gx-industry-rails{gap:14px}.gx .gx-industry-bottom{padding-inline:20px}}
