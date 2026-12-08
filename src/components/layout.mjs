@@ -264,6 +264,8 @@ export function renderLayout({
   scripts = '',
 }) {
   const canonicalUrl = absoluteUrl(canonicalPath);
+  // Keep the original homepage and Audit presentation, including their motion layer.
+  const originalDesign = canonicalPath === '/' || canonicalPath === '/dich-vu-geo/audit-ai-visibility/';
   const ogImageUrl = absoluteUrl(ogImage);
   const breadcrumbSchema = buildBreadcrumbSchema(breadcrumbs);
   const allSchemas = [
@@ -279,7 +281,7 @@ export function renderLayout({
     .join('\n  ');
 
   return `<!DOCTYPE html>
-<html lang="${escapeHtml(SITE.language)}" data-design="${canonicalPath === '/' ? 'geo-original' : 'geo-editorial'}" data-type="service">
+<html lang="${escapeHtml(SITE.language)}" data-design="${originalDesign ? 'geo-original' : 'geo-editorial'}" data-type="service">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -305,10 +307,10 @@ export function renderLayout({
   <link rel="stylesheet" href="/assets/premium.css">
   <link rel="stylesheet" href="/assets/px.css">
   <link rel="stylesheet" href="/assets/section-spacing.css">
-  ${canonicalPath === '/' ? '' : '<link rel="stylesheet" href="/assets/taste-design.css">'}
+  ${originalDesign ? '' : '<link rel="stylesheet" href="/assets/taste-design.css">'}
   ${schemaTags}
 </head>
-<body${canonicalPath === '/' ? '' : ' class="geo-editorial"'} data-page="${canonicalPath === '/' ? 'home' : canonicalPath.split('/').filter(Boolean)[0]}">
+<body${originalDesign ? '' : ' class="geo-editorial"'} data-page="${canonicalPath === '/' ? 'home' : canonicalPath.split('/').filter(Boolean)[0]}">
   <div class="scroll-progress" aria-hidden="true"></div>
   ${renderHeader(canonicalPath)}
   ${renderBreadcrumb(breadcrumbs, { showOnHome: showBreadcrumbOnHome })}
@@ -318,7 +320,7 @@ export function renderLayout({
   ${renderFooter()}
   <script src="/assets/main.js" defer></script>
   <script src="/assets/tien/site.js" defer></script>${scripts}
-  ${canonicalPath === '/' ? '<script src="/assets/premium.js" defer></script><script src="/assets/px-motion.js" defer></script>' : '<script src="/assets/taste-design.js" defer></script>'}
+  ${originalDesign ? '<script src="/assets/premium.js" defer></script><script src="/assets/px-motion.js" defer></script>' : '<script src="/assets/taste-design.js" defer></script>'}
 </body>
 </html>
 `;
