@@ -5,8 +5,8 @@
 #main-content .hx-video{padding-block:80px}
 .hv-grid{display:grid;grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr);gap:56px;align-items:center;min-height:590px}
 .hv-copy{min-width:0}
-.gp .hx-video h1{font-family:Cambria,Georgia,"Times New Roman",serif;font-size:clamp(44px,4.1vw,64px);font-weight:400;line-height:1.09;letter-spacing:-.025em;margin:0;color:#102333;text-wrap:initial}
-.gp .hx-video h1 em{font-style:italic;color:#102333;background:none;-webkit-text-fill-color:currentColor}
+.gp .hx-video h1{font-family:"Bricolage Grotesque","Be Vietnam Pro",system-ui,sans-serif;font-size:clamp(44px,4.1vw,64px);font-weight:600;line-height:1.09;letter-spacing:-.025em;margin:0;color:#102333;text-wrap:initial}
+.gp .hx-video h1 em{font-style:normal;color:#102333;background:none;-webkit-text-fill-color:currentColor}
 .gp .hx-video h1 em::after{display:none}
 .gp .hx-video .hv-lead{font-size:18px;line-height:1.75;max-width:48ch;margin:32px 0 0;color:#3f5568}
 .hv-conversion{margin-top:52px}
@@ -19,8 +19,8 @@
 .hv-service-link{display:inline-flex;align-items:center;gap:24px;min-height:44px;margin-top:12px;color:#0b57d0;font-size:14px;font-weight:600;text-decoration:none}
 .hv-service-link:hover{text-decoration:underline;text-underline-offset:4px}
 .hv-browser{min-width:0;padding:18px;border:1px solid #fff;border-radius:34px;background:#ffffffb8;box-shadow:0 30px 50px -30px #182e3c50}
-.hv-browser-bar{height:52px;display:flex;align-items:center;gap:22px;padding:0 12px 12px;color:#617078;font-size:11px}
-.hv-browser-bar>span:last-child{flex:1;text-align:center;padding-right:38px}
+.hv-browser-bar{position:relative;height:52px;display:flex;align-items:center;gap:22px;padding:0 12px 12px;color:#617078;font-size:11px}
+.hv-browser-bar .hv-address{position:absolute;left:50%;top:0;transform:translateX(-50%);display:grid;place-items:center;width:min(65%,260px);height:34px;border-radius:99px;background:linear-gradient(180deg,#f6f6f6,#fff);box-shadow:inset 0 2px 5px #10233303;color:#737373;font-size:11px}
 .hv-dots{display:flex;gap:7px;flex:none}.hv-dots i{width:9px;height:9px;border-radius:50%;background:#c4c9c9}
 .hv-media{position:relative;aspect-ratio:1.32;overflow:hidden;border-radius:22px;background:#dce6df}
 .hv-media video{display:block;width:100%;height:100%;object-fit:cover}
@@ -28,4 +28,4 @@
 .hv-video-toggle[hidden]{display:none}.hx-video :is(button,a):focus-visible{outline:3px solid #0b57d0;outline-offset:4px}
 @media(min-width:1600px){.hv-grid{gap:72px;min-height:660px}.gp .hx-video h1{font-size:70px}.hv-media{aspect-ratio:1.4}}
 @media(max-width:1100px){.hv-grid{gap:32px;min-height:540px}.gp .hx-video h1{font-size:48px}.gp .hx-video .hv-lead{font-size:16px}.hv-browser{padding:12px;border-radius:26px}.hv-form{flex-wrap:wrap;border-radius:20px;padding:12px 16px}.hv-form input{flex-basis:100%;width:100%}.hv-form .tbtn{width:100%}.hv-conversion{margin-top:30px}}
-@media(max-width:760px){#main-content .hx-video{padding-block:48px}.hv-grid{grid-template-columns:1fr;gap:36px;min-height:0}.gp .hx-video h1{font-size:clamp(36px,9.8vw,48px);line-height:1.12}.gp .hx-video .hv-lead{font-size:16px;margin-top:24px}.hv-form{padding:7px 7px 7px 16px;border-radius:99px;flex-wrap:nowrap}.hv-form input{flex-basis:auto;width:0;font-size:13px}.hv-form .tbtn{width:auto;font-size:13px}.hv-browser{padding:10px;border-radius:24px}.hv-browser-bar{height:44px;gap:12px;padding-inline:6px;font-size:10px}.hv-browser-bar>span:last-child{padding-right:20px}.hv-media{aspect-ratio:4/3;border-radius:16px}.hv-video-toggle{right:10px;bottom:10px}.hv-conversion{margin-top:28px}}
+@media(max-width:760px){#main-content .hx-video{padding-block:48px}.hv-grid{grid-template-columns:1fr;gap:36px;min-height:0}.gp .hx-video h1{font-size:clamp(36px,9.8vw,48px);line-height:1.12}.gp .hx-video .hv-lead{font-size:16px;margin-top:24px}.hv-form{padding:7px 7px 7px 16px;border-radius:99px;flex-wrap:nowrap}.hv-form input{flex-basis:auto;width:0;font-size:13px}.hv-form .tbtn{width:auto;font-size:13px}.hv-browser{padding:10px;border-radius:24px}.hv-browser-bar{height:44px;gap:12px;padding-inline:6px;font-size:10px}.hv-browser-bar .hv-address{height:28px;font-size:10px}.hv-media{aspect-ratio:4/3;border-radius:16px}.hv-video-toggle{right:10px;bottom:10px}.hv-conversion{margin-top:28px}}
