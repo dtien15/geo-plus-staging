@@ -1,5 +1,58 @@
 /* Trang chu: cac section noi dung (sau hero). Chi nap o Trang chu, moi quy tac gan voi .gp-home. */
 
+/* B2B flow: explanation, services, reasons, process, evidence, self-service. */
+.gp.gp-home .gx-how-journey{margin-top:48px}
+.gp.gp-home .gx-how-journey>h3{font-size:24px;line-height:1.35;margin-bottom:24px}
+.gp.gp-home .gx-service-links{display:flex;flex-wrap:wrap;gap:0 28px}
+.gp.gp-home .gx-reasons-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:72px;align-items:start}
+.gp.gp-home .gx-reasons-visual{position:sticky;top:110px;overflow:hidden;border-radius:24px;aspect-ratio:4/5}
+.gp.gp-home .gx-reasons-visual img{display:block;width:100%;height:100%;object-fit:cover;object-position:47% center}
+.gp.gp-home .gx-reasons-lead{font-size:16px;line-height:1.75;margin:22px 0 30px}
+.gp.gp-home .gx-reasons-list{list-style:none;margin:0;padding:0}
+.gp.gp-home .gx-reasons-list li{display:grid;grid-template-columns:28px 1fr;gap:18px;padding:22px 0;border-top:1px solid var(--hs-line)}
+.gp.gp-home .gx-reasons-list li>span{font-size:12px;color:var(--hs-blue);font-weight:700;padding-top:5px}
+.gp.gp-home .gx-reasons-list h3{font-size:22px;line-height:1.3;margin-bottom:8px}
+.gp.gp-home .gx-reasons-list p{font-size:15px;line-height:1.7;margin-bottom:10px}
+.gp.gp-home .gx-reasons-list a{font-size:14px;color:var(--hs-blue);font-weight:650;text-underline-offset:4px}
+.gp.gp-home .gx-process-standalone .gx-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.gp.gp-home .gx-process-standalone .gx-steps::before{display:none}
+.gp.gp-home .gx-process-standalone .gx-steps li{display:block;padding:0}
+.gp.gp-home .gx-process-standalone .gx-step-body{padding-top:24px}
+.gp.gp-home .gx-process-standalone .gx-step-get{border-radius:12px;line-height:1.6}
+.gp.gp-home .gx-report-section{background:#fff}
+.gp.gp-home .gx-report-section .gx-report{position:relative;top:auto}
+.gp.gp-home .gx-measure-copy>p{font-size:16px;line-height:1.8;margin:24px 0}
+.gp.gp-home .gx-measure-list{list-style:none;margin:30px 0;padding:0;display:grid;gap:24px}
+.gp.gp-home .gx-measure-list b{display:block;font-size:19px;line-height:1.4;margin-bottom:6px}
+.gp.gp-home .gx-measure-list span{display:block;font-size:15px;line-height:1.75;color:var(--hs-text)}
+.gp.gp-home .gx-measure-copy .gx-measure-limit{font-size:13px;border-left:3px solid var(--hs-blue);padding-left:16px}
+.gp.gp-home .gx-home-tools{background:var(--hs-soft)}
+.gp.gp-home .gx-home-tools .gp-text-link{display:inline-block;margin-top:18px}
+.gp.gp-home .gx-tool-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.gp.gp-home .gx-tool-list a{display:flex;flex-direction:column;height:100%;color:var(--hs-ink);text-decoration:none}
+.gp.gp-home .gx-tool-preview{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:24px;min-height:170px;border:1px solid #d4e2f3;border-radius:20px;background:#fff;padding:28px;color:var(--hs-blue);transition:transform .25s ease}
+.gp.gp-home .gx-tool-preview .px-glyph{width:38px;height:38px}
+.gp.gp-home .gx-tool-preview span{font:12px/1.6 ui-monospace,Consolas,monospace;color:#496682}
+.gp.gp-home .gx-tool-list h3{font-size:23px;line-height:1.3;margin:24px 0 12px}
+.gp.gp-home .gx-tool-list p{font-size:15px;line-height:1.75;margin:0 0 20px}
+.gp.gp-home .gx-tool-open{display:flex;justify-content:space-between;gap:12px;margin-top:auto;padding-top:16px;border-top:1px solid var(--hs-line);color:var(--hs-blue);font-size:14px;font-weight:650}
+.gp.gp-home .gx-tool-open i{font-style:normal}
+.gp.gp-home .gx-tool-list a:hover .gx-tool-preview{transform:translateY(-3px)}
+@media(max-width:1100px){.gp.gp-home .gx-reasons-layout{gap:40px}.gp.gp-home .gx-tool-list{gap:20px}}
+@media(max-width:760px){
+ .gp.gp-home .gx-reasons-layout,.gp.gp-home .gx-process-standalone .gx-steps,.gp.gp-home .gx-tool-list{grid-template-columns:1fr;gap:30px}
+ .gp.gp-home .gx-reasons-visual{position:static;aspect-ratio:4/3}
+ .gp.gp-home .gx-reasons-list h3{font-size:20px}
+ .gp.gp-home .gx-how-journey{margin-top:32px}
+ .gp.gp-home .gx-how-journey>h3{font-size:22px}
+ .gp.gp-home .gx-process-standalone .gx-steps li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:18px}
+ .gp.gp-home .gx-process-standalone .gx-step-num{width:48px;height:48px}
+ .gp.gp-home .gx-process-standalone .gx-step-body{padding-top:4px}
+ .gp.gp-home .gx-process-standalone .gx-step-get{display:block;white-space:normal}
+ .gp.gp-home .gx-tool-preview{min-height:140px}
+}
+@media(prefers-reduced-motion:reduce){.gp.gp-home .gx-tool-preview{transition:none}}
+
 .gp.gp-home{--hs-ink:#102333;--hs-text:#3f5568;--hs-soft:#f5f8fb;--hs-line:#dfe8f0;--hs-navy:#0f2738;--hs-blue:#0b57d0;--hs-tint:#e8f0fe}
 .gp.gp-home .gp-section:not(.gx-industries) p{color:var(--hs-text)}
 /* section-spacing.css dat padding qua #main-content; premium.css ep mau eyebrow bang !important */
