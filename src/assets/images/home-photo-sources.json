@@ -1,0 +1,16 @@
+{
+  "license": "Unsplash License",
+  "licenseUrl": "https://unsplash.com/license",
+  "usage": "Ảnh minh họa công việc và lĩnh vực; không phải nhân sự, văn phòng hoặc kết quả dự án GEO PLUS.",
+  "photos": [
+    {"files":"geo-analysis-{640,1280}.webp","author":"Carlos Muza","source":"https://unsplash.com/photos/laptop-computer-on-glass-top-table-hpjSkU2UYSU","role":"Phân tích dữ liệu website"},
+    {"files":"geo-writing-{640,1280}.webp","author":"Kaitlyn Baker","source":"https://unsplash.com/photos/person-using-laptop-vZJdYl5JVXY","role":"Biên tập nội dung"},
+    {"files":"geo-collaboration-{640,1280}.webp","author":"Vitaly Gariev","source":"https://unsplash.com/photos/two-colleagues-discussing-data-on-a-laptop-screen-1FzEg5g7vt0","role":"Đối chiếu dữ liệu và kế hoạch"},
+    {"file":"industry-real-retail.webp","author":"Polina Kuzovkova","source":"https://unsplash.com/photos/clothes-hanging-on-a-rack-in-a-boutique-pt3EBzQcxP0","role":"Bán lẻ"},
+    {"file":"industry-real-education.webp","author":"Jaykumar Bherwani","source":"https://unsplash.com/photos/students-studying-together-at-a-long-table-Dg8WzlOE1as","role":"Giáo dục"},
+    {"file":"industry-real-property.webp","author":"Long Chung","source":"https://unsplash.com/photos/row-of-modern-apartment-buildings-under-a-clear-sky-KKmMBhWfV_s","role":"Bất động sản"},
+    {"file":"industry-real-hospitality.webp","author":"Rosemary Media","source":"https://unsplash.com/photos/a-swimming-pool-in-a-resort-6pvIAIoipIU","role":"Du lịch và khách sạn"},
+    {"file":"industry-real-healthcare.webp","author":"Nappy","source":"https://unsplash.com/photos/a-doctor-holding-a-stethoscope-m6uT_NJKHTo","role":"Y tế"},
+    {"file":"industry-real-b2b.webp","author":"Ben Spray","source":"https://unsplash.com/photos/two-men-sitting-at-a-table-working-on-laptops-gEvMA8O6Et4","role":"B2B và phần mềm"}
+  ]
+}

@@ -244,7 +244,7 @@ export function renderFooter({ homePhotoCredit = false } = {}) {
           <span>© 2026 ${escapeHtml(SITE.brandName)}. Bảo lưu mọi quyền.</span>
           <nav aria-label="Liên kết phụ">${supportHtml}<a href="/llms.txt">llms.txt</a><a href="/sitemap.xml">Sitemap</a></nav>
         </div>
-        ${homePhotoCredit ? '<p class="foot-photo-credit">Ảnh bàn làm việc: <a href="https://commons.wikimedia.org/wiki/File:Tabel_day_1_(Unsplash).jpg" rel="noopener">Jan Kahánek</a> · CC0.</p>' : ''}
+        ${homePhotoCredit ? '<p class="foot-photo-credit">Ảnh minh họa: Carlos Muza, Kaitlyn Baker, Vitaly Gariev, Polina Kuzovkova, Jaykumar Bherwani, Long Chung, Rosemary Media, Nappy và Ben Spray / <a href="https://unsplash.com/license" rel="noopener">Unsplash</a>.</p>' : ''}
       </div>
     </footer>
   `;
