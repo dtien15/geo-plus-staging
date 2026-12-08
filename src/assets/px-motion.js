@@ -14,12 +14,18 @@
   var SELF = (document.currentScript && document.currentScript.src) || '';
   var ASSETS = window.PX_ASSETS || (SELF ? SELF.replace(/px-motion\.js(\?.*)?$/, '') : '/assets/');
   if (reduce) return;
-  document.documentElement.classList.add('js-motion');
 
   function onVisible(el, cb, opts) {
     var io = new IntersectionObserver(function (en) { en.forEach(function (x) { cb(x.isIntersecting, x.target); }); }, opts || { threshold: 0 });
     io.observe(el); return io;
   }
+
+  // Editorial pages restore only the shared CTA background, not all legacy motion.
+  if (document.documentElement.dataset.design === 'geo-editorial') {
+    document.querySelectorAll('.px .pxcta').forEach(stars);
+    return;
+  }
+  document.documentElement.classList.add('js-motion');
 
   /* ---------- 3. Tieu de theo tu ---------- */
   function splitWords(h) {

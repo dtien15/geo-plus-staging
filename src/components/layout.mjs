@@ -320,7 +320,7 @@ export function renderLayout({
   ${renderFooter()}
   <script src="/assets/main.js" defer></script>
   <script src="/assets/tien/site.js" defer></script>${scripts}
-  ${originalDesign ? '<script src="/assets/premium.js" defer></script><script src="/assets/px-motion.js" defer></script>' : '<script src="/assets/taste-design.js" defer></script>'}
+  ${originalDesign ? '<script src="/assets/premium.js" defer></script><script src="/assets/px-motion.js" defer></script>' : '<script src="/assets/taste-design.js" defer></script><script src="/assets/px-motion.js" defer></script>'}
 </body>
 </html>
 `;
