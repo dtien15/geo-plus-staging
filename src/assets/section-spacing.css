@@ -1,6 +1,5 @@
 /* Shared vertical rhythm. Loaded last; card and article spacing stay local. */
-:root{--section-space:80px}
-@media(max-width:760px){:root{--section-space:48px}}
+:root{--section-space:50px}
 
 /* Each page family keeps its own layout, with the same outer section spacing. */
 #main-content .gp-section,
