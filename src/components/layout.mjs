@@ -279,7 +279,7 @@ export function renderLayout({
     .join('\n  ');
 
   return `<!DOCTYPE html>
-<html lang="${escapeHtml(SITE.language)}" data-design="geo-editorial" data-type="service">
+<html lang="${escapeHtml(SITE.language)}" data-design="${canonicalPath === '/' ? 'geo-original' : 'geo-editorial'}" data-type="service">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -305,21 +305,20 @@ export function renderLayout({
   <link rel="stylesheet" href="/assets/premium.css">
   <link rel="stylesheet" href="/assets/px.css">
   <link rel="stylesheet" href="/assets/section-spacing.css">
-  <link rel="stylesheet" href="/assets/taste-design.css">
-  ${canonicalPath === '/' ? '<link rel="stylesheet" href="/assets/home-v2.css">' : ''}
+  ${canonicalPath === '/' ? '' : '<link rel="stylesheet" href="/assets/taste-design.css">'}
   ${schemaTags}
 </head>
-<body class="geo-editorial" data-page="${canonicalPath === '/' ? 'home' : canonicalPath.split('/').filter(Boolean)[0]}">
+<body${canonicalPath === '/' ? '' : ' class="geo-editorial"'} data-page="${canonicalPath === '/' ? 'home' : canonicalPath.split('/').filter(Boolean)[0]}">
   <div class="scroll-progress" aria-hidden="true"></div>
   ${renderHeader(canonicalPath)}
   ${renderBreadcrumb(breadcrumbs, { showOnHome: showBreadcrumbOnHome })}
-  <main id="main-content"${canonicalPath === '/' ? ' class="tp gp gx gp-home home-v2"' : ''}>
+  <main id="main-content">
     ${content}
   </main>
-  ${renderFooter({ homePhotoCredit: canonicalPath === '/' })}
+  ${renderFooter()}
   <script src="/assets/main.js" defer></script>
   <script src="/assets/tien/site.js" defer></script>${scripts}
-  <script src="/assets/taste-design.js" defer></script>
+  ${canonicalPath === '/' ? '<script src="/assets/premium.js" defer></script><script src="/assets/px-motion.js" defer></script>' : '<script src="/assets/taste-design.js" defer></script>'}
 </body>
 </html>
 `;
