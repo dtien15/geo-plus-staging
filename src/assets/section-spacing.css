@@ -1,5 +1,7 @@
 /* Shared vertical rhythm. Loaded last; card and article spacing stay local. */
-:root{--section-space:50px}
+:root{--section-space:100px}
+/* Only the homepage video hero uses the compact outer spacing. */
+#main-content .hx-video{--section-space:50px}
 
 /* Each page family keeps its own layout, with the same outer section spacing. */
 #main-content .gp-section,
