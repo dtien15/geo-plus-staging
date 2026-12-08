@@ -120,7 +120,7 @@ function run() {
     }
 
     // Assets and form actions must also stay inside the deployed repository path.
-    for (const [, , href] of html.matchAll(/\b(src|action)="(\/(?!\/)[^"]*)"/g)) {
+    for (const [, , href] of html.matchAll(/\b(src|action|poster)="(\/(?!\/)[^"]*)"/g)) {
       const local = routePath(href.split(/[?#]/)[0]);
       const target = local.endsWith('/') ? path.join(DIST, local.slice(1), 'index.html') : path.join(DIST, local.slice(1));
       assert.ok(fs.existsSync(target), `Broken asset/form target ${href} in ${file}`);

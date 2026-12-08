@@ -20,7 +20,7 @@ export function routePath(href) {
   return href.slice(BASE_PATH.length);
 }
 export function prepareHtml(html) {
-  return html.replace(/\b(href|src|action)="(\/(?!\/)[^"]*)"/g,
+  return html.replace(/\b(href|src|action|poster)="(\/(?!\/)[^"]*)"/g,
     (_, attribute, href) => `${attribute}="${publicPath(href)}"`)
     .replace(/\bsrcset="([^"]*)"/g, (_, candidates) =>
       `srcset="${candidates.replace(/(^|,\s*)(\/(?!\/)[^\s,]+)/g,
