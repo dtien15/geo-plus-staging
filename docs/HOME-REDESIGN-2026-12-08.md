@@ -46,3 +46,7 @@ Kết quả được cập nhật sau vòng rà cuối. Quy chuẩn một sectio
 - Layout checker tại 1440×900, 1024×768, 820×1180, 768×1024, 390×844: overflowX=false ở cả năm kích thước; không phát hiện spill/overlap trong lượt này. Đã xem ảnh hero mobile và desktop, khối bàn giao, quy trình và CTA.
 - Các phát hiện khác của layout checker chưa được coi là PASS: edge-left (82), bleed-one-side (5), hero-fold (6), neighbour (21), neighbour-ground (4), screen-height (10), screen-short (29), sparse (2). Cạnh text ở các cột và band ngành tràn viền là bố cục theo brief; các quy tắc ép section đúng một màn hình không áp dụng cho nhịp nội dung 80/48 đã yêu cầu. Đây không phải chứng nhận đạt toàn bộ kit.
 - Form tiếp tục dùng chức năng hiện tại; không có backend mới, tracking hay dịch vụ nhận dữ liệu bên ngoài.
+
+### Đường dẫn responsive trên Pages
+
+Bổ sung xử lý srcset trong prepareHtml để mọi kích thước ảnh đều có BASE_PATH. Test mới đã bắt được lỗi URL /assets/images/... nằm ngoài /geo-plus-staging trước khi sửa. Sau sửa, build + test xanh ở cả gốc localhost và BASE_PATH của Pages; kiểm tra từng candidate ảnh tồn tại trong dist.

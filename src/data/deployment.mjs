@@ -21,5 +21,8 @@ export function routePath(href) {
 }
 export function prepareHtml(html) {
   return html.replace(/\b(href|src|action)="(\/(?!\/)[^"]*)"/g,
-    (_, attribute, href) => `${attribute}="${publicPath(href)}"`);
+    (_, attribute, href) => `${attribute}="${publicPath(href)}"`)
+    .replace(/\bsrcset="([^"]*)"/g, (_, candidates) =>
+      `srcset="${candidates.replace(/(^|,\s*)(\/(?!\/)[^\s,]+)/g,
+        (_, separator, href) => `${separator}${publicPath(href)}`)}"`);
 }

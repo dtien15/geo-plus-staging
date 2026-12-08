@@ -100,6 +100,16 @@ function run() {
       checkedImages += 1;
     }
 
+    // Responsive candidates need the same deployment prefix and asset checks as src.
+    for (const [, candidates] of html.matchAll(/\bsrcset="([^"]*)"/g)) {
+      for (const candidate of candidates.split(',')) {
+        const src = candidate.trim().split(/\s+/)[0];
+        if (!src.startsWith('/') || src.startsWith('//')) continue;
+        const local = routePath(src.split(/[?#]/)[0]);
+        assert.ok(fs.existsSync(path.join(DIST, local.replace(/^\/+/, ''))), `Broken responsive image ${src} in ${file}`);
+      }
+    }
+
     // Valid JSON-LD
     const schemaRegex = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g;
     let schemaMatch;
