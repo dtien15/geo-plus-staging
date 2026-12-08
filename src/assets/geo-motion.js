@@ -4,7 +4,8 @@
   const gsap=window.gsap,media=gsap.matchMedia();
   media.add('(prefers-reduced-motion: no-preference)',()=>{
     const loops=[];
-    gsap.from('.gx-hero-copy > *',{y:24,opacity:0,duration:.8,stagger:.11,ease:'power3.out',clearProps:'all'});
+    const heroParts=root.querySelectorAll('.gx-hero-copy > *');
+    if(heroParts.length)gsap.from(heroParts,{y:24,opacity:0,duration:.8,stagger:.11,ease:'power3.out',clearProps:'all'});
     const blocks=Array.from(root.querySelectorAll('.gx-heading,.gx-value-grid article,.gx-search-demo,.gx-principle-strip article,.gx-next-cards a,.gp-audit-entry,.gp-integrated,.gp-module,.gx-workflow article,.gp-service-faq,.gx-close,.gx-evidence,.gx-use-card,.gx-choice-row,.gx-delivery-board,.gx-svc-feature,.gx-svc-item,.gx-steps li,.gx-report,.gx-learn-card'));
     const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(!e.isIntersecting)return;gsap.from(e.target,{y:28,opacity:0,duration:.75,ease:'power2.out',clearProps:'all'});observer.unobserve(e.target)}),{threshold:.1});blocks.forEach(el=>observer.observe(el));
     const loop=(target,make)=>{const el=root.querySelector(target);if(!el)return;const tl=make(el);tl.pause();loops.push({el,tl,visible:false});};

@@ -288,6 +288,7 @@ export function renderLayout({
   <meta name="page-type" content="service">
   <meta name="site-kind" content="other">
   <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <title>${escapeHtml(title)}</title>
   <meta name="description" content="${escapeHtml(description)}">
   <meta name="robots" content="${ROBOTS_META}">
