@@ -189,7 +189,7 @@ export function renderHeader(currentPath = '/') {
         <a class="nav-cta" href="${CONTACT_HREF}"${currentPath === CONTACT_HREF ? ' aria-current="page"' : ''}>Liên hệ</a>
         </nav>
         <div class="nav-scrim" aria-hidden="true"></div>
-        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><i aria-hidden="true"></i>Menu</button>
+        <button class="menu-btn" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="site-nav"><i aria-hidden="true"></i></button>
       </div>
     </header>
   `;
