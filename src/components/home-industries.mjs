@@ -1,16 +1,16 @@
 import { escapeHtml as e } from './layout.mjs';
 
 const industries = [
-  { image: 'retail', label: 'Bán lẻ & thương mại điện tử', href: '/giai-phap-theo-nganh/thuong-mai-dien-tu/', alt: 'Mẫu minh họa người bán hàng quản lý cửa hàng trực tuyến' },
-  { image: 'hospitality', label: 'Du lịch & khách sạn', href: '/giai-phap-theo-nganh/du-lich-khach-san/', alt: 'Mẫu minh họa sảnh khách sạn ven biển và hồ bơi' },
-  { image: 'education', label: 'Giáo dục & đào tạo', href: '/giai-phap-theo-nganh/giao-duc-y-te/', alt: 'Mẫu minh họa giảng viên hướng dẫn học viên trưởng thành' },
-  { image: 'b2b', label: 'Dịch vụ B2B & phần mềm', href: '/giai-phap-theo-nganh/b2b-saas/', alt: 'Mẫu minh họa đội ngũ doanh nghiệp trao đổi về phần mềm' },
-  { image: 'healthcare', label: 'Y tế & chăm sóc sức khỏe', href: '/giai-phap-theo-nganh/giao-duc-y-te/', alt: 'Mẫu minh họa bác sĩ trao đổi với người đến tư vấn' },
-  { image: 'property', label: 'Bất động sản', href: '/giai-phap-theo-nganh/bat-dong-san-tai-chinh/', alt: 'Mẫu minh họa khu căn hộ với sân vườn và lối đi' },
+  { image: 'retail', label: 'Bán lẻ & thương mại điện tử', href: '/giai-phap-theo-nganh/thuong-mai-dien-tu/', alt: 'Quần áo được trưng bày trên giá trong cửa hàng bán lẻ' },
+  { image: 'hospitality', label: 'Du lịch & khách sạn', href: '/giai-phap-theo-nganh/du-lich-khach-san/', alt: 'Hồ bơi và các tòa nhà trong khu nghỉ dưỡng' },
+  { image: 'education', label: 'Giáo dục & đào tạo', href: '/giai-phap-theo-nganh/giao-duc-y-te/', alt: 'Nhóm sinh viên cùng học tại bàn trong thư viện' },
+  { image: 'b2b', label: 'Dịch vụ B2B & phần mềm', href: '/giai-phap-theo-nganh/b2b-saas/', alt: 'Hai người cùng làm việc trên laptop tại bàn' },
+  { image: 'healthcare', label: 'Y tế & chăm sóc sức khỏe', href: '/giai-phap-theo-nganh/giao-duc-y-te/', alt: 'Bác sĩ mặc áo blouse cầm ống nghe' },
+  { image: 'property', label: 'Bất động sản', href: '/giai-phap-theo-nganh/bat-dong-san-tai-chinh/', alt: 'Các tòa nhà căn hộ dưới bầu trời trong xanh' },
 ];
 
 function card(item) {
-  return `<li><a class="gx-industry-card" href="${e(item.href)}"><img src="/assets/images/industry-${item.image}.webp" alt="${e(item.alt)}" width="720" height="480" loading="lazy" decoding="async"><h3>${e(item.label)}</h3></a></li>`;
+  return `<li><a class="gx-industry-card" href="${e(item.href)}"><img src="/assets/images/industry-real-${item.image}.webp" alt="${e(item.alt)}" width="720" height="480" loading="lazy" decoding="async"><h3>${e(item.label)}</h3></a></li>`;
 }
 
 export function renderHomeIndustries() {
