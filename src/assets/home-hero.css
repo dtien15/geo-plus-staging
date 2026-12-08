@@ -1,4 +1,5 @@
 /* Reference-led split hero; scoped to the homepage. */
+@media(max-width:760px){.hv-copy{text-align:center}.gp .hx-video .hv-lead{margin-inline:auto}.hv-form{text-align:left}.hv-service-link{justify-content:center}}
 .hx-video{position:relative;isolation:isolate;overflow:hidden;color:#102333;background:#f5f5f1;border-bottom:1px solid #e5e6e2;font-family:"Be Vietnam Pro",system-ui,sans-serif}
 .hx-video *{box-sizing:border-box}
 .hx-video::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(90deg,#10233306 1px,transparent 1px);background-size:145px 100%}
