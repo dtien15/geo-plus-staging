@@ -1,8 +1,11 @@
 /* Trang chu: cac section noi dung (sau hero). Chi nap o Trang chu, moi quy tac gan voi .gp-home. */
 
 .gp.gp-home{--hs-ink:#102333;--hs-text:#3f5568;--hs-soft:#f5f8fb;--hs-line:#dfe8f0;--hs-navy:#0f2738;--hs-blue:#0b57d0;--hs-tint:#e8f0fe}
-.gp.gp-home .gp-section p{color:var(--hs-text)}
-.gp.gp-home .gx-industries{margin:0}
+.gp.gp-home .gp-section:not(.gx-industries) p{color:var(--hs-text)}
+/* section-spacing.css dat padding qua #main-content; premium.css ep mau eyebrow bang !important */
+#main-content .gp.gp-home .gx-industries{margin:0;padding-top:56px}
+.gp.gp-home .gx-industries .gx-industry-heading>.gp-eyebrow{color:#fff!important;opacity:.8}
+@media (max-width:760px){#main-content .gp.gp-home .gx-industries{padding-top:44px}}
 
 /* ---------- Van de thuong gap ---------- */
 .gp.gp-home .gx-use-grid{gap:22px}
