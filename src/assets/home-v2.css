@@ -1,0 +1,180 @@
+/* Home: a service consultancy, led by type and the actual scope of the work.
+   One shared frame and 80/48px section rhythm. Industry rails remain independent. */
+.home-v2{--hp-ink:#102333;--hp-muted:#3f5565;--hp-line:#d9e2e9;--hp-surface:#f3f6f8}
+#main-content.home-v2 :is(.hp-section,.hp-hero){padding-block:var(--section-space);margin:0}
+.geo-editorial .home-v2 :is(h1,h2,h3){font-weight:600;letter-spacing:-.035em}
+.geo-editorial .home-v2 h1{font-size:clamp(48px,5.2vw,76px);line-height:1.07;margin:0;text-wrap:initial}
+.geo-editorial .home-v2 h2{font-size:clamp(32px,3.4vw,49px);line-height:1.15;margin:0;text-wrap:balance}
+.geo-editorial .home-v2 h3{font-size:25px;line-height:1.25;margin:0}
+.geo-editorial .home-v2 p{font-size:16px;line-height:1.8;color:var(--hp-muted);margin:0}
+.geo-editorial .home-v2 em{font-style:normal;color:#0b57d0}
+.geo-editorial .home-v2 .hp-kicker{color:#0b57d0;font-size:12px;font-weight:600;line-height:1.5;letter-spacing:.08em;text-transform:uppercase;margin-bottom:24px}
+.hp-kicker>span{padding-inline:10px;color:#8296a7}
+.hp-hero{background:#fff;border-bottom:1px solid var(--hp-line)}
+.hp-hero-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:56px 80px;align-items:end}
+.hp-hero-aside{padding-bottom:6px}
+.geo-editorial .home-v2 .hp-lead{font-size:17px;line-height:1.8}
+.hp-actions{display:flex;align-items:flex-start;flex-direction:column;gap:14px;margin-top:28px}
+.home-v2 .hp-text-link{display:inline-flex;align-items:center;gap:18px;min-height:44px;color:#0b57d0;font-size:14px;font-weight:600;text-decoration:none;text-underline-offset:6px}
+.home-v2 .hp-text-link:hover{text-decoration:underline}
+.hp-text-link>span{transition:transform .2s ease;font-size:20px}
+.hp-text-link:hover>span{transform:translate(2px,-2px)}
+.hp-platforms{grid-column:1/-1;display:flex;align-items:center;gap:30px;border-top:1px solid var(--hp-line);padding-top:28px}
+.geo-editorial .home-v2 .hp-platforms>p{font-size:13px;line-height:1.6;max-width:175px}
+.hp-platforms ul{display:flex;align-items:center;gap:26px;list-style:none;padding:0;margin:0;flex:1;justify-content:center}
+.hp-platforms li{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;white-space:nowrap}
+.hp-platforms .ai-logo{width:26px;height:26px;flex:none}
+.hp-platforms>a{font-size:13px;min-height:44px;display:inline-flex;align-items:center;gap:14px;font-weight:600;text-decoration:none;white-space:nowrap}
+.hp-context-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:100px;align-items:start}
+.hp-heading>p:last-child{margin-top:26px;max-width:45ch}
+.hp-situations article{display:grid;grid-template-columns:32px minmax(0,1fr);gap:24px;padding:28px 0;border-bottom:1px solid var(--hp-line)}
+.hp-situations article:first-child{padding-top:0}
+.hp-situations article h3{font-size:24px}
+.hp-situations article p{margin:14px 0 10px}
+.hp-line-icon{display:inline-flex;color:#0b57d0}
+.hp-line-icon svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.6}
+.hp-offer{background:var(--hp-surface)}
+.hp-section-head{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:100px;align-items:end;margin-bottom:48px}
+.hp-section-head>p{max-width:49ch}
+.hp-services{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.hp-services>a{display:flex;flex-direction:column;align-items:start;border-top:2px solid #0b57d0;padding-top:24px;text-decoration:none;color:var(--hp-ink);transition:transform .25s ease}
+.hp-services>a:hover{transform:translateY(-2px)}
+.hp-services h3{font-size:25px;margin:24px 0 14px;min-height:2.5em}
+.hp-services p{font-size:15px;flex:1}
+.hp-service-more{display:flex;align-items:center;gap:22px;color:#0b57d0;font-size:13px;font-weight:600;min-height:44px;margin-top:20px}
+.hp-handover-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:100px;align-items:center}
+.hp-document{background:#f3f6fa;border:1px solid #d9e2e9;padding:38px;position:relative;border-radius:4px}
+.hp-document-top{display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:10px;letter-spacing:.06em;color:#526a7b;border-bottom:1px solid #cad7e2;padding-bottom:20px}
+.hp-document-top>span:first-child{font-size:15px;font-weight:700;letter-spacing:-.025em;color:#102333}
+.hp-document-title{padding:38px 0}
+.hp-document-title>span{display:block;color:#53697b;font-size:12px;margin-bottom:14px}
+.geo-editorial .home-v2 .hp-document-title>p{font-family:var(--f-display);font-size:42px;line-height:1.12;letter-spacing:-.035em;color:#0b57d0;font-weight:600}
+.hp-document ol{list-style:none;padding:0;margin:0;background:white;border:1px solid #d9e2e9}
+.hp-document li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:18px;padding:21px;border-bottom:1px solid #d9e2e9}
+.hp-document li:last-child{border:0}
+.hp-document li>span{font-size:11px;color:#0b57d0;padding-top:2px}
+.hp-document b{font-size:15px;font-weight:600;display:block;line-height:1.4}
+.hp-document small{font-size:11px;color:#526a7b;line-height:1.65;display:block;margin-top:6px}
+.hp-document-foot{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:26px;color:#526a7b;font-size:11px}
+.hp-document-foot svg{width:24px;height:24px;fill:none;stroke:#0b57d0;stroke-width:1.6}
+.hp-handover-copy>p:not(.hp-kicker){margin-top:24px}
+.hp-handover-copy ul{list-style:none;padding:0;margin:28px 0 16px}
+.hp-handover-copy li{padding:18px 0;border-top:1px solid var(--hp-line)}
+.hp-handover-copy li b{display:block;font-size:18px;font-weight:600;margin-bottom:7px}
+.hp-handover-copy li>span{display:block;color:var(--hp-muted);font-size:15px;line-height:1.7}
+.home-v2 .gx-industries h2{font-size:42px}
+.hp-process-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:80px;align-items:stretch}
+.hp-process-photo{overflow:hidden;border-radius:4px;min-height:400px}
+.hp-process-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:45% 50%;transition:transform .7s ease}
+.hp-process-photo:hover img{transform:scale(1.025)}
+.hp-process-steps{list-style:none;padding:0;margin:0;display:flex;flex-direction:column}
+.hp-process-steps li{padding:27px 0;border-top:1px solid var(--hp-line);flex:1}
+.hp-process-steps li:first-child{padding-top:0;border:0}
+.hp-process-steps li:last-child{padding-bottom:0}
+.hp-process-steps li>span{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#0b57d0;display:block;margin-bottom:12px}
+.hp-process-steps h3{font-size:25px;margin-bottom:14px}
+.hp-process-steps p{font-size:15px;max-width:50ch}
+.hp-measure{background:var(--hp-surface)}
+.hp-measure-grid{display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:start}
+.hp-measure-grid .hp-limit{font-size:13px;margin:24px 0 14px;padding-top:20px;border-top:1px solid #cad8e4}
+.home-v2 .hp-faq{background:#fff}
+.home-v2 .hp-faq .pxf-side{position:static}
+.hp-close-inner{background:#102333;color:#fff;padding:54px 56px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:64px;align-items:center;border-radius:4px}
+.geo-editorial .home-v2 .hp-close h2{color:#fff;font-size:46px}
+.geo-editorial .home-v2 .hp-close .hp-kicker{color:#b7d0f5}
+.geo-editorial .home-v2 .hp-close-inner p:not(.hp-kicker){color:#d0dee9;margin-top:20px;max-width:52ch}
+.hp-close-actions{display:flex;flex-direction:column;align-items:stretch;gap:14px}
+.hp-close-actions .hp-text-link{color:white;justify-content:space-between;border-bottom:1px solid #526a7b;padding:8px 0}
+.geo-editorial .home-v2 .hp-photo-credit{font-size:11px;color:#53697b;text-align:right;margin-top:18px}
+.hp-photo-credit a{color:inherit}
+@media(min-width:761px) and (max-width:1150px){
+ .hp-hero-grid{grid-template-columns:1.3fr 1fr;gap:44px}
+ .geo-editorial .home-v2 h1{font-size:56px}
+ .hp-context-grid,.hp-handover-grid,.hp-section-head,.hp-measure-grid{gap:50px}
+ .hp-platforms{flex-wrap:wrap;gap:20px}.hp-platforms ul{gap:20px}
+ .hp-platforms>a{margin-left:auto}
+ .hp-process-grid{gap:44px}.hp-document{padding:28px}.hp-document-title{padding:28px 0}
+ .hp-close-inner{padding:40px;gap:36px}
+}
+@media(max-width:900px){
+ .hp-hero-grid{grid-template-columns:1fr;gap:32px}.hp-hero-title br{display:none}
+ .hp-hero-aside{max-width:680px}.hp-actions{flex-direction:row;align-items:center;flex-wrap:wrap;gap:12px 24px}
+ .hp-platforms{margin-top:6px}.hp-platforms ul{flex-wrap:wrap;justify-content:start}.hp-platforms>p{max-width:none}
+ .hp-services{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px}
+ .hp-services h3{min-height:0}
+}
+@media(max-width:760px){
+ .geo-editorial .home-v2 h1{font-size:43px;line-height:1.12;letter-spacing:-.04em}
+ .geo-editorial .home-v2 h2{font-size:32px}
+ .geo-editorial .home-v2 h3{font-size:23px}
+ .geo-editorial .home-v2 .hp-kicker{font-size:10px;margin-bottom:20px}
+ .geo-editorial .home-v2 .hp-lead{font-size:16px}
+ .hp-actions{align-items:stretch;flex-direction:column;margin-top:24px;gap:10px}
+ .hp-actions .tbtn{width:100%}.hp-actions .hp-text-link{justify-content:space-between}
+ .hp-platforms{display:grid;gap:20px;padding-top:24px}
+ .hp-platforms ul{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}
+ .hp-platforms li{font-size:11px;white-space:normal}.hp-platforms .ai-logo{width:23px;height:23px}
+ .hp-platforms>a{margin-left:0}
+ .hp-context-grid,.hp-handover-grid,.hp-section-head,.hp-process-grid,.hp-measure-grid{grid-template-columns:1fr;gap:32px}
+ .hp-heading>p:last-child{margin-top:20px}
+ .hp-situations article{gap:16px;grid-template-columns:24px minmax(0,1fr);padding:24px 0}
+ .hp-line-icon svg{width:24px;height:24px}
+ .hp-section-head{margin-bottom:30px}
+ .hp-services{grid-template-columns:1fr;gap:28px}
+ .hp-services>a{display:grid;grid-template-columns:28px minmax(0,1fr);gap:0 18px;padding-top:24px}
+ .hp-services h3{font-size:24px;margin:0}.hp-services p,.hp-service-more{grid-column:2}
+ .hp-services p{margin-top:14px}.hp-service-more{margin-top:10px}
+ .hp-handover-copy{grid-row:1}.hp-document{padding:24px}
+ .geo-editorial .home-v2 .hp-document-title>p{font-size:34px}
+ .hp-document-title{padding:28px 0}.hp-document-top{font-size:8px;gap:8px}
+ .hp-document li{padding:16px;gap:12px}.hp-document small{font-size:10px}
+ .hp-process-photo{min-height:0;aspect-ratio:4/3}.hp-process-photo img{height:100%}
+ .hp-process-steps li{padding:24px 0}.hp-process-steps li:first-child{padding-top:0}
+ .hp-close-inner{grid-template-columns:1fr;gap:28px;padding:30px 24px}
+ .geo-editorial .home-v2 .hp-close h2{font-size:31px}
+ .geo-editorial .home-v2 .hp-photo-credit{text-align:left;font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){.home-v2 *{animation:none!important;transition:none!important}}
+.home-v2 .hp-questions{grid-column:1/-1;display:grid;grid-template-columns:.9fr 1.1fr;gap:100px;background:#f3f6f8;padding:32px;margin-top:8px}
+.home-v2 .hp-questions .hp-kicker{margin-bottom:18px}
+.hp-question-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.hp-question-tabs button{border:1px solid #cad8e4;background:#fff;color:#102333;border-radius:4px;padding:10px 16px;font:600 13px/1.5 var(--f-body);min-height:44px;cursor:pointer}
+.hp-question-tabs button[aria-pressed=true]{background:#0b57d0;border-color:#0b57d0;color:white}
+.home-v2 .hp-question-panels h3{font-size:24px;margin:0 0 14px}
+.hp-question-panels article[hidden]{display:none}
+.hp-question-panels article+article{margin-top:24px}
+.hp-question-panels article[hidden]+article{margin-top:0}
+@media(max-width:1000px){.home-v2 .hp-questions{gap:40px}}
+@media(max-width:760px){.home-v2 .hp-questions{grid-template-columns:1fr;gap:28px;padding:24px 20px}.home-v2 .hp-question-panels h3{font-size:23px}}
+/* The hero shows the work: an audit outline, without invented scores or results. */
+.home-v2 .hp-hero-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:40px 64px}
+.geo-editorial .home-v2 h1{font-size:clamp(46px,4.5vw,65px)}
+.home-v2 .hp-hero-title .hp-lead{margin-top:26px;max-width:57ch;font-size:16px}
+.home-v2 .hp-hero-title .hp-actions{flex-direction:row;align-items:center;gap:16px 24px;flex-wrap:wrap}
+.home-v2 .hp-platforms{justify-content:space-between;padding-top:24px}
+.geo-editorial .home-v2 .hp-platforms>p{max-width:none;font-size:13px}
+.hp-audit-preview{background:#0b57d0;padding:28px;border-radius:4px;position:relative}
+.hp-audit-paper{background:white;padding:30px;border-radius:2px}
+.hp-audit-brand{display:flex;justify-content:space-between;align-items:center;gap:14px;border-bottom:1px solid #d9e2e9;padding-bottom:20px}
+.hp-audit-brand b{color:#102333;font-size:17px;letter-spacing:-.04em}
+.hp-audit-brand>span{color:#526a7b;font-size:9px;font-weight:600;letter-spacing:.06em}
+.geo-editorial .home-v2 .hp-audit-title{font-family:var(--f-display);font-size:34px;line-height:1.13;font-weight:600;letter-spacing:-.035em;color:#102333;margin:26px 0}
+.geo-editorial .home-v2 .hp-audit-caption{font-size:11px;color:#526a7b;margin:0 0 12px}
+.hp-audit-engines{display:grid;grid-template-columns:1fr 1fr;gap:12px;list-style:none;padding:0;margin:0 0 28px}
+.hp-audit-engines li{display:flex;align-items:center;gap:9px;font-size:11px;font-weight:600;color:#102333}
+.hp-audit-engines svg{width:22px;height:22px;flex:none}
+.hp-audit-items>div{padding:15px 0;border-top:1px solid #d9e2e9;display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;align-items:start}
+.hp-audit-items span{font-size:11px;color:#526a7b}
+.hp-audit-items b{font-size:12px;font-weight:600;line-height:1.6}
+.hp-audit-bottom{margin-top:20px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:10px;color:#526a7b}
+.hp-audit-bottom svg{width:24px;height:24px;fill:none;stroke:#0b57d0;stroke-width:1.6;flex:none}
+@media(max-width:1100px) and (min-width:901px){.home-v2 .hp-hero-grid{gap:36px}.geo-editorial .home-v2 h1{font-size:51px}.hp-audit-preview{padding:20px}.hp-audit-paper{padding:24px}.hp-audit-items>div{grid-template-columns:1fr;gap:5px}}
+@media(max-width:900px){.home-v2 .hp-hero-grid{grid-template-columns:1fr}.home-v2 .hp-hero-aside{width:100%;max-width:680px;margin-inline:auto}}
+@media(max-width:760px){.geo-editorial .home-v2 h1{font-size:41px}.home-v2 .hp-hero-title .hp-actions{flex-direction:column;align-items:stretch;gap:10px}.hp-audit-preview{padding:18px}.hp-audit-paper{padding:22px}.geo-editorial .home-v2 .hp-audit-title{font-size:30px}.hp-audit-brand{gap:8px}.hp-audit-brand b{font-size:15px}.hp-audit-brand>span{font-size:8px}.hp-audit-items>div{grid-template-columns:1fr;gap:5px}.home-v2 .hp-platforms{gap:10px}}
+.geo-editorial .home-v2 .hp-services h3{font-size:25px;margin:24px 0 14px;min-height:2.5em}
+.geo-editorial .home-v2 .hp-process-steps h3{margin-bottom:14px}
+.home-v2 .hp-context-grid{row-gap:40px}
+@media(max-width:760px){.geo-editorial .home-v2 .hp-services h3{font-size:24px;margin:0;min-height:0}.home-v2 .hp-context-grid{row-gap:32px}}
+.geo-editorial .home-v2 .hp-situations article p{margin:14px 0 10px}
+.geo-editorial .home-v2 .hp-measure-grid .hp-limit{font-size:13px;margin:24px 0 14px}
+@media(max-width:760px){.geo-editorial .home-v2 .hp-services p{margin-top:14px}}

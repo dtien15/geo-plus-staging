@@ -206,7 +206,7 @@ function renderFootItem(item) {
 /**
  * Footer dung chung (giao dien ban Audit): thuong hieu, lien he, du 6 nhom trang va trang ho tro.
  */
-export function renderFooter() {
+export function renderFooter({ homePhotoCredit = false } = {}) {
   const groupsHtml = ALL_SILO_GROUPS.map(
     (group) => `
           <div>
@@ -244,6 +244,7 @@ export function renderFooter() {
           <span>© 2026 ${escapeHtml(SITE.brandName)}. Bảo lưu mọi quyền.</span>
           <nav aria-label="Liên kết phụ">${supportHtml}<a href="/llms.txt">llms.txt</a><a href="/sitemap.xml">Sitemap</a></nav>
         </div>
+        ${homePhotoCredit ? '<p class="foot-photo-credit">Ảnh bàn làm việc: <a href="https://commons.wikimedia.org/wiki/File:Tabel_day_1_(Unsplash).jpg" rel="noopener">Jan Kahánek</a> · CC0.</p>' : ''}
       </div>
     </footer>
   `;
@@ -305,16 +306,17 @@ export function renderLayout({
   <link rel="stylesheet" href="/assets/px.css">
   <link rel="stylesheet" href="/assets/section-spacing.css">
   <link rel="stylesheet" href="/assets/taste-design.css">
+  ${canonicalPath === '/' ? '<link rel="stylesheet" href="/assets/home-v2.css">' : ''}
   ${schemaTags}
 </head>
 <body class="geo-editorial" data-page="${canonicalPath === '/' ? 'home' : canonicalPath.split('/').filter(Boolean)[0]}">
   <div class="scroll-progress" aria-hidden="true"></div>
   ${renderHeader(canonicalPath)}
   ${renderBreadcrumb(breadcrumbs, { showOnHome: showBreadcrumbOnHome })}
-  <main id="main-content">
+  <main id="main-content"${canonicalPath === '/' ? ' class="tp gp gx gp-home home-v2"' : ''}>
     ${content}
   </main>
-  ${renderFooter()}
+  ${renderFooter({ homePhotoCredit: canonicalPath === '/' })}
   <script src="/assets/main.js" defer></script>
   <script src="/assets/tien/site.js" defer></script>${scripts}
   <script src="/assets/taste-design.js" defer></script>
