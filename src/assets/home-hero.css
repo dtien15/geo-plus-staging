@@ -11,7 +11,8 @@
 .gp .hx-video .hv-lead{font-size:18px;line-height:1.75;max-width:48ch;margin:32px 0 0;color:#3f5568}
 .hv-conversion{margin-top:52px}
 .hv-form{display:flex;align-items:center;gap:8px;width:100%;padding:7px 7px 7px 22px;border:1px solid #d9dedf;border-radius:99px;background:#fff;box-shadow:0 2px 4px #10233304}
-.hv-form:focus-within{outline:2px solid #0b57d0;outline-offset:3px}
+.hv-form:focus-within{border-color:#111;outline:0;box-shadow:0 0 0 1px #111}
+#main-content .hv-form input:focus,#main-content .hv-form input:focus-visible{outline:0;box-shadow:none;border:0}
 .hv-form input{flex:1;width:0;min-width:0;min-height:44px;font:400 15px/1.4 "Be Vietnam Pro",system-ui,sans-serif;border:0;outline:0;background:transparent;color:#102333}
 .hv-form input::placeholder{color:#52636c;opacity:1}
 .hv-form .tbtn{flex:none;white-space:nowrap;min-height:48px;box-shadow:none}
