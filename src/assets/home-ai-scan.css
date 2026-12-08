@@ -1,0 +1,60 @@
+/* Trang chu: section "AI doc thay gi?" (dai website mau qua vach quet). JS: home-ai-scan.js */
+.gp.gp-home .gs-section{--gs-cw:560px;--gs-ch:350px;--gs-gap:56px;position:relative;background:#fff;overflow:hidden}
+.gp.gp-home .gs-section .gx-heading{margin-bottom:26px}
+
+.gs-stage{position:relative;height:calc(var(--gs-ch) + 128px);opacity:0;transition:opacity .7s ease;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%)}
+.gs-stage.is-ready{opacity:1}
+.gs-stage[hidden]{display:none}
+
+.gs-line{position:absolute;left:0;top:68px;display:flex;gap:var(--gs-gap);will-change:transform;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+@media(min-width:641px){.gs-line{cursor:grab}.gs-stage.is-dragging .gs-line{cursor:grabbing}}
+.gs-wrap{position:relative;flex:0 0 var(--gs-cw);width:var(--gs-cw);height:var(--gs-ch)}
+.gs-card{position:absolute;inset:0;border-radius:22px;overflow:hidden}
+
+/* Lop giao dien khach thay */
+.gs-card--page{background:#0f2738;box-shadow:0 24px 60px -28px rgba(15,39,56,.55);clip-path:inset(0 0 0 0)}
+.gs-card--page img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.gs-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,24,38,.45) 0,rgba(9,24,38,0) 32%,rgba(9,24,38,.15) 55%,rgba(9,24,38,.78) 100%)}
+.gs-nav{position:absolute;left:18px;right:18px;top:16px;display:flex;align-items:center;gap:18px;padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.92);font:500 12.5px/1.2 "Be Vietnam Pro",system-ui,sans-serif;color:#496682}
+.gs-nav b{margin-right:auto;color:#0f2738;font-weight:700;font-size:13.5px}
+.gs-hero{position:absolute;left:26px;right:26px;bottom:24px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.gs-hero b{max-width:15em;color:#fff;font:600 clamp(20px,2vw,27px)/1.18 "Bricolage Grotesque","Be Vietnam Pro",system-ui,sans-serif;letter-spacing:-.015em}
+.gs-hero span{padding:9px 16px;border-radius:999px;background:#fff;color:#0b57d0;font:600 13px/1 "Be Vietnam Pro",system-ui,sans-serif}
+
+/* Lop phan chu AI doc duoc */
+.gs-card--code{clip-path:inset(0 100% 0 0);background:
+  repeating-linear-gradient(180deg,rgba(155,240,214,.035) 0 1px,transparent 1px 4px),
+  radial-gradient(120% 90% at 100% 0,rgba(47,123,255,.22),transparent 60%),#0b1d2e;
+  box-shadow:inset 0 0 0 1px rgba(155,240,214,.16)}
+.gs-code{position:absolute;inset:0;display:grid;grid-template-columns:1.45fr 1fr;gap:22px;padding:26px 28px;animation:gsGlitch 4.2s steps(1) infinite}
+.gs-code pre{margin:0;overflow:hidden;white-space:pre-wrap;word-break:break-word;font:12.5px/1.7 ui-monospace,"Cascadia Mono",Consolas,monospace;color:#b9cde6}
+.gs-code .t{color:#7fb0ff}.gs-code .a{color:#9bf0d6}
+.gs-code .gs-notes{padding-left:18px;border-left:1px dashed rgba(155,240,214,.3);color:#9bf0d6}
+@keyframes gsGlitch{0%,93%,100%{transform:none;opacity:1}94%{transform:translateX(1px);opacity:.86}96%{transform:translateX(-1px)}}
+
+.gs-canvas{position:absolute;left:0;top:48px;width:100%;height:calc(var(--gs-ch) + 40px);pointer-events:none;z-index:3}
+
+/* Nhan hai ben vach + bo dem */
+.gs-meter{position:absolute;left:50%;top:0;z-index:4;transform:translateX(-50%);display:inline-flex;align-items:center;gap:10px;white-space:nowrap;padding:9px 18px;border-radius:999px;background:#fff;border:1px solid #d6e3f7;box-shadow:0 14px 34px -16px rgba(11,87,208,.45);font:500 13px/1 "Be Vietnam Pro",system-ui,sans-serif;color:#496682}
+.gs-meter b{min-width:3.1em;text-align:center;font:700 19px/1 ui-monospace,"Cascadia Mono",Consolas,monospace;font-variant-numeric:tabular-nums;color:#0b57d0}
+.gs-labels{position:absolute;left:0;right:0;bottom:6px;z-index:4;display:grid;grid-template-columns:1fr 1fr;gap:56px;font:600 12px/1.3 "Be Vietnam Pro",system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#496682}
+.gs-labels span:first-child{text-align:right}
+
+.gs-foot{display:flex;flex-direction:column;align-items:center;gap:18px;margin-top:22px;text-align:center}
+.gp.gp-home .gs-section .gs-note{margin:0;font-size:13px;color:#5d7389}
+.gs-note[hidden]{display:none}
+
+@media(max-width:1000px){.gp.gp-home .gs-section{--gs-cw:460px;--gs-ch:292px;--gs-gap:44px}.gs-code{grid-template-columns:1.3fr 1fr;padding:22px;gap:16px}.gs-code pre{font-size:11px}}
+@media(max-width:640px){
+  .gp.gp-home .gs-section{--gs-cw:300px;--gs-ch:200px;--gs-gap:30px}
+  .gs-stage{height:calc(var(--gs-ch) + 118px)}
+  .gs-line{top:62px}.gs-canvas{top:44px}
+  .gs-card{border-radius:16px}
+  .gs-nav{left:10px;right:10px;top:10px;gap:10px;padding:7px 11px;font-size:10.5px}.gs-nav b{font-size:11.5px}.gs-nav span:nth-of-type(n+2){display:none}
+  .gs-hero{left:14px;right:14px;bottom:14px;gap:9px}.gs-hero b{font-size:16px}.gs-hero span{padding:7px 12px;font-size:11px}
+  .gs-code{grid-template-columns:1fr;padding:14px 16px}.gs-code pre{font-size:9.5px;line-height:1.6}.gs-code .gs-notes{display:none}
+  .gs-meter{padding:8px 14px;font-size:11.5px;gap:8px}.gs-meter b{font-size:16px}
+  .gs-labels{gap:28px;font-size:10px;letter-spacing:.04em}
+}
+@media(prefers-reduced-motion:reduce){.gs-stage{transition:none}.gs-code{animation:none}}
