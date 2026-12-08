@@ -20,8 +20,7 @@ export function renderHomeAiScan() {
 <div class="gs-line"></div>
 <canvas class="gs-canvas"></canvas>
 <div class="gs-labels"><span>Phần chữ AI đọc được</span><span>Giao diện khách nhìn thấy</span></div>
-<div class="gs-meter"><span>AI trả lời được</span><b class="gs-count">0/0</b><span>câu khách hay hỏi</span></div>
 </div>
-<div class="gp-shell gs-foot"><p class="gs-note" data-ai-scan-note hidden>Minh họa với website mẫu, không phải khách hàng thật.</p><a class="gp-text-link" href="/dich-vu-geo/audit-ai-visibility/">Kiểm tra website dưới góc nhìn của AI</a></div>
+<div class="gp-shell gs-foot"><a class="gp-text-link" href="/dich-vu-geo/audit-ai-visibility/">Kiểm tra website dưới góc nhìn của AI</a></div>
 </section>`;
 }

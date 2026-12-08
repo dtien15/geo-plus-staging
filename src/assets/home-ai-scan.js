@@ -2,7 +2,6 @@
    - Moi the co 2 lop chong nhau: giao dien (.gs-card--page) va phan chu AI doc (.gs-card--code).
      Khi the di qua vach, clip-path cat dan: ben trai vach hien chu, ben phai vach hien giao dien.
    - <canvas> ve vach sang va hat pixel ban ra tu vach; hat day len khi co the dang qua vach.
-   - Bo dem "AI tra loi duoc x/y cau khach hoi" tang theo phan the da quet.
    - Desktop: keo de cuon, tha ra troi theo quan tinh roi cham lai toc do nen.
    - Chi chay khi section trong man hinh va tab dang hien; giam chuyen dong thi dung yen mot khung.
    Du lieu duoi day la website MAU de minh hoa, khong phai khach hang that. */
@@ -11,9 +10,8 @@
   if (!stage) return;
   const line = stage.querySelector('.gs-line');
   const canvas = stage.querySelector('.gs-canvas');
-  const countEl = stage.querySelector('.gs-count');
   const tpl = stage.querySelector('template[data-ai-scan-imgs]');
-  if (!line || !canvas || !countEl || !tpl) return;
+  if (!line || !canvas || !tpl) return;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const img = {};
@@ -57,8 +55,6 @@
   const cards = [...line.children].map((wrap, i) => ({ wrap, page: wrap.firstElementChild, code: wrap.lastElementChild, data: seq[i], base: 0, state: '' }));
 
   stage.hidden = false;
-  const note = document.querySelector('[data-ai-scan-note]');
-  if (note) note.hidden = false;
 
   /* ---------------- Vach quet + hat sang (canvas) ---------------- */
   const COLORS = ['#0b57d0', '#2f7bff', '#2f7bff', '#5b9bff', '#9bf0d6', '#cfe0ff'];
@@ -138,7 +134,7 @@
   const wrapPos = () => { while (m.pos <= -m.total) m.pos += m.total; while (m.pos > 0) m.pos -= m.total; };
   function applyScan() {
     const zL = m.width / 2 - SCAN / 2, zR = m.width / 2 + SCAN / 2;
-    let active = false, best = -1, bestIdx = -1;
+    let active = false;
     for (let i = 0; i < cards.length; i += 1) {
       const c = cards[i], left = m.pos + c.base, right = left + m.cw;
       if (left < zR && right > zL) {
@@ -147,19 +143,11 @@
         c.page.style.clipPath = `inset(0 0 0 ${(passedL / m.cw) * 100}%)`;
         c.code.style.clipPath = `inset(0 ${100 - (passedR / m.cw) * 100}% 0 0)`;
         c.state = 'scan';
-        const prog = Math.min(1, passedL / m.cw);
-        if (prog > best) { best = prog; bestIdx = i; }
       } else if (right <= zL) {
         if (c.state !== 'code') { c.state = 'code'; c.page.style.clipPath = 'inset(0 0 0 100%)'; c.code.style.clipPath = 'inset(0 0 0 0)'; }
       } else if (c.state !== 'page') {
         c.state = 'page'; c.page.style.clipPath = 'inset(0 0 0 0)'; c.code.style.clipPath = 'inset(0 100% 0 0)';
       }
-    }
-    if (bestIdx >= 0) {
-      const d = cards[bestIdx].data;
-      const val = Math.round(best * d.found);
-      const key = bestIdx * 100 + val;
-      if (key !== m.shown) { m.shown = key; countEl.textContent = `${val}/${d.total}`; }
     }
     return active;
   }
