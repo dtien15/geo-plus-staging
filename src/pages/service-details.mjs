@@ -2,6 +2,7 @@ import { SITE, GEO_SERVICES, LIVE_ROUTES } from '../data/site.mjs';
 import { PRICING_PACKAGES, SPECIALIZED_SERVICE_PRICING, PRICING_APPROVED, pending, priceOf, unitOf } from '../data/pricing.mjs';
 import { SERVICE_CONTENT, SERVICE_FIT } from '../data/page-content.mjs';
 import { renderLayout, escapeHtml, absoluteUrl, buildFaqSchema } from '../components/layout.mjs';
+import { hasServiceHeroVisual, renderServiceHeroVisual } from '../components/service-hero-visuals.mjs';
 import {
   pxHero,
   pxVisual,
@@ -77,7 +78,7 @@ export function renderServiceDetailPage(service) {
       { label: isFullPackage ? 'Bảng giá gói' : 'Xem chi phí', href: priceHref, primary: false },
     ],
     chips: [priceData ? pending(`Từ ${priceData.price}`, '') : '', ...(c.facts || []).slice(0, 1).map(([, v]) => v)].filter(Boolean),
-    visual: service.slug === 'schema-entity' ? pxVisual('schema', { question: c.question }) : `<img class="taste-hero-photo" src="/assets/images/${isFullPackage ? 'industry-b2b' : 'geo-helpful-content'}.webp" alt="Minh họa ${escapeHtml(service.name)}" width="720" height="480">`,
+    visual: hasServiceHeroVisual(service.slug) ? renderServiceHeroVisual(service.slug) : service.slug === 'schema-entity' ? pxVisual('schema', { question: c.question }) : `<img class="taste-hero-photo" src="/assets/images/${isFullPackage ? 'industry-b2b' : 'geo-helpful-content'}.webp" alt="Minh họa ${escapeHtml(service.name)}" width="720" height="480">`,
     nav: [
       { label: 'Trả lời nhanh', href: '#tra-loi-nhanh' },
       { label: 'Khi nào cần', href: '#dau-hieu' },
@@ -188,6 +189,7 @@ export function renderServiceDetailPage(service) {
     title: `${service.name} | Dịch vụ GEO - ${SITE.brandName}`,
     description: service.shortDesc,
     canonicalPath: service.href,
+    ...(hasServiceHeroVisual(service.slug) ? { head: '<link rel="stylesheet" href="/assets/service-hero.css">', scripts: '<script src="/assets/service-hero.js" defer></script>' } : {}),
     activePath: '/dich-vu-geo/',
     breadcrumbs: [
       { label: 'Trang chủ', href: '/' },
