@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
-import { SITE, SILO_GROUPS, LIVE_ROUTES, REDIRECTS, isLiveHref } from '../src/data/site.mjs';
+import { SITE, GEO_SERVICES, SILO_GROUPS, LIVE_ROUTES, REDIRECTS, isLiveHref } from '../src/data/site.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST = path.resolve(__dirname, '..', 'dist');
@@ -82,7 +82,7 @@ function run() {
     assert.ok(html.includes('<link rel="canonical"'), `Missing canonical link in ${file}`);
     assert.ok(html.includes('<meta property="og:image"'), `Missing og:image in ${file}`);
     assert.ok(html.includes('<meta name="twitter:card"'), `Missing twitter:card in ${file}`);
-    assert.ok(html.includes('<html lang="vi">'), `Missing lang="vi" in ${file}`);
+    assert.ok(/<html\b[^>]*\blang="vi"[^>]*>/i.test(html), `Missing lang="vi" in ${file}`);
     // Staging: moi trang phai noindex (tru khi build voi ALLOW_INDEX=1)
     assert.ok(html.includes(`<meta name="robots" content="${ROBOTS_META}">`), `Wrong robots meta in ${file}`);
 
@@ -155,6 +155,16 @@ function run() {
     assert.ok(pageHtml.includes('aria-label="Breadcrumb"'), `Missing visual Breadcrumb on ${route}`);
     assert.ok(pageHtml.includes('"@type":"BreadcrumbList"'), `Missing BreadcrumbList schema on ${route}`);
   }
+
+  // Consolidation must be complete across live routes, menu and redirects.
+  assert.equal(GEO_SERVICES.length, 4, 'Expected four customer-facing GEO services');
+  const serviceMenu = SILO_GROUPS.find(g => g.id === 'dich-vu-geo');
+  assert.equal(serviceMenu.children.length, 4, 'Service menu must contain exactly four services');
+  for (const slug of ['llms-txt-crawl-ai', 'digital-pr-brand-mentions', 'theo-doi-trich-dan-ai']) {
+    const oldRoute = `/dich-vu-geo/${slug}/`;
+    assert.ok(!LIVE_ROUTES.includes(oldRoute) && LIVE_ROUTES.includes(REDIRECTS[oldRoute]), `Missing consolidation redirect for ${oldRoute}`);
+  }
+  assert.ok(!serviceMenu.children.some(item => item.badge), 'Unexpected service menu badge');
 
   // Verify Homepage -> /dich-vu-geo/ & Audit entry links
   assert.ok(homeHtml.includes(`href="${publicPath('/dich-vu-geo/')}"`), 'Home missing link to /dich-vu-geo/');

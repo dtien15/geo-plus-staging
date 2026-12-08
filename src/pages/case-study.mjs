@@ -9,7 +9,7 @@ const CASE_PATTERNS = [
     situation: 'Trang tính năng dựng bằng JavaScript nặng, chưa có llms.txt và chưa có bảng so sánh tính năng.',
     action: 'Dựng sẵn HTML cho các trang chính, thêm /llms.txt, chuẩn hóa schema SoftwareApplication và bảng so sánh.',
     verify: 'Kiểm tra bot AI đọc được nội dung trang dịch vụ, theo dõi trích dẫn trên bộ câu hỏi so sánh nhà cung cấp.',
-    serviceHref: '/dich-vu-geo/llms-txt-crawl-ai/',
+    serviceHref: '/dich-vu-geo/schema-entity/',
   },
   {
     sector: 'Thương mại điện tử',
@@ -148,9 +148,9 @@ export function renderCaseStudyHubPage() {
 
 export function renderCaseStudySectorPage() {
   const rows = [
-    ['/giai-phap-theo-nganh/thuong-mai-dien-tu/', 'Thương mại điện tử', 'Thiếu schema sản phẩm chi tiết và bảng so sánh chọn mua', [['/dich-vu-geo/schema-entity/', 'Schema & Entity'], ['/dich-vu-geo/toi-uu-noi-dung-cho-ai/', 'Tối ưu nội dung cho AI']]],
-    ['/giai-phap-theo-nganh/b2b-saas/', 'B2B và phần mềm SaaS', 'Tài liệu kỹ thuật khó thu thập hoặc thiếu trang so sánh giải pháp', [['/dich-vu-geo/llms-txt-crawl-ai/', 'llms.txt & crawl AI'], ['/dich-vu-geo/audit-ai-visibility/', 'Audit AI Visibility']]],
-    ['/giai-phap-theo-nganh/giao-duc-y-te/', 'Giáo dục · Y tế', 'Thiếu hồ sơ chuyên gia và nguồn tham khảo rõ ràng', [['/dich-vu-geo/schema-entity/', 'Schema & Entity'], ['/dich-vu-geo/digital-pr-brand-mentions/', 'Digital PR & brand mentions']]],
+    ['/giai-phap-theo-nganh/thuong-mai-dien-tu/', 'Thương mại điện tử', 'Thiếu schema sản phẩm chi tiết và bảng so sánh chọn mua', [['/dich-vu-geo/schema-entity/', 'Tối ưu kỹ thuật GEO'], ['/dich-vu-geo/toi-uu-noi-dung-cho-ai/', 'Tối ưu nội dung cho AI']]],
+    ['/giai-phap-theo-nganh/b2b-saas/', 'B2B và phần mềm SaaS', 'Tài liệu kỹ thuật khó thu thập hoặc thiếu trang so sánh giải pháp', [['/dich-vu-geo/schema-entity/', 'llms.txt & crawl AI'], ['/dich-vu-geo/audit-ai-visibility/', 'Audit AI Visibility']]],
+    ['/giai-phap-theo-nganh/giao-duc-y-te/', 'Giáo dục · Y tế', 'Thiếu hồ sơ chuyên gia và nguồn tham khảo rõ ràng', [['/dich-vu-geo/schema-entity/', 'Tối ưu kỹ thuật GEO'], ['/dich-vu-geo/goi-geo-tron-goi/', 'GEO trọn gói · Digital PR']]],
     ['/giai-phap-theo-nganh/du-lich-khach-san/', 'Du lịch – khách sạn', 'Thông tin phụ thuộc trang đặt phòng trung gian, thiếu dữ liệu địa điểm đồng bộ', [['/dich-vu-geo/goi-geo-tron-goi/', 'Gói GEO trọn gói']]],
     ['/giai-phap-theo-nganh/bat-dong-san-tai-chinh/', 'Bất động sản · Tài chính', 'Thông số dự án, điều kiện sản phẩm thiếu bảng chuẩn nên dễ bị nêu sai', [['/dich-vu-geo/toi-uu-noi-dung-cho-ai/', 'Tối ưu nội dung cho AI']]],
   ];
@@ -240,8 +240,8 @@ export function renderCaseStudyMarketPage() {
       ${pxCards(
         [
           { icon: 'layers', title: 'Gói GEO trọn gói', text: 'Làm đồng bộ phần kỹ thuật, nội dung, uy tín và đo lường trong một lộ trình.', href: '/dich-vu-geo/goi-geo-tron-goi/', more: 'Xem dịch vụ' },
-          { icon: 'net', title: 'Digital PR & brand mentions', text: 'Xây nhắc tên từ nguồn uy tín tại từng thị trường.', href: '/dich-vu-geo/digital-pr-brand-mentions/', more: 'Xem dịch vụ' },
-          { icon: 'chart', title: 'Theo dõi trích dẫn AI', text: 'Bộ câu hỏi và báo cáo riêng cho từng ngôn ngữ.', href: '/dich-vu-geo/theo-doi-trich-dan-ai/', more: 'Xem dịch vụ' },
+          { icon: 'net', title: 'Digital PR & brand mentions', text: 'Xây nhắc tên từ nguồn uy tín tại từng thị trường.', href: '/dich-vu-geo/goi-geo-tron-goi/', more: 'Xem dịch vụ' },
+          { icon: 'chart', title: 'Theo dõi trích dẫn AI', text: 'Bộ câu hỏi và báo cáo riêng cho từng ngôn ngữ.', href: '/dich-vu-geo/goi-geo-tron-goi/', more: 'Xem dịch vụ' },
         ],
         { cols: 3 }
       )}`,

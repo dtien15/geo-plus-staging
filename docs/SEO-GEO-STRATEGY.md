@@ -63,7 +63,7 @@ Sáu silo, tối đa 3 cấp URL:
 
 | # | Silo | Hub | Vai trò |
 | --- | --- | --- | --- |
-| 1 | Dịch vụ GEO | `/dich-vu-geo/` | Thương mại: 7 dịch vụ, lối vào Audit |
+| 1 | Dịch vụ GEO | `/dich-vu-geo/` | Thương mại: 4 dịch vụ, lối vào Audit |
 | 2 | Bảng giá GEO | `/bang-gia-geo/` | Giao dịch: minh bạch chi phí, cặp với dịch vụ |
 | 3 | Hệ sinh thái | `/giai-phap-theo-nganh/` | Thương mại theo ngành (5 ngành) |
 | 4 | Kiến thức GEO | `/kien-thuc/` | Thông tin: nơi đặt bài cluster |
@@ -83,7 +83,7 @@ Sáu silo, tối đa 3 cấp URL:
 
 ## 4. Topic Cluster và liên kết nội bộ
 
-**Mô hình Pillar – Cluster.** Mỗi dịch vụ là một *pillar* (ý định thương mại); các bài hướng dẫn trong silo Kiến thức là *cluster* (ý định thông tin) trả lời câu hỏi cụ thể. Có 7 cụm tương ứng 7 dịch vụ, tổng 25 bài cluster dự kiến — danh sách đầy đủ và trạng thái từng bài ở [`SILO-TOPIC-CLUSTER-MAP.md`](SILO-TOPIC-CLUSTER-MAP.md).
+**Mô hình Pillar – Cluster.** Mỗi dịch vụ là một *pillar* (ý định thương mại); các bài hướng dẫn trong silo Kiến thức là *cluster* (ý định thông tin) trả lời câu hỏi cụ thể. Có 4 cụm pillar tương ứng 4 dịch vụ, tổng 25 bài cluster dự kiến — danh sách đầy đủ và trạng thái từng bài ở [`SILO-TOPIC-CLUSTER-MAP.md`](SILO-TOPIC-CLUSTER-MAP.md).
 
 **Vì sao làm cụm:** cho công cụ tìm kiếm và AI thấy website phủ chủ đề *đến nơi đến chốn* (topical authority), thay vì vài trang rời rạc; đồng thời tạo đường dẫn tự nhiên từ câu hỏi thông tin đến dịch vụ.
 
@@ -257,7 +257,7 @@ Mục tiêu: để AI và công cụ tìm kiếm thấy thương hiệu được
 - Làm nghiên cứu từ khóa (§6) và chạy baseline bộ prompt chuẩn.
 
 **Ngày 31–60: nội dung và E-E-A-T**
-- Hoàn thiện 7 trang dịch vụ + trang giá theo chuẩn §7.
+- Hoàn thiện 4 trang dịch vụ + trang giá theo chuẩn §7.
 - Viết cụm bài ưu tiên 1–3 trong bản đồ (chi phí, thời gian, vì sao không được nhắc, schema, llms.txt).
 - Thêm hồ sơ tác giả thật, trang Về chúng tôi, phương pháp làm việc.
 - Thay nội dung mẫu bằng case study thật (khi có sự đồng ý của khách).

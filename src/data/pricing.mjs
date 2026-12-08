@@ -207,3 +207,7 @@ export const ECOSYSTEM_INDUSTRIES = {
     recommendedPriceHref: '/bang-gia-geo/goi-geo-tron-goi/',
   },
 };
+
+SPECIALIZED_SERVICE_PRICING['schema-entity'].whatWeDo = ["Kiểm tra bot, robots.txt, HTML và các trang ưu tiên", "Thống nhất thông tin doanh nghiệp và triển khai schema phù hợp", "Sửa cấu hình được duyệt, đối chiếu sau triển khai và hướng dẫn cập nhật", "Bổ sung llms.txt khi thuộc phạm vi; không hứa vị trí trên AI"];
+// Consolidation changes the technical scope, not its unapproved price. Reapprove before enabling published prices.
+SPECIALIZED_SERVICE_PRICING['schema-entity'].outcomes = ['Cấu hình truy cập, HTML và mã schema theo phạm vi đã duyệt', 'Biên bản kiểm tra trước–sau và hướng dẫn cập nhật; llms.txt khi phù hợp'];

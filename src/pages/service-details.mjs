@@ -18,8 +18,8 @@ import {
   pxFit,
 } from '../components/px.mjs';
 
-const UPDATED = '2026-12-07';
-const UPDATED_VI = '07/12/2026';
+const UPDATED = '2026-12-08';
+const UPDATED_VI = '08/12/2026';
 
 /* Cong cu mien phi lien quan tung dich vu (chi trang dang phat hanh). */
 const SERVICE_TOOLS = {
@@ -69,7 +69,7 @@ export function renderServiceDetailPage(service) {
   const faqs = c.faqs;
 
   const hero = pxHero({
-    eyebrow: `Dịch vụ GEO · ${service.priorityTag}`,
+    eyebrow: 'Dịch vụ GEO',
     title: c.titleHtml,
     lead: service.shortDesc,
     actions: [
@@ -77,7 +77,7 @@ export function renderServiceDetailPage(service) {
       { label: isFullPackage ? 'Bảng giá gói' : 'Xem chi phí', href: priceHref, primary: false },
     ],
     chips: [priceData ? pending(`Từ ${priceData.price}`, '') : '', ...(c.facts || []).slice(0, 1).map(([, v]) => v)].filter(Boolean),
-    visual: pxVisual(c.visual, { question: c.question }),
+    visual: service.slug === 'schema-entity' ? pxVisual('schema', { question: c.question }) : `<img class="taste-hero-photo" src="/assets/images/${isFullPackage ? 'industry-b2b' : 'geo-helpful-content'}.webp" alt="Minh họa ${escapeHtml(service.name)}" width="720" height="480">`,
     nav: [
       { label: 'Trả lời nhanh', href: '#tra-loi-nhanh' },
       { label: 'Khi nào cần', href: '#dau-hieu' },
@@ -169,7 +169,7 @@ export function renderServiceDetailPage(service) {
       id: 'dich-vu-khac',
       tone: 'soft',
       inner: `${pxHead({ eyebrow: 'Dịch vụ liên quan', title: 'Nên làm kèm <em>với việc gì?</em>', lead: 'Các hạng mục có thể hỗ trợ nhau. Chỉ chọn thêm phần việc phù hợp với hiện trạng và nguồn lực của doanh nghiệp.' })}
-      ${pxCards(siblings.map((s) => ({ thumb: s.slug, tag: s.priorityTag, title: s.name, text: s.shortDesc, href: s.href, more: 'Xem dịch vụ' })), { cols: 3 })}
+      ${pxCards(siblings.map((s) => ({ thumb: s.slug, tag: s.priorityTag, title: s.name, text: s.shortDesc, href: s.href, more: 'Xem dịch vụ' })), { cols: Math.min(3, siblings.length) })}
       <p class="px-byline">Đơn vị chịu trách nhiệm nội dung: đội ngũ ${escapeHtml(SITE.brandName)} · Cập nhật ${UPDATED_VI} · <a href="/dich-vu-geo/">Xem tất cả dịch vụ GEO</a></p>`,
     })}
 

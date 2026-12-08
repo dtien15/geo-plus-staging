@@ -45,7 +45,7 @@ const AUDIT_FAQS = [
   {
     question: `Sau khi audit, ${brand} có hỗ trợ triển khai không?`,
     answer: `Có. Bạn có thể tự triển khai theo lộ trình trong báo cáo, hoặc để ${brand} thực hiện qua gói GEO trọn gói hay từng dịch vụ riêng như tối ưu nội dung cho AI, schema và entity, llms.txt và crawl AI.`,
-    answerHtml: `Có. Bạn có thể tự triển khai theo lộ trình trong báo cáo, hoặc để ${escapeHtml(brand)} thực hiện qua <a href="/dich-vu-geo/goi-geo-tron-goi/">gói GEO trọn gói</a> hay từng dịch vụ riêng như <a href="/dich-vu-geo/toi-uu-noi-dung-cho-ai/">tối ưu nội dung cho AI</a>, <a href="/dich-vu-geo/schema-entity/">chuẩn hóa thông tin doanh nghiệp</a>, <a href="/dich-vu-geo/llms-txt-crawl-ai/">kiểm tra quyền truy cập website</a>.`,
+    answerHtml: `Có. Bạn có thể tự triển khai theo lộ trình trong báo cáo, hoặc để ${escapeHtml(brand)} thực hiện qua <a href="/dich-vu-geo/goi-geo-tron-goi/">gói GEO trọn gói</a> hay từng dịch vụ riêng như <a href="/dich-vu-geo/toi-uu-noi-dung-cho-ai/">tối ưu nội dung cho AI</a>, <a href="/dich-vu-geo/schema-entity/">chuẩn hóa thông tin doanh nghiệp</a>, <a href="/dich-vu-geo/schema-entity/">kiểm tra quyền truy cập website</a>.`,
   },
 ].map(f => ({ ...f, answer: f.answerHtml ? f.answerHtml.replace(/<[^>]+>/g, '') : f.answer }));
 

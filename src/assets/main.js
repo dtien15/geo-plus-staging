@@ -75,7 +75,7 @@
   // 3. Smooth Scroll Reveal with grid stagger
   const revealItems = Array.from(document.querySelectorAll('[data-reveal]'));
   if (revealItems.length) {
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reducedMotion = document.documentElement.dataset.design === 'geo-editorial' || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reducedMotion || !('IntersectionObserver' in window)) {
       revealItems.forEach((el) => el.classList.add('is-visible'));
     } else {
@@ -130,7 +130,7 @@
 
     const isAuto = widget.getAttribute('data-tabs') === 'auto';
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (isAuto && !reducedMotion) {
+    if (isAuto && !reducedMotion && document.documentElement.dataset.design !== 'geo-editorial') {
       let paused = false;
       widget.addEventListener('mouseenter', () => {
         paused = true;

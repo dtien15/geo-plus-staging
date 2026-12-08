@@ -7,7 +7,7 @@
 
 ```
 Trang chủ  /
-├── Silo 1  Dịch vụ GEO        /dich-vu-geo/             hub; 7 trang dịch vụ, mỗi trang là PILLAR của một cụm
+├── Silo 1  Dịch vụ GEO        /dich-vu-geo/             hub; 4 trang dịch vụ, mỗi trang là PILLAR của một cụm
 ├── Silo 2  Bảng giá GEO       /bang-gia-geo/            hub; 2 trang giá cặp với dịch vụ
 ├── Silo 3  Giải pháp theo ngành       /giai-phap-theo-nganh/            hub; 5 trang ngành /giai-phap-theo-nganh/<nganh>/
 ├── Silo 4  Kiến thức GEO      /kien-thuc/               hub; nơi đặt các bài CLUSTER (/kien-thuc/<nhom>/<bai>/)
@@ -23,12 +23,12 @@ Quy tắc silo: tối đa **3 cấp**; liên kết dày *trong* một silo, liê
 | Hạng mục | Kết quả |
 | --- | --- |
 | 6 hub silo đều có trang, có trong menu và footer | Đạt |
-| Độ sâu URL | Đạt: 1 trang gốc, 9 cấp 1, 24 cấp 2, 4 cấp 3 (không trang nào quá 3 cấp) |
+| Độ sâu URL | Đạt: 1 trang gốc, 9 cấp 1, 21 cấp 2, 4 cấp 3 (không trang nào quá 3 cấp) |
 | Breadcrumb hiển thị + schema `BreadcrumbList` ở mọi trang | Đạt (`verify.mjs` kiểm tra) |
 | Mỗi trang dịch vụ là pillar của một cụm bài | Đạt về thiết kế, **chưa đạt về nội dung** |
 | Bài cluster đã viết | **3/25** URL trong `GEO_SERVICES.clusters` đã có trang |
 | URL của silo Giải pháp theo ngành | Đạt: hub `/giai-phap-theo-nganh/` và 5 trang ngành `/giai-phap-theo-nganh/<nganh>/` (URL cũ `/giai-phap/…` chuyển hướng) |
-| Cặp trang dịch vụ ↔ bảng giá | Đạt cho 2 dịch vụ chính; 5 dịch vụ còn lại có giá nhúng trong trang dịch vụ |
+| Cặp trang dịch vụ ↔ bảng giá | Đạt cho 2 dịch vụ chính; 2 dịch vụ chuyên sâu có giá nhúng trong trang dịch vụ |
 | Link pillar ↔ cluster | 22 URL cluster chưa tồn tại nên chưa liên kết được |
 
 **Cập nhật URL nhóm ngành theo tên menu (07/12/2026):** cả hub và 5 trang ngành nằm dưới `/giai-phap-theo-nganh/`, đúng quy tắc URL theo silo.
@@ -57,6 +57,21 @@ Mỗi cụm gồm 1 **pillar** (trang dịch vụ, ý định thương mại) v�
 | Chi phí làm GEO gồm những gì | `/kien-thuc/huong-dan/chi-phi-lam-geo/` | Chưa viết |
 | Làm GEO bao lâu thì thấy kết quả | `/kien-thuc/huong-dan/lam-geo-bao-lau/` | Chưa viết |
 
+#### 2.1. Digital PR & brand mentions — thuộc pillar `/dich-vu-geo/goi-geo-tron-goi/`
+
+| Bài cluster | URL dự kiến | Trạng thái |
+| --- | --- | --- |
+| Brand mention là gì | `/kien-thuc/huong-dan/brand-mention-la-gi/` | Chưa viết |
+| Cách được báo chí nhắc tên thương hiệu | `/kien-thuc/huong-dan/duoc-bao-chi-nhac-ten/` | Chưa viết |
+| Vì sao AI hay trích dẫn nguồn uy tín | `/kien-thuc/huong-dan/ai-trich-dan-nguon-uy-tin/` | Chưa viết |
+
+#### 2.2. Theo dõi trích dẫn AI — thuộc pillar `/dich-vu-geo/goi-geo-tron-goi/`
+
+| Bài cluster | URL dự kiến | Trạng thái |
+| --- | --- | --- |
+| AI citation là gì | `/kien-thuc/huong-dan/ai-citation-la-gi/` | Chưa viết |
+| Công cụ theo dõi AI citation | `/kien-thuc/huong-dan/cong-cu-theo-doi-ai-citation/` | Chưa viết |
+| Báo cáo GEO gồm những gì | `/kien-thuc/huong-dan/bao-cao-geo/` | Chưa viết |
 ### 3. Tối ưu nội dung cho AI — pillar `/dich-vu-geo/toi-uu-noi-dung-cho-ai/` (đã có)
 
 | Bài cluster | URL dự kiến | Trạng thái |
@@ -66,7 +81,7 @@ Mỗi cụm gồm 1 **pillar** (trang dịch vụ, ý định thương mại) v�
 | Thêm số liệu và nguồn vào bài viết | `/kien-thuc/huong-dan/them-so-lieu-va-nguon/` | Chưa viết |
 | E-E-A-T là gì | `/kien-thuc/huong-dan/e-e-a-t-la-gi/` | Chưa viết |
 
-### 4. Schema & Entity — pillar `/dich-vu-geo/schema-entity/` (đã có)
+### 4. Tối ưu kỹ thuật GEO — pillar `/dich-vu-geo/schema-entity/` (đã có)
 
 | Bài cluster | URL dự kiến | Trạng thái |
 | --- | --- | --- |
@@ -75,7 +90,7 @@ Mỗi cụm gồm 1 **pillar** (trang dịch vụ, ý định thương mại) v�
 | Entity là gì trong SEO và GEO | `/kien-thuc/huong-dan/entity-la-gi/` | Chưa viết |
 | Knowledge Graph là gì | `/kien-thuc/huong-dan/knowledge-graph-la-gi/` | Chưa viết |
 
-### 5. llms.txt & crawl AI — pillar `/dich-vu-geo/llms-txt-crawl-ai/` (đã có)
+#### 4.1. llms.txt & crawl AI — thuộc pillar `/dich-vu-geo/schema-entity/`
 
 | Bài cluster | URL dự kiến | Trạng thái |
 | --- | --- | --- |
@@ -84,21 +99,6 @@ Mỗi cụm gồm 1 **pillar** (trang dịch vụ, ý định thương mại) v�
 | Cho phép GPTBot trong robots.txt | `/kien-thuc/huong-dan/cho-phep-gptbot/` | Chưa viết |
 | AI crawler là gì | `/kien-thuc/huong-dan/ai-crawler-la-gi/` | Chưa viết |
 
-### 6. Digital PR & brand mentions — pillar `/dich-vu-geo/digital-pr-brand-mentions/` (đã có)
-
-| Bài cluster | URL dự kiến | Trạng thái |
-| --- | --- | --- |
-| Brand mention là gì | `/kien-thuc/huong-dan/brand-mention-la-gi/` | Chưa viết |
-| Cách được báo chí nhắc tên thương hiệu | `/kien-thuc/huong-dan/duoc-bao-chi-nhac-ten/` | Chưa viết |
-| Vì sao AI hay trích dẫn nguồn uy tín | `/kien-thuc/huong-dan/ai-trich-dan-nguon-uy-tin/` | Chưa viết |
-
-### 7. Theo dõi trích dẫn AI — pillar `/dich-vu-geo/theo-doi-trich-dan-ai/` (đã có)
-
-| Bài cluster | URL dự kiến | Trạng thái |
-| --- | --- | --- |
-| AI citation là gì | `/kien-thuc/huong-dan/ai-citation-la-gi/` | Chưa viết |
-| Công cụ theo dõi AI citation | `/kien-thuc/huong-dan/cong-cu-theo-doi-ai-citation/` | Chưa viết |
-| Báo cáo GEO gồm những gì | `/kien-thuc/huong-dan/bao-cao-geo/` | Chưa viết |
 
 Ngoài cụm dịch vụ, bài nền tảng `/kien-thuc/geo-co-ban/geo-la-gi/` ("GEO là gì") đã có và đóng vai trò **pillar thông tin** của cả silo Kiến thức: mọi bài cluster nên liên kết về bài này ở lần nhắc đầu tiên đến khái niệm GEO.
 
@@ -134,3 +134,15 @@ Ngoài cụm dịch vụ, bài nền tảng `/kien-thuc/geo-co-ban/geo-la-gi/` (
 - Có tác giả/đơn vị chịu trách nhiệm, ngày cập nhật, nguồn trích dẫn kèm năm.
 - Cuối bài: bài liên quan cùng cụm + CTA phù hợp.
 - 800–1.500 từ cho bài thông tin; không độn chữ.
+
+## Cập nhật gộp dịch vụ — 08/12/2026
+
+Bốn pillar chính: Audit AI Visibility, GEO trọn gói, Tối ưu nội dung cho AI và Tối ưu kỹ thuật GEO. Pillar kỹ thuật giữ URL `/dich-vu-geo/schema-entity/`, tiếp nhận cả cụm bài về schema/entity và crawl/llms.txt. Hai cụm Digital PR và theo dõi AI thuộc pillar GEO trọn gói. Danh sách cluster trong `GEO_SERVICES` là dữ liệu hiện hành; các bảng 7 nhóm phía trên là lịch sử phân nhóm trước khi gộp.
+
+| URL cũ | Đích đang phát hành |
+| --- | --- |
+| `/dich-vu-geo/llms-txt-crawl-ai/` | `/dich-vu-geo/schema-entity/` |
+| `/dich-vu-geo/digital-pr-brand-mentions/` | `/dich-vu-geo/goi-geo-tron-goi/` |
+| `/dich-vu-geo/theo-doi-trich-dan-ai/` | `/dich-vu-geo/goi-geo-tron-goi/` |
+
+Menu chỉ có bốn dịch vụ, không có nhãn Khởi điểm/Chủ lực. URL cũ là trang chuyển hướng, không nằm trong sitemap hoặc danh mục dịch vụ. PR và theo dõi được ghi trong phạm vi đề xuất, không phải mặc định bao gồm mọi hạng mục.

@@ -9,6 +9,6 @@
       item.hidden = button.dataset.filter !== 'all' && item.dataset.category !== button.dataset.filter;
       if (!item.hidden) count++;
     });
-    status.textContent = `${count} dịch vụ lẻ${button.dataset.filter === 'all' ? '' : ' · ' + button.textContent}`;
+    status.textContent = `${count} dịch vụ${button.dataset.filter === 'all' ? '' : ' · ' + button.textContent}`;
   }));
 })();

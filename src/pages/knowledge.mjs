@@ -212,7 +212,7 @@ export function renderKnowledgePlatformsPage() {
       lead: 'Phân biệt cách nền tảng truy cập website và cách sử dụng nội dung. Trang này dành cho người phụ trách marketing phối hợp với quản trị website; không cần biết lập trình để đọc phần tổng quan.',
       actions: [
         { label: 'Kiểm tra llms.txt', href: '/cong-cu/kiem-tra-llms-txt/' },
-        { label: 'Dịch vụ llms.txt', href: '/dich-vu-geo/llms-txt-crawl-ai/', primary: false },
+        { label: 'Dịch vụ llms.txt', href: '/dich-vu-geo/schema-entity/', primary: false },
       ],
       visual: pxVisual('crawl'),
       nav: CAT_NAV,
@@ -231,7 +231,7 @@ export function renderKnowledgePlatformsPage() {
         <thead><tr><th scope="col">Nền tảng</th><th scope="col">Bot thu thập</th><th scope="col">Điều cần hiểu</th><th scope="col">Việc nên làm</th></tr></thead>
         <tbody>${platforms.map((p) => `<tr><th scope="row">${escapeHtml(p.name)}</th><td><code>${escapeHtml(p.crawler)}</code></td><td>${escapeHtml(p.how)}</td><td>${escapeHtml(p.action)}</td></tr>`).join('')}</tbody>
       </table></div>
-      <p class="px-byline">Nguồn đối chiếu 07/12/2026: <a href="https://developers.google.com/search/docs/appearance/ai-features">Google Search Central</a> · <a href="https://developers.openai.com/api/docs/bots">Tài liệu công cụ truy cập của OpenAI</a>. Đọc thêm: <a href="/kien-thuc/huong-dan/llms-txt-la-gi/">llms.txt là gì</a> · <a href="/dich-vu-geo/llms-txt-crawl-ai/">dịch vụ mở đường cho AI crawler</a></p>`,
+      <p class="px-byline">Nguồn đối chiếu 07/12/2026: <a href="https://developers.google.com/search/docs/appearance/ai-features">Google Search Central</a> · <a href="https://developers.openai.com/api/docs/bots">Tài liệu công cụ truy cập của OpenAI</a>. Đọc thêm: <a href="/kien-thuc/huong-dan/llms-txt-la-gi/">llms.txt là gì</a> · <a href="/dich-vu-geo/schema-entity/">dịch vụ mở đường cho AI crawler</a></p>`,
     })}
 
     ${otherCats('/kien-thuc/nen-tang-ai/')}
@@ -306,7 +306,7 @@ export function renderKnowledgeResearchPage() {
       title: 'Đo lường GEO <em>có cơ sở</em>',
       lead: 'Phương pháp đo bằng bộ câu hỏi cố định và các yếu tố kỹ thuật, nội dung đáng theo dõi khi đánh giá khả năng AI trích dẫn website.',
       actions: [
-        { label: 'Dịch vụ theo dõi', href: '/dich-vu-geo/theo-doi-trich-dan-ai/' },
+        { label: 'Dịch vụ theo dõi', href: '/dich-vu-geo/goi-geo-tron-goi/' },
         { label: 'Xem dịch vụ Audit', href: '/dich-vu-geo/audit-ai-visibility/', primary: false },
       ],
       visual: pxVisual('track'),

@@ -29,7 +29,7 @@ Khi build trên Pages, `BASE_PATH=/geo-plus-staging` và `SITE_URL` được wor
 | Tên thương hiệu, email, SĐT, địa chỉ, domain | `src/data/site.mjs` → `SITE` (đang có giá trị **mẫu**) |
 | Danh sách trang đang phát hành | `src/data/site.mjs` → `LIVE_ROUTES` |
 | Cấu trúc 6 Silo, menu, footer, breadcrumb | `src/data/site.mjs` → `SILO_GROUPS`, `SUPPORT_PAGES`; render ở `src/components/layout.mjs` |
-| Danh mục 7 dịch vụ GEO | `src/data/site.mjs` → `GEO_SERVICES` |
+| Danh mục 4 dịch vụ GEO | `src/data/site.mjs` → `GEO_SERVICES` |
 | Giá, gói, FAQ giá | `src/data/pricing.mjs` (nguồn **duy nhất** cho mọi con số giá). Giá/thời hạn/điều khoản **chờ duyệt**: `PRICING_APPROVED = false` → trang hiện "Nhận báo giá"; nội dung loại này luôn đi qua `pending()` |
 | `noindex` cho staging | `src/data/deployment.mjs` → `ROBOTS_META`. Mặc định `noindex, nofollow`; chỉ build với `ALLOW_INDEX=1` khi lên domain thật |
 | Layout, `<head>`, meta, OG, JSON-LD helper | `src/components/layout.mjs` → `renderLayout`, `buildBreadcrumbSchema`, `buildFaqSchema`, `buildOrganizationSchema` |

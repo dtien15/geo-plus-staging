@@ -277,7 +277,7 @@ export function renderSchemaToolPage() {
   const faqs = [
     { question: 'Mã JSON-LD tạo ra dán vào đâu?', answer: 'Dán vào thẻ head của trang chủ (Organization) và trang dịch vụ tương ứng (Service), bên trong thẻ script type="application/ld+json". Sau đó kiểm tra lại bằng Schema Markup Validator hoặc Rich Results Test.' },
     { question: 'Có cần sửa mã sau khi tạo không?', answer: 'Nên rà lại: thay URL, email bằng thông tin thật của doanh nghiệp, bổ sung sameAs cho hồ sơ chính thức đang hoạt động. Không khai báo đánh giá hay thông tin không hiển thị trên trang.' },
-    { question: 'Công cụ có thay thế dịch vụ Schema & Entity không?', answer: 'Không. Công cụ tạo mẫu cơ bản cho hai loại schema. Dịch vụ Schema & Entity thiết kế đồ thị liên kết toàn website, đồng bộ thông tin bên ngoài và kiểm tra lỗi.' },
+    { question: 'Công cụ có thay thế dịch vụ Tối ưu kỹ thuật GEO không?', answer: 'Không. Công cụ tạo mẫu cơ bản cho hai loại schema. Dịch vụ Tối ưu kỹ thuật GEO thiết kế đồ thị liên kết toàn website, đồng bộ thông tin bên ngoài và kiểm tra lỗi.' },
   ];
 
   const content = `<div class="px">

@@ -4,7 +4,8 @@
    - Mỗi mô phỏng chỉ chạy khi đang nằm trong màn hình. */
 (function () {
   'use strict';
-  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var editorial = document.documentElement.dataset.design === 'geo-editorial';
+  var reduce = editorial || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
@@ -17,7 +18,7 @@
 
   /* ---------- 1. Nền hero: mạng nút tri thức (canvas 2D, rất nhẹ) ---------- */
   (function network() {
-    var cv = $('#hero-canvas'); if (!cv || !cv.getContext) return;
+    var cv = $('#hero-canvas'); if (editorial || !cv || !cv.getContext) return;
     var ctx = cv.getContext('2d'), pts = [], w = 0, h = 0, raf = 0, running = false;
     function size() {
       var dpr = Math.min(window.devicePixelRatio || 1, 2), r = cv.getBoundingClientRect();
@@ -74,6 +75,7 @@
     var root = $('#scope'); if (!root) return;
     var lis = $$('.scope-list li', root), btns = $$('.scope-list button', root), panes = $$('.sp', root), i = 0;
     root.classList.add('js-scope');
+    if (editorial) root.classList.add('hold');
     function show(k) {
       i = k;
       lis.forEach(function (l, n) { l.classList.toggle('on', n === k); });

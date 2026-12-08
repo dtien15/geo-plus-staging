@@ -15,13 +15,13 @@ function escapeHtml(value = '') {
 export const TIEN_HEAD = `
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,600&display=swap">
   <link rel="stylesheet" href="/assets/tien/audit.css">
   <link rel="stylesheet" href="/assets/tien/site.css">`;
 
 /* GSAP + chuyen dong (hero mo phong AI, nen mang nut). Trang nao co #hero-viz / #hero-canvas thi dung. */
 export const TIEN_MOTION_SCRIPTS = `
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="/assets/vendor/gsap.min.js" defer></script>
   <script src="/assets/tien/audit-motion.js" defer></script>`;
 
 export const LOGO_SVG =

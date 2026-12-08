@@ -42,7 +42,7 @@ export function buildOrganizationSchema() {
     ...(SITE.legalName ? { legalName: SITE.legalName } : {}),
     url: absoluteUrl('/'),
     ...(SITE.email ? { email: SITE.email } : {}),
-    telephone: SITE.phone,
+    ...(SITE.phone && !/^0900[\s0]*$/.test(SITE.phone) ? { telephone: SITE.phone } : {}),
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'TP. Hồ Chí Minh',
@@ -163,7 +163,7 @@ export function renderHeader(currentPath = '/') {
   const groupsHtml = ALL_SILO_GROUPS.map((group) => {
     const id = `nav-${group.id}`;
     const mega = Array.isArray(group.menuSections);
-    const top = `<div class="nav-trigger"><a class="nav-top" href="${escapeHtml(group.href)}${ROBOTS_META.startsWith('noindex') ? '?v=frame-1360-r2' : ''}"${group.href === currentPath ? ' aria-current="page"' : ''}>${escapeHtml(group.label)}</a><button class="nav-expand" type="button" aria-label="Mở danh mục ${escapeHtml(group.label)}" aria-expanded="false" aria-controls="${id}">${CHEVRON}</button></div>`;
+    const top = `<div class="nav-trigger"><a class="nav-top" href="${escapeHtml(group.href)}${ROBOTS_META.startsWith('noindex') ? '?v=editorial-4services' : ''}"${group.href === currentPath ? ' aria-current="page"' : ''}>${escapeHtml(group.label)}</a><button class="nav-expand" type="button" aria-label="Mở danh mục ${escapeHtml(group.label)}" aria-expanded="false" aria-controls="${id}">${CHEVRON}</button></div>`;
     const drop = mega
       ? renderMegaDrop(group, id, currentPath)
       : `<div class="nav-drop" id="${id}">
@@ -232,7 +232,7 @@ export function renderFooter() {
           <div class="foot-reach">
             <ul class="foot-contact">
               ${SITE.email ? `<li><a href="mailto:${escapeHtml(SITE.email)}">${escapeHtml(SITE.email)}</a></li>` : ''}
-              <li><a href="${escapeHtml(SITE.phoneHref)}">${escapeHtml(SITE.phone)}</a></li>
+              ${SITE.phone && !/^0900[\s0]*$/.test(SITE.phone) ? `<li><a href="${escapeHtml(SITE.phoneHref)}">${escapeHtml(SITE.phone)}</a></li>` : ''}
               <li>${escapeHtml(SITE.address)}</li>
             </ul>
             <a class="tbtn light" href="${CONTACT_HREF}">Nhận tư vấn / báo giá</a>
@@ -278,10 +278,13 @@ export function renderLayout({
     .join('\n  ');
 
   return `<!DOCTYPE html>
-<html lang="${escapeHtml(SITE.language)}">
+<html lang="${escapeHtml(SITE.language)}" data-design="geo-editorial" data-type="service">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="page-type" content="service">
+  <meta name="site-kind" content="other">
+  <meta name="theme-color" content="#ffffff">
   <title>${escapeHtml(title)}</title>
   <meta name="description" content="${escapeHtml(description)}">
   <meta name="robots" content="${ROBOTS_META}">
@@ -297,14 +300,14 @@ export function renderLayout({
   <meta name="twitter:title" content="${escapeHtml(title)}">
   <meta name="twitter:description" content="${escapeHtml(description)}">
   <meta name="twitter:image" content="${escapeHtml(ogImageUrl)}">
-  <script>document.documentElement.classList.add('js-motion');</script>
   <link rel="stylesheet" href="/assets/styles.css">${TIEN_HEAD}${head}
   <link rel="stylesheet" href="/assets/premium.css">
   <link rel="stylesheet" href="/assets/px.css">
   <link rel="stylesheet" href="/assets/section-spacing.css">
+  <link rel="stylesheet" href="/assets/taste-design.css">
   ${schemaTags}
 </head>
-<body>
+<body class="geo-editorial" data-page="${canonicalPath === '/' ? 'home' : canonicalPath.split('/').filter(Boolean)[0]}">
   <div class="scroll-progress" aria-hidden="true"></div>
   ${renderHeader(canonicalPath)}
   ${renderBreadcrumb(breadcrumbs, { showOnHome: showBreadcrumbOnHome })}
@@ -314,8 +317,7 @@ export function renderLayout({
   ${renderFooter()}
   <script src="/assets/main.js" defer></script>
   <script src="/assets/tien/site.js" defer></script>${scripts}
-  <script src="/assets/premium.js" defer></script>
-  ${content.includes('class="px') ? '<script src="/assets/px-motion.js" defer></script>' : ''}
+  <script src="/assets/taste-design.js" defer></script>
 </body>
 </html>
 `;

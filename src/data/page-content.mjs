@@ -139,7 +139,7 @@ export const SERVICE_CONTENT = {
     answer: "<b>Crawl</b> là việc công cụ tự động truy cập và đọc trang. GEO PLUS kiểm tra cài đặt đang cản truy cập, nội dung đọc được và quyền doanh nghiệp cho phép. Tệp <b>llms.txt</b> là bản tóm tắt tùy chọn về website; có tệp này không bảo đảm AI sử dụng hoặc dẫn nguồn.",
     facts: [['Đơn vị', 'Một website'], ['Gồm', 'Quyền truy cập, nội dung và cấu hình website'], ['Thời gian', pending('Khoảng 1–2 tuần', BY_QUOTE)]],
     signs: [
-      { icon: 'bot', title: 'Bot AI bị chặn mà không biết', text: 'Tường lửa, CDN hoặc robots.txt chặn GPTBot, PerplexityBot nên AI không đọc được trang.' },
+      { icon: 'bot', title: 'Bot AI bị chặn mà không biết', text: 'Cài đặt truy cập có thể chặn bot cần dùng. Cần phân biệt bot tìm kiếm với bot thu thập dữ liệu huấn luyện.' },
       { icon: 'code', title: 'Nội dung chỉ hiện khi chạy JS', text: 'Trang dựng bằng JavaScript nặng, bot đọc HTML ban đầu chỉ thấy khung trống.' },
       { icon: 'doc', title: 'Chưa có bản đồ cho AI', text: 'Website chưa có llms.txt hoặc sitemap lỗi thời, AI không biết trang nào là trọng tâm.' },
     ],
@@ -350,3 +350,84 @@ export const INDUSTRY_FAQ = {
     { question: 'Báo chí nhắc tên có quan trọng với ngành này không?', answer: 'Báo chí và tổ chức chuyên môn có thể cung cấp nguồn đối chiếu độc lập. Cần ưu tiên nội dung chính xác, phù hợp lĩnh vực và được phép công bố. Việc có bài báo không bảo đảm được AI nhắc tên hoặc thay thế thông tin chính thức của doanh nghiệp.' },
   ],
 };
+
+// Consolidated technical pillar; legacy URLs redirect to this service.
+SERVICE_CONTENT['schema-entity'] = {
+  "visual": "schema",
+  "titleHtml": "Tối ưu kỹ thuật GEO <em>cho website doanh nghiệp</em>",
+  "question": "Tối ưu kỹ thuật GEO gồm những gì?",
+  "answer": "Tối ưu kỹ thuật GEO gồm kiểm tra quyền truy cập của bot, nội dung HTML, thông tin doanh nghiệp và dữ liệu có cấu trúc. GEO PLUS phối hợp đội kỹ thuật xử lý lỗi theo danh sách trang ưu tiên, kiểm tra sau chỉnh sửa và bàn giao hướng dẫn. Schema và llms.txt không bảo đảm website được AI trích dẫn.",
+  "facts": [
+    [
+      "Phạm vi",
+      "Truy cập, HTML, schema và thông tin doanh nghiệp"
+    ],
+    [
+      "Phối hợp",
+      "Đầu mối quản trị website của bạn"
+    ],
+    [
+      "Bàn giao",
+      "Cấu hình, kết quả kiểm tra và hướng dẫn"
+    ]
+  ],
+  "signs": [
+    {
+      "icon": "search",
+      "title": "AI mô tả sai về bạn",
+      "text": "Tên, dịch vụ hoặc giá bị nhắc sai, lẫn với doanh nghiệp trùng tên hoặc thông tin cũ."
+    },
+    {
+      "icon": "bot",
+      "title": "Bot AI bị chặn mà không biết",
+      "text": "Cài đặt truy cập có thể chặn bot cần dùng. Cần phân biệt bot tìm kiếm với bot thu thập dữ liệu huấn luyện."
+    },
+    {
+      "icon": "code",
+      "title": "Schema thiếu hoặc lỗi",
+      "text": "Website chưa có dữ liệu có cấu trúc, hoặc có nhưng báo lỗi trên công cụ kiểm tra."
+    }
+  ],
+  "steps": [
+    {
+      "title": "Kiểm tra nền tảng",
+      "text": "Đối chiếu HTML, robots.txt, quyền truy cập và schema trên các trang được chọn.",
+      "time": "Chốt trong đề xuất"
+    },
+    {
+      "title": "Thống nhất cách xử lý",
+      "text": "Xác nhận dữ liệu doanh nghiệp, quyền bot và phạm vi cấu hình được phép thay đổi.",
+      "time": "Chốt trong đề xuất"
+    },
+    {
+      "title": "Triển khai và đối chiếu",
+      "text": "Sửa cấu hình chặn nhầm, cài schema khớp nội dung hiển thị và kiểm tra lại.",
+      "time": "Chốt trong đề xuất"
+    },
+    {
+      "title": "Bàn giao và hướng dẫn",
+      "text": "Ghi lại trang đã xử lý, kết quả kiểm tra và cách cập nhật; bổ sung llms.txt nếu phù hợp.",
+      "time": "Chốt trong đề xuất"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Dịch vụ đã bao gồm Schema, Entity và llms.txt chưa?",
+      "answer": "Đây là các hạng mục trong cùng dịch vụ kỹ thuật GEO. GEO PLUS kiểm tra hiện trạng trước, sau đó ghi rõ phần nào cần làm trong đề xuất. Không phải website nào cũng cần bổ sung mọi hạng mục; llms.txt chỉ được thực hiện khi phù hợp với phạm vi và không được xem là cam kết xuất hiện trên AI."
+    },
+    {
+      "question": "Có cần cho phép tất cả bot AI truy cập không?",
+      "answer": "Không. Doanh nghiệp quyết định quyền truy cập dựa trên mục đích của từng bot, chính sách dữ liệu và yêu cầu kinh doanh. GEO PLUS phân biệt bot phục vụ tìm kiếm và bot thu thập cho huấn luyện, rồi phối hợp đội kỹ thuật cấu hình phần đã được cho phép; không tự mở quyền ngoài phạm vi thống nhất."
+    },
+    {
+      "question": "Schema có bảo đảm được AI nhắc tên không?",
+      "answer": "Không. Dữ liệu có cấu trúc giúp trình bày thông tin theo mẫu để máy đọc, nhưng không quyết định nền tảng AI sẽ chọn nguồn nào. Phần bàn giao gồm mã đã cài, nội dung đối chiếu và kết quả kiểm tra. Việc thương hiệu xuất hiện cần được theo dõi riêng trên bộ câu hỏi và thời điểm cụ thể."
+    },
+    {
+      "question": "Đội kỹ thuật của doanh nghiệp cần phối hợp ra sao?",
+      "answer": "Bạn cần một đầu mối có quyền quản trị website hoặc hỗ trợ triển khai cấu hình đã duyệt. GEO PLUS có thể cung cấp hướng dẫn để đội nội bộ thực hiện, hoặc trực tiếp xử lý phần được cấp quyền. Trách nhiệm, cách kiểm tra và khôi phục cấu hình được ghi trong đề xuất trước khi triển khai."
+    }
+  ]
+};
+SERVICE_FIT['schema-entity'] = {"fit": ["Website cần xử lý quyền bot, HTML hoặc schema", "Có đầu mối quản trị phối hợp và duyệt cấu hình", "Muốn có tài liệu kiểm tra và bàn giao rõ ràng"], "notFit": ["Chưa xác định được vấn đề — nên Audit trước", "Chỉ cần viết bài — xem dịch vụ nội dung"]};
+SERVICE_CONTENT['goi-geo-tron-goi'].faqs.push({question:'Digital PR và theo dõi AI có nằm trong gói không?',answer:'Có thể nằm trong gói khi phù hợp với mục tiêu và nguồn lực của dự án. Đề xuất ghi rõ việc chuẩn bị nội dung, tiếp cận nguồn bên ngoài, bộ câu hỏi theo dõi và lịch báo cáo. Phí bên thứ ba hoặc xuất bản được trao đổi riêng; không mặc định mọi hạng mục đều nằm trong cùng một mức phí.'});

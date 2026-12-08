@@ -42,7 +42,7 @@ export function pxHero({ eyebrow, title, lead, actions = [], visual = '', meta =
 }
 
 /* --------------------------------------------------------- MINH HOA HERO */
-function frame(title, body, note = 'MẪU MINH HỌA — không phải kết quả đo của khách hàng') {
+function frame(title, body, note = '') {
   return `<figure class="pxv" aria-hidden="true">
     <div class="pxv-top"><i></i><i></i><i></i><span>${e(title)}</span></div>
     <div class="pxv-body">${body}</div>
@@ -85,7 +85,7 @@ export function pxVisual(kind, opts = {}) {
         <path class="line rival" d="M20 120 L70 118 L120 121 L170 116 L220 118 L270 114 L310 115"/>
         ${[[170, 104], [270, 70], [310, 58]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4.5"/>`).join('')}
       </svg>
-      <div class="pxv-legend"><span class="me">Thương hiệu của bạn</span><span class="rv">Đối thủ</span></div>`);
+      <div class="pxv-legend"><span class="me">Thương hiệu của bạn</span><span class="rv">Đối thủ</span></div>`, 'MẪU — số liệu minh họa');
     case 'package':
       return frame('Lộ trình triển khai', `<ol class="pxv-road">
         ${[['Giai đoạn 1', 'Kiểm tra & kỹ thuật', 92], ['Giai đoạn 2', 'Nội dung & thông tin doanh nghiệp', 64], ['Giai đoạn 3', 'Nguồn nhắc tên & đo lường', 38]].map(([m, t, w], i) => `<li style="--w:${w}%;--d:${i * 0.25}s"><span>${m}</span><b>${t}</b><i></i></li>`).join('')}
@@ -158,11 +158,13 @@ export function pxThumb(kind) {
   return `<svg class="pxt" viewBox="0 0 220 120" aria-hidden="true" focusable="false">${body}</svg>`;
 }
 
+const INDUSTRY_PHOTOS = {'thuong-mai-dien-tu':'retail','du-lich-khach-san':'hospitality','giao-duc-y-te':'education','b2b-saas':'b2b','bat-dong-san-tai-chinh':'property'};
+function industryPhoto(item) { const slug=(item.href||'').split('/').filter(Boolean).at(-1); return (item.href||'').startsWith('/giai-phap-theo-nganh/') ? INDUSTRY_PHOTOS[slug] : null; }
 export function pxCards(items, { cols = 3, numbered = false } = {}) {
   return `<div class="pxc-grid cols-${cols}">${items
     .map(
       (it, i) => `<article class="pxc${it.thumb ? ' pxc--thumb' : ''}">
-      ${it.thumb ? `<div class="pxc-art">${pxThumb(it.thumb)}</div>` : ''}
+      ${industryPhoto(it) ? `<div class="pxc-art"><img class="taste-industry-image" src="/assets/images/industry-${industryPhoto(it)}.webp" alt="Minh họa ${e(it.title)}" width="720" height="480" loading="lazy"></div>` : it.thumb ? `<div class="pxc-art">${pxThumb(it.thumb)}</div>` : ''}
       <div class="pxc-top">${numbered ? `<span class="pxc-num">${String(i + 1).padStart(2, '0')}</span>` : it.thumb ? '' : pxIcon(it.icon)}${it.tag ? `<span class="pxc-tag">${e(it.tag)}</span>` : ''}</div>
       <h3>${it.href ? `<a href="${e(it.href)}">${e(it.title)}</a>` : e(it.title)}</h3>
       <p>${e(it.text)}</p>

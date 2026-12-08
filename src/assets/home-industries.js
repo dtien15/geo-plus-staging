@@ -13,6 +13,13 @@
     track.append(clone);
   });
   section.classList.add('is-enhanced');
+  // Load the complete loop before it reaches the viewport, including its duplicate.
+  const preload = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    section.querySelectorAll('img').forEach(img => { img.loading = 'eager'; });
+    preload.disconnect();
+  }, { rootMargin: '600px' });
+  preload.observe(section);
   const sync = () => {
     section.dataset.running = String(visible && !document.hidden && !reduced.matches);
     section.dataset.reduced = String(reduced.matches);

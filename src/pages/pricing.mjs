@@ -238,7 +238,7 @@ export function renderPricingHubPage() {
     title: `Bảng giá dịch vụ GEO: các gói & báo giá | ${SITE.brandName}`,
     description: pending(
       `Bảng giá dịch vụ GEO minh bạch: ${audit.name} từ ${audit.price}, ${growth.name} ${growth.price}/tháng và 5 hạng mục chuyên sâu kèm tài liệu bàn giao cụ thể.`,
-      `Các gói dịch vụ GEO: ${audit.name}, ${growth.name}, ${enterprise.name} và 5 dịch vụ lẻ, ghi rõ việc làm và kết quả. Gửi website để nhận báo giá.`
+      `Các gói dịch vụ GEO: ${audit.name}, ${growth.name}, ${enterprise.name} và 2 phạm vi chuyên sâu, ghi rõ việc làm và kết quả. Gửi website để nhận báo giá.`
     ),
     canonicalPath: '/bang-gia-geo/',
     activePath: '/bang-gia-geo/',

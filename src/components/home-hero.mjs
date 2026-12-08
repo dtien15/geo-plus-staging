@@ -54,7 +54,7 @@ export function renderHomeHero() {
   <div class="hx-bg" aria-hidden="true"><span class="hx-grid"></span><span class="hx-glow g1"></span><span class="hx-glow g2"></span><span class="hx-beam"></span></div>
   <div class="hx-orbs" aria-hidden="true">${ORBS.map((o) => `<span class="hx-orb ${o.cls}" data-depth="${o.depth}"><span class="hx-orb-t">${aiLogo(o.key)}</span></span>`).join('')}</div>
   <div class="hx-copy">
-    <h1 id="h1"><span class="hx-l">Khách đang hỏi AI.</span> <em><span class="hx-l">AI có nhắc tên</span> <span class="hx-l">doanh nghiệp bạn?</span></em></h1>
+    <h1 id="h1"><span class="hx-l">Khách đang hỏi AI.</span> <em><span class="hx-l">Thương hiệu bạn</span> <span class="hx-l">có được tìm thấy?</span></em></h1>
     <p class="hx-lead">GEO PLUS kiểm tra thương hiệu trên ChatGPT, Google AI Overviews, Perplexity và Gemini, rồi cải thiện nội dung và thông tin website. Bạn biết doanh nghiệp đang được mô tả thế nào, website cần sửa gì và nên ưu tiên việc nào. Cách làm này gọi là tối ưu cho tìm kiếm tạo sinh (GEO).</p>
     <div class="hx-actions">
       <a class="hx-btn" href="/dich-vu-geo/">Xem Dịch vụ GEO<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>

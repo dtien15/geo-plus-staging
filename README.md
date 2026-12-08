@@ -23,7 +23,7 @@ Push lên `main` sẽ tự build, test và đưa lên GitHub Pages (`.github/wor
 
 | Đường dẫn | Nội dung |
 | --- | --- |
-| `src/data/site.mjs` | Thông tin site, 6 Silo, 7 dịch vụ, `LIVE_ROUTES` (trang đang phát hành) |
+| `src/data/site.mjs` | Thông tin site, 6 Silo, 4 dịch vụ, `LIVE_ROUTES` (trang đang phát hành) |
 | `src/data/pricing.mjs` | Nguồn duy nhất cho giá và gói |
 | `src/components/layout.mjs` | Layout, header (menu 6 nhóm), footer, breadcrumb, helper JSON-LD |
 | `src/pages/` | Nội dung từng trang (mỗi file xuất các hàm `render…Page`) |

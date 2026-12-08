@@ -36,7 +36,7 @@ const INDUSTRY_MATRIX = [
     schemaFocus: 'Person, EducationalOrganization, MedicalOrganization',
     challenge: 'Nội dung ảnh hưởng đến sức khỏe, học tập đòi hỏi hồ sơ chuyên gia rõ ràng để AI tin cậy.',
     serviceHref: '/dich-vu-geo/schema-entity/',
-    serviceLabel: 'Schema & Entity',
+    serviceLabel: 'Tối ưu kỹ thuật GEO',
   },
   {
     href: '/giai-phap-theo-nganh/b2b-saas/',
@@ -46,8 +46,8 @@ const INDUSTRY_MATRIX = [
     aiNeed: 'So sánh tính năng, tích hợp API, tài liệu kỹ thuật và ví dụ sử dụng',
     schemaFocus: 'SoftwareApplication, TechArticle, Organization',
     challenge: 'Tài liệu sản phẩm rời rạc hoặc chỉ hiện khi chạy JavaScript khiến AI crawler khó đọc tính năng cốt lõi.',
-    serviceHref: '/dich-vu-geo/llms-txt-crawl-ai/',
-    serviceLabel: 'llms.txt & crawl AI',
+    serviceHref: '/dich-vu-geo/schema-entity/',
+    serviceLabel: 'Tối ưu kỹ thuật GEO',
   },
   {
     href: '/giai-phap-theo-nganh/bat-dong-san-tai-chinh/',
@@ -57,15 +57,15 @@ const INDUSTRY_MATRIX = [
     aiNeed: 'Thông số dự án, pháp lý, điều kiện dịch vụ và độ chính xác số liệu',
     schemaFocus: 'FinancialProduct, RealEstateListing, Organization',
     challenge: 'Số liệu dễ bị AI tổng hợp sai nếu thiếu bảng dữ liệu chuẩn và nguồn báo chí uy tín.',
-    serviceHref: '/dich-vu-geo/digital-pr-brand-mentions/',
-    serviceLabel: 'Digital PR & brand mentions',
+    serviceHref: '/dich-vu-geo/goi-geo-tron-goi/',
+    serviceLabel: 'GEO trọn gói',
   },
 ];
 
 // Nhan ngan cho nut thu hai o hero trang nganh (de 2 nut dung cung hang tren dien thoai)
 const SHORT_SERVICE_LABEL = {
-  '/dich-vu-geo/llms-txt-crawl-ai/': 'Dịch vụ llms.txt',
-  '/dich-vu-geo/digital-pr-brand-mentions/': 'Xem Digital PR',
+  '/dich-vu-geo/schema-entity/': 'Xem kỹ thuật GEO',
+  '/dich-vu-geo/goi-geo-tron-goi/': 'Xem GEO trọn gói',
   '/dich-vu-geo/audit-ai-visibility/': 'Xem dịch vụ Audit',
 };
 
@@ -88,7 +88,7 @@ export function renderEcosystemHubPage() {
         { label: 'Nhận tư vấn', href: '/lien-he/' },
         { label: 'Bảng giá GEO', href: '/bang-gia-geo/', primary: false },
       ],
-      visual: pxVisual('industry', { platform: 'ChatGPT', question: 'Đơn vị nào uy tín trong lĩnh vực này?', need: 'dữ liệu rõ ràng, nguồn đáng tin', schema: 'Website chính thức, Báo ngành, Hồ sơ chuyên gia' }),
+      visual: '<img class="taste-hero-photo" src="/assets/images/industry-b2b.webp" alt="Minh họa trao đổi nhu cầu website theo lĩnh vực kinh doanh" width="720" height="480">',
       nav: INDUSTRY_MATRIX.map((i) => ({ label: i.name, href: i.href })),
     })}
 
@@ -164,7 +164,7 @@ export function renderIndustryPage(href) {
         { label: SHORT_SERVICE_LABEL[meta.serviceHref] || `Xem ${meta.serviceLabel}`, href: meta.serviceHref, primary: false },
       ],
       chips: [],
-      visual: pxVisual('industry', { platform: meta.platform, question: c.prompt, need: meta.aiNeed, schema: 'Website chính thức, Hồ sơ chuyên môn, Nguồn tham khảo' }),
+      visual: `<img class="taste-hero-photo" src="/assets/images/industry-${({'thuong-mai-dien-tu':'retail','du-lich-khach-san':'hospitality','giao-duc-y-te':'education','b2b-saas':'b2b','bat-dong-san-tai-chinh':'property'})[meta.href.split('/').filter(Boolean).at(-1)]}.webp" alt="Minh họa lĩnh vực ${escapeHtml(meta.name)}" width="720" height="480">`,
       nav: [
         { label: 'Trả lời nhanh', href: '#tra-loi-nhanh' },
         { label: 'Dấu hiệu', href: '#dau-hieu' },

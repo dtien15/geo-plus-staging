@@ -252,8 +252,8 @@ export const ARTICLES = [
     "author": "Đội ngũ Kỹ thuật GEO PLUS",
     "image": "/assets/images/geo-knowledge.jpg",
     "imageAlt": "Minh họa tệp llms.txt kết nối các trang dịch vụ và tài liệu cho AI Crawler",
-    "targetServiceHref": "/dich-vu-geo/llms-txt-crawl-ai/",
-    "targetServiceLabel": "llms.txt và crawl AI",
+    "targetServiceHref": "/dich-vu-geo/schema-entity/",
+    "targetServiceLabel": "Tối ưu kỹ thuật GEO",
     "directAnswer": "llms.txt là tệp văn bản tóm tắt website và dẫn tới các trang quan trọng, thường đặt tại địa chỉ tenmien.vn/llms.txt. Đây là một đề xuất định dạng cho công cụ AI, chưa được mọi nền tảng cam kết sử dụng. Tệp này không thay thế nội dung website, sitemap hoặc cài đặt cho phép truy cập.",
     "sections": [
       {
