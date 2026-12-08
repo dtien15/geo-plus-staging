@@ -86,7 +86,8 @@
 .gp.gp-home .gx-svc-feature .gx-svc-icon{background:#ffffff14;color:#9bf0d6;box-shadow:inset 0 0 0 1px #ffffff22}
 .gp.gp-home .gx-svc-tag{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#0f2738;background:#9bf0d6;border-radius:99px;padding:6px 12px}
 .gp.gp-home .gx-svc-feature h3{font-size:30px;line-height:1.15;letter-spacing:-.03em;color:#fff}
-.gp.gp-home .gx-svc-feature p{color:#c3d4e0;font-size:15.5px;line-height:1.7}
+/* Them .gp-section de thang quy tac mau chu xam chung cua cac section (nen toi can chu sang) */
+.gp.gp-home .gp-section .gx-svc-feature p{color:#d3e0ea;font-size:15.5px;line-height:1.7}
 .gp.gp-home .gx-svc-feature .gx-svc-fit{color:#9bf0d6!important}
 .gp.gp-home .gx-svc-platforms{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .gp.gp-home .gx-svc-platforms li{font-size:12px;font-weight:600;color:#dfe9f2;border:1px solid #ffffff2a;background:#ffffff0d;border-radius:99px;padding:6px 12px}
