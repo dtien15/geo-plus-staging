@@ -12,7 +12,7 @@ Trang chủ  /
 ├── Silo 3  Giải pháp theo ngành       /giai-phap-theo-nganh/            hub; 5 trang ngành /giai-phap-theo-nganh/<nganh>/
 ├── Silo 4  Kiến thức GEO      /kien-thuc/               hub; nơi đặt các bài CLUSTER (/kien-thuc/<nhom>/<bai>/)
 ├── Silo 5  Case study         /case-study/              hub; theo ngành, thị trường, đánh giá
-└── Silo 6  Công cụ miễn phí   /cong-cu/                 hub; 3 công cụ (lead magnet)
+└── (Công cụ miễn phí đã tách sang subdomain riêng, chỉ còn nút trên menu — xem `TOOLS_URL` trong `src/data/site.mjs`)
 Trang hỗ trợ: /lien-he/, /ve-chung-toi/, /chinh-sach/
 ```
 

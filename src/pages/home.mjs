@@ -116,15 +116,6 @@ function renderReasons() {
   return `<section class="gp-section gx-reasons" aria-labelledby="home-reasons"><div class="gp-shell gx-reasons-layout"><div class="gx-reasons-visual"><img src="/assets/images/geo-collaboration-1280.webp" alt="Ảnh minh họa hai người cùng đối chiếu dữ liệu trên laptop" width="1280" height="720" loading="lazy" decoding="async"></div><div><h2 id="home-reasons">Vì sao chọn <em>GEO PLUS?</em></h2><p class="gx-reasons-lead">Bạn cần biết mình đang thuê làm gì, nhận lại gì và sẽ kiểm tra thay đổi ra sao. GEO PLUS trình bày rõ những phần này trong phạm vi dịch vụ và kế hoạch thực hiện để hai bên có cơ sở phối hợp.</p><ol class="gx-reasons-list">${REASONS.map(([title,text,href,label],i)=>`<li><span aria-hidden="true">0${i+1}</span><div><h3>${e(title)}</h3><p>${e(text)}</p><a href="${href}">${e(label)} →</a></div></li>`).join('')}</ol></div></div></section>`;
 }
 
-const HOME_TOOLS = [
-  {icon:'scan-search',title:'Tự đánh giá website cho AI',text:'Rà từng mục và nhận bộ câu hỏi để tự thử thương hiệu trên AI.',href:'/cong-cu/kiem-tra-ai-visibility/',sample:'Nội dung rõ ràng · Thông tin nhất quán'},
-  {icon:'braces',title:'Kiểm tra llms.txt / robots',text:'Đọc quy tắc truy cập của bot và chuẩn bị bản đồ nội dung cho website.',href:'/cong-cu/kiem-tra-llms-txt/',sample:'User-agent: GPTBot · Allow: /'},
-  {icon:'file-text',title:'Tạo schema cho website',text:'Điền thông tin để tạo mã mô tả doanh nghiệp, rồi gửi người quản trị rà soát.',href:'/cong-cu/tao-schema/',sample:'Organization · Service · JSON-LD'},
-];
-function renderTools() {
-  return `<section class="gp-section gx-home-tools" aria-labelledby="home-tools"><div class="gp-shell"><div class="gx-section-intro"><h2 id="home-tools">Muốn tự kiểm tra <em>trước?</em></h2><div><p>Thử các công cụ GEO miễn phí để rà soát bước đầu. Công cụ chạy trong trình duyệt, không gửi hay lưu thông tin bạn nhập. Kết quả tự đánh giá giúp bạn chuẩn bị câu hỏi khi trao đổi, không thay thế một đợt Audit đầy đủ.</p><a class="gp-text-link" href="/cong-cu/">Xem tất cả công cụ GEO</a></div></div><ul class="gx-tool-list">${HOME_TOOLS.map(t=>`<li><a href="${t.href}"><div class="gx-tool-preview" aria-hidden="true">${pxGlyph(t.icon)}<span>${e(t.sample)}</span></div><h3>${e(t.title)}</h3><p>${e(t.text)}</p><span class="gx-tool-open">Mở công cụ <i aria-hidden="true">↗</i></span></a></li>`).join('')}</ul></div></section>`;
-}
-
 function renderLearn() {
   const picks = ARTICLES.filter((a) => LIVE_ROUTES.includes(a.href)).slice(0, 3);
   if (!picks.length) return '';
@@ -145,7 +136,6 @@ ${renderReasons()}
 ${renderHomeIndustries()}
 ${renderProcess()}
 ${renderReport()}
-${renderTools()}
 ${renderLearn()}
 <div class="px px-embed">${pxSection({ id: 'cau-hoi', tone: 'soft', inner: pxFaq(homeFaqs, { title: 'Doanh nghiệp hay hỏi gì về GEO?', lead: 'Những câu được hỏi nhiều nhất trước khi bắt đầu.' }) })}${pxCta({ eyebrow: 'Cùng GEO PLUS', title: 'Xem AI đang nói gì <em>về doanh nghiệp bạn</em>', text: 'Gửi địa chỉ website. GEO PLUS trao đổi với bạn về hiện trạng và việc nên làm đầu tiên.', actions: [{ label: 'Trao đổi ngay', href: '/lien-he/' }, { label: 'Bắt đầu bằng kiểm tra', href: '/dich-vu-geo/audit-ai-visibility/' }] })}</div></div>`;
 return renderLayout({title:'GEO PLUS | Xây vị thế thương hiệu trong kỷ nguyên AI',description:'GEO PLUS giúp doanh nghiệp được ChatGPT, Google AI Overviews, Perplexity và Gemini hiểu đúng và nhắc đến khi khách hàng hỏi về sản phẩm, dịch vụ.',canonicalPath:'/',breadcrumbs:[{label:'Trang chủ',href:'/'}],head:'<link rel="stylesheet" href="/assets/geo-pages.css"><link rel="stylesheet" href="/assets/geo-motion.css"><link rel="stylesheet" href="/assets/home-hero.css"><link rel="stylesheet" href="/assets/home-sections.css"><link rel="stylesheet" href="/assets/home-ai-scan.css">',scripts:'<script src="/assets/vendor/gsap.min.js" defer></script><script src="/assets/geo-motion.js" defer></script><script src="/assets/home-hero.js" defer></script><script src="/assets/geo-journey.js" defer></script><script src="/assets/home-industries.js" defer></script><script src="/assets/home-ai-scan.js" defer></script>',content,schemas:[buildOrganizationSchema(),buildFaqSchema(homeFaqs),{'@context':'https://schema.org','@type':'WebSite','@id':absoluteUrl('/#website'),name:SITE.brandName,url:absoluteUrl('/'),inLanguage:'vi-VN'}]});}

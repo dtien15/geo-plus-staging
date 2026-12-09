@@ -101,7 +101,7 @@ export function renderArticlePage(article) {
       text: 'Đội ngũ sẽ chạy thử bộ câu hỏi của ngành bạn và đề xuất việc cần làm trước.',
       actions: [
         { label: 'Trao đổi nhu cầu', href: '/lien-he/' },
-        { label: 'Công cụ miễn phí', href: '/cong-cu/' },
+        { label: 'Xem dịch vụ Audit', href: '/dich-vu-geo/audit-ai-visibility/', primary: false },
       ],
     })}
   </div>`;

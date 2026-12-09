@@ -79,7 +79,7 @@ export function renderKnowledgeHubPage() {
       lead: 'Giải thích rõ ràng, có ví dụ và các bước làm được ngay: từ GEO là gì, AI chọn nguồn thế nào, đến cách tự kiểm tra website của bạn.',
       actions: [
         { label: 'Đọc GEO là gì', href: '/kien-thuc/geo-co-ban/geo-la-gi/' },
-        { label: 'Công cụ miễn phí', href: '/cong-cu/', primary: false },
+        { label: 'Xem dịch vụ GEO', href: '/dich-vu-geo/', primary: false },
       ],
       visual: pxVisual('content', { question: 'GEO là gì và khác SEO thế nào?' }),
       nav: CAT_NAV,
@@ -211,8 +211,7 @@ export function renderKnowledgePlatformsPage() {
       title: '4 nền tảng AI: <em>đọc và trích nguồn</em> thế nào?',
       lead: 'Phân biệt cách nền tảng truy cập website và cách sử dụng nội dung. Trang này dành cho người phụ trách marketing phối hợp với quản trị website; không cần biết lập trình để đọc phần tổng quan.',
       actions: [
-        { label: 'Kiểm tra llms.txt', href: '/cong-cu/kiem-tra-llms-txt/' },
-        { label: 'Dịch vụ llms.txt', href: '/dich-vu-geo/schema-entity/', primary: false },
+        { label: 'Dịch vụ llms.txt', href: '/dich-vu-geo/schema-entity/' },
       ],
       visual: pxVisual('crawl'),
       nav: CAT_NAV,
@@ -255,8 +254,7 @@ export function renderKnowledgeGuidesPage() {
       title: 'Hướng dẫn GEO <em>từng bước</em>',
       lead: 'Bài hướng dẫn cho đội kỹ thuật và nội dung: đo AI Visibility, checklist audit website, cấu hình llms.txt. Mỗi bài có các bước làm được ngay.',
       actions: [
-        { label: 'Công cụ miễn phí', href: '/cong-cu/' },
-        { label: 'Xem dịch vụ GEO', href: '/dich-vu-geo/', primary: false },
+        { label: 'Xem dịch vụ GEO', href: '/dich-vu-geo/' },
       ],
       visual: pxVisual('schema'),
       nav: CAT_NAV,

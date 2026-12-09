@@ -55,11 +55,6 @@ export const LIVE_ROUTES = [
   '/case-study/theo-nganh/',
   '/case-study/thi-truong/',
   '/case-study/danh-gia/',
-  // Silo 6: Cong cu mien phi
-  '/cong-cu/',
-  '/cong-cu/kiem-tra-ai-visibility/',
-  '/cong-cu/kiem-tra-llms-txt/',
-  '/cong-cu/tao-schema/',
   // Trang ho tro
   '/lien-he/',
   '/ve-chung-toi/',
@@ -174,20 +169,14 @@ export const SILO_GROUPS = [
       { label: 'Tiêu chí đánh giá dự án', href: '/case-study/danh-gia/' },
     ],
   },
-  {
-    id: 'cong-cu',
-    order: 6,
-    label: 'Công cụ miễn phí',
-    href: '/cong-cu/',
-    hubKeyword: 'kiểm tra AI visibility',
-    description: 'Tự đánh giá website, xem hướng dẫn truy cập trong robots.txt hoặc tạo mẫu thông tin doanh nghiệp. Đọc rõ phạm vi từng công cụ trước khi sử dụng.',
-    children: [
-      { label: 'Tự đánh giá website cho AI', href: '/cong-cu/kiem-tra-ai-visibility/' },
-      { label: 'Kiểm tra llms.txt / robots', href: '/cong-cu/kiem-tra-llms-txt/' },
-      { label: 'Trình tạo schema', href: '/cong-cu/tao-schema/' },
-    ],
-  },
 ];
+
+/**
+* Cong cu mien phi da tach sang subdomain rieng (khong con la trang trong site nay).
+* Dien dia chi day du (https://...) khi subdomain san sang; de rong thi nut an o menu va footer.
+*/
+export const TOOLS_URL = '';
+export const TOOLS_NAV = { label: 'Công cụ miễn phí', href: TOOLS_URL };
 
 export const GEO_SERVICES = [
   {

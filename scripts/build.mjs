@@ -40,12 +40,6 @@ import {
   renderCaseStudyReviewPage,
 } from '../src/pages/case-study.mjs';
 import {
-  renderToolsHubPage,
-  renderVisibilityToolPage,
-  renderLlmsToolPage,
-  renderSchemaToolPage,
-} from '../src/pages/tools.mjs';
-import {
   renderServiceDetailPage,
   renderAboutPage,
   renderPolicyPage,
@@ -156,7 +150,7 @@ function buildLlmsTxt() {
   const lines = [
     `# ${SITE.brandName}`,
     '',
-    `> ${SITE.tagline}. Website xây dựng theo cấu trúc 6 Silo chuẩn GEO giúp các mô hình ngôn ngữ lớn (ChatGPT, Perplexity, Google AI Overviews, Gemini) đọc hiểu và trích dẫn chính xác dịch vụ, bảng giá và kiến thức.`,
+    `> ${SITE.tagline}. Website xây dựng theo cấu trúc 5 nhóm nội dung chuẩn GEO giúp các mô hình ngôn ngữ lớn (ChatGPT, Perplexity, Google AI Overviews, Gemini) đọc hiểu và trích dẫn chính xác dịch vụ, bảng giá và kiến thức.`,
     '',
     '## Trang trọng tâm',
     `- [GEO PLUS — Trang chủ](${absoluteUrl('/')}): Giới thiệu GEO PLUS, góc nhìn thương hiệu và cách tiếp cận hiện diện trong tìm kiếm AI.`,
@@ -255,10 +249,6 @@ function build() {
     { path: '/case-study/theo-nganh/', render: renderCaseStudySectorPage },
     { path: '/case-study/thi-truong/', render: renderCaseStudyMarketPage },
     { path: '/case-study/danh-gia/', render: renderCaseStudyReviewPage },
-    { path: '/cong-cu/', render: renderToolsHubPage },
-    { path: '/cong-cu/kiem-tra-ai-visibility/', render: renderVisibilityToolPage },
-    { path: '/cong-cu/kiem-tra-llms-txt/', render: renderLlmsToolPage },
-    { path: '/cong-cu/tao-schema/', render: renderSchemaToolPage },
     { path: '/lien-he/', render: renderContactPage },
     { path: '/ve-chung-toi/', render: renderAboutPage },
     { path: '/chinh-sach/', render: renderPolicyPage },

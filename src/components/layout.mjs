@@ -1,4 +1,4 @@
-import { SITE, SILO_GROUPS as ALL_SILO_GROUPS, SUPPORT_PAGES as ALL_SUPPORT_PAGES, isLiveHref } from '../data/site.mjs';
+import { SITE, SILO_GROUPS as ALL_SILO_GROUPS, SUPPORT_PAGES as ALL_SUPPORT_PAGES, TOOLS_NAV, isLiveHref } from '../data/site.mjs';
 import { TIEN_HEAD, LOGO_SVG } from '../pages/tien-assets.mjs';
 import { ROBOTS_META } from '../data/deployment.mjs';
 import { ICONS } from '../data/icons.mjs';
@@ -114,6 +114,8 @@ function isCurrentGroup(group, currentPath) {
 const NAV_ARROW =
   '<svg class="nav-go" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const SOON_TAG = '<em class="nav-soon">Sắp có</em>';
+const NAV_EXT =
+  '<svg class="nav-ext" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg>';
 
 /**
  * Mot muc trong menu con: chi ten trang (khong mo ta dai). Trang dang co la link kem mui ten hien khi hover;
@@ -160,6 +162,10 @@ function renderMegaDrop(group, id, currentPath) {
  * phan con ho ben trai la lop nen mo (.nav-scrim), bam vao do de dong. Dieu khien bang assets/tien/site.js.
  */
 export function renderHeader(currentPath = '/') {
+  // Cong cu mien phi: mot nut sang subdomain rieng (khong dropdown); an khi chua co dia chi.
+  const toolsHtml = TOOLS_NAV.href
+    ? `<a class="nav-tools" href="${escapeHtml(TOOLS_NAV.href)}" target="_blank" rel="noopener">${escapeHtml(TOOLS_NAV.label)}${NAV_EXT}</a>`
+    : '';
   const groupsHtml = ALL_SILO_GROUPS.map((group) => {
     const id = `nav-${group.id}`;
     const mega = Array.isArray(group.menuSections);
@@ -185,7 +191,7 @@ export function renderHeader(currentPath = '/') {
         <a class="logo" href="/" aria-label="${escapeHtml(SITE.brandName)}, về trang chủ">${LOGO_SVG}<span>GEO <b>PLUS</b></span></a>
         <nav class="nav" id="site-nav" aria-label="Menu chính">
         <div class="nav-head"><span>Menu</span><button class="nav-close" type="button" aria-label="Đóng menu"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-        <a class="nav-home" href="/"${currentPath === '/' ? ' aria-current="page"' : ''}>Trang chủ</a>${groupsHtml}
+        <a class="nav-home" href="/"${currentPath === '/' ? ' aria-current="page"' : ''}>Trang chủ</a>${groupsHtml}${toolsHtml}
         <a class="nav-cta" href="${CONTACT_HREF}"${currentPath === CONTACT_HREF ? ' aria-current="page"' : ''}>Liên hệ</a>
         </nav>
         <div class="nav-scrim" aria-hidden="true"></div>
@@ -215,6 +221,14 @@ export function renderFooter({ homePhotoCredit = false } = {}) {
           </div>`
   ).join('');
 
+  const toolsFoot = TOOLS_NAV.href
+    ? `
+          <div>
+            <p class="fh">${escapeHtml(TOOLS_NAV.label)}</p>
+            <ul><li><a href="${escapeHtml(TOOLS_NAV.href)}" target="_blank" rel="noopener">Mở công cụ miễn phí</a></li></ul>
+          </div>`
+    : '';
+
   const supportHtml = ALL_SUPPORT_PAGES.map((page) =>
     isLiveHref(page.href)
       ? `<a href="${escapeHtml(page.href)}">${escapeHtml(page.label)}</a>`
@@ -238,7 +252,7 @@ export function renderFooter({ homePhotoCredit = false } = {}) {
             <a class="tbtn light" href="${CONTACT_HREF}">Nhận tư vấn / báo giá</a>
           </div>
         </div>
-        <nav class="foot-links" aria-label="Danh mục trang">${groupsHtml}
+        <nav class="foot-links" aria-label="Danh mục trang">${groupsHtml}${toolsFoot}
         </nav>
         <div class="foot-bottom">
           <span>© 2026 ${escapeHtml(SITE.brandName)}. Bảo lưu mọi quyền.</span>

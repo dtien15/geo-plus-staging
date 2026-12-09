@@ -22,14 +22,6 @@ import {
 const UPDATED = '2026-12-08';
 const UPDATED_VI = '08/12/2026';
 
-/* Cong cu mien phi lien quan tung dich vu (chi trang dang phat hanh). */
-const SERVICE_TOOLS = {
-  'llms-txt-crawl-ai': { title: 'Kiểm tra llms.txt miễn phí', href: '/cong-cu/kiem-tra-llms-txt/' },
-  'schema-entity': { title: 'Tạo schema JSON-LD miễn phí', href: '/cong-cu/tao-schema/' },
-  'theo-doi-trich-dan-ai': { title: 'Tự đánh giá website cho AI miễn phí', href: '/cong-cu/kiem-tra-ai-visibility/' },
-  'toi-uu-noi-dung-cho-ai': { title: 'Tự đánh giá website cho AI miễn phí', href: '/cong-cu/kiem-tra-ai-visibility/' },
-};
-
 const isLive = (href) => LIVE_ROUTES.includes(href);
 
 // Tieu de muc "khi nao can" viet theo noi dau cua khach, khong dung thuat ngu.
@@ -58,10 +50,6 @@ export function renderServiceDetailPage(service) {
   ];
   if (!liveClusters.some((cl) => cl.href === '/kien-thuc/geo-co-ban/geo-la-gi/')) {
     learnMore.push({ icon: 'spark', tag: 'Kiến thức nền', title: 'GEO là gì?', text: 'Định nghĩa Generative Engine Optimization, khác gì SEO và vì sao doanh nghiệp cần quan tâm.', href: '/kien-thuc/geo-co-ban/geo-la-gi/', more: 'Đọc bài' });
-  }
-  const tool = SERVICE_TOOLS[service.slug];
-  if (tool && isLive(tool.href)) {
-    learnMore.push({ icon: 'search', tag: 'Công cụ miễn phí', title: tool.title, text: 'Tự kiểm tra nhanh trước khi làm việc với đội ngũ, không cần đăng ký.', href: tool.href, more: 'Dùng thử' });
   }
   if (learnMore.length < 3) {
     learnMore.push({ icon: 'chart', tag: 'Bước đầu tiên', title: 'Audit AI Visibility', text: 'Đo hiện trạng thương hiệu trên AI trước khi quyết định đầu tư vào hạng mục nào.', href: '/dich-vu-geo/audit-ai-visibility/', more: 'Xem dịch vụ Audit' });

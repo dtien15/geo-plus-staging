@@ -68,7 +68,7 @@ Sáu silo, tối đa 3 cấp URL:
 | 3 | Hệ sinh thái | `/giai-phap-theo-nganh/` | Thương mại theo ngành (5 ngành) |
 | 4 | Kiến thức GEO | `/kien-thuc/` | Thông tin: nơi đặt bài cluster |
 | 5 | Case study | `/case-study/` | Bằng chứng: theo ngành, thị trường, đánh giá |
-| 6 | Công cụ miễn phí | `/cong-cu/` | Lead magnet |
+| — | Công cụ miễn phí | Subdomain riêng (nút trên menu; chưa có địa chỉ, `TOOLS_URL` trong `site.mjs`) | Lead magnet; không còn là silo trong site này |
 
 **Nguyên tắc silo**
 - Hub liên kết xuống toàn bộ trang con; trang con liên kết ngược hub (breadcrumb + link ngữ cảnh).

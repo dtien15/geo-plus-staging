@@ -12,10 +12,10 @@
 .tp .logo b{color:var(--brand)}
 /* Cac muc menu cung chieu cao, cung khoang dem, canh giua mot hang */
 .th .nav{display:flex;gap:4px;align-items:center;font-size:14.5px;font-weight:500}
-.th .nav-home,.th .nav-top{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:0 13px;color:var(--mut);text-decoration:none;border-radius:99px;line-height:1;white-space:nowrap;transition:color .2s,background .2s}
+.th .nav-home,.th .nav-top,.th .nav-tools{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:0 13px;color:var(--mut);text-decoration:none;border-radius:99px;line-height:1;white-space:nowrap;transition:color .2s,background .2s}
 .th .nav-top{background:none;border:0;font:inherit;cursor:pointer}
 .th .nav-head,.th .nav-scrim,.th .nav-home{display:none}
-.th .nav-home:hover,.th .nav-top:hover,.th .nav-item.open .nav-top{color:var(--ink);background:var(--paper)}
+.th .nav-home:hover,.th .nav-tools:hover,.th .nav-top:hover,.th .nav-item.open .nav-top{color:var(--ink);background:var(--paper)}
 .th .nav-home[aria-current],.th .nav-item.is-current .nav-top{color:var(--ink);background:var(--paper-2);font-weight:600}
 .th .chev{width:12px;height:12px;flex:none;transition:transform .25s var(--ease)}
 .th .nav-item.open .chev{transform:rotate(180deg)}
@@ -249,7 +249,7 @@
   .th .nav-close:hover{background:var(--paper-2)}
   .th .nav-close svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
   .th .nav-home{display:flex}
-  .th .nav-home,.th .nav-top{flex:none;width:100%;height:auto;justify-content:space-between;padding:12px;border-radius:12px;font-size:16px}
+  .th .nav-home,.th .nav-top,.th .nav-tools{flex:none;width:100%;height:auto;justify-content:space-between;padding:12px;border-radius:12px;font-size:16px}
   .th .chev{width:14px;height:14px}
   .th .nav-drop,.th .nav-mega{position:static;width:auto;min-width:0;max-width:none;translate:none;transform:none;opacity:1;visibility:visible;border:0;box-shadow:none;border-radius:0;padding:0 0 8px 10px;display:none;transition:none}
   .th .nav-drop::before{display:none}
@@ -318,3 +318,5 @@ html.hdr-hidden .pxf-side,html.hdr-hidden .tp .dlist,html.hdr-hidden .tp .faq-si
 .th .nav-item:is(.is-current,.open) .nav-trigger :is(.nav-top,.nav-expand){background:transparent;color:var(--ink)}
 .th .nav-trigger:hover :is(.nav-top,.nav-expand){background:transparent;color:var(--ink)}
 @media(hover:hover) and (min-width:1181px){.th .nav-item:hover .nav-trigger{background:var(--paper)}.th .nav-item:hover .nav-trigger .nav-top{background:transparent}}
+.th .nav-tools .nav-ext{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.th .nav-tools:focus-visible{outline:2px solid var(--brand);outline-offset:2px}

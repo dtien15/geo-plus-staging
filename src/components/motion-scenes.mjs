@@ -140,7 +140,7 @@ export function renderAuditMotionScene() {
 
 export function renderSiloFlowMotionScene() {
   return `
-    <div class="motion-stage motion-stage--compact" role="img" aria-label="Hoạt ảnh mạng lưới 6 nhóm Silo xoay quanh lõi dịch vụ GEO">
+    <div class="motion-stage motion-stage--compact" role="img" aria-label="Hoạt ảnh mạng lưới các nhóm nội dung xoay quanh lõi dịch vụ GEO">
       <svg class="motion-svg" viewBox="0 0 520 260" fill="none" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <radialGradient id="siloGlow" cx="50%" cy="50%" r="50%">
