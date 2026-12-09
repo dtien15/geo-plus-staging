@@ -175,7 +175,7 @@ export const SILO_GROUPS = [
 * Cong cu mien phi da tach sang subdomain rieng (khong con la trang trong site nay).
 * Dien dia chi day du (https://...) khi subdomain san sang; de rong thi nut an o menu va footer.
 */
-export const TOOLS_URL = '';
+export const TOOLS_URL = 'http://127.0.0.1:8080/';
 export const TOOLS_NAV = { label: 'Công cụ miễn phí', href: TOOLS_URL };
 
 export const GEO_SERVICES = [
