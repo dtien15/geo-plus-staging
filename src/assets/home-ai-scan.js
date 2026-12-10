@@ -65,14 +65,15 @@
   const rnd = (a, b) => Math.random() * (b - a) + a;
   const makeParticle = () => {
     const k = fx.inten / 0.8;
-    return { x: fx.cx + rnd(-1.5, 1.5), y: rnd(0, fx.h), vx: rnd(0.3, 1.2) * (1 + (k - 1) * 1.2), vy: rnd(-0.2, 0.2), r: rnd(0.6, 2) * (1 + (k - 1) * 0.7), a: rnd(0.5, 0.9), life: 1, decay: rnd(0.004, 0.02), tw: rnd(0.02, 0.08), ta: rnd(0.05, 0.2), t: 0, c: COLORS[(Math.random() * COLORS.length) | 0] };
+    const pad = Math.min(18, fx.h * 0.12);
+    return { x: fx.cx + rnd(-1.5, 1.5), y: rnd(pad, Math.max(pad + 1, fx.h - pad)), vx: rnd(0.3, 1.2) * (1 + (k - 1) * 1.2), vy: rnd(-0.18, 0.18), r: rnd(0.6, 2) * (1 + (k - 1) * 0.7), a: rnd(0.5, 0.9), life: 1, decay: rnd(0.004, 0.02), tw: rnd(0.02, 0.08), ta: rnd(0.05, 0.2), t: 0, c: COLORS[(Math.random() * COLORS.length) | 0] };
   };
   function drawBeam(active) {
     const x = fx.cx, bw = 3;
     fx.glow += ((active ? 3.2 : 1) - fx.glow) * 0.05;
     const g = fx.glow;
     bctx.globalCompositeOperation = 'source-over';
-    bctx.clearRect(0, 0, fx.w, fx.h);
+    bctx.clearRect(0, 0, beam.width, beam.height);
     const band = (half, stops) => {
       const grad = bctx.createLinearGradient(x - half, 0, x + half, 0);
       stops.forEach(([o, c]) => grad.addColorStop(o, c));
@@ -82,28 +83,30 @@
     band(bw * 4, [[0, 'rgba(11,87,208,0)'], [0.4, `rgba(47,123,255,${Math.min(1, 0.85 * g)})`], [0.5, `rgba(155,240,214,${Math.min(1, g)})`], [0.6, `rgba(47,123,255,${Math.min(1, 0.85 * g)})`], [1, 'rgba(11,87,208,0)']]);
     band(bw * 10, [[0, 'rgba(47,123,255,0)'], [0.5, `rgba(47,123,255,${0.16 * g})`], [1, 'rgba(47,123,255,0)']]);
     band(bw * 22, [[0, 'rgba(47,123,255,0)'], [0.5, `rgba(47,123,255,${0.06 * g})`], [1, 'rgba(47,123,255,0)']]);
-    const fade = 24 / fx.h;
+    const fade = Math.min(0.45, 24 / Math.max(1, fx.h));
     const v = bctx.createLinearGradient(0, 0, 0, fx.h);
     v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(fade, 'rgba(0,0,0,1)'); v.addColorStop(1 - fade, 'rgba(0,0,0,1)'); v.addColorStop(1, 'rgba(0,0,0,0)');
     bctx.globalCompositeOperation = 'destination-in';
     bctx.fillStyle = v;
-    bctx.fillRect(0, 0, fx.w, fx.h);
-    ctx.drawImage(beam, 0, 0, fx.w, fx.h);
+    bctx.fillRect(0, 0, beam.width, beam.height);
+    ctx.drawImage(beam, 0, 0, beam.width, beam.height, 0, 0, fx.w, fx.h);
   }
   function renderFx(steps, active) {
     const small = fx.w < 700;
     const target = active ? 1.8 : 0.8;
     fx.inten += (target - fx.inten) * 0.05 * steps;
     fx.cap = Math.round((active ? 1100 : 260) * (small ? 0.45 : 1));
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.setTransform(fx.dpr, 0, 0, fx.dpr, 0, 0);
-    ctx.clearRect(0, 0, fx.w, fx.h);
     drawBeam(active);
     for (let i = 0; i < fx.parts.length; i += 1) {
       const p = fx.parts[i];
       p.x += p.vx * steps; p.y += p.vy * steps; p.t += steps;
       p.life -= p.decay * steps;
-      if (p.life <= 0 || p.x > fx.w + 10) { fx.parts[i] = makeParticle(); continue; }
-      const alpha = Math.max(0, Math.min(1, p.a * p.life + Math.sin(p.t * p.tw) * p.ta));
+      if (p.life <= 0 || p.x > fx.w + 10 || p.y < 2 || p.y > fx.h - 2) { fx.parts[i] = makeParticle(); continue; }
+      const edge = Math.max(0, Math.min(1, p.y / 24, (fx.h - p.y) / 24));
+      const alpha = Math.max(0, Math.min(1, (p.a * p.life + Math.sin(p.t * p.tw) * p.ta) * edge));
       const s = Math.max(1, Math.round(p.r * (small ? 0.9 : 1.4)));
       ctx.globalAlpha = alpha;
       ctx.fillStyle = p.c;
@@ -164,10 +167,12 @@
   if (reduce) {
     m.pos = m.width / 2 - (m.cw + m.gap) - m.cw * 0.5;
     const active = place();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.setTransform(fx.dpr, 0, 0, fx.dpr, 0, 0);
     drawBeam(active);
     stage.classList.add('is-ready');
-    new ResizeObserver(() => { measure(); const a = place(); ctx.setTransform(fx.dpr, 0, 0, fx.dpr, 0, 0); ctx.clearRect(0, 0, fx.w, fx.h); drawBeam(a); }).observe(stage);
+    new ResizeObserver(() => { measure(); const a = place(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, canvas.width, canvas.height); ctx.setTransform(fx.dpr, 0, 0, fx.dpr, 0, 0); drawBeam(a); }).observe(stage);
     return;
   }
 

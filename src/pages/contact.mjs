@@ -63,6 +63,7 @@ export function renderContactPage() {
               <li><div><b>Xem hiện trạng website</b><span>Chúng tôi xem nhanh website trước khi đề xuất.</span></div></li>
               <li><div><b>Gửi đề xuất và báo giá</b><span>Theo quy mô website và nhu cầu thực tế của bạn.</span></div></li>
             </ol>
+            <p class="px-byline">Xem trước <a href="/dich-vu-geo/">4 dịch vụ GEO</a> hoặc tìm hiểu <a href="/ve-chung-toi/">nguyên tắc làm việc của ${escapeHtml(brand)}</a>.</p>
           </div>
         </div>
 

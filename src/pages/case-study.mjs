@@ -10,6 +10,7 @@ const CASE_PATTERNS = [
     action: 'Dựng sẵn HTML cho các trang chính, thêm /llms.txt, chuẩn hóa schema SoftwareApplication và bảng so sánh.',
     verify: 'Kiểm tra bot AI đọc được nội dung trang dịch vụ, theo dõi trích dẫn trên bộ câu hỏi so sánh nhà cung cấp.',
     serviceHref: '/dich-vu-geo/schema-entity/',
+    serviceName: 'Tối ưu kỹ thuật GEO',
   },
   {
     sector: 'Thương mại điện tử',
@@ -18,6 +19,7 @@ const CASE_PATTERNS = [
     action: 'Thêm đoạn hướng dẫn chọn mua ngắn gọn, đủ ý ở đầu danh mục, đồng bộ schema Product/Offer và bài hướng dẫn liên quan.',
     verify: 'Đối chiếu độ chính xác thông số, giá và chính sách mà AI nêu khi trả lời câu hỏi chọn mua.',
     serviceHref: '/dich-vu-geo/toi-uu-noi-dung-cho-ai/',
+    serviceName: 'Tối ưu nội dung cho AI',
   },
   {
     sector: 'Giáo dục · Y tế',
@@ -26,6 +28,7 @@ const CASE_PATTERNS = [
     action: 'Gắn schema Person cho chuyên gia phụ trách, tách câu hỏi thường gặp, liên kết về trang dịch vụ chính.',
     verify: 'Kiểm tra dữ liệu có cấu trúc hợp lệ và theo dõi bộ câu hỏi tư vấn chuyên ngành hằng tháng.',
     serviceHref: '/dich-vu-geo/schema-entity/',
+    serviceName: 'Tối ưu kỹ thuật GEO',
   },
 ];
 
@@ -71,7 +74,7 @@ function renderCaseBlocks() {
         <div><dt>Cách xử lý</dt><dd>${escapeHtml(c.action)}</dd></div>
         <div><dt>Cách kiểm chứng</dt><dd>${escapeHtml(c.verify)}</dd></div>
       </dl>
-      <a class="pxc-more" href="${escapeHtml(c.serviceHref)}">Xem dịch vụ áp dụng</a>
+      <a class="pxc-more" href="${escapeHtml(c.serviceHref)}">Xem ${escapeHtml(c.serviceName)}</a>
     </article>`
   ).join('')}</div>`;
 }
@@ -239,12 +242,13 @@ export function renderCaseStudyMarketPage() {
       inner: `${pxHead({ eyebrow: 'Liên quan', title: 'Dịch vụ hỗ trợ mở rộng thị trường' })}
       ${pxCards(
         [
-          { icon: 'layers', title: 'Gói GEO trọn gói', text: 'Làm đồng bộ phần kỹ thuật, nội dung, uy tín và đo lường trong một lộ trình.', href: '/dich-vu-geo/goi-geo-tron-goi/', more: 'Xem dịch vụ' },
-          { icon: 'net', title: 'Digital PR & brand mentions', text: 'Xây nhắc tên từ nguồn uy tín tại từng thị trường.', href: '/dich-vu-geo/goi-geo-tron-goi/', more: 'Xem dịch vụ' },
-          { icon: 'chart', title: 'Theo dõi trích dẫn AI', text: 'Bộ câu hỏi và báo cáo riêng cho từng ngôn ngữ.', href: '/dich-vu-geo/goi-geo-tron-goi/', more: 'Xem dịch vụ' },
+          { icon: 'layers', title: 'Gói GEO trọn gói', text: 'Làm đồng bộ phần kỹ thuật, nội dung, uy tín và đo lường trong một lộ trình.', href: '/dich-vu-geo/goi-geo-tron-goi/', more: 'Xem Gói GEO trọn gói' },
+          { icon: 'net', title: 'Digital PR & brand mentions', text: 'Xây nhắc tên từ nguồn uy tín tại từng thị trường.', href: '/dich-vu-geo/goi-geo-tron-goi/', more: 'Xem Gói GEO trọn gói' },
+          { icon: 'chart', title: 'Theo dõi trích dẫn AI', text: 'Bộ câu hỏi và báo cáo riêng cho từng ngôn ngữ.', href: '/dich-vu-geo/goi-geo-tron-goi/', more: 'Xem Gói GEO trọn gói' },
         ],
         { cols: 3 }
-      )}`,
+      )}
+      <p class="px-byline">Đơn vị biên soạn: Đội ngũ ${escapeHtml(SITE.brandName)} · Cập nhật <time datetime="2026-12-08">08/12/2026</time></p>`,
     })}
 
     ${CASE_CTA}

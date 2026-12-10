@@ -69,6 +69,18 @@ const SHORT_SERVICE_LABEL = {
   '/dich-vu-geo/audit-ai-visibility/': 'Xem dịch vụ Audit',
 };
 
+const SERVICE_NAME_BY_HREF = {
+  '/dich-vu-geo/audit-ai-visibility/': 'Audit AI Visibility',
+  '/dich-vu-geo/goi-geo-tron-goi/': 'Gói GEO trọn gói',
+  '/dich-vu-geo/toi-uu-noi-dung-cho-ai/': 'Tối ưu nội dung cho AI',
+  '/dich-vu-geo/schema-entity/': 'Tối ưu kỹ thuật GEO',
+};
+
+const PRICE_NAME_BY_HREF = {
+  '/bang-gia-geo/audit-ai-visibility/': 'Giá Audit AI Visibility',
+  '/bang-gia-geo/goi-geo-tron-goi/': 'Giá Gói GEO trọn gói',
+};
+
 export function renderEcosystemHubPage() {
   const group = SILO_GROUPS.find((g) => g.id === 'giai-phap-theo-nganh');
 
@@ -101,7 +113,7 @@ export function renderEcosystemHubPage() {
     ${pxSection({
       tone: 'soft',
       inner: `${pxHead({ eyebrow: 'Chọn lĩnh vực', title: 'Bạn đang kinh doanh <em>trong ngành nào</em>?' })}
-      ${pxCards(INDUSTRY_MATRIX.map((i) => ({ icon: i.icon, tag: i.serviceLabel, title: i.name, text: i.challenge, href: i.href, more: 'Xem giải pháp' })), { cols: 3 })}`,
+      ${pxCards(INDUSTRY_MATRIX.map((i) => ({ icon: i.icon, tag: i.serviceLabel, title: i.name, text: i.challenge, href: i.href, more: `Giải pháp ${i.name}` })), { cols: 3 })}`,
     })}
 
     ${pxSection({
@@ -215,8 +227,8 @@ export function renderIndustryPage(href) {
         note: 'Không cam kết vị trí trên AI. Kết quả được đo và báo cáo trung thực trên cùng một bộ câu hỏi giữa các kỳ.',
       })}
       <div class="px-actions" style="margin-top:28px">
-        <a class="pxb pxb--pri" href="${escapeHtml(industry.recommendedServiceHref)}">Dịch vụ đề xuất</a>
-        <a class="pxb pxb--ghost" href="${escapeHtml(industry.recommendedPriceHref)}">Xem phạm vi và cách báo giá</a>
+        <a class="pxb pxb--pri" href="${escapeHtml(industry.recommendedServiceHref)}">Xem ${escapeHtml(SERVICE_NAME_BY_HREF[industry.recommendedServiceHref] || meta.serviceLabel)}</a>
+        <a class="pxb pxb--ghost" href="${escapeHtml(industry.recommendedPriceHref)}">Xem ${escapeHtml(PRICE_NAME_BY_HREF[industry.recommendedPriceHref] || 'bảng giá GEO')}</a>
       </div>`,
     })}
 
@@ -225,7 +237,7 @@ export function renderIndustryPage(href) {
     ${pxSection({
       id: 'linh-vuc-khac',
       inner: `${pxHead({ eyebrow: 'Lĩnh vực khác', title: 'Xem cách làm <em>ở ngành khác</em>' })}
-      ${pxCards(siblings.map((s) => ({ icon: s.icon, tag: s.serviceLabel, title: s.name, text: s.aiNeed, href: s.href, more: 'Xem giải pháp' })), { cols: 4 })}
+      ${pxCards(siblings.map((s) => ({ icon: s.icon, tag: s.serviceLabel, title: s.name, text: s.aiNeed, href: s.href, more: `Giải pháp ${s.name}` })), { cols: 4 })}
       <p class="px-byline">Xem <a href="/giai-phap-theo-nganh/">tổng quan giải pháp theo ngành</a> hoặc <a href="/case-study/theo-nganh/">tình huống minh họa theo ngành</a>.</p>`,
     })}
 

@@ -311,7 +311,7 @@ export const GEO_SERVICES = [
     "hasSeparatePricePage": false,
     "priorityTag": "",
     "keyword": "tối ưu kỹ thuật GEO",
-    "shortDesc": "Kiểm tra khả năng truy cập và nội dung máy đọc được, chuẩn hóa thông tin doanh nghiệp và dữ liệu có cấu trúc. GEO PLUS phối hợp đội kỹ thuật sửa cấu hình, kiểm tra lại và bàn giao tài liệu.",
+    "shortDesc": "Kiểm tra khả năng truy cập AI, chuẩn hóa dữ liệu doanh nghiệp Schema & Entity và cấu hình kỹ thuật website để AI đọc hiểu chính xác.",
     "deliverables": [
       "Danh sách lỗi truy cập, HTML và schema theo từng trang ưu tiên",
       "Thông tin doanh nghiệp đã thống nhất cùng cấu hình và mã schema đã thực hiện",
