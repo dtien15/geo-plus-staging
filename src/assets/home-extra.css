@@ -129,3 +129,49 @@
 .gp.gp-home .gx-why-ico .px-glyph{width:22px;height:22px;fill:none;stroke:var(--hs-blue)}
 .gp.gp-home .gx-why-card.is-honest .gx-why-ico{background:rgba(255,255,255,.16)}
 .gp.gp-home .gx-why-card.is-honest .gx-why-ico .px-glyph{stroke:#fff}
+
+/* ---- SEO vs GEO: hai khung doi dau ---- */
+.gp.gp-home .gx-vs{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:1040px;margin:0 auto}
+.gp.gp-home .gx-vs-panel{display:flex;flex-direction:column;border-radius:30px;padding:28px 28px 24px;min-height:440px}
+.gp.gp-home .gx-vs-panel.is-seo{background:#fff;border:1px solid var(--hs-line);box-shadow:0 30px 56px -40px #12385a80}
+.gp.gp-home .gx-vs-panel.is-geo{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 85% 0%,#3d86ff 0%,#0b57d0 45%,#072f78 100%);color:#fff;box-shadow:0 36px 64px -34px #0b57d0cc}
+.gp.gp-home .gx-vs-panel.is-geo:before{content:"";position:absolute;right:-80px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,#ffffff33,transparent 70%)}
+.gp.gp-home .gx-vs-title{position:relative;display:flex;flex-direction:column;gap:4px;margin-bottom:20px}
+.gp.gp-home .gx-vs-title b{font:800 38px/1 var(--f-display,"Bricolage Grotesque"),system-ui,sans-serif;letter-spacing:.02em;color:var(--hs-ink)}
+.gp.gp-home .is-geo .gx-vs-title b{color:#fff}
+.gp.gp-home .gx-vs-title span{font-size:14px;color:#58708a}
+.gp.gp-home .is-geo .gx-vs-title span{color:#cfe0ff}
+.gp.gp-home .gx-vs-screen{position:relative;flex:1;border-radius:18px;padding:16px;display:grid;gap:10px;align-content:start}
+.gp.gp-home .is-seo .gx-vs-screen{background:#f5f8fc;border:1px solid #e3ebf4}
+.gp.gp-home .is-geo .gx-vs-screen{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(6px)}
+.gp.gp-home .gx-vs-panel>p{position:relative;margin:18px 0 0;font-size:14.5px;line-height:1.6;font-weight:600;color:var(--hs-ink)}
+.gp.gp-home .is-geo>p{color:#fff}
+.gp.gp-home .gx-vs-search{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:99px;background:#fff;border:1px solid #d6e2ef;font-size:13px;color:#3f5568;box-shadow:0 8px 18px -14px #12385a99}
+.gp.gp-home .gx-vs-search .px-glyph{flex:none;width:16px;height:16px;fill:none;stroke:#7a93b0}
+.gp.gp-home .gx-sr{display:flex;gap:12px;padding:12px 14px;border-radius:14px;background:#fff;border:1px solid #e3ebf4}
+.gp.gp-home .gx-sr.is-top{border-color:#9fbce8;box-shadow:0 10px 22px -16px #0b57d0}
+.gp.gp-home .gx-sr-n{flex:none;display:inline-flex;width:24px;height:24px;border-radius:50%;background:#e9eff6;color:#58708a;font-size:12px;font-weight:800;align-items:center;justify-content:center}
+.gp.gp-home .is-top .gx-sr-n{background:var(--hs-blue);color:#fff}
+.gp.gp-home .gx-sr>div{flex:1;display:grid;gap:5px;align-content:center}
+.gp.gp-home .gx-sr s{display:block;height:5px;width:36%;border-radius:3px;background:#9fcdb4}
+.gp.gp-home .gx-sr b{display:block;height:8px;width:82%;border-radius:4px;background:#4f86e0}
+.gp.gp-home .gx-sr i{display:block;height:5px;width:68%;border-radius:3px;background:#d3dde8}
+.gp.gp-home .gx-chat-q{justify-self:end;max-width:88%;padding:11px 15px;border-radius:18px 18px 4px 18px;background:#fff;color:var(--hs-ink);font-size:13px;line-height:1.5;font-weight:600}
+.gp.gp-home .gx-chat-a{padding:14px 16px;border-radius:18px 18px 18px 4px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);display:grid;gap:10px}
+.gp.gp-home .gx-chat-ai{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:#cfe0ff}
+.gp.gp-home .gx-chat-ai .px-glyph{width:15px;height:15px;fill:none;stroke:#cfe0ff}
+.gp.gp-home .gx-chat-lines{display:grid;gap:7px}
+.gp.gp-home .gx-chat-lines i{display:block;height:7px;border-radius:4px;background:rgba(255,255,255,.75)}
+.gp.gp-home .gx-chat-lines .is-s{width:58%}
+.gp.gp-home .gx-chat-brand{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:10px 12px;border-radius:12px;background:#fff;font-size:12.5px;color:#3f5568}
+.gp.gp-home .gx-chat-brand em{font-style:normal;font-weight:800;color:var(--hs-blue)}
+.gp.gp-home .gx-chat-src{display:flex;gap:8px}
+.gp.gp-home .gx-chat-src span{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:99px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);font-size:11.5px;font-weight:600;color:#fff}
+.gp.gp-home .gx-chat-src .px-glyph{width:13px;height:13px;fill:none;stroke:#fff}
+.gp.gp-home .gx-vs-badge{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;display:inline-flex;width:58px;height:58px;border-radius:50%;background:#fff;color:var(--hs-ink);font:800 16px/1 var(--f-display,"Bricolage Grotesque"),system-ui,sans-serif;align-items:center;justify-content:center;box-shadow:0 0 0 7px #eef3fb,0 16px 30px -12px #12385a99}
+.gp.gp-home .gx-vs-note{margin:14px 0 30px;text-align:center;font-size:12.5px;color:#6a7d90}
+.gp.gp-home .gx-cmp-wrap{box-shadow:0 20px 40px -34px #12385a66}
+.gp.gp-home .gx-cmp thead th{padding:18px 24px}
+.gp.gp-home .gx-cmp-pill{margin-bottom:0}
+@media(max-width:860px){.gp.gp-home .gx-vs{grid-template-columns:1fr;gap:30px}.gp.gp-home .gx-vs-panel{min-height:0;padding:24px 20px}.gp.gp-home .gx-vs-badge{display:none}}
+.gp.gp-home .gp-section .gx-vs-panel.is-geo>p{color:#fff}

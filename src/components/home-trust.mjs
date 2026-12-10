@@ -49,11 +49,21 @@ const COMPARE = [
 ];
 
 export function renderSeoGeo() {
-  const serp = `<div class="gx-vs-serp" aria-hidden="true"><div><i></i><b></b><s></s></div><div class="is-top"><i></i><b></b><s></s></div><div><i></i><b></b><s></s></div></div>`;
-  const ai = `<div class="gx-vs-ai" aria-hidden="true"><div class="gx-vs-bubble"><span></span><span></span><span class="is-short"></span></div><div class="gx-vs-cite">${pxGlyph('link')}Nguồn: website của bạn</div></div>`;
+  const q = 'Phần mềm kế toán nào hợp công ty 20 nhân viên?';
+  const results = [['1', 'is-top'], ['2', ''], ['3', '']].map(([n, c]) => `<div class="gx-sr ${c}"><span class="gx-sr-n">${n}</span><div><s></s><b></b><i></i></div></div>`).join('');
   return `<section class="gp-section gx-cmp-section" id="seo-va-geo" aria-labelledby="home-cmp"><div class="gp-shell">
   <div class="gx-cmp-head"><h2 id="home-cmp">SEO và GEO <em>khác nhau thế nào?</em></h2><p>SEO giúp trang web được tìm thấy trong kết quả tìm kiếm. GEO giúp thương hiệu được AI hiểu đúng và nhắc đến trong câu trả lời. Hai việc dùng chung nền tảng nội dung và kỹ thuật, nên doanh nghiệp đã làm SEO không phải bắt đầu lại từ đầu.</p></div>
-  <div class="gx-cmp-wrap"><table class="gx-cmp"><caption>So sánh SEO và GEO theo năm tiêu chí</caption><thead><tr><th scope="col" class="gx-cmp-corner">Tiêu chí</th><th scope="col"><span class="gx-cmp-pill">SEO</span>${serp}</th><th scope="col" class="is-geo"><span class="gx-cmp-pill">GEO</span>${ai}</th></tr></thead><tbody>${COMPARE.map(([ic, k, a, b]) => `<tr><th scope="row"><span class="gx-cmp-ico" aria-hidden="true">${pxGlyph(ic)}</span>${e(k)}</th><td>${e(a)}</td><td>${e(b)}</td></tr>`).join('')}</tbody></table></div>
+  <div class="gx-vs" aria-hidden="true">
+    <div class="gx-vs-panel is-seo"><div class="gx-vs-title"><b>SEO</b><span>Được tìm thấy trong danh sách</span></div>
+      <div class="gx-vs-screen"><div class="gx-vs-search">${pxGlyph('scan-search')}<span>${e(q)}</span></div>${results}</div>
+      <p>Khách tự so sánh và bấm vào từng trang để đọc.</p></div>
+    <span class="gx-vs-badge">VS</span>
+    <div class="gx-vs-panel is-geo"><div class="gx-vs-title"><b>GEO</b><span>Được AI nhắc đến trong câu trả lời</span></div>
+      <div class="gx-vs-screen"><div class="gx-chat-q">${e(q)}</div><div class="gx-chat-a"><span class="gx-chat-ai">${pxGlyph('spark')}AI trả lời</span><div class="gx-chat-lines"><i></i><i></i><i class="is-s"></i></div><div class="gx-chat-brand"><em>Thương hiệu của bạn</em><span>được nêu tên và mô tả đúng</span></div><div class="gx-chat-src"><span>${pxGlyph('link')}Nguồn 1</span><span>${pxGlyph('link')}Nguồn 2</span></div></div></div>
+      <p>AI tổng hợp một câu trả lời, kèm tên thương hiệu và nguồn dẫn.</p></div>
+  </div>
+  <p class="gx-vs-note">Hình minh họa, không phải kết quả thật của một nền tảng cụ thể.</p>
+  <div class="gx-cmp-wrap"><table class="gx-cmp"><caption>So sánh SEO và GEO theo năm tiêu chí</caption><thead><tr><th scope="col" class="gx-cmp-corner">Tiêu chí</th><th scope="col"><span class="gx-cmp-pill">SEO</span></th><th scope="col" class="is-geo"><span class="gx-cmp-pill">GEO</span></th></tr></thead><tbody>${COMPARE.map(([ic, k, a, b]) => `<tr><th scope="row"><span class="gx-cmp-ico" aria-hidden="true">${pxGlyph(ic)}</span>${e(k)}</th><td>${e(a)}</td><td>${e(b)}</td></tr>`).join('')}</tbody></table></div>
   <p class="gx-cmp-more"><a class="gp-text-link" href="/kien-thuc/geo-co-ban/geo-la-gi/">Đọc thêm: GEO là gì?</a></p>
 </div></section>`;
 }
