@@ -1,8 +1,9 @@
-import { SITE, GEO_SERVICES, LIVE_ROUTES } from '../data/site.mjs';
+import { SITE, LIVE_ROUTES } from '../data/site.mjs';
 import { ARTICLES } from '../data/articles.mjs';
 import { renderLayout, absoluteUrl, buildOrganizationSchema, buildFaqSchema, escapeHtml as e } from '../components/layout.mjs';
 import { renderHomeIndustries } from '../components/home-industries.mjs';
 import { renderHomeHero } from '../components/home-hero.mjs';
+import { renderHomeServices } from '../components/home-services.mjs';
 import { renderHomeAiScan } from '../components/home-ai-scan.mjs';
 import { renderWhyUs, renderSeoGeo, renderTrust } from '../components/home-trust.mjs';
 import { pxSection, pxFaq, pxCta, pxGlyph } from '../components/px.mjs';
@@ -15,39 +16,6 @@ const homeFaqs = [
   { question: 'Chưa biết thương hiệu đang hiện thế nào trên AI thì bắt đầu từ đâu?', answer: 'Nên bắt đầu bằng Audit AI Visibility. Chúng tôi hỏi AI những câu khách hàng của bạn hay hỏi, ghi lại thương hiệu có được nhắc tên không, tìm lỗi khiến AI khó đọc website, rồi đề xuất việc nên làm trước. Bạn nhận báo cáo hiện trạng và lộ trình ưu tiên.' },
   { question: 'GEO có bảo đảm AI giới thiệu doanh nghiệp không?', answer: 'Không. Hệ thống AI có thể thay đổi câu trả lời theo câu hỏi, nguồn dữ liệu và thời điểm. Điều chúng tôi làm được là cải thiện thông tin trên website và nguồn bên ngoài, đo trên cùng một bộ câu hỏi và báo cáo trung thực những gì thay đổi.' },
 ];
-
-// Cach trinh bay rieng cho Trang chu; ten, URL va tai lieu ban giao lay tu GEO_SERVICES.
-const SERVICE_COPY = {
-  'audit-ai-visibility': { icon: 'gauge', fit: 'Chưa biết AI đang nói gì về mình', text: 'Hỏi AI bộ câu khách hàng hay hỏi, ghi lại thương hiệu có được nhắc tên, mô tả đúng và dẫn link không, rồi xếp việc cần sửa theo mức ưu tiên.' },
-  'toi-uu-noi-dung-cho-ai': { icon: 'file-text', fit: 'Bài nhiều nhưng thiếu câu trả lời cụ thể', text: 'Viết mới hoặc sửa các trang quan trọng để trả lời rõ câu khách hay hỏi.' },
-  'schema-entity': { icon: 'braces', fit: 'AI nói sai hoặc nhầm thông tin công ty', text: 'Thống nhất thông tin doanh nghiệp, sửa lỗi truy cập và dữ liệu có cấu trúc.' },
-  'goi-geo-tron-goi': { icon: 'layers', fit: 'Cần một đầu mối từ kiểm tra đến theo dõi', text: 'Kiểm tra, nội dung, kỹ thuật và báo cáo so sánh giữa các kỳ trong một kế hoạch.' },
-};
-const SERVICE_ORDER = ['audit-ai-visibility', 'toi-uu-noi-dung-cho-ai', 'schema-entity', 'goi-geo-tron-goi'];
-const services = SERVICE_ORDER.map((slug) => ({ ...GEO_SERVICES.find((s) => s.slug === slug), ...SERVICE_COPY[slug] }));
-const serviceNames = services.map((s) => s.name);
-const AI_PLATFORMS = ['ChatGPT', 'AI Overviews', 'Perplexity', 'Gemini'];
-
-function renderServices() {
-  const [audit, ...rest] = services;
-  const featured = `<article class="gx-svc-feature">
-    <div class="gx-svc-top"><span class="gx-svc-icon">${pxGlyph(audit.icon)}</span><span class="gx-svc-tag">Nên bắt đầu ở đây</span></div>
-    <h3>${e(audit.name)}</h3>
-    <p class="gx-svc-fit">Phù hợp khi: ${e(audit.fit)}</p>
-    <p>${e(audit.text)}</p>
-    <ul class="gx-svc-platforms" aria-label="Nền tảng AI được kiểm tra">${AI_PLATFORMS.map((p) => `<li>${e(p)}</li>`).join('')}</ul>
-    <div class="gx-svc-get"><b>Bạn nhận</b><ul>${audit.deliverables.map((d) => `<li>${pxGlyph('check')}${e(d)}</li>`).join('')}</ul></div>
-    <a class="gx-svc-cta" href="${audit.href}">Xem dịch vụ ${e(audit.name)}</a>
-  </article>`;
-  const items = rest.map((s) => `<li><article class="gx-svc-item">
-    <span class="gx-svc-icon">${pxGlyph(s.icon)}</span>
-    <div><h3>${e(s.name)}</h3><p class="gx-svc-fit">Phù hợp khi: ${e(s.fit)}</p><p>${e(s.text)}</p><a href="${s.href}">Xem dịch vụ ${e(s.name)}</a></div>
-  </article></li>`).join('');
-  return `<section class="gp-section gx-svc-section" id="dich-vu" aria-labelledby="home-services"><div class="gp-shell">
-  <div class="gx-section-intro"><h2 id="home-services">GEO PLUS làm những <em>dịch vụ nào?</em></h2><div><p>GEO PLUS cung cấp 4 dịch vụ GEO: ${serviceNames.slice(0, -1).map(e).join(', ')} và ${e(serviceNames.at(-1))}. Mỗi dịch vụ ghi rõ phạm vi và tài liệu bàn giao. Chưa rõ mình cần gì thì bắt đầu bằng ${e(audit.name)}.</p><div class="gx-service-links"><a class="gp-text-link" href="/dich-vu-geo/">So sánh 4 dịch vụ GEO</a><a class="gp-text-link" href="/bang-gia-geo/">Xem phạm vi và cách tính chi phí</a></div></div></div>
-  <div class="gx-svc-grid">${featured}<ul class="gx-svc-list">${items}</ul></div>
-</div></section>`;
-}
 
 const JOURNEY = [
   { id: 'discover', label: 'Khám phá', ask: 'Tôi đang gặp vấn đề gì?', icon: 'compass', tag: 'NHU CẦU THÔNG TIN', title: 'Khách chưa biết mình gặp vấn đề gì', text: 'Cần bài giải thích dễ hiểu, có ví dụ đúng ngành.', question: 'Vì sao khách hàng không tìm thấy thương hiệu của tôi trên AI?', needs: ['Bài giải thích vấn đề bằng lời dễ hiểu', 'Ví dụ đúng ngành, đúng quy mô khách hàng'] },
@@ -282,7 +250,7 @@ export function renderHomePage() {
   const content = `<div class="tp gp gx gp-home">
 ${renderHomeHero()}
 <section class="gp-section gx-problems" aria-labelledby="home-situations"><div class="gp-shell"><div class="gx-heading"><h2 id="home-situations"><span class="h-line">Doanh nghiệp bạn có đang gặp</span> <span class="h-line"><em>những vấn đề này?</em></span></h2><p>Ba tình huống doanh nghiệp hay gặp khi bắt đầu để ý đến cách AI nói về mình.</p></div><div class="gx-use-grid"><article class="gx-use-card"><span class="gx-use-icon">${pxGlyph('file-text')}</span><h3>Website đẹp, bài nhiều, mà khách không tìm thấy</h3><p>Bài đăng đều nhưng có thể vẫn thiếu câu trả lời khách cần để chọn sản phẩm, dịch vụ.</p><a href="/dich-vu-geo/toi-uu-noi-dung-cho-ai/">Xem dịch vụ Tối ưu nội dung cho AI</a></article><article class="gx-use-card"><span class="gx-use-icon">${pxGlyph('badge-check')}</span><h3>AI nói sai về công ty bạn</h3><p>Sai lĩnh vực, sai địa chỉ, nhầm công ty trùng tên, thường do thông tin mỗi nơi ghi một kiểu.</p><a href="/dich-vu-geo/schema-entity/">Xem dịch vụ Schema &amp; Entity</a></article><article class="gx-use-card"><span class="gx-use-icon">${pxGlyph('scan-search')}</span><h3>Muốn làm nhưng không biết bắt đầu từ đâu</h3><p>Kiểm tra hiện trạng trước giúp bạn không tốn tiền vào việc chưa cần.</p><a href="/dich-vu-geo/audit-ai-visibility/">Kiểm tra thương hiệu trên AI</a></article></div></div></section>
-${renderServices()}
+${renderHomeServices()}
 ${renderHomeAiScan()}
 ${renderFoundation()}
 ${renderWhyUs()}
