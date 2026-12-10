@@ -1564,11 +1564,11 @@
 
 .gp.gp-home .gx-log-track {
   position: relative;
-  margin-bottom: 64px
+  margin-bottom: 0
 }
 
 .gp.gp-home .gx-log-track.is-sticky-sync {
-  min-height: 220vh
+  min-height: 140vh
 }
 
 .gp.gp-home .gx-log-stage {
@@ -1581,8 +1581,8 @@
 .gp.gp-home .gx-log-track.is-sticky-sync .gx-log-stage {
   position: sticky;
   top: 96px;
-  min-height: clamp(460px, 68vh, 620px);
-  padding-block: 12px
+  min-height: clamp(420px, 60vh, 540px);
+  padding-block: 0
 }
 
 .gp.gp-home .gx-log-visual {
