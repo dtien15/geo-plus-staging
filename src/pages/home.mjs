@@ -4,6 +4,7 @@ import { renderLayout, absoluteUrl, buildOrganizationSchema, buildFaqSchema, esc
 import { renderHomeIndustries } from '../components/home-industries.mjs';
 import { renderHomeHero } from '../components/home-hero.mjs';
 import { renderHomeServices } from '../components/home-services.mjs';
+import { renderClients, renderCaseStudy } from '../components/home-proof.mjs';
 import { renderHomeAiScan } from '../components/home-ai-scan.mjs';
 import { renderWhyUs, renderSeoGeo } from '../components/home-trust.mjs';
 import { pxSection, pxFaq, pxCta, pxGlyph } from '../components/px.mjs';
@@ -213,13 +214,13 @@ function renderFoundation() {
 export function renderHomePage() {
   const content = `<div class="tp gp gx gp-home">
 ${renderHomeHero()}
+${renderClients()}
 <section class="gp-section gx-problems" aria-labelledby="home-situations"><div class="gp-shell"><div class="gx-heading"><h2 id="home-situations"><span class="h-line">Doanh nghiệp bạn có đang gặp</span> <span class="h-line"><em>những vấn đề này?</em></span></h2><p>Ba tình huống doanh nghiệp hay gặp khi bắt đầu để ý đến cách AI nói về mình.</p></div><div class="gx-use-grid"><article class="gx-use-card"><span class="gx-use-icon"><svg class="us-svg" viewBox="0 0 72 72" aria-hidden="true" focusable="false"><g transform="rotate(-6 36 36)"><rect x="10" y="9" width="42" height="50" rx="7" fill="#fff" stroke="#102333" stroke-width="3"/><path d="M19 23 H43 M19 33 H38" stroke="#102333" stroke-width="3" stroke-linecap="round" opacity=".5"/><circle cx="46" cy="46" r="12" fill="#ffd24d" stroke="#102333" stroke-width="3"/><path d="M42 42 L50 50 M50 42 L42 50" stroke="#102333" stroke-width="3" stroke-linecap="round"/></g></svg></span><h3>Website đẹp, bài nhiều, mà khách không tìm thấy</h3><p>Bài đăng đều nhưng có thể vẫn thiếu câu trả lời khách cần để chọn sản phẩm, dịch vụ.</p><a href="/dich-vu-geo/toi-uu-noi-dung-cho-ai/">Xem dịch vụ Tối ưu nội dung cho AI</a></article><article class="gx-use-card"><span class="gx-use-icon"><svg class="us-svg" viewBox="0 0 72 72" aria-hidden="true" focusable="false"><g transform="rotate(5 36 36)"><path d="M8 14 a6 6 0 0 1 6 -6 H58 a6 6 0 0 1 6 6 V40 a6 6 0 0 1 -6 6 H34 L20 58 V46 H14 a6 6 0 0 1 -6 -6Z" fill="#fff" stroke="#102333" stroke-width="3" stroke-linejoin="round"/><path d="M36 17 V31" stroke="#d6336c" stroke-width="5" stroke-linecap="round"/><circle cx="36" cy="38" r="3" fill="#d6336c"/></g></svg></span><h3>AI nói sai về công ty bạn</h3><p>Sai lĩnh vực, sai địa chỉ, nhầm công ty trùng tên, thường do thông tin mỗi nơi ghi một kiểu.</p><a href="/dich-vu-geo/schema-entity/">Xem dịch vụ Schema &amp; Entity</a></article><article class="gx-use-card"><span class="gx-use-icon"><svg class="us-svg" viewBox="0 0 72 72" aria-hidden="true" focusable="false"><g transform="rotate(-4 36 36)"><circle cx="36" cy="36" r="27" fill="#fff" stroke="#102333" stroke-width="3"/><path d="M45 27 L40 40 L27 45 L32 32Z" fill="#8db4f5" stroke="#102333" stroke-width="3" stroke-linejoin="round"/><circle cx="36" cy="36" r="3" fill="#102333"/></g></svg></span><h3>Muốn làm nhưng không biết bắt đầu từ đâu</h3><p>Kiểm tra hiện trạng trước giúp bạn không tốn tiền vào việc chưa cần.</p><a href="/dich-vu-geo/audit-ai-visibility/">Kiểm tra thương hiệu trên AI</a></article></div></div></section>
 ${renderHomeServices()}
-${renderFoundation()}
-${renderSeoGeo()}
 ${renderHomeAiScan()}
+${renderSeoGeo()}
+${renderCaseStudy()}
 ${renderWhyUs()}
-${renderReport()}
 ${renderHomeIndustries()}
 ${renderProcess()}
 ${renderLearn()}
