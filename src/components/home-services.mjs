@@ -36,7 +36,7 @@ export function renderHomeServices() {
   return `<section class="gp-section gx-svc-section sv-section" id="dich-vu" aria-labelledby="home-services"><div class="gp-shell sv-layout">
   <div class="sv-side"><h2 id="home-services">6 dịch vụ GEO, chọn theo mức độ sẵn sàng của bạn</h2>
     <p>GEO PLUS cung cấp dịch vụ GEO dùng riêng lẻ hoặc kết hợp, đo trên các nền tảng AI như ChatGPT, Google AI Overviews, Perplexity và Gemini. Chưa rõ mình cần gì thì bắt đầu bằng Audit AI Visibility.</p>
-    <div class="sv-cta"><a class="gx-link gx-plain" href="/dich-vu-geo/audit-ai-visibility/">Bắt đầu bằng Audit AI Visibility</a></div></div>
+    <div class="sv-cta"><a class="gx-link" href="/dich-vu-geo/audit-ai-visibility/">Bắt đầu bằng Audit AI Visibility</a></div></div>
   <div class="sv-main"><ul class="sv-grid">${cards}</ul></div>
 </div></section>`;
 }
