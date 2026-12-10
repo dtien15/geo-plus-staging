@@ -203,3 +203,27 @@
 .gp.gp-home>:nth-child(13)::after{background-image:none!important;background-color:#0f2230!important}
 /* CTA cuoi: chua them cho de sticker khong de len dai rach */
 #main-content .gp.gp-home>section.gx-cta.gx-cta{padding-top:96px!important;padding-bottom:116px!important}
+/* ---- Mobile: bang SEO/GEO thanh the xep chong, chu nho lai, tieu de gon hon ---- */
+@media(max-width:760px){
+  .gp.gp-home .gx-cmp-wrap{overflow:visible;max-width:100%}
+  .gp.gp-home .gx-cmp,.gp.gp-home .gx-cmp tbody,.gp.gp-home .gx-cmp tr,.gp.gp-home .gx-cmp th,.gp.gp-home .gx-cmp td{display:block;width:100%;min-width:0;box-sizing:border-box}
+  .gp.gp-home .gx-cmp{margin:0;border-spacing:0;font-size:14.5px}
+  .gp.gp-home .gx-cmp thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .gp.gp-home .gx-cmp tbody{display:grid;gap:14px}
+  .gp.gp-home .gx-cmp tr{background:#fffefa;border:1px solid rgba(16,35,51,.08);border-radius:16px;overflow:hidden;box-shadow:0 12px 20px -16px rgba(16,35,51,.45)}
+  .gp.gp-home .gx-cmp tbody th{width:100%;background:#ebe9e2;border-radius:0;padding:13px 16px;font-size:14.5px}
+  .gp.gp-home .gx-cmp td{display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:start;background:transparent;border:0;border-radius:0;box-shadow:none;padding:13px 16px;font-size:14.5px;line-height:1.55}
+  .gp.gp-home .gx-cmp td+td{border-top:1px solid rgba(16,35,51,.08)}
+  .gp.gp-home .gx-cmp td::before{font-weight:800;font-size:13px;color:#5f7587;letter-spacing:.02em}
+  .gp.gp-home .gx-cmp td:nth-child(2)::before{content:"SEO";color:#1a7fa6}
+  .gp.gp-home .gx-cmp td:nth-child(3)::before{content:"GEO";color:#6b5fd0}
+  .gp.gp-home .gx-cmp-head{margin-bottom:28px;padding-inline:2px}
+  .gp.gp-home .gx-cmp-note{margin-top:22px;padding:16px}
+}
+@media(max-width:600px){
+  .gp.gp-home .gp-section h2{font-size:clamp(23px,6.6vw,28px)!important;line-height:1.22!important}
+  .gp.gp-home .gp-section h3{font-size:17px!important}
+  .gp.gp-home .gx-cmp-head p,.gp.gp-home .gp-section .gx-heading p,.gp.gp-home .gp-section>.gp-shell>p{font-size:14.5px!important;line-height:1.7!important}
+  .gp.gp-home .gp-section p{font-size:14.5px}
+  .gp.gp-home .gx-cmp-head,.gp.gp-home .gp-shell{padding-inline:0}
+}
