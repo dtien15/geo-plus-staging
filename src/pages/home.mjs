@@ -17,19 +17,6 @@ const homeFaqs = [
   { question: 'GEO có bảo đảm AI giới thiệu doanh nghiệp không?', answer: 'Không. Hệ thống AI có thể thay đổi câu trả lời theo câu hỏi, nguồn dữ liệu và thời điểm. Điều chúng tôi làm được là cải thiện thông tin trên website và nguồn bên ngoài, đo trên cùng một bộ câu hỏi và báo cáo trung thực những gì thay đổi.' },
 ];
 
-const JOURNEY = [
-  { id: 'discover', label: 'Khám phá', ask: 'Tôi đang gặp vấn đề gì?', icon: 'compass', tag: 'NHU CẦU THÔNG TIN', title: 'Khách chưa biết mình gặp vấn đề gì', text: 'Cần bài giải thích dễ hiểu, có ví dụ đúng ngành.', question: 'Vì sao khách hàng không tìm thấy thương hiệu của tôi trên AI?', needs: ['Bài giải thích vấn đề bằng lời dễ hiểu', 'Ví dụ đúng ngành, đúng quy mô khách hàng'] },
-  { id: 'compare', label: 'So sánh', ask: 'Cách nào phù hợp với tôi?', icon: 'layers', tag: 'NHU CẦU ĐỐI CHIẾU', title: 'Khách đang so sánh nhiều bên', text: 'Cần nói rõ dịch vụ dành cho ai và không phù hợp khi nào.', question: 'Nên cải thiện nội dung trước hay xử lý kỹ thuật trước?', needs: ['Trang dịch vụ ghi rõ dành cho ai, không phù hợp khi nào', 'Bảng so sánh phương án, phạm vi, thời gian'] },
-  { id: 'decide', label: 'Quyết định', ask: 'Tôi có thể tin vào điều gì?', icon: 'badge-check', tag: 'NHU CẦU XÁC THỰC', title: 'Khách cần lý do để tin bạn', text: 'Cần những thứ khách tự kiểm tra được.', question: 'Đơn vị này có kinh nghiệm và cách làm phù hợp với doanh nghiệp tôi không?', needs: ['Người phụ trách và cách làm được nêu rõ', 'Tài liệu mẫu khách tự xem được'] },
-];
-
-function renderJourney() {
-  const num = (i) => String(i + 1).padStart(2, '0');
-  const controls = JOURNEY.map((j, i) => `<button type="button" data-journey="${j.id}" aria-pressed="${i === 0}"><span class="gx-jc-num" aria-hidden="true">${num(i)}</span><span class="gx-jc-text"><span>${e(j.label)}</span><small>${e(j.ask)}</small></span><span class="gx-jc-icon">${pxGlyph(j.icon)}</span></button>`).join('');
-  const panels = JOURNEY.map((j, i) => `<article data-journey-panel="${j.id}"><span class="gx-jp-mark" aria-hidden="true">${num(i)}</span><span class="gx-panel-tag">BƯỚC ${num(i)} · ${j.tag}</span><h3>${e(j.title)}</h3><p>${e(j.text)}</p><div class="gx-jp-demo"><div class="gx-jp-ask"><span>Khách hỏi AI</span>“${e(j.question)}”</div><div class="gx-jp-needs"><b>Website cần có</b><ul>${j.needs.map((n) => `<li>${pxGlyph('check')}${e(n)}</li>`).join('')}</ul></div></div></article>`).join('');
-  return `<div class="gx-how-journey"><h3 id="home-journey">Mỗi bước khách tìm hiểu cần gì?</h3><div class="gx-journey"><div class="gx-journey-controls" role="group" aria-label="Giai đoạn tìm hiểu">${controls}</div><div class="gx-journey-panels"><div class="gx-jp-progress" aria-hidden="true"><i></i></div>${panels}</div></div></div>`;
-}
-
 const STEPS = [
   { icon: 'compass', tone: 's1', title: 'Kiểm tra & lập lộ trình', text: 'Khảo sát hiện trạng thương hiệu trên AI Search, rà soát cấu trúc website và thống nhất danh sách việc ưu tiên kèm chi phí.', get: 'Báo cáo hiện trạng & lộ trình' },
   { icon: 'layers', tone: 's2', title: 'Thực hiện & tối ưu', text: 'Chuẩn hóa thông tin doanh nghiệp, dữ liệu có cấu trúc Schema, cài đặt truy cập cho AI crawler và biên tập nội dung trọng tâm.', get: 'Cấu hình kỹ thuật & nội dung' },
@@ -243,7 +230,7 @@ function renderFoundation() {
         </div>
         <div class="gx-how-tags">${st.tags.map((t) => `<span>${e(t)}</span>`).join('')}</div>
       </li>`).join('')}</ol>
-  </div><div class="gp-shell">${renderJourney()}</div></section>`;
+  </div></section>`;
 }
 
 export function renderHomePage() {
@@ -261,5 +248,5 @@ ${renderReport()}
 ${renderTrust()}
 ${renderLearn()}
 <div class="px px-embed">${pxSection({ id: 'cau-hoi', tone: 'soft', inner: pxFaq(homeFaqs, { title: 'Doanh nghiệp hay hỏi gì về GEO?', lead: 'Những câu được hỏi nhiều nhất trước khi bắt đầu.' }) })}${pxCta({ eyebrow: 'Cùng GEO PLUS', title: 'Xem AI đang nói gì <em>về doanh nghiệp bạn</em>', text: 'Gửi địa chỉ website. GEO PLUS trao đổi với bạn về hiện trạng và việc nên làm đầu tiên.', actions: [{ label: 'Trao đổi ngay', href: '/lien-he/' }, { label: 'Bắt đầu bằng kiểm tra', href: '/dich-vu-geo/audit-ai-visibility/' }] })}</div></div>`;
-  return renderLayout({ title: 'GEO PLUS | Xây vị thế thương hiệu trong kỷ nguyên AI', description: 'GEO PLUS giúp doanh nghiệp được ChatGPT, Google AI Overviews, Perplexity và Gemini hiểu đúng và nhắc đến khi khách hàng hỏi về sản phẩm, dịch vụ.', canonicalPath: '/', breadcrumbs: [{ label: 'Trang chủ', href: '/' }], head: '<link rel="stylesheet" href="/assets/geo-pages.css"><link rel="stylesheet" href="/assets/geo-motion.css"><link rel="stylesheet" href="/assets/home-hero.css"><link rel="stylesheet" href="/assets/home-sections.css"><link rel="stylesheet" href="/assets/home-ai-scan.css"><link rel="stylesheet" href="/assets/home-extra.css"><link rel="stylesheet" href="/assets/home-paper.css">', scripts: '<script src="/assets/vendor/gsap.min.js" defer></script><script src="/assets/geo-motion.js" defer></script><script src="/assets/home-hero.js" defer></script><script src="/assets/geo-journey.js" defer></script><script src="/assets/home-industries.js" defer></script><script src="/assets/home-ai-scan.js" defer></script>', content, schemas: [buildOrganizationSchema(), buildFaqSchema(homeFaqs), { '@context': 'https://schema.org', '@type': 'WebSite', '@id': absoluteUrl('/#website'), name: SITE.brandName, url: absoluteUrl('/'), inLanguage: 'vi-VN' }] });
+  return renderLayout({ title: 'GEO PLUS | Xây vị thế thương hiệu trong kỷ nguyên AI', description: 'GEO PLUS giúp doanh nghiệp được ChatGPT, Google AI Overviews, Perplexity và Gemini hiểu đúng và nhắc đến khi khách hàng hỏi về sản phẩm, dịch vụ.', canonicalPath: '/', breadcrumbs: [{ label: 'Trang chủ', href: '/' }], head: '<link rel="stylesheet" href="/assets/geo-pages.css"><link rel="stylesheet" href="/assets/geo-motion.css"><link rel="stylesheet" href="/assets/home-hero.css"><link rel="stylesheet" href="/assets/home-sections.css"><link rel="stylesheet" href="/assets/home-ai-scan.css"><link rel="stylesheet" href="/assets/home-extra.css"><link rel="stylesheet" href="/assets/home-paper.css">', scripts: '<script src="/assets/vendor/gsap.min.js" defer></script><script src="/assets/geo-motion.js" defer></script><script src="/assets/home-hero.js" defer></script><script src="/assets/home-industries.js" defer></script><script src="/assets/home-ai-scan.js" defer></script>', content, schemas: [buildOrganizationSchema(), buildFaqSchema(homeFaqs), { '@context': 'https://schema.org', '@type': 'WebSite', '@id': absoluteUrl('/#website'), name: SITE.brandName, url: absoluteUrl('/'), inLanguage: 'vi-VN' }] });
 }

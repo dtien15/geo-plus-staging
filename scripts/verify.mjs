@@ -209,7 +209,6 @@ function run() {
   assert.notEqual(h1Of(homeHtml), h1Of(servicesHtml), 'Home and services need distinct H1s');
   assert.ok(homeHtml.includes('"@type":"WebSite"'), 'Home missing website identity');
   assert.ok(servicesHtml.includes('"@type":"CollectionPage"'), 'Services missing collection schema');
-  assert.ok(homeHtml.includes('data-journey="compare"'), 'Home missing customer journey interaction');
   assert.ok(servicesHtml.includes('id="chon-pham-vi"'), 'Services missing scope selection guidance');
   const visuals = fs.readFileSync(path.resolve(DIST, '..', 'src', 'components', 'geo-visuals.mjs'), 'utf8');
   const motion = fs.readFileSync(path.join(DIST, 'assets', 'geo-motion.js'), 'utf8');
