@@ -63,3 +63,9 @@
 .gp.gp-home .gx-learn-meta em{font-style:normal;font-weight:700;color:var(--ink);padding:4px 12px;border-radius:99px;background:#7ee8a8}
 .gp.gp-home .gx-learn-card h3{font-size:20px;line-height:1.35;margin:0;color:var(--ink)}
 .gp.gp-home .gx-learn-by{margin:0;font-size:13px;color:#58708a}
+.gp.gp-home .gx-learn-media{max-height:none!important}
+.gp.gp-home .gx-learn-grid{align-items:stretch}
+.gp.gp-home .gx-learn-grid>li{display:flex}
+.gp.gp-home .gx-learn-card{height:100%;width:100%}
+.gp.gp-home .gx-learn-card h3{min-height:2.7em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gp.gp-home .gx-learn-by{margin-top:auto}
