@@ -286,3 +286,11 @@
 .gp.gp-home .hv-engines .ai-logo{width:22px;height:22px;flex:none}
 @media(max-width:760px){.gp.gp-home .hv-engines ul{justify-content:center}.gp.gp-home .hv-engines p{text-align:center}}
 .gp.gp-home .hv-engines{margin-top:22px;padding-top:0;border-top:0}
+/* Mobile: nut pill gon hon (chu nho, bong nho, it padding, khong tran dong) */
+@media(max-width:600px){
+  #main-content .gp.gp-home :is(a.gx-link:not(.gx-plain),a.gx-cta-btn,.hv-form button.tbtn){min-height:38px!important;height:auto!important;padding:9px 16px!important;gap:8px!important;font-size:11.5px!important;line-height:1.3!important;letter-spacing:.02em!important;box-shadow:2px 3px 0 #102333!important;width:auto!important;max-width:100%;text-align:center}
+  #main-content .gp.gp-home :is(a.gx-link:not(.gx-plain),a.gx-cta-btn,.hv-form button.tbtn)::before{width:6px!important;height:6px!important;flex:none}
+  #main-content .gp.gp-home .hv-form button.tbtn{width:100%!important}
+  #main-content .gp.gp-home .gx-cta-actions{gap:10px!important}
+  #main-content .gp.gp-home .gx-cmp-more,#main-content .gp.gp-home .gs-foot{text-align:center}
+}
