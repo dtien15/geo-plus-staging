@@ -3593,3 +3593,90 @@
 @media(max-width:600px) {
   .gp.gp-home .gx-orbit-list { grid-template-columns: 1fr }
 }
+
+/* Giam do "AI": mot mau xanh thuong hieu, the phang, vien mong, bong nhe, bo tia sang / vong tron / nhap nhay. */
+.gp.gp-home .gx-orbit-node.is-n1,
+.gp.gp-home .gx-orbit-node.is-n2,
+.gp.gp-home .gx-orbit-node.is-n3,
+.gp.gp-home .gx-orbit-node.is-n4,
+.gp.gp-home .gx-orbit-node.is-n5,
+.gp.gp-home .gx-orbit-node.is-n6 { --acc: #0b57d0; --acc-soft: #eef4fd }
+.gp.gp-home .gx-reasons-orbit {
+  background: #f7f9fc;
+  border: 1px solid #e3eaf3;
+  box-shadow: none;
+  border-radius: 24px
+}
+.gp.gp-home .gx-orbit-torus,
+.gp.gp-home .gx-orbit-orb,
+.gp.gp-home .gx-orbit-sparks { display: none }
+.gp.gp-home .gx-orbit-card {
+  animation: none !important;
+  gap: 6px;
+  padding: 20px 18px 18px;
+  border: 1px solid #d5e0ee;
+  border-top: 1px solid #d5e0ee;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(16, 42, 74, .06), 0 6px 16px -10px rgba(16, 42, 74, .18)
+}
+.gp.gp-home .gx-orbit-card::after { display: none }
+.gp.gp-home .gx-orbit-step {
+  background: none;
+  color: var(--hs-blue);
+  padding: 0;
+  font-size: 12px;
+  letter-spacing: .08em
+}
+.gp.gp-home .gx-orbit-title { font-size: 15px; font-weight: 700 }
+.gp.gp-home .gx-orbit-icon,
+.gp.gp-home .gx-orbit-node.is-tl .gx-orbit-icon,
+.gp.gp-home .gx-orbit-node.is-tr .gx-orbit-icon {
+  top: -16px;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--hs-blue);
+  color: #fff;
+  border: 3px solid #f7f9fc;
+  box-shadow: none;
+  transform: none
+}
+.gp.gp-home .gx-orbit-node.is-tl .gx-orbit-icon { left: 14px }
+.gp.gp-home .gx-orbit-node.is-tr .gx-orbit-icon { right: 14px }
+.gp.gp-home .gx-orbit-icon .px-glyph { width: 17px; height: 17px }
+.gp.gp-home .gx-orbit-card:hover,
+.gp.gp-home .gx-orbit-card:focus-visible {
+  background: #fff;
+  border-color: var(--hs-blue);
+  box-shadow: 0 0 0 3px #dbe8fc, 0 10px 22px -12px rgba(11, 87, 208, .35)
+}
+.gp.gp-home .gx-orbit-card:hover .gx-orbit-icon { transform: none }
+.gp.gp-home .gx-orbit-seg { stroke: #7da3dc; stroke-width: 1.6 }
+.gp.gp-home .gx-orbit-pulse,
+.gp.gp-home .gx-orbit-pulse.is-mint { filter: none }
+.gp.gp-home .gx-orbit-pulse.is-mint { fill: var(--hs-blue) }
+.gp.gp-home .gx-orbit-node .gx-orbit-pop {
+  background: #fff;
+  border: 1px solid #d5e0ee;
+  border-radius: 14px;
+  box-shadow: 0 12px 28px -14px rgba(16, 42, 74, .28)
+}
+.gp.gp-home .gx-orbit-pop::after { background: #fff }
+.gp.gp-home .gx-orbit-node.is-n4 .gx-orbit-pop::after,
+.gp.gp-home .gx-orbit-node.is-n5 .gx-orbit-pop::after { background: #fff }
+.gp.gp-home .gx-orbit-pop-step { background: none; color: var(--hs-blue); padding: 0; font-size: 12px }
+@media(max-width:1100px) {
+  .gp.gp-home .gx-orbit-node,
+  .gp.gp-home .gx-orbit-node.is-n2,
+  .gp.gp-home .gx-orbit-node.is-n5 {
+    background: #fff;
+    border: 1px solid #d5e0ee;
+    border-top: 1px solid #d5e0ee
+  }
+  .gp.gp-home .gx-orbit-card,
+  .gp.gp-home .gx-orbit-card:hover { border: 0; box-shadow: none; background: none }
+  .gp.gp-home .gx-orbit-icon,
+  .gp.gp-home .gx-orbit-node.is-tl .gx-orbit-icon,
+  .gp.gp-home .gx-orbit-node.is-tr .gx-orbit-icon { border: 0 }
+}
