@@ -388,3 +388,23 @@ html.hdr-hidden .th-float-menu{width:48px!important}
 .th-float-cta{height:40px!important;min-height:0!important;box-sizing:border-box}
 .th-float-menu{height:40px!important;box-sizing:border-box}
 html.hdr-hidden .th-float-menu{width:40px!important}
+/* Footer hop phong cach giay: nut pill, cham mau o tieu de cot, sticker, chu thuong hieu mo lon o day */
+.tp.tf{position:relative;overflow:hidden;padding-bottom:40px}
+.tp.tf::after{content:"GEO PLUS";position:absolute;left:50%;bottom:-.2em;transform:translateX(-50%);font:800 clamp(90px,17vw,300px)/1 "Bricolage Grotesque","Be Vietnam Pro",system-ui,sans-serif;letter-spacing:-.04em;color:rgba(255,255,255,.035);white-space:nowrap;pointer-events:none;user-select:none}
+.tf .wrap{position:relative;z-index:1}
+.tf .foot-top{position:relative}
+.tf .foot-st{position:absolute;left:46%;top:-18px;width:120px;transform:rotate(4deg);filter:drop-shadow(0 12px 14px rgba(0,0,0,.35));pointer-events:none}
+.tf a.foot-cta{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 24px;background:#fff;color:#0f2230;border:1.5px solid #fff;border-radius:99px;box-shadow:3px 4px 0 #6ee7a8;font:800 13.5px/1 "Be Vietnam Pro",system-ui,sans-serif;letter-spacing:.03em;text-transform:uppercase;text-decoration:none;white-space:nowrap;transition:transform .18s,box-shadow .18s}
+.tf a.foot-cta i{width:8px;height:8px;border-radius:50%;background:#34d399}
+.tf a.foot-cta:hover{color:#0f2230;text-decoration:none;transform:translate(3px,4px);box-shadow:0 0 0 #6ee7a8}
+.tf .fh{display:flex;align-items:center;gap:9px}
+.tf .fh::before{content:"";width:9px;height:9px;border-radius:50%;background:#6ee7a8;flex:none}
+.tf .foot-links>div:nth-child(2) .fh::before{background:#ffd24d}
+.tf .foot-links>div:nth-child(3) .fh::before{background:#f6a6c8}
+.tf .foot-links>div:nth-child(4) .fh::before{background:#a8e0f6}
+.tf .foot-links>div:nth-child(5) .fh::before{background:#c9bdfa}
+.tf .foot-links>div:nth-child(6) .fh::before{background:#ffb48a}
+.tf .foot-links a{display:inline-block;transition:transform .18s,color .2s}
+.tf .foot-links a:hover{transform:translateX(4px);text-decoration:none}
+.tf .foot-top,.tf .foot-links{border-bottom-style:dashed;border-bottom-color:rgba(255,255,255,.16)}
+@media(max-width:980px){.tf .foot-st{display:none}}
