@@ -383,3 +383,8 @@ html.hdr-hidden .th-float{transition:opacity .15s}
 .th-float-cta{height:48px!important}
 .th-float-menu{height:48px!important}
 html.hdr-hidden .th-float-menu{width:48px!important}
+/* Chot chieu cao: nut Lien he tren thanh va nut noi deu 40px */
+.th .nav a.nav-cta{height:40px;min-height:0;box-sizing:border-box}
+.th-float-cta{height:40px!important;min-height:0!important;box-sizing:border-box}
+.th-float-menu{height:40px!important;box-sizing:border-box}
+html.hdr-hidden .th-float-menu{width:40px!important}
