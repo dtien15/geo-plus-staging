@@ -340,3 +340,9 @@ html.hdr-hidden .th-float{opacity:1;visibility:visible;transform:none;transition
 .th-float-menu i::after{top:6px}
 .th-float-cta:hover,.th-float-menu:hover{transform:translateY(2px);box-shadow:0 1px 0 rgba(15,34,48,.85)}
 @media(prefers-reduced-motion:reduce){.th-float{transition:none}}
+/* Thanh menu luon la the noi bo tron, cung do rong o dau trang va khi cuon */
+.tp.th,.tp.th:not(.is-scrolled){background:transparent;margin-top:12px;margin-bottom:12px}
+.tp.th:not(.is-scrolled)::before{box-shadow:0 14px 34px -22px rgba(15,34,48,.5);border-color:rgba(219,229,225,.9)}
+body:has(.gp-home) .tp.th{margin-bottom:-80px}
+body:has(.gp-home) #main-content .gp.gp-home>section:first-child{padding-top:130px!important}
+@media(max-width:760px){body:has(.gp-home) #main-content .gp.gp-home>section:first-child{padding-top:104px!important}}
