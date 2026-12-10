@@ -85,48 +85,22 @@ function renderProcess() {
   </div></section>`;
 }
 
+const REPORT_ART = [
+  `<svg class="wy-svg" viewBox="0 0 220 180" aria-hidden="true" focusable="false"><g transform="rotate(-5 110 90)"><rect x="24" y="28" width="172" height="124" rx="16" fill="#fff" stroke="#102333" stroke-width="3.5"/><path d="M24 58 H196" stroke="#102333" stroke-width="3.5"/><path d="M24 44 a16 16 0 0 1 16 -16 H180 a16 16 0 0 1 16 16 V58 H24Z" fill="#a8e0f6"/><path d="M24 58 H196" stroke="#102333" stroke-width="3.5"/><circle cx="42" cy="43" r="4.5" fill="#fff" stroke="#102333" stroke-width="2.5"/><circle cx="58" cy="43" r="4.5" fill="#fff" stroke="#102333" stroke-width="2.5"/><path d="M60 106 C78 78 142 78 160 106 C142 134 78 134 60 106Z" fill="#fff" stroke="#102333" stroke-width="4" stroke-linejoin="round"/><circle cx="110" cy="106" r="17" fill="#0b57d0" stroke="#102333" stroke-width="3.5"/><circle cx="110" cy="106" r="6" fill="#102333"/><circle cx="116" cy="100" r="3.5" fill="#fff"/></g><g transform="rotate(12 184 40)"><path d="M184 14 L191 33 L210 40 L191 47 L184 66 L177 47 L158 40 L177 33Z" fill="#ffd24d" stroke="#102333" stroke-width="3.2" stroke-linejoin="round"/></g></svg>`,
+  `<svg class="wy-svg" viewBox="0 0 220 180" aria-hidden="true" focusable="false"><g transform="rotate(4 110 90)"><rect x="18" y="40" width="88" height="112" rx="14" fill="#fff" stroke="#102333" stroke-width="3.5"/><circle cx="62" cy="76" r="17" fill="#ffe08a" stroke="#102333" stroke-width="3.5"/><path d="M32 134 C34 108 90 108 92 134Z" fill="#d9d6ff" stroke="#102333" stroke-width="3.5" stroke-linejoin="round"/><rect x="114" y="22" width="88" height="112" rx="14" fill="#fff" stroke="#102333" stroke-width="3.5"/><circle cx="158" cy="58" r="17" fill="#f6c6e8" stroke="#102333" stroke-width="3.5"/><path d="M128 116 C130 90 186 90 188 116Z" fill="#a8e0f6" stroke="#102333" stroke-width="3.5" stroke-linejoin="round"/><circle cx="176" cy="142" r="24" fill="#6ee7a8" stroke="#102333" stroke-width="3.5"/><path d="M165 142 L173 150 L188 132" fill="none" stroke="#102333" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g></svg>`,
+  `<svg class="wy-svg" viewBox="0 0 220 180" aria-hidden="true" focusable="false"><g transform="rotate(-4 110 90)"><rect x="24" y="22" width="150" height="136" rx="14" fill="#fff" stroke="#102333" stroke-width="3.5"/><rect x="42" y="106" width="24" height="38" rx="4" fill="#a8e0f6" stroke="#102333" stroke-width="3"/><rect x="78" y="84" width="24" height="60" rx="4" fill="#d9d6ff" stroke="#102333" stroke-width="3"/><rect x="114" y="62" width="24" height="82" rx="4" fill="#6ee7a8" stroke="#102333" stroke-width="3"/><path d="M42 78 L84 56 L112 66 L158 34" fill="none" stroke="#0b57d0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M144 32 H160 V48" fill="none" stroke="#0b57d0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="rotate(10 178 120)"><circle cx="178" cy="120" r="30" fill="#ffd24d" stroke="#102333" stroke-width="3.5"/><circle cx="178" cy="120" r="21" fill="none" stroke="#102333" stroke-width="2.5" stroke-dasharray="4 4"/><text x="178" y="130" text-anchor="middle" font-family="Be Vietnam Pro,Arial,sans-serif" font-weight="800" font-size="26" fill="#102333">$</text></g></svg>`,
+  `<svg class="wy-svg" viewBox="0 0 220 180" aria-hidden="true" focusable="false"><g transform="rotate(3 110 90)"><rect x="30" y="16" width="130" height="150" rx="12" fill="#fff" stroke="#102333" stroke-width="3.5"/><rect x="70" y="10" width="50" height="16" rx="6" fill="#f6c6e8" stroke="#102333" stroke-width="3"/><path d="M48 52 H112 M48 66 H92" stroke="#b9c4d0" stroke-width="3.5" stroke-linecap="round"/><path d="M46 138 L72 108 L94 122 L124 88 L144 96" fill="none" stroke="#0b57d0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="72" cy="108" r="5" fill="#fff" stroke="#102333" stroke-width="3"/><circle cx="124" cy="88" r="5" fill="#fff" stroke="#102333" stroke-width="3"/></g><g transform="rotate(-8 160 128)"><circle cx="156" cy="124" r="30" fill="#a8e0f6" fill-opacity=".75" stroke="#102333" stroke-width="3.5"/><path d="M178 146 L204 170" stroke="#102333" stroke-width="9" stroke-linecap="round"/><path d="M178 146 L204 170" stroke="#ffd24d" stroke-width="4" stroke-linecap="round"/><path d="M142 126 L152 136 L170 114" fill="none" stroke="#102333" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g></svg>`,
+];
+
 function renderReport() {
-  const cards = BENTO_CARDS.map((c, i) => `
-    <article class="gx-bento-card" tabindex="0">
-      <div class="gx-bento-front">
-        <div class="gx-bento-top">
-          <span class="gx-bento-ico" aria-hidden="true">${pxGlyph(c.icon)}</span>
-          <span class="gx-bento-num">0${i + 1}</span>
-        </div>
-        <h3>${e(c.title)}</h3>
-        <p>${e(c.summary)}</p>
-        <span class="gx-bento-hint" aria-hidden="true">Xem chi tiết ↗</span>
-      </div>
-      <div class="gx-bento-overlay">
-        <span class="gx-bento-wm" aria-hidden="true">${pxGlyph(c.icon)}</span>
-        <ol class="gx-bento-list">${c.details.map((d) => `<li>${e(d)}</li>`).join('')}</ol>
-        <a class="gx-bento-more" href="${c.href}">${e(c.cta)} <span aria-hidden="true">→</span></a>
-      </div>
-    </article>`).join('');
-
+  const cols = BENTO_CARDS.map((c, i) => `<li class="rp-col"><div class="wy-art" aria-hidden="true"><span class="rp-num">0${i + 1}</span>${REPORT_ART[i]}</div><h3>${e(c.title)}</h3><p>${e(c.summary)}</p><a class="gx-link gx-plain" href="${c.href}">${e(c.cta)}</a></li>`).join('');
   return `<section class="gp-section gx-report-section" aria-labelledby="home-report"><div class="gp-shell">
-    <div class="gx-bento-head">
-      <h2 id="home-report">Làm GEO giúp doanh nghiệp <em>tăng trưởng gì?</em></h2>
-      <p>GEO biến website thành nguồn thông tin đáng tin cậy để AI giới thiệu thương hiệu tới đúng người đang tìm mua — mở rộng lượt biết đến tự nhiên, đón khách có nhu cầu thật và đóng góp doanh thu dài hạn.</p>
+    <div class="gx-cmp-head">
+      <h2 id="home-report">Làm GEO giúp doanh nghiệp tăng trưởng gì?</h2>
+      <p>GEO biến website thành nguồn thông tin đáng tin cậy để AI giới thiệu thương hiệu tới đúng người đang tìm mua: mở rộng lượt biết đến tự nhiên, đón khách có nhu cầu thật và đóng góp doanh thu dài hạn.</p>
     </div>
-
-    <div class="gx-bento-grid">
-      <article class="gx-bento-feature">
-        <svg class="gx-bento-arcs" viewBox="0 0 360 220" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M40 220 C 40 120, 120 40, 360 20" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="1.5"/>
-          <path d="M110 220 C 110 140, 180 75, 360 60" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="1.5"/>
-          <path d="M180 220 C 180 165, 240 115, 360 105" fill="none" stroke="rgba(155,240,214,.16)" stroke-width="1.5"/>
-        </svg>
-        <span class="gx-bf-tag">GEO PLUS · Tối ưu tìm kiếm AI</span>
-        <h3>Nền tảng tăng trưởng trên AI Search</h3>
-        <p>Giúp doanh nghiệp hiện diện đúng ngữ cảnh trên ChatGPT, AI Overviews, Perplexity và Gemini khi khách hàng đặt câu hỏi tìm kiếm giải pháp.</p>
-        <p>Chuẩn hóa đồng bộ nội dung trả lời trực diện, Schema &amp; Entity và đo lường đối chiếu theo từng kỳ thay vì phỏng đoán.</p>
-        <div class="gx-bf-foot">
-          <a class="gx-bf-link" href="/dich-vu-geo/audit-ai-visibility/">Xem phạm vi và tài liệu Audit <span aria-hidden="true">→</span></a>
-        </div>
-      </article>
-      ${cards}
-    </div>
+    <ul class="rp-grid">${cols}</ul>
+    <div class="rp-foot"><a class="gx-link" href="/dich-vu-geo/audit-ai-visibility/">Xem phạm vi và tài liệu Audit</a></div>
   </div></section>`;
 }
 
