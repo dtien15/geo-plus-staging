@@ -285,3 +285,4 @@
 .gp.gp-home .hv-engines li{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:#102333}
 .gp.gp-home .hv-engines .ai-logo{width:22px;height:22px;flex:none}
 @media(max-width:760px){.gp.gp-home .hv-engines ul{justify-content:center}.gp.gp-home .hv-engines p{text-align:center}}
+.gp.gp-home .hv-engines{margin-top:22px;padding-top:0;border-top:0}
