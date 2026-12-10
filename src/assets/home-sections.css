@@ -3695,3 +3695,27 @@
     transform: translateX(calc(-50% + 5%))
   }
 }
+
+/* Trang chu: dong bo kieu the "bien tap" (vien muc 1.5px + bong cung xanh lech) cho cac khoi the. */
+.gp.gp-home .gx-use-card,
+.gp.gp-home .gx-proc-card,
+.gp.gp-home .gx-svc-item,
+.gp.gp-home .gx-bento-card,
+.gp.gp-home .gx-learn-card {
+  border: 1.5px solid var(--hs-ink);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 5px 5px 0 var(--hs-blue);
+  transition: transform .18s ease, box-shadow .18s ease
+}
+.gp.gp-home .gx-use-card:hover,
+.gp.gp-home .gx-proc-card:hover,
+.gp.gp-home .gx-svc-item:hover,
+.gp.gp-home .gx-bento-card:hover,
+.gp.gp-home .gx-learn-card:hover {
+  transform: translate(3px, 3px);
+  box-shadow: 2px 2px 0 var(--hs-blue)
+}
+.gp.gp-home .gx-log-panel,
+.gp.gp-home .gx-bento-feature,
+.gp.gp-home .gx-svc-feature { border: 1.5px solid var(--hs-ink); box-shadow: 6px 6px 0 var(--hs-blue) }
