@@ -297,3 +297,20 @@
 /* 3 icon tinh huong: sticker net dam vien trang, khong con o vuông */
 #main-content .gp.gp-home .gx-use-icon{width:68px!important;height:68px!important;background:none!important;box-shadow:none!important;border-radius:0!important;margin-bottom:6px}
 .gp.gp-home .gx-use-icon .us-svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 0 #fff) drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 8px 8px rgba(16,35,51,.22))}
+/* ---- Giai phap theo nganh: giu bang chuyen, doi sang nen giay vang bo + the anh vien trang nghieng ---- */
+.gp.gp-home>:nth-child(8){--next:#fff3d1}
+.gp.gp-home>:nth-child(9){--paper:#fff3d1;--next:#f3f2ea}
+#main-content .gp.gp-home .gx-industries{color:var(--hs-ink)}
+#main-content .gp.gp-home .gx-industry-heading h2,#main-content .gp.gp-home .gx-industry-heading h2 em{color:var(--hs-ink)!important}
+#main-content .gp.gp-home .gx-industry-heading>p:not(.gp-eyebrow){color:#3d5266!important;font-size:16px;line-height:1.8}
+#main-content .gp.gp-home .gx-industry-rails{gap:8px;margin-top:30px}
+#main-content .gp.gp-home .gx-industry-row{padding:16px 0}
+#main-content .gp.gp-home .gx-industry-group{gap:26px;padding-right:26px}
+#main-content .gp.gp-home .gx-industry-card{height:220px;border:5px solid #fff;border-radius:22px;background:#fff;box-shadow:0 20px 26px -18px rgba(16,35,51,.55),0 2px 4px rgba(16,35,51,.12);transition:transform .3s cubic-bezier(.22,1,.36,1)}
+#main-content .gp.gp-home .gx-industry-group>li:nth-child(odd) .gx-industry-card{transform:rotate(-1.6deg)}
+#main-content .gp.gp-home .gx-industry-group>li:nth-child(even) .gx-industry-card{transform:rotate(1.4deg)}
+#main-content .gp.gp-home .gx-industry-card:hover{transform:translateY(-6px) rotate(0)!important}
+#main-content .gp.gp-home .gx-industry-card>img{border-radius:16px 16px 0 0}
+#main-content .gp.gp-home .gx-industry-card h3{inset:auto 0 0;min-height:56px;background:#fff!important;font-size:15px!important;font-weight:800!important;color:var(--hs-ink)!important}
+#main-content .gp.gp-home .gx-industries :focus-visible{outline-color:#102333}
+@media(max-width:760px){#main-content .gp.gp-home .gx-industry-card{height:190px}}
