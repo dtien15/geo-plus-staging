@@ -364,3 +364,12 @@ body:has(.gp-home) #main-content .gp.gp-home>section:first-child{padding-top:130
 .th .nav a.nav-cta{background:#fff;color:var(--ink);border:1.5px solid var(--ink);box-shadow:3px 4px 0 var(--ink);text-transform:uppercase;font-weight:800;font-size:13.5px;letter-spacing:.03em;gap:9px;transition:transform .18s,box-shadow .18s}
 .th .nav a.nav-cta::before{content:"";width:8px;height:8px;border-radius:50%;background:#34d399}
 .th .nav a.nav-cta:hover,.th .nav a.nav-cta:focus-visible{background:#fff;color:var(--ink);transform:translate(3px,4px);box-shadow:0 0 0 var(--ink)}
+/* Nut Lien he giu nguyen khi cuon: tu vi tri tren thanh truot ra goc phai, nut menu moc ra them ben phai */
+.th-float{gap:0;transform:none!important;transition:opacity .18s,visibility 0s .2s}
+html.hdr-hidden .th-float{transition:opacity .15s,right .65s cubic-bezier(.22,1,.36,1),top .65s cubic-bezier(.22,1,.36,1)}
+.th-float-cta{height:40px;padding:0 20px;font-size:13.5px;letter-spacing:.03em;box-shadow:3px 4px 0 var(--ink);border-color:var(--ink);background:#fff;color:var(--ink);flex:none}
+.th-float-cta:hover{transform:translate(3px,4px);box-shadow:0 0 0 var(--ink)}
+.th-float-menu{width:0;height:42px;margin-left:0;padding:0;border-width:0;opacity:0;overflow:hidden;box-shadow:none;transition:width .6s cubic-bezier(.22,1,.36,1),margin-left .6s cubic-bezier(.22,1,.36,1),opacity .4s .12s,border-width 0s .12s,transform .15s}
+html.hdr-hidden .th-float-menu{width:42px;margin-left:12px;border-width:1.5px;opacity:1;box-shadow:3px 4px 0 var(--ink)}
+.th-float-menu:hover{transform:translate(3px,4px);box-shadow:0 0 0 var(--ink)}
+@media(prefers-reduced-motion:reduce){html.hdr-hidden .th-float,.th-float-menu{transition:none}}

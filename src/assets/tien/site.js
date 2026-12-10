@@ -110,6 +110,17 @@
   function setHidden(h) {
     if (h === hidden) return;
     hidden = h;
+    var fl = document.querySelector('.th-float'), cta = header.querySelector('a.nav-cta');
+    if (h && fl && cta && cta.getClientRects().length) {
+      /* dat nut noi dung vi tri nut Lien he tren thanh, roi cho no truot ve goc phai */
+      var r = cta.getBoundingClientRect();
+      fl.style.transition = 'none';
+      fl.style.right = (window.innerWidth - r.right) + 'px';
+      fl.style.top = r.top + 'px';
+      void fl.offsetWidth;
+      fl.style.transition = '';
+      requestAnimationFrame(function () { fl.style.right = ''; fl.style.top = ''; });
+    }
     header.classList.toggle('is-hidden', h);
     root.classList.toggle('hdr-hidden', h);
   }
