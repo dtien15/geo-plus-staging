@@ -379,3 +379,7 @@ html.hdr-hidden .th-float{transition:opacity .15s}
 .th-float-cta:hover{box-shadow:0 0 0 var(--ink)!important}
 /* Nut noi nam ngoai .tp nen can tu khai bao bien mau/font/easing */
 .th-float{--ink:#0f2230;--f-body:inherit;--ease:cubic-bezier(.22,1,.36,1)}
+.th-float,.th-float *{font-family:"Be Vietnam Pro","Segoe UI",system-ui,Arial,sans-serif!important}
+.th-float-cta{height:48px!important}
+.th-float-menu{height:48px!important}
+html.hdr-hidden .th-float-menu{width:48px!important}
