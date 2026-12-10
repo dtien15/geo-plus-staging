@@ -3684,3 +3684,14 @@
   .gp.gp-home .gx-orbit-node.is-tl .gx-orbit-icon,
   .gp.gp-home .gx-orbit-node.is-tr .gx-orbit-icon { border: 0 }
 }
+
+/* Can giua noi dung so do khi khung rong hon 1180px (khung nen van rong bang cac section). */
+@media(min-width:1101px) {
+  .gp.gp-home .gx-orbit-svg,
+  .gp.gp-home .gx-orbit-list {
+    inset: 0 auto;
+    left: 50%;
+    width: min(100%, 1180px);
+    transform: translateX(calc(-50% + 5%))
+  }
+}
