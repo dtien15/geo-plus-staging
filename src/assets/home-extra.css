@@ -201,3 +201,4 @@
 @media(max-width:1279px){.gp.gp-home .sv-tile{aspect-ratio:1/1}.gp.gp-home .sv-mock{width:82%}}
 @media(max-width:1279px){.gp.gp-home .sv-m-audit .sv-q{display:none}}
 @media(max-width:1279px){.gp.gp-home .sv-m-audit{width:74%}}
+.gp.gp-home .sv-btn{margin-top:6px}
