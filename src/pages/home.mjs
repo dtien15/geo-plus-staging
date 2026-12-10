@@ -228,7 +228,7 @@ function renderReasons() {
         <path class="gx-orbit-seg" d="M 556 398 C 510 374, 492 432, 444 409" fill="none" marker-end="url(#gxOrbitArrow)"/>
         <path class="gx-orbit-seg" d="M 222 410 C 172 396, 146 356, 142 308" fill="none" marker-end="url(#gxOrbitArrow)"/>
         <path class="gx-orbit-seg" d="M 142 206 C 148 140, 178 96, 210 88" fill="none" marker-end="url(#gxOrbitArrow)"/>
-        <path id="gx-orbit-track" class="gx-orbit-track" d="M 326 134 C 360 190, 440 195, 566 195 C 710 195, 840 245, 884 314 C 865 375, 790 400, 670 398 C 530 396, 460 412, 330 410 C 195 408, 142 355, 142 256 C 142 155, 200 88, 320 92 C 350 93, 326 120, 326 134 Z" fill="none"/>
+        <path id="gx-orbit-track" class="gx-orbit-track" d="M 326 134 C 330 186, 404 202, 454 195 L 678 195 C 720 190, 738 232, 762 254 L 884 314 C 866 372, 822 398, 780 398 L 556 398 C 510 374, 492 432, 444 409 L 222 410 C 172 396, 146 356, 142 308 L 142 206 C 148 140, 178 96, 210 88 L 326 134 Z" fill="none"/>
         <circle class="gx-orbit-pulse" data-orbit-route="gx-orbit-track" data-orbit-offset="0" r="5" cx="326" cy="134"/>
         <circle class="gx-orbit-pulse is-mint" data-orbit-route="gx-orbit-track" data-orbit-offset="0.5" r="5" cx="670" cy="398"/>
       </svg>
