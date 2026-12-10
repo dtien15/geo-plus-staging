@@ -50,3 +50,16 @@
 .gp.gp-home .gx-proc-card:hover,.gp.gp-home .gx-bento-card:hover,.gp.gp-home .gx-learn-card:hover,.gp.gp-home .gx-learn-card:focus-visible{box-shadow:0 34px 48px -30px rgba(16,35,51,.55)!important;transform:translateY(-4px)}
 .gp.gp-home .gx-learn-card{overflow:hidden;background:#fffefa}
 .gp.gp-home .gx-learn-card .gx-learn-cta i,.gp.gp-home .gx-learn-card .gx-learn-cat{border-color:transparent}
+
+/* Bai viet: khung anh vien trang bo tron, chu nam ben duoi tren nen giay */
+.gp.gp-home .gx-learn-card{display:flex;flex-direction:column;gap:0;padding:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important}
+.gp.gp-home .gx-learn-card:hover,.gp.gp-home .gx-learn-card:focus-visible{transform:none;box-shadow:none!important}
+.gp.gp-home .gx-learn-media{position:relative;height:auto!important;aspect-ratio:auto!important;padding:12px;background:#fffefa;border-radius:28px;overflow:visible!important;box-shadow:0 24px 36px -28px rgba(16,35,51,.55);transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.gp.gp-home .gx-learn-media::after{display:none!important}
+.gp.gp-home .gx-learn-card:hover .gx-learn-media{transform:translateY(-5px)}
+.gp.gp-home .gx-learn-card img{display:block;width:100%;height:auto!important;aspect-ratio:16/10;object-fit:cover;border:1.5px solid var(--ink);border-radius:14px;transform:none!important}
+.gp.gp-home .gx-learn-body{padding:18px 4px 0!important;display:flex;flex-direction:column;gap:10px;border:0!important}
+.gp.gp-home .gx-learn-meta{display:flex;align-items:center;gap:12px;font-size:13px;color:#58708a;margin:0!important}
+.gp.gp-home .gx-learn-meta em{font-style:normal;font-weight:700;color:var(--ink);padding:4px 12px;border-radius:99px;background:#7ee8a8}
+.gp.gp-home .gx-learn-card h3{font-size:20px;line-height:1.35;margin:0;color:var(--ink)}
+.gp.gp-home .gx-learn-by{margin:0;font-size:13px;color:#58708a}

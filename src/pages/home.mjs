@@ -142,21 +142,11 @@ function renderLearn() {
     <a class="gx-link" href="/kien-thuc/">Xem tất cả bài Kiến thức GEO</a>
   </div>
   <ul class="gx-learn-grid" data-learn-grid>${picks.map((a, idx) => `<li data-learn-item="${idx}"><a class="gx-learn-card" href="${a.href}">
-    <div class="gx-learn-media">
-      <img src="${a.image}" alt="${e(a.imageAlt)}" width="1280" height="720" loading="lazy" decoding="async">
-      <div class="gx-learn-chips" aria-hidden="true">
-        <span class="gx-learn-cat">${e(a.category)}</span>
-        <span class="gx-learn-time">${e(a.readTime)}</span>
-      </div>
-    </div>
+    <div class="gx-learn-media"><img src="${a.image}" alt="${e(a.imageAlt)}" width="1280" height="720" loading="lazy" decoding="async"></div>
     <div class="gx-learn-body">
-      <span class="gx-learn-meta">${e(a.category)} · ${e(a.readTime)}</span>
+      <div class="gx-learn-meta"><em>${e(a.category)}</em><span>${e(a.readTime)}</span></div>
       <h3>${e(a.title)}</h3>
-      <p>${e(a.excerpt)}</p>
-      <div class="gx-learn-foot">
-        <span class="gx-learn-author">${e(a.author)}</span>
-        <span class="gx-learn-cta" aria-hidden="true">Đọc bài <i>↗</i></span>
-      </div>
+      <p class="gx-learn-by">Viết ngày ${e(a.publishedAt.split('-').reverse().join('/'))} bởi ${e(a.author)}</p>
     </div>
   </a></li>`).join('')}</ul>
   <nav class="gx-learn-pager" aria-label="Phân trang bài viết Kiến thức GEO" data-learn-pager hidden>
