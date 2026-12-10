@@ -152,7 +152,7 @@ function renderLearn() {
       <h2 id="home-learn">Muốn tự tìm hiểu <em>GEO trước?</em></h2>
       <p>Hướng dẫn thực tế dành cho lãnh đạo và đội ngũ marketing trước khi triển khai tối ưu thương hiệu trên AI.</p>
     </div>
-    <a class="gp-text-link" href="/kien-thuc/">Xem tất cả bài Kiến thức GEO</a>
+    <a class="gx-link" href="/kien-thuc/">Xem tất cả bài Kiến thức GEO</a>
   </div>
   <ul class="gx-learn-grid" data-learn-grid>${picks.map((a, idx) => `<li data-learn-item="${idx}"><a class="gx-learn-card" href="${a.href}">
     <div class="gx-learn-media">

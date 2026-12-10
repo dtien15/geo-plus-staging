@@ -55,7 +55,7 @@ export function renderSeoGeo() {
   <div class="gx-cmp-head"><h2 id="home-cmp">SEO và GEO <em>khác nhau thế nào?</em></h2><p>SEO giúp trang web được tìm thấy trong kết quả tìm kiếm. GEO giúp thương hiệu được AI hiểu đúng và nhắc đến trong câu trả lời. Hai việc dùng chung nền tảng nội dung và kỹ thuật, nên doanh nghiệp đã làm SEO không phải bắt đầu lại từ đầu.</p></div>
   <div class="gx-cmp-wrap"><table class="gx-cmp"><caption>So sánh SEO và GEO theo bảy tiêu chí</caption><thead><tr><th scope="col">Tiêu chí</th><th scope="col" class="is-seo">SEO</th><th scope="col" class="is-geo">GEO</th></tr></thead><tbody>${COMPARE.map(([k, a, b]) => `<tr><th scope="row">${e(k)}</th><td>${e(a)}</td><td>${e(b)}</td></tr>`).join('')}</tbody></table></div>
   <aside class="gx-cmp-note"><b>Cần biết</b><p>SEO vẫn là nền tảng của GEO: website cấu trúc kém, khó truy cập hoặc thông tin mâu thuẫn thì mọi nền tảng đều khó hiểu. GEO làm thêm phần cách doanh nghiệp được trình bày và liên kết với chuyên môn của mình.</p></aside>
-  <p class="gx-cmp-more"><a class="gp-text-link" href="/kien-thuc/geo-co-ban/geo-la-gi/">Đọc thêm: GEO là gì?</a></p>
+  <p class="gx-cmp-more"><a class="gx-link" href="/kien-thuc/geo-co-ban/geo-la-gi/">Đọc thêm: GEO là gì?</a></p>
 </div></section>`;
 }
 
@@ -73,14 +73,14 @@ export function renderTrust() {
     <article class="gx-trust-card"><div class="gx-team-banner" aria-hidden="true"><span class="gx-team-av">${pxGlyph('users')}</span><span class="gx-team-av">${pxGlyph('users')}</span><span class="gx-team-av">${pxGlyph('users')}</span><em>Hồ sơ chuyên gia · MẪU</em></div>
       <h3>Đội ngũ và thông tin doanh nghiệp</h3>
       <ul class="gx-info">${rows.map(([ic, k, v]) => `<li><span class="gx-info-ico" aria-hidden="true">${pxGlyph(ic)}</span><div><small>${e(k)}</small><b>${e(v)}</b></div></li>`).join('')}</ul>
-      <div class="gx-trust-links"><a class="gp-text-link" href="/ve-chung-toi/">Xem trang Về chúng tôi</a><a class="gp-text-link" href="/lien-he/">Liên hệ GEO PLUS</a></div></article>
+      <div class="gx-trust-links"><a class="gx-link" href="/ve-chung-toi/">Xem trang Về chúng tôi</a><a class="gx-link" href="/lien-he/">Liên hệ GEO PLUS</a></div></article>
     <article class="gx-trust-card"><div class="gx-ba" aria-hidden="true"><div class="gx-ba-head"><span>Báo cáo trước / sau</span><em>MẪU · chưa có dữ liệu khách hàng</em></div>
       <div class="gx-ba-rows"><div><small>Được nhắc tên</small><div class="gx-ba-bars"><i style="--w:28%"></i><i class="is-after" style="--w:64%"></i></div></div><div><small>Mô tả đúng</small><div class="gx-ba-bars"><i style="--w:40%"></i><i class="is-after" style="--w:76%"></i></div></div><div><small>Có dẫn link</small><div class="gx-ba-bars"><i style="--w:18%"></i><i class="is-after" style="--w:52%"></i></div></div></div>
       <div class="gx-ba-key"><span><i></i>Trước</span><span><i class="is-after"></i>Sau</span></div></div>
       <h3>Case study và kết quả thực tế</h3>
       <p>Hiện trang Case study mới có tình huống minh họa theo ngành, chưa công bố kết quả của khách hàng thực tế. Khi có dữ liệu kiểm chứng, mỗi case study sẽ ghi rõ:</p>
       <ul class="gx-trust-checks"><li>${pxGlyph('check')}Bộ câu hỏi và nền tảng AI được đo</li><li>${pxGlyph('check')}Mốc đo trước và sau, kèm thời điểm</li><li>${pxGlyph('check')}Việc đã làm và giới hạn của kết quả</li></ul>
-      <div class="gx-trust-links"><a class="gp-text-link" href="/case-study/">Xem các tình huống minh họa</a></div></article>
+      <div class="gx-trust-links"><a class="gx-link" href="/case-study/">Xem các tình huống minh họa</a></div></article>
   </div>
 </div></section>`;
 }

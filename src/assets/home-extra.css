@@ -202,3 +202,12 @@
 @media(max-width:1279px){.gp.gp-home .sv-m-audit .sv-q{display:none}}
 @media(max-width:1279px){.gp.gp-home .sv-m-audit{width:74%}}
 .gp.gp-home .sv-btn{margin-top:6px}
+
+/* Lien ket don gian: chu dam gach chan + mui ten, thay cho nut tron */
+.gp.gp-home a.gx-link{display:inline-flex;align-items:center;gap:6px;padding:0;background:none;border:0;box-shadow:none;font-size:14.5px;font-weight:700;line-height:1.5;color:var(--hs-ink);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
+.gp.gp-home a.gx-link:after{content:"\2192";display:inline-block;transition:transform .25s}
+.gp.gp-home a.gx-link:hover,.gp.gp-home a.gx-link:focus-visible{color:var(--hs-blue)}
+.gp.gp-home a.gx-link:hover:after{transform:translateX(4px)}
+.gp.gp-home .gx-industries a.gx-link{color:#fff}
+.gp.gp-home .gx-industries a.gx-link:hover{color:#dbe8ff}
+.gp.gp-home .sv-btn{margin-top:8px}
