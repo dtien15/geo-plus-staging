@@ -125,3 +125,7 @@
 .gp.gp-home .gx-mock-code code{display:block;background:none;border:0;padding:0;margin:0;color:inherit;font:inherit;white-space:pre;box-shadow:none}
 .gp.gp-home .gx-trk{grid-template-columns:1.3fr repeat(4,1fr)}
 .gp.gp-home .gx-trk>span{white-space:nowrap}
+.gp.gp-home .gx-why-ico{display:inline-flex;width:46px;height:46px;border-radius:14px;background:var(--hs-tint);align-items:center;justify-content:center;margin-bottom:16px}
+.gp.gp-home .gx-why-ico .px-glyph{width:22px;height:22px;fill:none;stroke:var(--hs-blue)}
+.gp.gp-home .gx-why-card.is-honest .gx-why-ico{background:rgba(255,255,255,.16)}
+.gp.gp-home .gx-why-card.is-honest .gx-why-ico .px-glyph{stroke:#fff}
