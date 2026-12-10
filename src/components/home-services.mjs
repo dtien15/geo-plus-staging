@@ -34,7 +34,7 @@ export function renderHomeServices() {
     return `<li class="sv-card"><div class="sv-tile is-${c.tone}" aria-hidden="true">${c.mock}</div><h3><span class="sv-ico" aria-hidden="true">${pxGlyph(c.icon)}</span>${title}</h3><p>${e(c.text)}</p>${foot}</li>`;
   }).join('');
   return `<section class="gp-section gx-svc-section sv-section" id="dich-vu" aria-labelledby="home-services"><div class="gp-shell sv-layout">
-  <div class="sv-side"><h2 id="home-services">6 dịch vụ GEO, <em>chọn theo mức độ sẵn sàng</em> của bạn</h2>
+  <div class="sv-side"><h2 id="home-services">6 dịch vụ GEO, chọn theo mức độ sẵn sàng của bạn</h2>
     <p>GEO PLUS cung cấp dịch vụ GEO dùng riêng lẻ hoặc kết hợp, đo trên các nền tảng AI như ChatGPT, Google AI Overviews, Perplexity và Gemini. Chưa rõ mình cần gì thì bắt đầu bằng Audit AI Visibility.</p>
     <div class="sv-cta"><a class="gp-button" href="/dich-vu-geo/audit-ai-visibility/">Bắt đầu bằng Audit AI Visibility</a></div></div>
   <div class="sv-main"><ul class="sv-grid">${cards}</ul><p class="sv-note">Hình trong từng thẻ là minh họa giao diện, không phải số liệu của khách hàng.</p></div>
