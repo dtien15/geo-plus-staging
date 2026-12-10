@@ -62,7 +62,7 @@
 /* Phan 1 (Tren): So do 6 buoc lo lung tren khong */
 .gp.gp-home .gx-reasons-orbit {
   position: relative;
-  max-width: 1120px;
+  width: 100%;
   height: 490px;
   margin: 0 auto 54px;
   border-radius: 32px;
