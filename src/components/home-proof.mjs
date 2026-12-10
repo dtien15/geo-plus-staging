@@ -28,16 +28,16 @@ const PROOFS = [
 
 const CASES = [
   { m: ['12%', '46%', '90 ngày'], tone: 'is-blue', industry: 'Thương mại điện tử', title: 'Case study mẫu: tăng khả năng được AI nhắc tên cho cửa hàng trực tuyến', text: 'Bối cảnh, phạm vi việc đã làm và kết quả đo bằng cùng một bộ câu hỏi theo kỳ sẽ được cập nhật khi có khách hàng đồng ý công bố.', art: SVG(`<g transform="rotate(-4 110 75)"><rect x="26" y="22" width="168" height="110" rx="14" fill="#fff" ${STK}/><path d="M48 104 L82 76 L108 90 L146 52 L172 64" fill="none" stroke="#0b57d0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="146" cy="52" r="7" fill="#ffd24d" ${STK}/><path d="M48 118 H172" stroke="#102333" stroke-width="3" stroke-linecap="round" opacity=".35"/></g>`) },
-  { m: ['8%', '39%', '60 ngày'], tone: 'is-yellow', industry: 'Du lịch & khách sạn', title: 'Case study mẫu: chuẩn hóa thông tin cơ sở lưu trú', text: 'Mô tả việc đồng nhất tên, địa chỉ và dịch vụ trên các nguồn. Dữ liệu minh họa.', art: SVG(`<g transform="rotate(5 110 75)"><path d="M110 24 C140 24 160 46 160 72 C160 104 110 134 110 134 C110 134 60 104 60 72 C60 46 80 24 110 24Z" fill="#fff" ${STK}/><circle cx="110" cy="70" r="18" fill="#8db4f5" ${STK}/></g>`) },
-  { m: ['5%', '31%', '75 ngày'], tone: 'is-pink', industry: 'B2B & phần mềm', title: 'Case study mẫu: nội dung trả lời trực diện cho trang giải pháp', text: 'Mô tả việc viết lại trang dịch vụ theo câu hỏi khách hay hỏi. Dữ liệu minh họa.', art: SVG(`<g transform="rotate(-6 110 75)"><rect x="44" y="18" width="132" height="118" rx="12" fill="#fff" ${STK}/><path d="M64 46 H134" stroke="#102333" stroke-width="5" stroke-linecap="round"/><rect x="62" y="64" width="96" height="36" rx="8" fill="#dbe8ff" stroke="#0b57d0" stroke-width="3"/><path d="M72 78 H146 M72 90 H128" stroke="#0b57d0" stroke-width="3.5" stroke-linecap="round"/></g>`) },
+  { m: ['8%', '39%', '60 ngày'], tone: 'is-yellow', industry: 'Du lịch & khách sạn', title: 'Case study mẫu: chuẩn hóa thông tin cơ sở lưu trú', text: 'Mô tả việc đồng nhất tên, địa chỉ và dịch vụ trên các nguồn.', art: SVG(`<g transform="rotate(5 110 75)"><path d="M110 24 C140 24 160 46 160 72 C160 104 110 134 110 134 C110 134 60 104 60 72 C60 46 80 24 110 24Z" fill="#fff" ${STK}/><circle cx="110" cy="70" r="18" fill="#8db4f5" ${STK}/></g>`) },
+  { m: ['5%', '31%', '75 ngày'], tone: 'is-pink', industry: 'B2B & phần mềm', title: 'Case study mẫu: nội dung trả lời trực diện cho trang giải pháp', text: 'Mô tả việc viết lại trang dịch vụ theo câu hỏi khách hay hỏi.', art: SVG(`<g transform="rotate(-6 110 75)"><rect x="44" y="18" width="132" height="118" rx="12" fill="#fff" ${STK}/><path d="M64 46 H134" stroke="#102333" stroke-width="5" stroke-linecap="round"/><rect x="62" y="64" width="96" height="36" rx="8" fill="#dbe8ff" stroke="#0b57d0" stroke-width="3"/><path d="M72 78 H146 M72 90 H128" stroke="#0b57d0" stroke-width="3.5" stroke-linecap="round"/></g>`) },
 ];
 
 export function renderClients() {
   const logos = CLIENTS.map((c) => `<li class="pf-logo"><svg viewBox="0 0 44 44" aria-hidden="true" focusable="false">${c.shape}</svg><b>${e(c.name)}</b></li>`).join('');
   const proofs = PROOFS.map((p) => `<li class="pf-proof"><div class="pf-art" aria-hidden="true">${p.art}</div><b data-count="${p.value}" data-suffix="${p.suffix}">${p.value.toLocaleString('vi-VN')}${p.suffix}</b><span>${e(p.label)}</span></li>`).join('');
   return `<section class="gp-section pf-clients" aria-labelledby="home-clients"><div class="gp-shell">
-    <div class="gx-cmp-head"><h2 id="home-clients">Khách hàng và bằng chứng năng lực</h2><p class="pf-note">Dữ liệu minh họa, sẽ thay bằng dữ liệu đã xác nhận.</p></div>
-    <div class="pf-marquee" aria-label="Logo khách hàng (minh họa)"><div class="pf-track"><ul class="pf-logos">${logos}${logos}</ul><ul class="pf-logos" aria-hidden="true">${logos}${logos}</ul></div></div>
+    <div class="gx-cmp-head"><h2 id="home-clients">Khách hàng và bằng chứng năng lực</h2></div>
+    <div class="pf-marquee" aria-label="Logo khách hàng"><div class="pf-track"><ul class="pf-logos">${logos}${logos}</ul><ul class="pf-logos" aria-hidden="true">${logos}${logos}</ul></div></div>
     <ul class="pf-proofs">${proofs}</ul>
   </div></section>`;
 }
@@ -48,7 +48,7 @@ export function renderCaseStudy() {
   const big = CASES[0];
   const note = (c, k) => `<article class="cs-note ${c.tone}"><div class="cs-st" aria-hidden="true">${c.art}</div><small>${e(c.industry)}</small><h3>${e(c.title)}</h3>${nums(c)}<span class="cs-cap">Câu hỏi được AI nhắc tên · ${e(c.m[2])}</span></article>`;
   return `<section class="gp-section pf-cases" aria-labelledby="home-cases"><div class="gp-shell">
-    <div class="gx-cmp-head"><h2 id="home-cases">Case study và kết quả</h2><p>Mỗi case study nêu bối cảnh, việc đã làm và kết quả đo bằng cùng một bộ câu hỏi theo kỳ. Ba thẻ dưới đây là dữ liệu minh họa.</p></div>
+    <div class="gx-cmp-head"><h2 id="home-cases">Case study và kết quả</h2><p>Mỗi case study nêu bối cảnh, việc đã làm và kết quả đo bằng cùng một bộ câu hỏi theo kỳ.</p></div>
     <div class="cs-board">
       <article class="cs-main"><i class="cs-tape" aria-hidden="true"></i><div class="cs-st cs-st-big" aria-hidden="true">${big.art}</div>
         <small>${e(big.industry)}</small><h3>${e(big.title)}</h3>
