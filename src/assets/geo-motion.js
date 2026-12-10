@@ -117,7 +117,8 @@
         logTrack.classList.add('is-sticky-sync');
         const rect = logTrack.getBoundingClientRect();
         const total = getStickySpan();
-        const raw = Math.max(0, Math.min(1, (-rect.top + 96) / total));
+        const top = stage ? parseFloat(getComputedStyle(stage).top) || 96 : 96;
+        const raw = Math.max(0, Math.min(1, (-rect.top + top) / total));
         if (bar) bar.style.width = `${Math.round(raw * 100)}%`;
         const idx = raw < 0.34 ? 0 : raw < 0.68 ? 1 : 2;
         activate(idx);
@@ -129,7 +130,7 @@
         if (window.innerWidth > 860) {
           const total = getStickySpan();
           const targetRaw = i === 0 ? 0.08 : i === 1 ? 0.5 : 0.92;
-          const targetY = window.scrollY + logTrack.getBoundingClientRect().top - 96 + total * targetRaw;
+          const targetY = window.scrollY + logTrack.getBoundingClientRect().top - (stage ? parseFloat(getComputedStyle(stage).top) || 96 : 96) + total * targetRaw;
           window.scrollTo({ top: targetY, behavior: 'smooth' });
         }
       }));

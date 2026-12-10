@@ -1568,7 +1568,7 @@
 }
 
 .gp.gp-home .gx-log-track.is-sticky-sync {
-  min-height: 140vh
+  min-height: 1000px
 }
 
 .gp.gp-home .gx-log-stage {
@@ -1580,8 +1580,8 @@
 
 .gp.gp-home .gx-log-track.is-sticky-sync .gx-log-stage {
   position: sticky;
-  top: 96px;
-  min-height: clamp(420px, 60vh, 540px);
+  top: max(96px, calc(50vh - 190px));
+  min-height: 0;
   padding-block: 0
 }
 
