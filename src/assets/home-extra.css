@@ -1,35 +1,4 @@
-/* Trang chu: cong cu kiem tra GEO, vi sao chon, so sanh SEO/GEO, doi ngu + case study. */
-.gp.gp-home .gx-chk{max-width:980px;margin:0 auto;background:#fff;border:1px solid var(--hs-line);border-radius:22px;padding:30px 32px;box-shadow:0 24px 44px -34px #12385a55}
-.gp.gp-home .gx-chk-domain{display:grid;gap:8px;margin-bottom:22px}
-.gp.gp-home .gx-chk-domain label{font-weight:650;color:var(--hs-ink);font-size:15px}
-.gp.gp-home .gx-chk-domain label small{font-weight:400;color:#516576;font-size:13px}
-.gp.gp-home .gx-chk-domain input{font:inherit;padding:13px 16px;border:1px solid #cbd8e6;border-radius:12px;background:#fff;color:var(--hs-ink);max-width:420px}
-.gp.gp-home .gx-chk-domain input:focus-visible{outline:3px solid var(--hs-blue);outline-offset:1px}
-.gp.gp-home .gx-chk-list{border:0;margin:0;padding:0}
-.gp.gp-home .gx-chk-list legend{font-weight:650;color:var(--hs-ink);font-size:15px;margin-bottom:12px;padding:0}
-.gp.gp-home .gx-chk-list ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.gp.gp-home .gx-chk-item{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px solid #d7e4f2;border-radius:14px;cursor:pointer;height:100%;background:var(--hs-soft,#f7fafd);transition:border-color .2s,background .2s}
-.gp.gp-home .gx-chk-item:hover{border-color:#a9c3e6}
-.gp.gp-home .gx-chk-item input{position:absolute;opacity:0;width:1px;height:1px}
-.gp.gp-home .gx-chk-box{flex:none;width:22px;height:22px;border:2px solid #8aa4c0;border-radius:7px;background:#fff;margin-top:1px;position:relative}
-.gp.gp-home .gx-chk-item input:checked+.gx-chk-box{background:var(--hs-blue);border-color:var(--hs-blue)}
-.gp.gp-home .gx-chk-item input:checked+.gx-chk-box:after{content:"";position:absolute;left:6px;top:2px;width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
-.gp.gp-home .gx-chk-item input:focus-visible+.gx-chk-box{outline:3px solid var(--hs-blue);outline-offset:2px}
-.gp.gp-home .gx-chk-item:has(input:checked){background:var(--hs-tint);border-color:#a9c3e6}
-.gp.gp-home .gx-chk-q{font-size:14.5px;line-height:1.6;color:var(--hs-ink)}
-.gp.gp-home .gx-chk-q i{font-style:normal;font-weight:800;color:var(--hs-blue);margin-right:8px;font-size:12px;letter-spacing:.06em}
-.gp.gp-home .gx-chk-actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:22px}
-.gp.gp-home .gx-chk-note{font-size:13px;color:#516576}
-.gp.gp-home .gx-chk-result{margin-top:26px;padding-top:24px;border-top:1px dashed #c4d4e6}
-.gp.gp-home .gx-chk-score{display:flex;gap:20px;align-items:center;margin-bottom:18px}
-.gp.gp-home .gx-chk-score>b{flex:none;font:800 40px/1 var(--f-display,"Bricolage Grotesque"),system-ui,sans-serif;color:#fff;background:var(--hs-blue);border-radius:16px;padding:16px 20px}
-.gp.gp-home .gx-chk-score strong{display:block;font-size:19px;color:var(--hs-ink)}
-.gp.gp-home .gx-chk-score p{margin:4px 0 0;font-size:14.5px;line-height:1.65}
-.gp.gp-home .gx-chk-todo h3{font-size:17px;margin:0 0 10px}
-.gp.gp-home .gx-chk-todo ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.gp.gp-home .gx-chk-todo li{padding:12px 16px;border-radius:12px;background:#f3f4f6;font-size:14.5px;line-height:1.6}
-.gp.gp-home .gx-chk-todo li a{display:inline-block;margin-top:4px;font-weight:650}
-.gp.gp-home .gx-chk-next{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:20px}
+/* Trang chu: vi sao chon, so sanh SEO/GEO, doi ngu + case study. */
 .gp.gp-home .gx-why-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .gp.gp-home .gx-why-card,.gp.gp-home .gx-trust-card{display:flex;flex-direction:column;border:1px solid var(--hs-line);border-radius:22px;padding:28px 24px;background:linear-gradient(180deg,#fff,var(--hs-soft))}
 .gp.gp-home .gx-why-ico{display:inline-flex;width:46px;height:46px;border-radius:12px;background:var(--hs-tint);color:var(--hs-blue);align-items:center;justify-content:center;margin-bottom:16px}
@@ -57,4 +26,4 @@
 .gp.gp-home .gx-trust-checks li{display:flex;gap:10px;align-items:flex-start}
 .gp.gp-home .gx-trust-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:auto}
 @media(max-width:1100px){.gp.gp-home .gx-why-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:760px){.gp.gp-home .gx-chk{padding:22px 18px}.gp.gp-home .gx-chk-list ul,.gp.gp-home .gx-trust-grid,.gp.gp-home .gx-why-grid{grid-template-columns:1fr}.gp.gp-home .gx-chk-score{flex-direction:column;align-items:flex-start}.gp.gp-home .gx-trust-list div{grid-template-columns:1fr;gap:2px}}
+@media(max-width:760px){

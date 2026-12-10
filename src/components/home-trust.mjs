@@ -1,38 +1,9 @@
-// Cac section bo sung cho Trang chu: cong cu kiem tra GEO, vi sao chon GEO PLUS,
+// Cac section bo sung cho Trang chu: vi sao chon GEO PLUS,
 // so sanh SEO va GEO, doi ngu + case study. Khong co so lieu hay ten nguoi bia:
 // phan chua co du lieu that ghi ro "dang cap nhat".
 import { SITE } from '../data/site.mjs';
 import { escapeHtml as e } from './layout.mjs';
 import { pxGlyph } from './px.mjs';
-
-/* ---------- 1. Cong cu kiem tra muc do san sang cho AI ---------- */
-export const CHECK_ITEMS = [
-  { id: 'robots', q: 'robots.txt không chặn các bot AI (GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended)', fix: 'Rà lại robots.txt để các bot AI đọc được trang dịch vụ và bài kiến thức.', href: '/dich-vu-geo/schema-entity/', link: 'Xem dịch vụ Schema & Entity' },
-  { id: 'html', q: 'Nội dung chính (giá, điều kiện, câu trả lời) có sẵn trong HTML, không chỉ hiện sau khi chạy JavaScript', fix: 'Dựng sẵn nội dung quan trọng trong HTML để bot không phải chạy JavaScript mới thấy.', href: '/dich-vu-geo/schema-entity/', link: 'Xem dịch vụ Schema & Entity' },
-  { id: 'answer', q: 'Mỗi trang dịch vụ có đoạn trả lời trực diện 40–60 từ ngay dưới tiêu đề', fix: 'Thêm đoạn trả lời trực diện dưới tiêu đề để AI có đoạn trích đứng một mình.', href: '/dich-vu-geo/toi-uu-noi-dung-cho-ai/', link: 'Xem dịch vụ Tối ưu nội dung cho AI' },
-  { id: 'faq', q: 'Có phần hỏi đáp thật, trả lời đúng câu khách hay hỏi', fix: 'Viết phần hỏi đáp từ câu khách thật sự hỏi, đồng bộ với dữ liệu có cấu trúc FAQPage.', href: '/dich-vu-geo/toi-uu-noi-dung-cho-ai/', link: 'Xem dịch vụ Tối ưu nội dung cho AI' },
-  { id: 'schema', q: 'Có dữ liệu có cấu trúc (schema.org) khai báo tên, lĩnh vực và liên hệ doanh nghiệp', fix: 'Khai báo Organization và loại schema phù hợp từng trang, khớp với nội dung hiển thị.', href: '/dich-vu-geo/schema-entity/', link: 'Xem dịch vụ Schema & Entity' },
-  { id: 'nap', q: 'Tên, địa chỉ, số điện thoại giống nhau trên website, Google Maps, mạng xã hội và danh bạ', fix: 'Thống nhất tên thương hiệu và thông tin liên hệ ở mọi nơi để AI không gộp nhầm.', href: '/dich-vu-geo/schema-entity/', link: 'Xem dịch vụ Schema & Entity' },
-  { id: 'sources', q: 'Có nguồn bên ngoài nhắc tên doanh nghiệp (báo ngành, hiệp hội, đối tác)', fix: 'Bổ sung nguồn độc lập để AI có cơ sở đối chiếu thay vì chỉ dựa vào website của bạn.', href: '/dich-vu-geo/goi-geo-tron-goi/', link: 'Xem dịch vụ Gói GEO trọn gói' },
-  { id: 'measure', q: 'Đã từng hỏi AI các câu khách hay hỏi và ghi lại kết quả để so sánh theo thời gian', fix: 'Lập bộ câu hỏi cố định và ghi lại câu trả lời của từng nền tảng AI để có mốc so sánh.', href: '/dich-vu-geo/audit-ai-visibility/', link: 'Xem dịch vụ Audit AI Visibility' },
-];
-
-export function renderGeoCheck() {
-  const items = CHECK_ITEMS.map((it, i) => `<li><label class="gx-chk-item"><input type="checkbox" name="${it.id}" data-fix="${e(it.fix)}" data-href="${e(it.href)}" data-link="${e(it.link)}"><span class="gx-chk-box" aria-hidden="true"></span><span class="gx-chk-q"><i>${String(i + 1).padStart(2, '0')}</i>${e(it.q)}</span></label></li>`).join('');
-  return `<section class="gp-section gx-chk-section" id="kiem-tra-geo" aria-labelledby="home-check"><div class="gp-shell">
-  <div class="gx-section-intro"><h2 id="home-check">Website của bạn đã sẵn sàng <em>cho AI chưa?</em></h2><div><p>Công cụ này là bản tự đánh giá nhanh gồm 8 điều kiện nền tảng để AI đọc và trích dẫn được website. Bạn tick những mục đã có, công cụ cho điểm và liệt kê việc cần cải thiện. Công cụ không quét website của bạn; để kiểm tra thực tế bằng cách hỏi AI, hãy dùng <a href="/dich-vu-geo/audit-ai-visibility/">Audit AI Visibility</a>.</p></div></div>
-  <form class="gx-chk" data-geo-check novalidate>
-    <div class="gx-chk-domain"><label for="chk-domain">Website của bạn <small>(không bắt buộc, dùng để điền sẵn khi bạn chuyển sang trang tư vấn)</small></label><input id="chk-domain" name="website" type="text" inputmode="url" autocomplete="url" placeholder="vidu.com"></div>
-    <fieldset class="gx-chk-list"><legend>Website của bạn đã có những điều kiện nào?</legend><ul>${items}</ul></fieldset>
-    <div class="gx-chk-actions"><button class="tbtn" type="submit">Xem kết quả</button><span class="gx-chk-note">Kết quả chỉ xử lý trên trình duyệt của bạn, không gửi đi đâu.</span></div>
-    <div class="gx-chk-result" data-check-result tabindex="-1" aria-live="polite" hidden>
-      <div class="gx-chk-score"><b data-check-score>0/8</b><div><strong data-check-level></strong><p data-check-summary></p></div></div>
-      <div class="gx-chk-todo"><h3>Việc nên làm trước</h3><ul data-check-todo></ul></div>
-      <div class="gx-chk-next"><a class="gp-button" data-check-contact href="/lien-he/">Trao đổi về kết quả này</a><a class="gp-text-link" href="/dich-vu-geo/audit-ai-visibility/">Kiểm tra thực tế bằng Audit AI Visibility</a></div>
-    </div>
-  </form>
-</div></section>`;
-}
 
 /* ---------- 2. Vi sao chon GEO PLUS ---------- */
 const WHY = [
