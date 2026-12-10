@@ -320,3 +320,23 @@ html.hdr-hidden .pxf-side,html.hdr-hidden .tp .dlist,html.hdr-hidden .tp .faq-si
 @media(hover:hover) and (min-width:1181px){.th .nav-item:hover .nav-trigger{background:var(--paper)}.th .nav-item:hover .nav-trigger .nav-top{background:transparent}}
 .th .nav-tools .nav-ext{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .th .nav-tools:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+
+/* Header dang thanh noi bo tron; khi cuon xuong thanh an, chi con nut Lien he + nut menu o goc phai */
+.tp.th{top:12px;border-bottom:0;background:transparent}
+.tp.th:not(.is-scrolled){background:#fff}
+.tp.th::before{inset:0 clamp(10px,2vw,28px);border-radius:22px;box-shadow:0 14px 34px -22px rgba(15,34,48,.5);border:1px solid rgba(219,229,225,.9)}
+.tp.th:not(.is-scrolled)::before{box-shadow:none;border-color:transparent}
+.tp.th.is-scrolled{box-shadow:none}
+.tp.th.is-hidden{transform:translateY(calc(-100% - 30px))}
+.th-float{position:fixed;top:14px;right:clamp(12px,2.4vw,32px);z-index:59;display:flex;gap:10px;align-items:center;opacity:0;visibility:hidden;transform:translateY(-14px);transition:opacity .25s,transform .3s var(--ease),visibility 0s .3s}
+html.hdr-hidden .th-float{opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .3s var(--ease)}
+.th-float-cta,.th-float-menu{display:inline-flex;align-items:center;justify-content:center;height:44px;background:#fff;color:var(--ink);border:1.5px solid var(--ink);border-radius:99px;box-shadow:0 3px 0 rgba(15,34,48,.85);font:800 14px/1 var(--f-body);text-decoration:none;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.th-float-cta{gap:9px;padding:0 20px;letter-spacing:.02em;text-transform:uppercase}
+.th-float-cta i{width:8px;height:8px;border-radius:50%;background:#34d399}
+.th-float-menu{width:44px;padding:0}
+.th-float-menu i{position:relative;width:18px;height:2px;background:currentColor;border-radius:2px}
+.th-float-menu i::before,.th-float-menu i::after{content:"";position:absolute;left:3px;width:12px;height:2px;background:currentColor;border-radius:2px}
+.th-float-menu i::before{top:-6px;left:0;width:18px}
+.th-float-menu i::after{top:6px}
+.th-float-cta:hover,.th-float-menu:hover{transform:translateY(2px);box-shadow:0 1px 0 rgba(15,34,48,.85)}
+@media(prefers-reduced-motion:reduce){.th-float{transition:none}}

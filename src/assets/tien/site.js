@@ -131,5 +131,13 @@
     if (!ticking) { ticking = true; requestAnimationFrame(update); }
   }, { passive: true });
   header.addEventListener('focusin', function () { setHidden(false); });
+  var floatMenu = document.querySelector('.th-float-menu');
+  if (floatMenu) floatMenu.addEventListener('click', function () {
+    setHidden(false);
+    lastY = window.scrollY;
+    var mq = window.matchMedia('(max-width: 1180px)');
+    var mb = header.querySelector('.menu-btn');
+    if (mq.matches && mb && !header.classList.contains('open')) mb.click();
+  });
   update();
 })();

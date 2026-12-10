@@ -198,6 +198,7 @@ export function renderHeader(currentPath = '/') {
         <button class="menu-btn" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="site-nav"><i aria-hidden="true"></i></button>
       </div>
     </header>
+    <div class="th-float"><a class="th-float-cta" href="${CONTACT_HREF}"><i aria-hidden="true"></i>Liên hệ</a><button class="th-float-menu" type="button" aria-label="Hiện menu"><i aria-hidden="true"></i></button></div>
   `;
 }
 
