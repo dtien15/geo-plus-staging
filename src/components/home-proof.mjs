@@ -36,7 +36,7 @@ export function renderClients() {
   const logos = CLIENTS.map((c) => `<li class="pf-logo"><svg viewBox="0 0 44 44" aria-hidden="true" focusable="false">${c.shape}</svg><b>${e(c.name)}</b></li>`).join('');
   const proofs = PROOFS.map((p) => `<li class="pf-proof"><div class="pf-art" aria-hidden="true">${p.art}</div><b data-count="${p.value}" data-suffix="${p.suffix}">${p.value.toLocaleString('vi-VN')}${p.suffix}</b><span>${e(p.label)}</span></li>`).join('');
   return `<section class="gp-section pf-clients" aria-labelledby="home-clients"><div class="gp-shell">
-    <div class="gx-cmp-head"><h2 id="home-clients">Khách hàng và bằng chứng năng lực</h2><p>Logo và số liệu ở đây là dữ liệu minh họa để dàn trang, chưa phải khách hàng hay kết quả thật. Sẽ thay bằng dữ liệu đã xác nhận khi có.</p></div>
+    <div class="gx-cmp-head"><h2 id="home-clients">Khách hàng và bằng chứng năng lực</h2><p class="pf-note">Dữ liệu minh họa, sẽ thay bằng dữ liệu đã xác nhận.</p></div>
     <div class="pf-marquee" aria-label="Logo khách hàng (minh họa)"><div class="pf-track"><ul class="pf-logos">${logos}${logos}</ul><ul class="pf-logos" aria-hidden="true">${logos}${logos}</ul></div></div>
     <ul class="pf-proofs">${proofs}</ul>
   </div></section>`;

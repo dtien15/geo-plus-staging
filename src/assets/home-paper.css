@@ -383,3 +383,4 @@
 .gp.gp-home .pf-marquee .pf-logo{flex:none;min-width:190px}
 @keyframes pfdrift{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.gp.gp-home .pf-track{animation:none}.gp.gp-home .pf-marquee{overflow-x:auto}}
+.gp.gp-home .gx-cmp-head .pf-note{font-size:13px!important;line-height:1.4!important;color:#6a7d90!important;margin-top:8px!important}
