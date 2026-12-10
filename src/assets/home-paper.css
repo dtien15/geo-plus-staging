@@ -201,3 +201,5 @@
 .gp.gp-home>:nth-child(12){--paper:#fff3d1;--next:#e6f1fb}
 .gp.gp-home>:nth-child(13){--paper:#e6f1fb;--next:#0f2230}
 .gp.gp-home>:nth-child(13)::after{background-image:none!important;background-color:#0f2230!important}
+/* CTA cuoi: chua them cho de sticker khong de len dai rach */
+#main-content .gp.gp-home>section.gx-cta.gx-cta{padding-top:96px!important;padding-bottom:116px!important}
