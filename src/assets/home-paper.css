@@ -227,3 +227,7 @@
   .gp.gp-home .gp-section p{font-size:14.5px}
   .gp.gp-home .gx-cmp-head,.gp.gp-home .gp-shell{padding-inline:0}
 }
+/* GEO hoat dong: tieu de + mo ta can giua, bo hop vi du */
+#main-content .gp.gp-home .gx-foundation-layout{display:block!important}
+#main-content .gp.gp-home .gx-foundation-intro{max-width:780px;margin:0 auto 44px;text-align:center}
+#main-content .gp.gp-home .gx-foundation-intro>p{max-width:none!important;margin:0 auto!important}

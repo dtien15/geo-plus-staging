@@ -190,10 +190,9 @@ function renderFoundation() {
   return `<section class="gp-section gx-brand-foundation" id="goc-nhin" aria-labelledby="brand-foundation"><div class="gp-shell">
     <div class="gx-found-head">
       <div class="gx-foundation-intro">
-        <h2 id="brand-foundation">GEO hoạt động <em>như thế nào?</em></h2>
+        <h2 id="brand-foundation">GEO hoạt động như thế nào?</h2>
         <p>GEO cải thiện nội dung, thông tin doanh nghiệp và nguồn bên ngoài để AI có cơ sở hiểu đúng thương hiệu. Việc triển khai bám theo câu hỏi khách hàng khi tìm hiểu, so sánh và lựa chọn. Tìm hiểu khái niệm <a href="/kien-thuc/geo-co-ban/geo-la-gi/">GEO (Generative Engine Optimization)</a>.</p>
       </div>
-      <div class="gx-ask-chip"><span>Ví dụ khách hỏi AI</span>“Phần mềm kế toán nào hợp công ty 20 nhân viên, có xuất hóa đơn điện tử?”</div>
     </div>
     <ol class="gx-how-grid">${FOUNDATION_STEPS.map((st) => `
       <li class="gx-how-card">
