@@ -54,14 +54,14 @@ export function renderServiceDetailPage(service) {
 
   const liveClusters = (service.clusters || []).filter((cl) => isLive(cl.href));
   const learnMore = [
-    ...liveClusters.map((cl) => ({ icon: 'doc', tag: 'Bài hướng dẫn', title: cl.title, text: 'Bài viết giải thích chi tiết, có ví dụ và các bước làm được ngay.', href: cl.href, more: 'Đọc bài' })),
+    ...liveClusters.map((cl) => ({ icon: 'doc', tag: 'Bài hướng dẫn', title: cl.title, text: 'Bài viết giải thích chi tiết, có ví dụ và các bước làm được ngay.', href: cl.href, more: `Đọc: ${cl.title}` })),
   ];
   if (!liveClusters.some((cl) => cl.href === '/kien-thuc/geo-co-ban/geo-la-gi/')) {
-    learnMore.push({ icon: 'spark', tag: 'Kiến thức nền', title: 'GEO là gì?', text: 'Định nghĩa Generative Engine Optimization, khác gì SEO và vì sao doanh nghiệp cần quan tâm.', href: '/kien-thuc/geo-co-ban/geo-la-gi/', more: 'Đọc bài' });
+    learnMore.push({ icon: 'spark', tag: 'Kiến thức nền', title: 'GEO là gì?', text: 'Định nghĩa Generative Engine Optimization, khác gì SEO và vì sao doanh nghiệp cần quan tâm.', href: '/kien-thuc/geo-co-ban/geo-la-gi/', more: 'Đọc: GEO là gì' });
   }
   const tool = SERVICE_TOOLS[service.slug];
   if (tool && isLive(tool.href)) {
-    learnMore.push({ icon: 'search', tag: 'Công cụ miễn phí', title: tool.title, text: 'Tự kiểm tra nhanh trước khi làm việc với đội ngũ, không cần đăng ký.', href: tool.href, more: 'Dùng thử' });
+    learnMore.push({ icon: 'search', tag: 'Công cụ miễn phí', title: tool.title, text: 'Tự kiểm tra nhanh trước khi làm việc với đội ngũ, không cần đăng ký.', href: tool.href, more: tool.title });
   }
   if (learnMore.length < 3) {
     learnMore.push({ icon: 'chart', tag: 'Bước đầu tiên', title: 'Audit AI Visibility', text: 'Đo hiện trạng thương hiệu trên AI trước khi quyết định đầu tư vào hạng mục nào.', href: '/dich-vu-geo/audit-ai-visibility/', more: 'Xem dịch vụ Audit' });
@@ -161,7 +161,7 @@ export function renderServiceDetailPage(service) {
       id: 'tim-hieu-them',
       tone: 'soft',
       inner: `${pxHead({ eyebrow: 'Tìm hiểu thêm', title: 'Đọc thêm <em>trước khi quyết định</em>', lead: 'Hiểu rõ vấn đề trước, buổi trao đổi với đội ngũ sẽ đi thẳng vào việc của bạn.' })}
-      ${pxCards(learnMore.slice(0, 3), { cols: 3 })}`,
+      ${pxCards(learnMore.slice(0, 3), { cols: Math.max(1, Math.min(3, learnMore.length)) })}`,
     })}
 
     ${pxSection({ id: 'cau-hoi', inner: pxFaq(faqs, { lead: `Những câu khách hàng hay hỏi về ${service.name}.` }) })}
@@ -170,7 +170,7 @@ export function renderServiceDetailPage(service) {
       id: 'dich-vu-khac',
       tone: 'soft',
       inner: `${pxHead({ eyebrow: 'Dịch vụ liên quan', title: 'Nên làm kèm <em>với việc gì?</em>', lead: 'Các hạng mục có thể hỗ trợ nhau. Chỉ chọn thêm phần việc phù hợp với hiện trạng và nguồn lực của doanh nghiệp.' })}
-      ${pxCards(siblings.map((s) => ({ thumb: s.slug, tag: s.priorityTag, title: s.name, text: s.shortDesc, href: s.href, more: 'Xem dịch vụ' })), { cols: Math.min(3, siblings.length) })}
+      ${pxCards(siblings.map((s) => ({ thumb: s.slug, tag: s.priorityTag, title: s.name, text: s.shortDesc, href: s.href, more: `Xem ${s.name}` })), { cols: Math.min(3, siblings.length) })}
       <p class="px-byline">Đơn vị chịu trách nhiệm nội dung: đội ngũ ${escapeHtml(SITE.brandName)} · Cập nhật ${UPDATED_VI} · <a href="/dich-vu-geo/">Xem tất cả dịch vụ GEO</a></p>`,
     })}
 
@@ -229,7 +229,7 @@ export function renderAboutPage() {
     'Không cam kết "top 1" hay "chắc chắn được AI nhắc tên"',
     'Bàn giao quyền quản lý tài khoản và dữ liệu theo thỏa thuận',
   ];
-  const services = GEO_SERVICES.slice(0, 6).map((s) => ({ thumb: s.slug, tag: s.priorityTag, title: s.name, text: s.shortDesc, href: s.href, more: 'Xem dịch vụ' }));
+  const services = GEO_SERVICES.slice(0, 6).map((s) => ({ thumb: s.slug, tag: s.priorityTag, title: s.name, text: s.shortDesc, href: s.href, more: `Xem ${s.name}` }));
 
   const content = `<div class="px">
     ${pxHero({

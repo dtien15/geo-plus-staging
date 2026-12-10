@@ -109,8 +109,8 @@ export function renderPricingCardsGrid({ compact = false } = {}) {
         <div class="pricing-card__footer">
           <a class="btn ${pkg.featured ? 'btn--primary' : 'btn--outline'}" href="/lien-he/">Trao đổi nhu cầu</a>
           ${renderSublinks([
-            { href: pkg.priceHref, label: 'Xem phạm vi và cách báo giá' },
-            { href: pkg.serviceHref, label: 'Xem dịch vụ' },
+            { href: pkg.priceHref, label: `Giá ${pkg.name}` },
+            { href: pkg.serviceHref, label: `Dịch vụ ${pkg.name}` },
           ])}
         </div>
       </article>

@@ -25,7 +25,7 @@ function otherTools(current) {
   return pxSection({
     tone: 'soft',
     inner: `${pxHead({ eyebrow: 'Công cụ khác', title: 'Thử thêm công cụ miễn phí' })}
-    ${pxCards(TOOLS_LIST.filter((t) => t.href !== current).map((t) => ({ icon: t.icon, title: t.title, text: t.desc, href: t.href, more: 'Mở công cụ' })), { cols: 2 })}`,
+    ${pxCards(TOOLS_LIST.filter((t) => t.href !== current).map((t) => ({ icon: t.icon, title: t.title, text: t.desc, href: t.href, more: `Mở ${t.title}` })), { cols: 2 })}`,
   });
 }
 
@@ -86,7 +86,7 @@ export function renderToolsHubPage() {
       id: 'cong-cu',
       tone: 'soft',
       inner: `${pxHead({ eyebrow: 'Bộ công cụ', title: '3 công cụ <em>tự kiểm tra</em>' })}
-      ${pxCards(TOOLS_LIST.map((t) => ({ icon: t.icon, title: t.title, text: t.desc, href: t.href, more: 'Mở công cụ' })), { cols: 3 })}`,
+      ${pxCards(TOOLS_LIST.map((t) => ({ icon: t.icon, title: t.title, text: t.desc, href: t.href, more: `Mở ${t.title}` })), { cols: 3 })}`,
     })}
 
     ${TOOL_CTA}

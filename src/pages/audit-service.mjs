@@ -361,7 +361,7 @@ ${TIEN_SPRITE}
 
   <!-- ============ FAQ, doc them, CTA: khoi dung chung (px) ============ -->
   <div class="px px-embed">
-  ${pxSection({ id: 'cau-hoi', inner: pxFaq(AUDIT_FAQS, { title: 'Những điều khách hay hỏi trước khi audit', lead: 'Các câu hỏi giúp bạn hiểu phạm vi trước khi yêu cầu tư vấn.', ask: 'Đặt câu hỏi cho đội ngũ' }) })}
+  ${pxSection({ id: 'cau-hoi', inner: `${pxFaq(AUDIT_FAQS, { title: 'Những điều khách hay hỏi trước khi audit', lead: 'Các câu hỏi giúp bạn hiểu phạm vi trước khi yêu cầu tư vấn.', ask: 'Đặt câu hỏi cho đội ngũ' })}<p class="px-byline">Đơn vị chịu trách nhiệm nội dung: đội ngũ ${escapeHtml(brand)} · Cập nhật <time datetime="2026-12-08">08/12/2026</time> · <a href="/dich-vu-geo/">Xem tất cả dịch vụ GEO</a></p>` })}
   ${showLearn ? pxSection({ id: 'tim-hieu-them', tone: 'soft', inner: `${pxHead({ eyebrow: 'Đọc thêm', title: 'Đọc thêm <em>trước khi audit</em>', lead: 'Các bài viết giúp bạn hiểu rõ hơn trước khi quyết định audit.' })}${renderArticleCards(learnArticles, { cols: learnArticles.length >= 3 ? 3 : 2 })}` }) : ''}
   ${pxCta({
     eyebrow: 'Tư vấn và báo giá',
@@ -381,6 +381,7 @@ ${TIEN_SPRITE}
     url: absoluteUrl('/dich-vu-geo/audit-ai-visibility/'),
     image: absoluteUrl('/assets/images/audit-ai.jpg'),
     description: 'Kiểm tra thương hiệu trên AI, đối chiếu thông tin và website. Xem phạm vi, báo cáo bàn giao và cách chọn việc ưu tiên trước khi triển khai GEO.',
+    dateModified: '2026-12-08',
     provider: { '@type': 'Organization', name: brand, url: absoluteUrl('/') },
     areaServed: { '@type': 'Country', name: 'Việt Nam' },
     category: 'Generative Engine Optimization (GEO)',

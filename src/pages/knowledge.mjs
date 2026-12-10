@@ -22,7 +22,7 @@ export function renderArticleCards(list, { cols = 2 } = {}) {
         <div class="pxc-top"><span class="pxc-tag">${escapeHtml(a.category)}</span><span class="pxc-meta">${escapeHtml(a.readTime)}</span></div>
         <h3><a href="${escapeHtml(a.href)}">${escapeHtml(a.title)}</a></h3>
         <p>${escapeHtml(a.excerpt)}</p>
-        <a class="pxc-more" href="${escapeHtml(a.href)}">Đọc bài viết ${PX_ARROW}</a>
+        <a class="pxc-more" href="${escapeHtml(a.href)}">Đọc: ${escapeHtml(a.title)} ${PX_ARROW}</a>
       </div>
     </article>`
     )
@@ -31,7 +31,29 @@ export function renderArticleCards(list, { cols = 2 } = {}) {
 
 const CAT_NAV = KNOWLEDGE_CATEGORIES.map((c) => ({ label: c.title, href: c.href }));
 
-function catLayout({ title, description, path, label, content, schemas = [] }) {
+function catLayout({ title, description, path, label, content, items = [], schemas = [] }) {
+  const collectionSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: label,
+    url: absoluteUrl(path),
+    description,
+    inLanguage: 'vi',
+    ...(items.length
+      ? {
+          mainEntity: {
+            '@type': 'ItemList',
+            itemListElement: items.map((item, idx) => ({
+              '@type': 'ListItem',
+              position: idx + 1,
+              name: item.name,
+              url: absoluteUrl(item.href),
+            })),
+          },
+        }
+      : {}),
+  };
+
   return renderLayout({
     title,
     description,
@@ -43,10 +65,7 @@ function catLayout({ title, description, path, label, content, schemas = [] }) {
       { label, href: path },
     ],
     head: STYLE,
-    schemas: [
-      { '@context': 'https://schema.org', '@type': 'CollectionPage', name: label, url: absoluteUrl(path), description, inLanguage: 'vi' },
-      ...schemas,
-    ],
+    schemas: [collectionSchema, ...schemas],
     content,
   });
 }
@@ -55,7 +74,7 @@ function otherCats(path) {
   return pxSection({
     tone: 'soft',
     inner: `${pxHead({ eyebrow: 'Danh mục khác', title: 'Tiếp tục tìm hiểu' })}
-    ${pxCards(KNOWLEDGE_CATEGORIES.filter((c) => c.href !== path).map((c) => ({ icon: c.icon, title: c.title, text: c.desc, href: c.href, more: 'Xem danh mục' })), { cols: 3 })}`,
+    ${pxCards(KNOWLEDGE_CATEGORIES.filter((c) => c.href !== path).map((c) => ({ icon: c.icon, title: c.title, text: c.desc, href: c.href, more: `Xem ${c.title}` })), { cols: 3 })}`,
   });
 }
 
@@ -94,7 +113,7 @@ export function renderKnowledgeHubPage() {
     ${pxSection({
       tone: 'soft',
       inner: `${pxHead({ eyebrow: 'Danh mục', title: '4 nhóm chủ đề <em>nền tảng</em>', lead: 'Mỗi danh mục dẫn tới bài hướng dẫn chi tiết và dịch vụ GEO liên quan.' })}
-      ${pxCards(KNOWLEDGE_CATEGORIES.map((c) => ({ icon: c.icon, title: c.title, text: c.desc, href: c.href, more: 'Xem danh mục' })), { cols: 4 })}`,
+      ${pxCards(KNOWLEDGE_CATEGORIES.map((c) => ({ icon: c.icon, title: c.title, text: c.desc, href: c.href, more: `Xem ${c.title}` })), { cols: 4 })}`,
     })}
 
     ${pxSection({
@@ -179,7 +198,8 @@ export function renderKnowledgeBasicsPage() {
       id: 'thuat-ngu',
       tone: 'soft',
       inner: `${pxHead({ eyebrow: 'Thuật ngữ', title: '6 thuật ngữ GEO <em>cần biết</em>' })}
-      ${pxCards(glossary, { cols: 3 })}`,
+      ${pxCards(glossary, { cols: 3 })}
+      <p class="px-byline">Đơn vị biên soạn: Đội ngũ ${escapeHtml(SITE.brandName)} · Cập nhật <time datetime="2026-12-08">08/12/2026</time></p>`,
     })}
 
     ${ownArticles.length ? pxSection({ inner: `${pxHead({ eyebrow: 'Bài viết', title: 'Bài viết trong danh mục' })}${renderArticleCards(ownArticles, { cols: 2 })}` }) : ''}
@@ -193,6 +213,7 @@ export function renderKnowledgeBasicsPage() {
     description: 'Kiến thức GEO cơ bản: phân biệt GEO, SEO, AEO bằng bảng so sánh và giải thích 6 thuật ngữ nền tảng cho tìm kiếm bằng AI.',
     path: '/kien-thuc/geo-co-ban/',
     label: 'GEO cơ bản',
+    items: ownArticles.map((a) => ({ name: a.title, href: a.href })),
     content,
   });
 }
@@ -231,7 +252,7 @@ export function renderKnowledgePlatformsPage() {
         <thead><tr><th scope="col">Nền tảng</th><th scope="col">Bot thu thập</th><th scope="col">Điều cần hiểu</th><th scope="col">Việc nên làm</th></tr></thead>
         <tbody>${platforms.map((p) => `<tr><th scope="row">${escapeHtml(p.name)}</th><td><code>${escapeHtml(p.crawler)}</code></td><td>${escapeHtml(p.how)}</td><td>${escapeHtml(p.action)}</td></tr>`).join('')}</tbody>
       </table></div>
-      <p class="px-byline">Nguồn đối chiếu 07/12/2026: <a href="https://developers.google.com/search/docs/appearance/ai-features">Google Search Central</a> · <a href="https://developers.openai.com/api/docs/bots">Tài liệu công cụ truy cập của OpenAI</a>. Đọc thêm: <a href="/kien-thuc/huong-dan/llms-txt-la-gi/">llms.txt là gì</a> · <a href="/dich-vu-geo/schema-entity/">dịch vụ mở đường cho AI crawler</a></p>`,
+      <p class="px-byline">Biên soạn: Đội ngũ ${escapeHtml(SITE.brandName)} · Cập nhật <time datetime="2026-12-07">07/12/2026</time> · Nguồn đối chiếu: <a href="https://developers.google.com/search/docs/appearance/ai-features">Google Search Central</a> · <a href="https://developers.openai.com/api/docs/bots">Tài liệu công cụ truy cập của OpenAI</a>. Đọc thêm: <a href="/kien-thuc/huong-dan/llms-txt-la-gi/">llms.txt là gì</a> · <a href="/dich-vu-geo/schema-entity/">dịch vụ mở đường cho AI crawler</a></p>`,
     })}
 
     ${otherCats('/kien-thuc/nen-tang-ai/')}
@@ -243,6 +264,11 @@ export function renderKnowledgePlatformsPage() {
     description: 'Cách Google AI Overviews, ChatGPT Search, Perplexity và Gemini thu thập website và chọn nguồn trích dẫn, kèm việc nên làm cho từng nền tảng.',
     path: '/kien-thuc/nen-tang-ai/',
     label: 'Nền tảng AI',
+    items: [
+      { name: 'llms.txt là gì?', href: '/kien-thuc/huong-dan/llms-txt-la-gi/' },
+      { name: 'Kiểm tra llms.txt & robots.txt', href: '/cong-cu/kiem-tra-llms-txt/' },
+      { name: 'Tối ưu kỹ thuật GEO', href: '/dich-vu-geo/schema-entity/' },
+    ],
     content,
   });
 }
@@ -277,6 +303,7 @@ export function renderKnowledgeGuidesPage() {
     description: 'Hướng dẫn tự kiểm tra nội dung, thông tin website và cách ghi nhận câu trả lời AI. Xem phần có thể tự làm và phần cần người quản trị hỗ trợ.',
     path: '/kien-thuc/huong-dan/',
     label: 'Hướng dẫn thực hành',
+    items: guides.map((a) => ({ name: a.title, href: a.href })),
     content,
   });
 }
@@ -329,7 +356,8 @@ export function renderKnowledgeResearchPage() {
       id: 'yeu-to',
       tone: 'soft',
       inner: `${pxHead({ eyebrow: 'Quan sát thực hành', title: '4 yếu tố đáng theo dõi', lead: 'Là giả thuyết để kiểm tra trên bộ câu hỏi của ngành bạn, không phải số liệu nghiên cứu định lượng.' })}
-      ${pxCards(observations, { cols: 4 })}`,
+      ${pxCards(observations, { cols: 4 })}
+      <p class="px-byline">Đơn vị biên soạn: Đội ngũ ${escapeHtml(SITE.brandName)} · Cập nhật <time datetime="2026-12-08">08/12/2026</time></p>`,
     })}
 
     ${pxSection({ id: 'cau-hoi', inner: pxFaq(faqs) })}
@@ -342,6 +370,11 @@ export function renderKnowledgeResearchPage() {
     description: 'Hiểu cách ghi nhận thương hiệu trên AI, so sánh dữ liệu giữa các kỳ và giới hạn của từng phép đo. Xem ví dụ trước khi đánh giá hiệu quả dự án.',
     path: '/kien-thuc/nghien-cuu/',
     label: 'Nghiên cứu & dữ liệu',
+    items: [
+      { name: 'AI Visibility: kiểm tra thương hiệu trên AI', href: '/kien-thuc/huong-dan/ai-visibility-la-gi/' },
+      { name: 'Audit AI Visibility', href: '/dich-vu-geo/audit-ai-visibility/' },
+      { name: 'Gói GEO trọn gói', href: '/dich-vu-geo/goi-geo-tron-goi/' },
+    ],
     schemas: [buildFaqSchema(faqs)],
     content,
   });
