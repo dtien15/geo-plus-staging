@@ -3485,3 +3485,50 @@
   .gp.gp-home .gx-orbit-node:focus-within .gx-orbit-pop { transform: none }
 }
 .gp.gp-home .gx-orbit-card { cursor: default }
+
+/* So do 6 buoc: moi buoc co mau + so rieng, de nhan ra tung buoc; re chuot lam mo cac buoc con lai. */
+.gp.gp-home .gx-orbit-node.is-n1 { --acc: #0b57d0; --acc-soft: #e6eefc }
+.gp.gp-home .gx-orbit-node.is-n2 { --acc: #0a68d3; --acc-soft: #e4f0fc }
+.gp.gp-home .gx-orbit-node.is-n3 { --acc: #0b7ccf; --acc-soft: #e2f2fa }
+.gp.gp-home .gx-orbit-node.is-n4 { --acc: #0f8fc0; --acc-soft: #e0f4f8 }
+.gp.gp-home .gx-orbit-node.is-n5 { --acc: #14a3a8; --acc-soft: #def6f3 }
+.gp.gp-home .gx-orbit-node.is-n6 { --acc: #1fae93; --acc-soft: #ddf7ee }
+.gp.gp-home .gx-orbit-node { transition: opacity .25s ease }
+.gp.gp-home .gx-orbit-list:has(.gx-orbit-node:hover, .gx-orbit-node:focus-within) .gx-orbit-node:not(:hover):not(:focus-within) { opacity: .45 }
+.gp.gp-home .gx-orbit-card {
+  gap: 8px;
+  padding: 26px 18px 20px;
+  border: 1.5px solid var(--acc);
+  border-top: 5px solid var(--acc);
+  box-shadow: 0 18px 34px -18px var(--acc), 0 5px 0 var(--acc-soft)
+}
+.gp.gp-home .gx-orbit-step {
+  color: #fff;
+  background: var(--acc);
+  font-size: 12px;
+  padding: 5px 12px
+}
+.gp.gp-home .gx-orbit-title { font-size: 16px; font-weight: 800 }
+.gp.gp-home .gx-orbit-icon {
+  width: 48px;
+  height: 48px;
+  background: var(--acc);
+  color: #fff;
+  border: 2px solid #fff;
+  box-shadow: 0 10px 20px -8px var(--acc)
+}
+.gp.gp-home .gx-orbit-card:hover,
+.gp.gp-home .gx-orbit-card:focus-visible {
+  border-color: var(--acc);
+  background: linear-gradient(180deg, var(--acc-soft), #fff 70%);
+  box-shadow: 0 26px 42px -16px var(--acc), 0 6px 0 var(--acc-soft)
+}
+.gp.gp-home .gx-orbit-card:hover .gx-orbit-icon { background: var(--acc); border-color: #fff }
+.gp.gp-home .gx-orbit-sparks i,
+.gp.gp-home .gx-orbit-sparks i:nth-child(2) { background: var(--acc) }
+.gp.gp-home .gx-orbit-pop::after { background: var(--acc) }
+.gp.gp-home .gx-orbit-node .gx-orbit-pop { background: linear-gradient(90deg, var(--acc), #2ab5a0) top / 100% 4px no-repeat, linear-gradient(180deg, #fff 0%, var(--acc-soft) 100%) }
+.gp.gp-home .gx-orbit-pop-step { background: var(--acc); color: #fff }
+@media(max-width:1100px) {
+  .gp.gp-home .gx-orbit-list:has(.gx-orbit-node:hover) .gx-orbit-node:not(:hover) { opacity: 1 }
+}
