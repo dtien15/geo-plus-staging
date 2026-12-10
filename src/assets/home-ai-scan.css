@@ -29,8 +29,8 @@
   box-shadow:inset 0 0 0 1px rgba(155,240,214,.16)}
 .gs-code{position:absolute;inset:0;display:grid;grid-template-columns:1.45fr 1fr;gap:22px;padding:26px 28px;animation:gsGlitch 4.2s steps(1) infinite}
 .gs-code pre{margin:0;overflow:hidden;white-space:pre-wrap;word-break:break-word;font:12.5px/1.7 ui-monospace,"Cascadia Mono",Consolas,monospace;color:#b9cde6}
-.gs-code .t{color:#7fb0ff}.gs-code .a{color:#9bf0d6}
-.gs-code .gs-notes{padding-left:18px;border-left:1px dashed rgba(155,240,214,.3);color:#9bf0d6}
+.gs-code .t{color:#7fb0ff}.gs-code .a{color:#a9c6f5}
+.gs-code .gs-notes{padding-left:18px;border-left:1px dashed rgba(155,240,214,.3);color:#a9c6f5}
 @keyframes gsGlitch{0%,93%,100%{transform:none;opacity:1}94%{transform:translateX(1px);opacity:.86}96%{transform:translateX(-1px)}}
 
 .gs-canvas{position:absolute;left:0;top:48px;width:100%;height:calc(var(--gs-ch) + 40px);pointer-events:none;z-index:3}
