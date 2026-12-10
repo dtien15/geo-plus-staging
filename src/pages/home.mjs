@@ -188,9 +188,9 @@ function renderReasons() {
         <strong class="gx-orbit-title">${e(item.shortTitle)}</strong>
       </a>
       <div class="gx-orbit-pop" id="reason-title-${i + 1}">
+        <span class="gx-orbit-pop-step">Bước 0${i + 1}</span>
         <h3>${e(item.title)}</h3>
         <p>${e(item.text)}</p>
-        <a href="${item.href}">${e(item.label)} <span aria-hidden="true">→</span></a>
       </div>
     </li>`).join('');
 

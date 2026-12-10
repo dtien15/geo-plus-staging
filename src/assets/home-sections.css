@@ -3417,3 +3417,70 @@
 @media(max-width:700px) {
   .gp.gp-home .gx-orbit-list { grid-template-columns: 1fr 1fr }
 }
+
+/* Hop chi tiet buoc: dep hon (vach mau, mui ten tro vao the, nhan buoc, hieu ung mem). */
+.gp.gp-home .gx-orbit-pop {
+  width: 292px;
+  padding: 20px 22px 18px;
+  border: 1px solid #d3e3f8;
+  border-radius: 18px;
+  background: linear-gradient(90deg, #0b57d0, #2ab5a0) top / 100% 4px no-repeat, linear-gradient(180deg, #ffffff 0%, #f5f9ff 100%);
+  box-shadow: 0 30px 60px -24px rgba(11, 87, 208, .42), 0 8px 18px -10px rgba(16, 42, 74, .18);
+  transform: translate(-50%, 14px) scale(.96);
+  transform-origin: 50% 0;
+  transition: opacity .26s ease, transform .32s cubic-bezier(.22, 1, .36, 1), visibility .26s
+}
+.gp.gp-home .gx-orbit-node.is-n4 .gx-orbit-pop,
+.gp.gp-home .gx-orbit-node.is-n5 .gx-orbit-pop {
+  transform: translate(-50%, -14px) scale(.96);
+  transform-origin: 50% 100%
+}
+.gp.gp-home .gx-orbit-node:hover .gx-orbit-pop,
+.gp.gp-home .gx-orbit-node:focus-within .gx-orbit-pop { transform: translate(-50%, 0) scale(1) }
+.gp.gp-home .gx-orbit-pop::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -7px;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  background: #0f6ad6;
+  border: 1px solid #d3e3f8;
+  border-right: 0;
+  border-bottom: 0;
+  border-radius: 3px 0 0 0;
+  transform: rotate(45deg)
+}
+.gp.gp-home .gx-orbit-node.is-n4 .gx-orbit-pop::after,
+.gp.gp-home .gx-orbit-node.is-n5 .gx-orbit-pop::after {
+  top: auto;
+  bottom: -7px;
+  background: #f5f9ff;
+  border: 1px solid #d3e3f8;
+  border-left: 0;
+  border-top: 0;
+  border-radius: 0 0 3px 0
+}
+.gp.gp-home .gx-orbit-pop-step {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #e8f0fe;
+  color: var(--hs-blue);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase
+}
+.gp.gp-home .gx-orbit-pop h3 { font-size: 17px; line-height: 1.35; margin: 0 0 8px }
+.gp.gp-home .gx-orbit-pop p { font-size: 14px; line-height: 1.7; margin: 0; color: #3f5565 }
+@media(max-width:1100px) {
+  .gp.gp-home .gx-orbit-pop { width: auto; transform: none; padding: 16px 16px 14px }
+  .gp.gp-home .gx-orbit-pop::after { display: none }
+  .gp.gp-home .gx-orbit-node.is-n4 .gx-orbit-pop,
+  .gp.gp-home .gx-orbit-node.is-n5 .gx-orbit-pop,
+  .gp.gp-home .gx-orbit-node:hover .gx-orbit-pop,
+  .gp.gp-home .gx-orbit-node:focus-within .gx-orbit-pop { transform: none }
+}
