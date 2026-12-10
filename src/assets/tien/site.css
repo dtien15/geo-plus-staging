@@ -377,3 +377,5 @@ html.hdr-hidden .th-float-menu{width:42px;margin-left:12px;border-width:1.5px;op
 html.hdr-hidden .th-float{transition:opacity .15s}
 .th-float-cta{font-family:inherit!important;font-weight:800!important;font-size:13.5px!important;letter-spacing:.03em!important;line-height:1!important;height:40px!important;padding:0 20px!important;box-shadow:3px 4px 0 var(--ink)!important;border:1.5px solid var(--ink)!important;background:#fff!important;color:var(--ink)!important;gap:9px}
 .th-float-cta:hover{box-shadow:0 0 0 var(--ink)!important}
+/* Nut noi nam ngoai .tp nen can tu khai bao bien mau/font/easing */
+.th-float{--ink:#0f2230;--f-body:inherit;--ease:cubic-bezier(.22,1,.36,1)}
