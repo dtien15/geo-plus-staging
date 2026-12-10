@@ -266,3 +266,8 @@
 .gp.gp-home .fd-wrap:not(.is-js) .fd-panel{grid-area:auto}
 @media(max-width:900px){.gp.gp-home .fd-wrap{grid-template-columns:1fr;gap:20px}.gp.gp-home .fd-tabs{grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}.gp.gp-home .fd-tab{flex-direction:column;gap:6px;padding:12px 8px;font-size:12.5px;text-align:center}.gp.gp-home .fd-panel{grid-template-columns:1fr;padding:22px;box-shadow:8px 10px 0 #ffe8a8}.gp.gp-home .fd-art{width:140px;margin:0 auto}}
 @media(max-width:600px){.gp.gp-home .fd-ba{grid-template-columns:1fr}.gp.gp-home .fd-arrow{transform:rotate(90deg);justify-self:center}.gp.gp-home .fd-body h3{font-size:18px!important}}
+/* Do rong noi dung dong deu giua moi section: tat ca bang chieu rong khung chung (gp-shell) */
+#main-content .gp.gp-home :is(.fd-wrap,.gx-cmp-wrap,.gx-cmp-note,.wy-grid,.rp-grid,.pc-line,.pc-sticky,.gx-learn-grid,.gx-ind-grid){max-width:none!important;width:100%}
+#main-content .gp.gp-home .pc-line::before{left:50%}
+#main-content .gp.gp-home .gp-shell.sv-layout{width:min(1360px,100%)!important;max-width:1360px!important;margin-inline:auto}
+#main-content .gp.gp-home .gx-cta-card{max-width:none!important;width:100%}
