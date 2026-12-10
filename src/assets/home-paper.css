@@ -1,0 +1,45 @@
+/* Trang chu: nen giay, duong ngan section kieu gio xe, the kieu giay note. Chi nap o Trang chu. */
+.gp.gp-home{--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .25  0 0 0 0 .22  0 0 0 0 .15  0 0 0 .17 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url%28%23n%29'/%3E%3C/svg%3E");--torn:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 16' preserveAspectRatio='none'%3E%3Cpath d='M0,16 L0,7 L22,9.9 L50,10.5 L64,10.5 L78,9.6 L92,10.5 L110,7.5 L138,7.0 L156,4.4 L184,1.6 L220,1.5 L238,2.3 L274,5.2 L310,5.7 L324,8.8 L338,9.2 L356,7.8 L374,8.1 L410,6.8 L428,4.3 L464,5.2 L486,2.6 L500,3.0 L536,1.5 L572,1.5 L594,1.5 L622,1.5 L640,3.4 L658,1.5 L680,1.7 L702,3.1 L724,3.8 L738,1.5 L766,1.5 L788,1.5 L816,1.5 L830,3.2 L866,5.0 L888,4.0 L910,4.6 L946,6.5 L960,8.7 L982,8.5 L996,5.7 L1018,6.7 L1046,5.3 L1074,7.8 L1096,4.7 L1124,3.8 L1160,1.5 L1174,1.5 L1196,1.5 L1214,1.5 L1242,1.5 L1270,1.5 L1292,4.0 L1320,6.3 L1342,7.6 L1364,8.8 L1392,10.5 L1410,7.8 L1428,6.1 L1440,16 Z'/%3E%3C/svg%3E");--ink:#102333}
+.gp.gp-home>section,.gp.gp-home>.px-embed{position:relative;background-color:var(--paper);background-image:var(--grain);background-size:160px 160px}
+#main-content .gp.gp-home>section.gp-section.gp-section,#main-content .gp.gp-home>section.hx.hx{background-color:var(--paper)!important;background-image:var(--grain)!important;border:0}
+.gp.gp-home>section::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:18px;z-index:3;pointer-events:none;background-color:var(--next);background-image:var(--grain);background-size:160px 160px;-webkit-mask:var(--torn) 0 0/100% 100% no-repeat;mask:var(--torn) 0 0/100% 100% no-repeat}
+.gp.gp-home>section.gp-section::before{content:"";position:absolute;left:max(18px,calc(50% - 600px));top:28px;width:26px;height:26px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cg stroke='%23102333' stroke-width='2.4' stroke-linecap='round' fill='none' opacity='.75'%3E%3Cpath d='M14 3 L14.6 11'/%3E%3Cpath d='M14.4 17 L13.8 25'/%3E%3Cpath d='M3 14.4 L11 13.8'/%3E%3Cpath d='M17 13.6 L25 14.2'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none;opacity:.7}
+.gp.gp-home>section.gx-industries::before,.gp.gp-home>section.gs-section::before{display:none}
+.gp.gp-home>:nth-child(1){--paper:#f3f2ea;--next:#fffefa}
+.gp.gp-home>:nth-child(2){--paper:#fffefa;--next:#dfeafd}
+.gp.gp-home>:nth-child(3){--paper:#dfeafd;--next:#faf9ee}
+.gp.gp-home>:nth-child(4){--paper:#faf9ee;--next:#fffefa}
+.gp.gp-home>:nth-child(5){--paper:#fffefa;--next:#faf9ee}
+.gp.gp-home>:nth-child(6){--paper:#faf9ee;--next:#fffefa}
+.gp.gp-home>:nth-child(7){--paper:#fffefa;--next:#0b57d0}
+.gp.gp-home>:nth-child(8){--paper:#0b57d0;--next:#dfeafd}
+.gp.gp-home>:nth-child(9){--paper:#dfeafd;--next:#fffefa}
+.gp.gp-home>:nth-child(10){--paper:#fffefa;--next:#faf9ee}
+.gp.gp-home>:nth-child(11){--paper:#faf9ee;--next:#fffefa}
+.gp.gp-home>:nth-child(12){--paper:#fffefa;--next:#faf9ee}
+.gp.gp-home>:nth-child(13){--paper:#faf9ee;--next:#fffefa}
+.gp.gp-home .px-embed .px-sec,.gp.gp-home .px-embed section{background:transparent}
+/* the kieu giay note */
+.gp.gp-home .gx-use-grid{gap:30px;padding:14px 0}
+.gp.gp-home .gx-use-card{position:relative;border:0;border-radius:4px;padding:44px 28px 30px;background:#a8e0f6;box-shadow:0 22px 26px -18px rgba(16,35,51,.45),0 2px 3px rgba(16,35,51,.12);transform:rotate(-2.2deg);transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s}
+.gp.gp-home .gx-use-card:nth-child(2){background:#ffe08a;transform:rotate(1.4deg) translateY(10px)}
+.gp.gp-home .gx-use-card:nth-child(3){background:#f6c6e8;transform:rotate(2.6deg)}
+.gp.gp-home .gx-use-card:hover{transform:rotate(0) translateY(-6px);box-shadow:0 30px 34px -20px rgba(16,35,51,.5),0 2px 3px rgba(16,35,51,.12);border:0}
+.gp.gp-home .gx-use-card:before{content:"";position:absolute;left:50%;top:-12px;width:88px;height:24px;transform:translateX(-50%) rotate(-3deg);background:rgba(255,255,255,.55);box-shadow:0 1px 2px rgba(16,35,51,.15)}
+.gp.gp-home .gx-use-card:after{content:"";position:absolute;inset:0;border-radius:4px;background:linear-gradient(180deg,rgba(255,255,255,.28),transparent 38%);pointer-events:none}
+.gp.gp-home .gx-use-card h3,.gp.gp-home .gx-use-card p{color:var(--ink)}
+.gp.gp-home .gx-use-icon{background:rgba(255,255,255,.55);border-radius:12px}
+.gp.gp-home .gx-use-card a{color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.gp.gp-home .gx-how-card{border:0;border-radius:4px;background:#a8e0f6;box-shadow:0 22px 26px -18px rgba(16,35,51,.45),0 2px 3px rgba(16,35,51,.12);transform:rotate(-1.6deg);transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.gp.gp-home .gx-how-card:nth-child(2){background:#ffe08a;transform:rotate(1.2deg) translateY(8px)}
+.gp.gp-home .gx-how-card:nth-child(3){background:#f6c6e8;transform:rotate(2deg)}
+.gp.gp-home .gx-how-card:hover{transform:rotate(0) translateY(-5px)}
+.gp.gp-home .gx-how-card h3,.gp.gp-home .gx-how-card>p{color:var(--ink)}
+.gp.gp-home .gx-how-ba .is-before{background:rgba(255,255,255,.5)}
+.gp.gp-home .gx-how-ba .is-after{background:rgba(255,255,255,.85)}
+.gp.gp-home .gx-how-tags span{background:rgba(255,255,255,.55);border-color:rgba(16,35,51,.2);color:var(--ink)}
+.gp.gp-home .gx-how-num{background:var(--ink)}
+.gp.gp-home .gx-why-card,.gp.gp-home .gx-trust-card,.gp.gp-home .gx-cmp-wrap{border-color:rgba(16,35,51,.12)}
+@media(max-width:760px){.gp.gp-home>section.gp-section::before{left:12px;top:16px;width:20px;height:20px}.gp.gp-home .gx-use-card,.gp.gp-home .gx-use-card:nth-child(2),.gp.gp-home .gx-use-card:nth-child(3){transform:rotate(-1deg)}.gp.gp-home .gx-use-card:nth-child(2){transform:rotate(1deg)}}
+@media(prefers-reduced-motion:reduce){.gp.gp-home .gx-use-card,.gp.gp-home .gx-how-card{transition:none}}
+.gp.gp-home .gx-use-card,.gp.gp-home .gx-use-card:after,.gp.gp-home .gx-how-card{border-radius:5px!important}
