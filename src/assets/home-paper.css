@@ -146,3 +146,7 @@
 #main-content .gp.gp-home>section.gp-section.gp-section,#main-content .gp.gp-home>section.gx-cta.gx-cta{padding-top:50px!important;padding-bottom:50px!important;margin-block:0!important}
 #main-content .gp.gp-home>.px-embed{padding-block:0!important;margin-block:0!important}
 #main-content .gp.gp-home>.px-embed .px-sec{padding-block:50px!important;margin-block:0!important}
+/* Dai giay rach cao 18px nam o day section tren, nen cong 18px vao padding duoi va tru 18px o padding tren:
+   khoang trong nhin thay quanh duong ranh gioi deu 50px o ca hai phia */
+#main-content .gp.gp-home>section.gp-section.gp-section,#main-content .gp.gp-home>section.gx-cta.gx-cta{padding-top:32px!important;padding-bottom:68px!important}
+#main-content .gp.gp-home>.px-embed .px-sec{padding-top:32px!important;padding-bottom:68px!important}
