@@ -5,7 +5,7 @@ import { renderHomeIndustries } from '../components/home-industries.mjs';
 import { renderHomeHero } from '../components/home-hero.mjs';
 import { renderHomeServices } from '../components/home-services.mjs';
 import { renderHomeAiScan } from '../components/home-ai-scan.mjs';
-import { renderWhyUs, renderSeoGeo, renderTrust } from '../components/home-trust.mjs';
+import { renderWhyUs, renderSeoGeo } from '../components/home-trust.mjs';
 import { pxSection, pxFaq, pxCta, pxGlyph } from '../components/px.mjs';
 
 const homeFaqs = [
@@ -245,7 +245,6 @@ ${renderSeoGeo()}
 ${renderHomeIndustries()}
 ${renderProcess()}
 ${renderReport()}
-${renderTrust()}
 ${renderLearn()}
 <div class="px px-embed">${pxSection({ id: 'cau-hoi', tone: 'soft', inner: pxFaq(homeFaqs, { title: 'Doanh nghiệp hay hỏi gì về GEO?', lead: 'Những câu được hỏi nhiều nhất trước khi bắt đầu.' }) })}${pxCta({ eyebrow: 'Cùng GEO PLUS', title: 'Xem AI đang nói gì <em>về doanh nghiệp bạn</em>', text: 'Gửi địa chỉ website. GEO PLUS trao đổi với bạn về hiện trạng và việc nên làm đầu tiên.', actions: [{ label: 'Trao đổi ngay', href: '/lien-he/' }, { label: 'Bắt đầu bằng kiểm tra', href: '/dich-vu-geo/audit-ai-visibility/' }] })}</div></div>`;
   return renderLayout({ title: 'GEO PLUS | Xây vị thế thương hiệu trong kỷ nguyên AI', description: 'GEO PLUS giúp doanh nghiệp được ChatGPT, Google AI Overviews, Perplexity và Gemini hiểu đúng và nhắc đến khi khách hàng hỏi về sản phẩm, dịch vụ.', canonicalPath: '/', breadcrumbs: [{ label: 'Trang chủ', href: '/' }], head: '<link rel="stylesheet" href="/assets/geo-pages.css"><link rel="stylesheet" href="/assets/geo-motion.css"><link rel="stylesheet" href="/assets/home-hero.css"><link rel="stylesheet" href="/assets/home-sections.css"><link rel="stylesheet" href="/assets/home-ai-scan.css"><link rel="stylesheet" href="/assets/home-extra.css"><link rel="stylesheet" href="/assets/home-paper.css">', scripts: '<script src="/assets/vendor/gsap.min.js" defer></script><script src="/assets/geo-motion.js" defer></script><script src="/assets/home-hero.js" defer></script><script src="/assets/home-industries.js" defer></script><script src="/assets/home-ai-scan.js" defer></script>', content, schemas: [buildOrganizationSchema(), buildFaqSchema(homeFaqs), { '@context': 'https://schema.org', '@type': 'WebSite', '@id': absoluteUrl('/#website'), name: SITE.brandName, url: absoluteUrl('/'), inLanguage: 'vi-VN' }] });

@@ -58,29 +58,3 @@ export function renderSeoGeo() {
   <p class="gx-cmp-more"><a class="gx-link" href="/kien-thuc/geo-co-ban/geo-la-gi/">Đọc thêm: GEO là gì?</a></p>
 </div></section>`;
 }
-
-/* ---------- 4. Doi ngu, phap nhan va case study ---------- */
-export function renderTrust() {
-  const rows = [
-    ['badge-check', 'Pháp nhân', SITE.legalName || 'Đang cập nhật'],
-    ['users', 'Người phụ trách chuyên môn', 'Đang cập nhật'],
-    ['compass', 'Khu vực hoạt động', SITE.address],
-    ['link', 'Kênh liên hệ chính thức', 'Biểu mẫu tại trang Liên hệ'],
-  ];
-  return `<section class="gp-section gx-trust-section" id="doi-ngu-va-ket-qua" aria-labelledby="home-trust"><div class="gp-shell">
-  <div class="gx-cmp-head"><h2 id="home-trust">Đội ngũ và kết quả: <em>công bố khi đã kiểm chứng</em></h2><p>GEO PLUS chỉ đăng tên người, kinh nghiệm và kết quả khách hàng khi đã được xác nhận và cho phép. Những mục chưa đủ thông tin được ghi rõ là đang cập nhật.</p></div>
-  <div class="gx-trust-grid">
-    <article class="gx-trust-card"><div class="gx-team-banner" aria-hidden="true"><span class="gx-team-av">${pxGlyph('users')}</span><span class="gx-team-av">${pxGlyph('users')}</span><span class="gx-team-av">${pxGlyph('users')}</span><em>Hồ sơ chuyên gia · MẪU</em></div>
-      <h3>Đội ngũ và thông tin doanh nghiệp</h3>
-      <ul class="gx-info">${rows.map(([ic, k, v]) => `<li><span class="gx-info-ico" aria-hidden="true">${pxGlyph(ic)}</span><div><small>${e(k)}</small><b>${e(v)}</b></div></li>`).join('')}</ul>
-      <div class="gx-trust-links"><a class="gx-link" href="/ve-chung-toi/">Xem trang Về chúng tôi</a><a class="gx-link" href="/lien-he/">Liên hệ GEO PLUS</a></div></article>
-    <article class="gx-trust-card"><div class="gx-ba" aria-hidden="true"><div class="gx-ba-head"><span>Báo cáo trước / sau</span><em>MẪU · chưa có dữ liệu khách hàng</em></div>
-      <div class="gx-ba-rows"><div><small>Được nhắc tên</small><div class="gx-ba-bars"><i style="--w:28%"></i><i class="is-after" style="--w:64%"></i></div></div><div><small>Mô tả đúng</small><div class="gx-ba-bars"><i style="--w:40%"></i><i class="is-after" style="--w:76%"></i></div></div><div><small>Có dẫn link</small><div class="gx-ba-bars"><i style="--w:18%"></i><i class="is-after" style="--w:52%"></i></div></div></div>
-      <div class="gx-ba-key"><span><i></i>Trước</span><span><i class="is-after"></i>Sau</span></div></div>
-      <h3>Case study và kết quả thực tế</h3>
-      <p>Hiện trang Case study mới có tình huống minh họa theo ngành, chưa công bố kết quả của khách hàng thực tế. Khi có dữ liệu kiểm chứng, mỗi case study sẽ ghi rõ:</p>
-      <ul class="gx-trust-checks"><li>${pxGlyph('check')}Bộ câu hỏi và nền tảng AI được đo</li><li>${pxGlyph('check')}Mốc đo trước và sau, kèm thời điểm</li><li>${pxGlyph('check')}Việc đã làm và giới hạn của kết quả</li></ul>
-      <div class="gx-trust-links"><a class="gx-link" href="/case-study/">Xem các tình huống minh họa</a></div></article>
-  </div>
-</div></section>`;
-}
