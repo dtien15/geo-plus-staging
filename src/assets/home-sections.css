@@ -3414,9 +3414,6 @@
   .gp.gp-home .gx-orbit-node:hover .gx-orbit-pop,
   .gp.gp-home .gx-orbit-node:focus-within .gx-orbit-pop { transform: none }
 }
-@media(max-width:700px) {
-  .gp.gp-home .gx-orbit-list { grid-template-columns: 1fr 1fr }
-}
 
 /* Hop chi tiet buoc: dep hon (vach mau, mui ten tro vao the, nhan buoc, hieu ung mem). */
 .gp.gp-home .gx-orbit-pop {
@@ -3531,4 +3528,68 @@
 .gp.gp-home .gx-orbit-pop-step { background: var(--acc); color: #fff }
 @media(max-width:1100px) {
   .gp.gp-home .gx-orbit-list:has(.gx-orbit-node:hover) .gx-orbit-node:not(:hover) { opacity: 1 }
+}
+
+/* Mobile / tablet: moi buoc la mot khoi gon (so + ten + mo ta), khong lap tieu de, khong tran chu. */
+@media(max-width:1100px) {
+  .gp.gp-home .gx-reasons-orbit { padding: 18px 14px }
+  .gp.gp-home .gx-orbit-list { grid-template-columns: 1fr 1fr; gap: 14px }
+  .gp.gp-home .gx-orbit-node,
+  .gp.gp-home .gx-orbit-node.is-n2,
+  .gp.gp-home .gx-orbit-node.is-n5 {
+    transform: none;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--acc-soft);
+    border-top: 4px solid var(--acc);
+    border-radius: 16px;
+    background: linear-gradient(180deg, var(--acc-soft), #fff 75%);
+    padding: 14px 14px 16px
+  }
+  .gp.gp-home .gx-orbit-card,
+  .gp.gp-home .gx-orbit-card:hover {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: center;
+    text-align: left;
+    gap: 8px 10px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    animation: none
+  }
+  .gp.gp-home .gx-orbit-card::after,
+  .gp.gp-home .gx-orbit-sparks { display: none }
+  .gp.gp-home .gx-orbit-icon,
+  .gp.gp-home .gx-orbit-node.is-tl .gx-orbit-icon,
+  .gp.gp-home .gx-orbit-node.is-tr .gx-orbit-icon {
+    position: static;
+    flex: none;
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    transform: none
+  }
+  .gp.gp-home .gx-orbit-card:hover .gx-orbit-icon { transform: none }
+  .gp.gp-home .gx-orbit-step { order: 2; font-size: 11px; padding: 4px 10px }
+  .gp.gp-home .gx-orbit-title { order: 3; flex-basis: 100%; font-size: 15px; line-height: 1.35 }
+  .gp.gp-home .gx-orbit-pop,
+  .gp.gp-home .gx-orbit-node.is-n4 .gx-orbit-pop,
+  .gp.gp-home .gx-orbit-node.is-n5 .gx-orbit-pop {
+    margin: 8px 0 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none !important;
+    box-shadow: none
+  }
+  .gp.gp-home .gx-orbit-pop-step,
+  .gp.gp-home .gx-orbit-pop h3 { display: none }
+  .gp.gp-home .gx-orbit-pop p { font-size: 13px; line-height: 1.6 }
+}
+@media(max-width:600px) {
+  .gp.gp-home .gx-orbit-list { grid-template-columns: 1fr }
 }
