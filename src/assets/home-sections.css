@@ -3719,3 +3719,27 @@
 .gp.gp-home .gx-log-panel,
 .gp.gp-home .gx-bento-feature,
 .gp.gp-home .gx-svc-feature { border: 1.5px solid var(--hs-ink); box-shadow: 6px 6px 0 var(--hs-blue) }
+
+/* Dai cam ket duoi 4 buoc quy trinh (thay cho so do 6 buoc cu). */
+.gp.gp-home .gx-proc-notes {
+  list-style: none;
+  margin: 44px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px
+}
+.gp.gp-home .gx-proc-notes li {
+  padding: 24px 26px;
+  border: 1.5px solid var(--hs-ink);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 5px 5px 0 var(--hs-blue)
+}
+.gp.gp-home .gx-proc-notes h3 { font-size: 19px; line-height: 1.35; margin: 0 0 8px }
+.gp.gp-home .gx-proc-notes p { font-size: 15px; line-height: 1.7; margin: 0 0 12px }
+.gp.gp-home .gx-proc-notes a { font-size: 14px; font-weight: 700; color: var(--hs-blue); text-decoration: none }
+.gp.gp-home .gx-proc-notes a:hover { text-decoration: underline; text-underline-offset: 4px }
+@media(max-width:760px) {
+  .gp.gp-home .gx-proc-notes { grid-template-columns: 1fr; gap: 20px; margin-top: 32px }
+}

@@ -122,6 +122,10 @@ function renderProcess() {
   return `<section class="gp-section gx-process gx-process-standalone" aria-labelledby="home-process"><div class="gp-shell">
     <div class="gx-section-intro"><h2 id="home-process">Làm việc với GEO PLUS <em>thế nào?</em></h2><p>Bốn bước từ kiểm tra hiện trạng đến duy trì dài hạn. Bạn luôn biết rõ phần việc, tài liệu bàn giao và trách nhiệm hai bên trước khi bắt đầu.</p></div>
     <ol class="gx-proc-grid">${STEPS.map((s, i) => `<li class="gx-proc-card is-${s.tone}"><div class="gx-proc-ribbon" aria-hidden="true"><span>0${i + 1}</span></div><span class="gx-proc-ico" aria-hidden="true">${pxGlyph(s.icon)}</span><h3>${e(s.title)}</h3><p>${e(s.text)}</p><span class="gx-step-get">Bạn nhận: <b>${e(s.get)}</b></span></li>`).join('')}</ol>
+    <ul class="gx-proc-notes">
+      <li><h3>Thực hành GEO ngay trên site này</h3><p>Tệp llms.txt, dữ liệu có cấu trúc Schema và nội dung trả lời trực diện đang vận hành thực tế tại đây.</p><a href="/kien-thuc/huong-dan/llms-txt-la-gi/">Đọc về llms.txt <span aria-hidden="true">→</span></a></li>
+      <li><h3>Bắt đầu từ Audit hoặc từng hạng mục</h3><p>Bạn có thể bắt đầu từ một đợt Audit, tối ưu từng hạng mục hoặc đồng hành theo giai đoạn phù hợp nguồn lực.</p><a href="/bang-gia-geo/">Xem cách tính chi phí <span aria-hidden="true">→</span></a></li>
+    </ul>
   </div></section>`;
 }
 
@@ -167,68 +171,6 @@ function renderReport() {
       </article>
       ${cards}
     </div>
-  </div></section>`;
-}
-
-const REASONS = [
-  { icon: 'shield-check', shortTitle: 'Chốt rõ trước khi làm', title: 'Chốt rõ trước khi làm', text: 'Phạm vi, phần việc hai bên và tài liệu bàn giao được trao đổi minh bạch trước khi triển khai.', href: '/dich-vu-geo/', label: 'Xem phạm vi dịch vụ', badgePos: 'tl' },
-  { icon: 'scan-search', shortTitle: 'Ưu tiên theo hiện trạng', title: 'Ưu tiên theo hiện trạng', text: 'Bắt đầu từ phần website đang thiếu, có danh sách việc cần làm trước để bạn cân nhắc ngân sách.', href: '/dich-vu-geo/audit-ai-visibility/', label: 'Xem cách kiểm tra', badgePos: 'tr' },
-  { icon: 'bar-chart', shortTitle: 'Báo cáo có cơ sở', title: 'Báo cáo có cơ sở đối chiếu', text: 'Ghi lại bộ câu hỏi, nguồn dẫn và thời điểm kiểm tra thay vì chỉ đưa một điểm số chung.', href: '#home-report', label: 'Xem báo cáo mẫu', badgePos: 'tr' },
-  { icon: 'braces', shortTitle: 'Thực hành ngay trên site', title: 'Thực hành GEO ngay trên site này', text: 'Tệp llms.txt, dữ liệu có cấu trúc Schema và nội dung trả lời trực diện đang vận hành thực tế tại đây.', href: '/kien-thuc/huong-dan/llms-txt-la-gi/', label: 'Đọc về llms.txt', badgePos: 'tr' },
-  { icon: 'layers', shortTitle: 'Một kế hoạch đồng bộ', title: 'Một kế hoạch cho nhiều phần việc', text: 'Nội dung, kỹ thuật Schema & Entity và theo dõi trích dẫn được nối liền khi bạn chọn gói trọn gói.', href: '/dich-vu-geo/goi-geo-tron-goi/', label: 'Xem cách phối hợp', badgePos: 'tl' },
-  { icon: 'route', shortTitle: 'Phối hợp linh hoạt', title: 'Phạm vi phối hợp linh hoạt', text: 'Bắt đầu từ một đợt Audit, tối ưu từng hạng mục hoặc đồng hành theo giai đoạn phù hợp nguồn lực.', href: '/bang-gia-geo/', label: 'Xem cách tính chi phí', badgePos: 'tl' },
-];
-function renderReasons() {
-  const orbitNodes = REASONS.map((item, i) => `
-    <li class="gx-orbit-node is-n${i + 1} is-${item.badgePos}" style="--step-i:${i}">
-      <div class="gx-orbit-card" tabindex="0" aria-describedby="reason-title-${i + 1}">
-        <span class="gx-orbit-icon" aria-hidden="true">${pxGlyph(item.icon)}</span>
-        <span class="gx-orbit-sparks" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span class="gx-orbit-step">Bước 0${i + 1}</span>
-        <strong class="gx-orbit-title">${e(item.shortTitle)}</strong>
-      </div>
-      <div class="gx-orbit-pop" id="reason-title-${i + 1}">
-        <span class="gx-orbit-pop-step">Bước 0${i + 1}</span>
-        <h3>${e(item.title)}</h3>
-        <p>${e(item.text)}</p>
-      </div>
-    </li>`).join('');
-
-  return `<section class="gp-section gx-reasons" aria-labelledby="home-reasons"><div class="gp-shell">
-    <div class="gx-reasons-head">
-      <h2 id="home-reasons">Vì sao chọn <em>GEO PLUS?</em></h2>
-      <p class="gx-reasons-lead">Bạn cần biết mình đang thuê làm gì, nhận lại gì và sẽ kiểm tra thay đổi ra sao. Quy trình 6 cam kết dưới đây đi từ lúc khảo sát đến khi phối hợp triển khai.</p>
-    </div>
-
-    <div class="gx-reasons-orbit" aria-label="Sơ đồ 6 bước phối hợp với GEO PLUS">
-      <span class="gx-orbit-torus" aria-hidden="true"></span>
-      <span class="gx-orbit-orb is-a" aria-hidden="true"></span>
-      <span class="gx-orbit-orb is-b" aria-hidden="true"></span>
-      <svg class="gx-orbit-svg" viewBox="0 0 1120 490" preserveAspectRatio="none" aria-hidden="true">
-        <defs>
-          <linearGradient id="gxOrbitStroke" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#0b57d0" stop-opacity=".42"/>
-            <stop offset="50%" stop-color="#2ab5a0" stop-opacity=".62"/>
-            <stop offset="100%" stop-color="#0b57d0" stop-opacity=".42"/>
-          </linearGradient>
-          <marker id="gxOrbitArrow" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-            <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#0b57d0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-          </marker>
-        </defs>
-        <path id="gx-orbit-loop" class="gx-orbit-loop-guide" d="M 332 132 C 335 190, 412 204, 456 196 M 678 196 C 722 190, 742 238, 764 256 M 880 318 C 862 372, 818 398, 780 398 M 558 398 C 510 374, 494 432, 444 410 M 222 410 C 172 396, 146 354, 142 308 M 142 204 C 148 140, 178 96, 210 88" fill="none"/>
-        <path class="gx-orbit-seg" d="M 326 134 C 330 186, 404 202, 454 195" fill="none" marker-end="url(#gxOrbitArrow)"/>
-        <path class="gx-orbit-seg" d="M 678 195 C 720 190, 738 232, 762 254" fill="none" marker-end="url(#gxOrbitArrow)"/>
-        <path class="gx-orbit-seg" d="M 884 314 C 866 372, 822 398, 780 398" fill="none" marker-end="url(#gxOrbitArrow)"/>
-        <path class="gx-orbit-seg" d="M 556 398 C 510 374, 492 432, 444 409" fill="none" marker-end="url(#gxOrbitArrow)"/>
-        <path class="gx-orbit-seg" d="M 222 410 C 172 396, 146 356, 142 308" fill="none" marker-end="url(#gxOrbitArrow)"/>
-        <path class="gx-orbit-seg" d="M 142 206 C 148 140, 178 96, 210 88" fill="none" marker-end="url(#gxOrbitArrow)"/>
-        <path id="gx-orbit-track" class="gx-orbit-track" d="M 326 134 C 330 186, 404 202, 454 195 L 678 195 C 720 190, 738 232, 762 254 L 884 314 C 866 372, 822 398, 780 398 L 556 398 C 510 374, 492 432, 444 409 L 222 410 C 172 396, 146 356, 142 308 L 142 206 C 148 140, 178 96, 210 88 L 326 134 Z" fill="none"/>
-        <circle class="gx-orbit-pulse" data-orbit-route="gx-orbit-track" data-orbit-offset="0" r="5" cx="326" cy="134"/>
-        <circle class="gx-orbit-pulse is-mint" data-orbit-route="gx-orbit-track" data-orbit-offset="0.5" r="5" cx="670" cy="398"/>
-      </svg>
-      <ol class="gx-orbit-list">${orbitNodes}</ol>
-    </div>
-
   </div></section>`;
 }
 
@@ -377,7 +319,6 @@ ${renderHomeHero()}
 ${renderHomeAiScan()}
 ${renderFoundation()}
 ${renderServices()}
-${renderReasons()}
 ${renderHomeIndustries()}
 ${renderProcess()}
 ${renderReport()}
