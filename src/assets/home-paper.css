@@ -45,3 +45,8 @@
 .gp.gp-home .gx-use-card,.gp.gp-home .gx-use-card:after,.gp.gp-home .gx-how-card{border-radius:5px!important}
 /* Tieu de section: khong to mau nhan (hero giu nguyen) */
 .gp.gp-home h2 em,.gp.gp-home h3 em{font-style:normal;color:inherit!important;background:none!important;-webkit-text-fill-color:currentColor!important;-webkit-background-clip:border-box!important;background-clip:border-box!important}
+/* The con lai: bo vien den + bong cung xanh, dung vien mong va bong mo cho dong bo nen giay */
+.gp.gp-home .gx-proc-card,.gp.gp-home .gx-bento-card,.gp.gp-home .gx-learn-card,.gp.gp-home .gx-bento-feature,.gp.gp-home .gx-log-panel{border:1px solid rgba(16,35,51,.1)!important;border-radius:22px!important;box-shadow:0 26px 40px -30px rgba(16,35,51,.5)!important}
+.gp.gp-home .gx-proc-card:hover,.gp.gp-home .gx-bento-card:hover,.gp.gp-home .gx-learn-card:hover,.gp.gp-home .gx-learn-card:focus-visible{box-shadow:0 34px 48px -30px rgba(16,35,51,.55)!important;transform:translateY(-4px)}
+.gp.gp-home .gx-learn-card{overflow:hidden;background:#fffefa}
+.gp.gp-home .gx-learn-card .gx-learn-cta i,.gp.gp-home .gx-learn-card .gx-learn-cat{border-color:transparent}
