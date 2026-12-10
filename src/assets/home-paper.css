@@ -338,9 +338,9 @@
 .gp.gp-home .pf-logos{list-style:none;margin:0 0 44px;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
 .gp.gp-home .pf-logo{display:flex;align-items:center;gap:10px;justify-content:center;padding:20px 12px;background:#fffefa;border:1.5px dashed #b9c3cc;border-radius:18px}
 .gp.gp-home .pf-logo svg{width:38px;height:38px;flex:none}
-.gp.gp-home .pf-logo span{display:grid;gap:6px;width:46px}
-.gp.gp-home .pf-logo i{display:block;height:6px;border-radius:3px;background:#cfd6dc}
-.gp.gp-home .pf-logo i+i{width:70%}
+
+
+
 .gp.gp-home .pf-proofs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
 .gp.gp-home .pf-proof{display:grid;justify-items:center;text-align:center;gap:4px}
 .gp.gp-home .pf-proof .pf-art{width:150px;filter:drop-shadow(0 0 0 #fff) drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff)}
@@ -372,3 +372,6 @@
 @media(max-width:980px){.gp.gp-home .pf-logos{grid-template-columns:repeat(3,1fr)}.gp.gp-home .pf-case-grid{grid-template-columns:1fr}}
 @media(max-width:600px){.gp.gp-home .pf-logos{grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:30px}.gp.gp-home .pf-proofs{grid-template-columns:1fr;gap:20px}.gp.gp-home .pf-proof .pf-art{width:120px}.gp.gp-home .pf-proof b{font-size:30px}.gp.gp-home .pf-case:not(.is-big){grid-template-columns:1fr}.gp.gp-home .pf-case-body{padding:18px}.gp.gp-home .pf-case-body dd{font-size:17px}}
 
+.gp.gp-home .pf-logo b{font:800 15px/1.2 "Bricolage Grotesque","Be Vietnam Pro",sans-serif;color:#102333;letter-spacing:-.01em;white-space:nowrap}
+.gp.gp-home .pf-case-body dl+small,.gp.gp-home .pf-case-body dd small{display:none}
+@media(max-width:600px){.gp.gp-home .pf-logo{padding:16px 8px;gap:8px}.gp.gp-home .pf-logo b{font-size:13px}.gp.gp-home .pf-logo svg{width:30px;height:30px}}

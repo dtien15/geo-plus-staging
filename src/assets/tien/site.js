@@ -210,3 +210,22 @@
   new IntersectionObserver(function (en) { visible = en[0].isIntersecting; if (visible) { show(cur); arm(); } else clearTimeout(timer); }, { threshold: 0.3 }).observe(wrap);
   show(0);
 })();
+
+/* So lieu o muc "Khach hang / Bang chung": chay tu 0 len gia tri khi cuon toi (HTML tinh da co san so cuoi; reduced-motion thi giu nguyen). */
+(function () {
+  var els = document.querySelectorAll('[data-count]');
+  if (!els.length || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  function run(el) {
+    var end = parseInt(el.getAttribute('data-count'), 10), suf = el.getAttribute('data-suffix') || '', t0 = null, dur = 1600;
+    function step(t) {
+      if (t0 === null) t0 = t;
+      var k = Math.min(1, (t - t0) / dur), v = Math.round(end * (1 - Math.pow(1 - k, 3)));
+      el.textContent = v.toLocaleString('vi-VN') + (k === 1 ? suf : '');
+      if (k < 1) requestAnimationFrame(step);
+    }
+    el.textContent = '0';
+    requestAnimationFrame(step);
+  }
+  var io = new IntersectionObserver(function (en) { en.forEach(function (x) { if (x.isIntersecting) { io.unobserve(x.target); run(x.target); } }); }, { threshold: 0.6 });
+  els.forEach(function (el) { io.observe(el); });
+})();
