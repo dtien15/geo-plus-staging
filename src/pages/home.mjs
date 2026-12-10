@@ -4,6 +4,7 @@ import { renderLayout, absoluteUrl, buildOrganizationSchema, buildFaqSchema, esc
 import { renderHomeIndustries } from '../components/home-industries.mjs';
 import { renderHomeHero } from '../components/home-hero.mjs';
 import { renderHomeAiScan } from '../components/home-ai-scan.mjs';
+import { renderGeoCheck, renderWhyUs, renderSeoGeo, renderTrust } from '../components/home-trust.mjs';
 import { pxSection, pxFaq, pxCta, pxGlyph } from '../components/px.mjs';
 
 const homeFaqs = [
@@ -49,16 +50,16 @@ function renderServices() {
 }
 
 const JOURNEY = [
-  { id: 'discover', label: 'Khám phá', ask: 'Tôi đang gặp vấn đề gì?', icon: 'compass', tag: 'NHU CẦU THÔNG TIN', title: 'Khách chưa biết mình gặp vấn đề gì', text: 'Website cần bài giải thích bằng lời dễ hiểu, có ví dụ đúng ngành của bạn.', question: 'Vì sao khách hàng không tìm thấy thương hiệu của tôi trên AI?', needs: ['Bài giải thích vấn đề bằng lời dễ hiểu', 'Ví dụ đúng ngành, đúng quy mô khách hàng', 'Phần hỏi đáp cho câu khách hay hỏi'] },
-  { id: 'compare', label: 'So sánh', ask: 'Cách nào phù hợp với tôi?', icon: 'layers', tag: 'NHU CẦU ĐỐI CHIẾU', title: 'Khách đang so sánh nhiều bên', text: 'Website cần nói rõ dịch vụ dành cho ai, cần chuẩn bị gì, không phù hợp khi nào, kèm bảng so sánh thật.', question: 'Nên cải thiện nội dung trước hay xử lý kỹ thuật trước?', needs: ['Trang dịch vụ ghi rõ dành cho ai, không phù hợp khi nào', 'Bảng so sánh phương án, phạm vi và thời gian', 'Điều kiện và việc khách cần chuẩn bị'] },
-  { id: 'decide', label: 'Quyết định', ask: 'Tôi có thể tin vào điều gì?', icon: 'badge-check', tag: 'NHU CẦU XÁC THỰC', title: 'Khách cần lý do để tin bạn', text: 'Website cần những thứ khách tự kiểm tra được: người phụ trách, cách làm, tài liệu mẫu, nơi khác nhắc đến bạn.', question: 'Đơn vị này có kinh nghiệm và cách làm phù hợp với doanh nghiệp tôi không?', needs: ['Người phụ trách và cách làm được nêu rõ', 'Tài liệu mẫu khách tự xem được', 'Báo ngành, đối tác nhắc đến doanh nghiệp'] },
+  { id: 'discover', label: 'Khám phá', ask: 'Tôi đang gặp vấn đề gì?', icon: 'compass', tag: 'NHU CẦU THÔNG TIN', title: 'Khách chưa biết mình gặp vấn đề gì', text: 'Cần bài giải thích dễ hiểu, có ví dụ đúng ngành.', question: 'Vì sao khách hàng không tìm thấy thương hiệu của tôi trên AI?', needs: ['Bài giải thích vấn đề bằng lời dễ hiểu', 'Ví dụ đúng ngành, đúng quy mô khách hàng'] },
+  { id: 'compare', label: 'So sánh', ask: 'Cách nào phù hợp với tôi?', icon: 'layers', tag: 'NHU CẦU ĐỐI CHIẾU', title: 'Khách đang so sánh nhiều bên', text: 'Cần nói rõ dịch vụ dành cho ai và không phù hợp khi nào.', question: 'Nên cải thiện nội dung trước hay xử lý kỹ thuật trước?', needs: ['Trang dịch vụ ghi rõ dành cho ai, không phù hợp khi nào', 'Bảng so sánh phương án, phạm vi, thời gian'] },
+  { id: 'decide', label: 'Quyết định', ask: 'Tôi có thể tin vào điều gì?', icon: 'badge-check', tag: 'NHU CẦU XÁC THỰC', title: 'Khách cần lý do để tin bạn', text: 'Cần những thứ khách tự kiểm tra được.', question: 'Đơn vị này có kinh nghiệm và cách làm phù hợp với doanh nghiệp tôi không?', needs: ['Người phụ trách và cách làm được nêu rõ', 'Tài liệu mẫu khách tự xem được'] },
 ];
 
 function renderJourney() {
   const num = (i) => String(i + 1).padStart(2, '0');
   const controls = JOURNEY.map((j, i) => `<button type="button" data-journey="${j.id}" aria-pressed="${i === 0}"><span class="gx-jc-num" aria-hidden="true">${num(i)}</span><span class="gx-jc-text"><span>${e(j.label)}</span><small>${e(j.ask)}</small></span><span class="gx-jc-icon">${pxGlyph(j.icon)}</span></button>`).join('');
   const panels = JOURNEY.map((j, i) => `<article data-journey-panel="${j.id}"><span class="gx-jp-mark" aria-hidden="true">${num(i)}</span><span class="gx-panel-tag">BƯỚC ${num(i)} · ${j.tag}</span><h3>${e(j.title)}</h3><p>${e(j.text)}</p><div class="gx-jp-demo"><div class="gx-jp-ask"><span>Khách hỏi AI</span>“${e(j.question)}”</div><div class="gx-jp-needs"><b>Website cần có</b><ul>${j.needs.map((n) => `<li>${pxGlyph('check')}${e(n)}</li>`).join('')}</ul></div></div></article>`).join('');
-  return `<div class="gx-how-journey"><h3 id="home-journey">Website cần trả lời gì ở mỗi bước khách tìm hiểu?</h3><div class="gx-journey"><div class="gx-journey-controls" role="group" aria-label="Giai đoạn tìm hiểu">${controls}</div><div class="gx-journey-panels"><div class="gx-jp-progress" aria-hidden="true"><i></i></div>${panels}</div></div></div>`;
+  return `<div class="gx-how-journey"><h3 id="home-journey">Mỗi bước khách tìm hiểu cần gì?</h3><div class="gx-journey"><div class="gx-journey-controls" role="group" aria-label="Giai đoạn tìm hiểu">${controls}</div><div class="gx-journey-panels"><div class="gx-jp-progress" aria-hidden="true"><i></i></div>${panels}</div></div></div>`;
 }
 
 const STEPS = [
@@ -281,13 +282,17 @@ export function renderHomePage() {
   const content = `<div class="tp gp gx gp-home">
 ${renderHomeHero()}
 <section class="gp-section gx-problems" aria-labelledby="home-situations"><div class="gp-shell"><div class="gx-heading"><h2 id="home-situations"><span class="h-line">Doanh nghiệp bạn có đang gặp</span> <span class="h-line"><em>những vấn đề này?</em></span></h2><p>Ba tình huống doanh nghiệp hay gặp khi bắt đầu để ý đến cách AI nói về mình.</p></div><div class="gx-use-grid"><article class="gx-use-card"><span class="gx-use-icon">${pxGlyph('file-text')}</span><h3>Website đẹp, bài nhiều, mà khách không tìm thấy</h3><p>Bài đăng đều nhưng có thể vẫn thiếu câu trả lời khách cần để chọn sản phẩm, dịch vụ.</p><a href="/dich-vu-geo/toi-uu-noi-dung-cho-ai/">Xem dịch vụ Tối ưu nội dung cho AI</a></article><article class="gx-use-card"><span class="gx-use-icon">${pxGlyph('badge-check')}</span><h3>AI nói sai về công ty bạn</h3><p>Sai lĩnh vực, sai địa chỉ, nhầm công ty trùng tên, thường do thông tin mỗi nơi ghi một kiểu.</p><a href="/dich-vu-geo/schema-entity/">Xem dịch vụ Schema &amp; Entity</a></article><article class="gx-use-card"><span class="gx-use-icon">${pxGlyph('scan-search')}</span><h3>Muốn làm nhưng không biết bắt đầu từ đâu</h3><p>Kiểm tra hiện trạng trước giúp bạn không tốn tiền vào việc chưa cần.</p><a href="/dich-vu-geo/audit-ai-visibility/">Kiểm tra thương hiệu trên AI</a></article></div></div></section>
-${renderHomeAiScan()}
-${renderFoundation()}
 ${renderServices()}
+${renderHomeAiScan()}
+${renderGeoCheck()}
+${renderFoundation()}
+${renderWhyUs()}
+${renderSeoGeo()}
 ${renderHomeIndustries()}
 ${renderProcess()}
 ${renderReport()}
+${renderTrust()}
 ${renderLearn()}
 <div class="px px-embed">${pxSection({ id: 'cau-hoi', tone: 'soft', inner: pxFaq(homeFaqs, { title: 'Doanh nghiệp hay hỏi gì về GEO?', lead: 'Những câu được hỏi nhiều nhất trước khi bắt đầu.' }) })}${pxCta({ eyebrow: 'Cùng GEO PLUS', title: 'Xem AI đang nói gì <em>về doanh nghiệp bạn</em>', text: 'Gửi địa chỉ website. GEO PLUS trao đổi với bạn về hiện trạng và việc nên làm đầu tiên.', actions: [{ label: 'Trao đổi ngay', href: '/lien-he/' }, { label: 'Bắt đầu bằng kiểm tra', href: '/dich-vu-geo/audit-ai-visibility/' }] })}</div></div>`;
-  return renderLayout({ title: 'GEO PLUS | Xây vị thế thương hiệu trong kỷ nguyên AI', description: 'GEO PLUS giúp doanh nghiệp được ChatGPT, Google AI Overviews, Perplexity và Gemini hiểu đúng và nhắc đến khi khách hàng hỏi về sản phẩm, dịch vụ.', canonicalPath: '/', breadcrumbs: [{ label: 'Trang chủ', href: '/' }], head: '<link rel="stylesheet" href="/assets/geo-pages.css"><link rel="stylesheet" href="/assets/geo-motion.css"><link rel="stylesheet" href="/assets/home-hero.css"><link rel="stylesheet" href="/assets/home-sections.css"><link rel="stylesheet" href="/assets/home-ai-scan.css">', scripts: '<script src="/assets/vendor/gsap.min.js" defer></script><script src="/assets/geo-motion.js" defer></script><script src="/assets/home-hero.js" defer></script><script src="/assets/geo-journey.js" defer></script><script src="/assets/home-industries.js" defer></script><script src="/assets/home-ai-scan.js" defer></script>', content, schemas: [buildOrganizationSchema(), buildFaqSchema(homeFaqs), { '@context': 'https://schema.org', '@type': 'WebSite', '@id': absoluteUrl('/#website'), name: SITE.brandName, url: absoluteUrl('/'), inLanguage: 'vi-VN' }] });
+  return renderLayout({ title: 'GEO PLUS | Xây vị thế thương hiệu trong kỷ nguyên AI', description: 'GEO PLUS giúp doanh nghiệp được ChatGPT, Google AI Overviews, Perplexity và Gemini hiểu đúng và nhắc đến khi khách hàng hỏi về sản phẩm, dịch vụ.', canonicalPath: '/', breadcrumbs: [{ label: 'Trang chủ', href: '/' }], head: '<link rel="stylesheet" href="/assets/geo-pages.css"><link rel="stylesheet" href="/assets/geo-motion.css"><link rel="stylesheet" href="/assets/home-hero.css"><link rel="stylesheet" href="/assets/home-sections.css"><link rel="stylesheet" href="/assets/home-ai-scan.css"><link rel="stylesheet" href="/assets/home-extra.css">', scripts: '<script src="/assets/vendor/gsap.min.js" defer></script><script src="/assets/geo-motion.js" defer></script><script src="/assets/home-hero.js" defer></script><script src="/assets/geo-journey.js" defer></script><script src="/assets/home-industries.js" defer></script><script src="/assets/home-ai-scan.js" defer></script><script src="/assets/home-geo-check.js" defer></script>', content, schemas: [buildOrganizationSchema(), buildFaqSchema(homeFaqs), { '@context': 'https://schema.org', '@type': 'WebSite', '@id': absoluteUrl('/#website'), name: SITE.brandName, url: absoluteUrl('/'), inLanguage: 'vi-VN' }] });
 }
