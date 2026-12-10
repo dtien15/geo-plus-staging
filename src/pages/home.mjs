@@ -255,30 +255,6 @@ const FOUNDATION_STEPS = [
 ];
 
 function renderFoundation() {
-  const frames = FOUNDATION_STEPS.map((st, i) => `
-    <div class="gx-log-frame${i === 0 ? ' is-active' : ''}" data-log-frame="${i}">
-      <div class="gx-lf-group">
-        <span class="gx-lf-label is-before">${e(st.beforeLabel)}</span>
-        <div class="gx-lf-pills is-before">${st.beforeTags.map((t) => `<span>${e(t)}</span>`).join('')}</div>
-      </div>
-      <div class="gx-lf-bridge"><span>${e(st.bridge)}</span></div>
-      <div class="gx-lf-group">
-        <span class="gx-lf-label is-after">${e(st.afterLabel)}</span>
-        <div class="gx-lf-card">
-          <strong class="gx-lf-title"><i></i>${e(st.afterTitle)}</strong>
-          <div class="gx-lf-badges">${st.afterBadges.map((b) => `<span>${e(b)}</span>`).join('')}</div>
-        </div>
-      </div>
-    </div>`).join('');
-
-  const steps = FOUNDATION_STEPS.map((st, i) => `
-    <li class="gx-log-step${i === 0 ? ' is-active' : ''}" data-log-step="${i}">
-      <span class="gx-log-num" aria-hidden="true">${st.num}</span>
-      <h3>${e(st.title)}</h3>
-      <p>${e(st.text)}</p>
-      <div class="gx-log-tags">${st.tags.map((t) => `<span>${e(t)}</span>`).join('')}</div>
-    </li>`).join('');
-
   return `<section class="gp-section gx-brand-foundation" id="goc-nhin" aria-labelledby="brand-foundation"><div class="gp-shell">
     <div class="gx-found-head">
       <div class="gx-foundation-intro">
@@ -287,28 +263,17 @@ function renderFoundation() {
       </div>
       <div class="gx-ask-chip"><span>Ví dụ khách hỏi AI</span>“Phần mềm kế toán nào hợp công ty 20 nhân viên, có xuất hóa đơn điện tử?”</div>
     </div>
-    <div class="gx-log-track" data-active="0">
-      <div class="gx-log-stage">
-        <div class="gx-log-visual">
-          <div class="gx-log-panel">
-            <div class="gx-log-bar">
-              <span class="gx-log-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="gx-log-bar-title" data-log-title>${e(FOUNDATION_STEPS[0].tab)}</span>
-              <div class="gx-log-tabs" role="group" aria-label="Chuyển bước minh họa">${FOUNDATION_STEPS.map((st, i) => `<button type="button" data-log-btn="${i}" data-label="${e(st.tab)}" aria-pressed="${i === 0}">${st.num}</button>`).join('')}</div>
-            </div>
-            <div class="gx-log-progress" aria-hidden="true"><i data-log-progress></i></div>
-            <div class="gx-log-viewport">${frames}</div>
-          </div>
+    <ol class="gx-how-grid">${FOUNDATION_STEPS.map((st) => `
+      <li class="gx-how-card">
+        <span class="gx-how-num" aria-hidden="true">${st.num}</span>
+        <h3>${e(st.title)}</h3>
+        <p>${e(st.text)}</p>
+        <div class="gx-how-ba">
+          <div class="is-before"><b>Trước</b><span>${e(st.beforeLabel.split(' — ')[1] || st.beforeLabel)}</span></div>
+          <div class="is-after"><b>Sau</b><span>${e(st.afterTitle)}</span></div>
         </div>
-        <div class="gx-log-right">
-          <div class="gx-log-rail" aria-hidden="true">
-            <span>Cuộn để xem 3 bước</span>
-            <div class="gx-log-rail-dots">${FOUNDATION_STEPS.map((_, i) => `<i${i === 0 ? ' class="is-active"' : ''} data-log-dot="${i}"></i>`).join('')}</div>
-          </div>
-          <ol class="gx-log-steps">${steps}</ol>
-        </div>
-      </div>
-    </div>
+        <div class="gx-how-tags">${st.tags.map((t) => `<span>${e(t)}</span>`).join('')}</div>
+      </li>`).join('')}</ol>
   </div><div class="gp-shell">${renderJourney()}</div></section>`;
 }
 
