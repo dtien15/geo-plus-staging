@@ -81,3 +81,13 @@
 .gp.gp-home .px-embed .pxf-list details[open] summary::after{content:"\2212"!important}
 .gp.gp-home .px-embed .pxf-list summary::before{display:none!important}
 .gp.gp-home .px-embed .pxf-list details p{padding:0 64px 26px 24px!important;margin:0!important;font-size:15.5px;line-height:1.7}
+/* CTA cuoi: the giay, vien net dut, chu lon */
+.gp.gp-home .gx-cta{padding:30px 0 90px}
+.gp.gp-home .gx-cta-card{max-width:980px;margin:0 auto;text-align:center;padding:64px 40px;background:#fffefa;border:1.5px dashed #c5c9c0;border-radius:28px;box-shadow:0 30px 44px -34px rgba(16,35,51,.5)}
+.gp.gp-home .gx-cta-card h2{font-size:clamp(32px,4.4vw,54px);line-height:1.08;margin:0 auto 16px;max-width:760px;color:var(--hs-ink)}
+.gp.gp-home .gx-cta-card p{margin:0 auto 28px;max-width:520px;font-size:17px;line-height:1.7;color:#4a5d70}
+.gp.gp-home .gx-cta-actions{display:flex;flex-wrap:wrap;gap:26px;align-items:center;justify-content:center}
+.gp.gp-home a.gx-cta-btn{display:inline-block;padding:15px 30px;border-radius:14px;background:var(--hs-ink);color:#fff;font-weight:700;font-size:16px;text-decoration:none;box-shadow:0 5px 0 #000a14;transition:transform .2s,box-shadow .2s}
+.gp.gp-home a.gx-cta-btn:hover{transform:translateY(2px);box-shadow:0 3px 0 #000a14}
+.gp.gp-home a.gx-cta-btn:active{transform:translateY(5px);box-shadow:0 0 0 #000a14}
+@media(max-width:600px){.gp.gp-home .gx-cta-card{padding:44px 22px}}
