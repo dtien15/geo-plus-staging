@@ -91,3 +91,15 @@
 .gp.gp-home a.gx-cta-btn:hover{transform:translateY(2px);box-shadow:0 3px 0 #000a14}
 .gp.gp-home a.gx-cta-btn:active{transform:translateY(5px);box-shadow:0 0 0 #000a14}
 @media(max-width:600px){.gp.gp-home .gx-cta-card{padding:44px 22px}}
+/* Be rach cho khoi FAQ (px-embed) va nen rieng cho CTA */
+.gp.gp-home>.px-embed::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:18px;z-index:3;pointer-events:none;background-color:var(--next);background-image:var(--grain);background-size:160px 160px;-webkit-mask:var(--torn) 0 0/100% 100% no-repeat;mask:var(--torn) 0 0/100% 100% no-repeat}
+.gp.gp-home>:nth-child(12){--next:#dfeafd}
+.gp.gp-home>:nth-child(13){--paper:#dfeafd;--next:#0f2335}
+.gp.gp-home .gx-cta{padding:70px 0 110px}
+.gp.gp-home .gx-cta-card{position:relative;max-width:1040px;padding:84px 48px 76px;background:#fffefa;border:1.5px solid rgba(16,35,51,.14);transform:rotate(-.6deg);box-shadow:0 34px 50px -34px rgba(16,35,51,.6),10px 10px 0 -2px #ffe08a}
+.gp.gp-home .gx-cta-card>h2,.gp.gp-home .gx-cta-card>p,.gp.gp-home .gx-cta-actions{position:relative;z-index:1}
+.gp.gp-home .gx-st{position:absolute;overflow:visible;filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 10px 10px rgba(16,35,51,.25));pointer-events:none}
+.gp.gp-home .gx-st-a{width:150px;left:-34px;top:-40px}
+.gp.gp-home .gx-st-b{width:150px;right:-30px;bottom:-34px}
+.gp.gp-home .gx-st-c{width:64px;right:80px;top:-26px}
+@media(max-width:760px){.gp.gp-home .gx-st-a{width:100px;left:-14px;top:-32px}.gp.gp-home .gx-st-b{width:100px;right:-10px;bottom:-30px}.gp.gp-home .gx-st-c{display:none}.gp.gp-home .gx-cta-card{padding:64px 22px 56px}}
