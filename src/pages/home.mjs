@@ -186,25 +186,27 @@ const FOUNDATION_STEPS = [
   },
 ];
 
+const FOUND_ART = [
+  `<svg class="fd-svg" viewBox="0 0 220 170" aria-hidden="true" focusable="false"><g transform="rotate(-5 110 85)"><rect x="30" y="26" width="160" height="112" rx="14" fill="#fff" stroke="#102333" stroke-width="3.5"/><circle cx="76" cy="68" r="18" fill="#a8e0f6" stroke="#102333" stroke-width="3.5"/><path d="M50 118 C52 96 100 96 102 118" fill="#a8e0f6" stroke="#102333" stroke-width="3.5" stroke-linejoin="round"/><path d="M114 56 H168 M114 74 H160 M114 92 H150" stroke="#102333" stroke-width="3.5" stroke-linecap="round" opacity=".5"/></g><g transform="rotate(8 170 40)"><circle cx="172" cy="42" r="22" fill="#6ee7a8" stroke="#102333" stroke-width="3.5"/><path d="M162 42 L170 50 L184 33" fill="none" stroke="#102333" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g></svg>`,
+  `<svg class="fd-svg" viewBox="0 0 220 170" aria-hidden="true" focusable="false"><g transform="rotate(4 110 85)"><rect x="40" y="14" width="140" height="142" rx="12" fill="#fff" stroke="#102333" stroke-width="3.5"/><path d="M60 40 H130" stroke="#102333" stroke-width="5" stroke-linecap="round"/><rect x="58" y="58" width="104" height="44" rx="8" fill="#d9f3e4" stroke="#1fa971" stroke-width="3"/><path d="M68 72 H150 M68 86 H132" stroke="#1fa971" stroke-width="3.5" stroke-linecap="round"/><path d="M60 122 H150 M60 138 H120" stroke="#102333" stroke-width="3.5" stroke-linecap="round" opacity=".4"/></g><g transform="rotate(-12 38 130)"><path d="M38 108 L44 124 L60 130 L44 136 L38 152 L32 136 L16 130 L32 124Z" fill="#ffd24d" stroke="#102333" stroke-width="3" stroke-linejoin="round"/></g></svg>`,
+  `<svg class="fd-svg" viewBox="0 0 220 170" aria-hidden="true" focusable="false"><g transform="rotate(-4 110 85)"><circle cx="110" cy="84" r="26" fill="#fff" stroke="#102333" stroke-width="3.5"/><path d="M99 84 H121 M110 73 V95" stroke="#102333" stroke-width="4" stroke-linecap="round"/><circle cx="40" cy="40" r="17" fill="#f6c6e8" stroke="#102333" stroke-width="3.5"/><circle cx="184" cy="46" r="17" fill="#ffd24d" stroke="#102333" stroke-width="3.5"/><circle cx="46" cy="132" r="17" fill="#a8e0f6" stroke="#102333" stroke-width="3.5"/><circle cx="178" cy="130" r="17" fill="#c9bdfa" stroke="#102333" stroke-width="3.5"/><path d="M53 50 L90 72 M170 56 L129 74 M58 122 L92 100 M166 120 L128 98" stroke="#102333" stroke-width="3.5" stroke-linecap="round"/></g></svg>`,
+];
+
 function renderFoundation() {
-  return `<section class="gp-section gx-brand-foundation" id="goc-nhin" aria-labelledby="brand-foundation"><div class="gp-shell">
-    <div class="gx-found-head">
-      <div class="gx-foundation-intro">
-        <h2 id="brand-foundation">GEO hoạt động như thế nào?</h2>
-        <p>GEO cải thiện nội dung, thông tin doanh nghiệp và nguồn bên ngoài để AI có cơ sở hiểu đúng thương hiệu. Việc triển khai bám theo câu hỏi khách hàng khi tìm hiểu, so sánh và lựa chọn. Tìm hiểu khái niệm <a href="/kien-thuc/geo-co-ban/geo-la-gi/">GEO (Generative Engine Optimization)</a>.</p>
-      </div>
-    </div>
-    <ol class="gx-how-grid">${FOUNDATION_STEPS.map((st) => `
-      <li class="gx-how-card">
-        <span class="gx-how-num" aria-hidden="true">${st.num}</span>
+  const tabs = FOUNDATION_STEPS.map((st, i) => `<button type="button" class="fd-tab" role="tab" id="fd-tab-${i}" aria-controls="fd-panel-${i}" aria-selected="${i === 0}"><b>${st.num}</b><span>${e(st.tab)}</span><i class="fd-bar" aria-hidden="true"></i></button>`).join('');
+  const panels = FOUNDATION_STEPS.map((st, i) => `<div class="fd-panel" role="tabpanel" id="fd-panel-${i}" aria-labelledby="fd-tab-${i}">
+      <div class="fd-art" aria-hidden="true">${FOUND_ART[i]}</div>
+      <div class="fd-body">
         <h3>${e(st.title)}</h3>
         <p>${e(st.text)}</p>
-        <div class="gx-how-ba">
-          <div class="is-before"><b>Trước</b><span>${e(st.beforeLabel.split(' — ')[1] || st.beforeLabel)}</span></div>
-          <div class="is-after"><b>Sau</b><span>${e(st.afterTitle)}</span></div>
-        </div>
-        <div class="gx-how-tags">${st.tags.map((t) => `<span>${e(t)}</span>`).join('')}</div>
-      </li>`).join('')}</ol>
+        <div class="fd-ba"><div class="is-before"><small>Trước</small><span>${e(st.beforeLabel.split(' — ')[1] || st.beforeLabel)}</span></div><i class="fd-arrow" aria-hidden="true"></i><div class="is-after"><small>Sau</small><span>${e(st.afterTitle)}</span></div></div>
+        <div class="fd-tags">${st.tags.map((t) => `<span>${e(t)}</span>`).join('')}</div>
+      </div>
+    </div>`).join('');
+  return `<section class="gp-section gx-brand-foundation" id="goc-nhin" aria-labelledby="brand-foundation"><div class="gp-shell">
+    <div class="gx-cmp-head"><h2 id="brand-foundation">GEO hoạt động như thế nào?</h2>
+      <p>GEO cải thiện nội dung, thông tin doanh nghiệp và nguồn bên ngoài để AI có cơ sở hiểu đúng thương hiệu. Việc triển khai bám theo câu hỏi khách hàng khi tìm hiểu, so sánh và lựa chọn. Tìm hiểu khái niệm <a href="/kien-thuc/geo-co-ban/geo-la-gi/">GEO (Generative Engine Optimization)</a>.</p></div>
+    <div class="fd-wrap"><div class="fd-tabs" role="tablist" aria-label="Ba việc GEO làm">${tabs}</div><div class="fd-panels">${panels}</div></div>
   </div></section>`;
 }
 

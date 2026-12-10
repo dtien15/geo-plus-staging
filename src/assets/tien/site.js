@@ -184,3 +184,29 @@
     }, { threshold: 0.25 }).observe(tile);
   });
 })();
+
+/* Muc "GEO hoat dong": tab tu chuyen buoc khi dang trong man hinh; bam tab de chon, re chuot vao thi tam dung. Khong JS thi 3 bang hien day du. */
+(function () {
+  var wrap = document.querySelector('.fd-wrap');
+  if (!wrap) return;
+  var tabs = [].slice.call(wrap.querySelectorAll('.fd-tab')), panels = [].slice.call(wrap.querySelectorAll('.fd-panel'));
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches, cur = 0, timer = null, visible = false;
+  wrap.classList.add('is-js');
+  function show(i) {
+    cur = i;
+    tabs.forEach(function (t, k) { t.setAttribute('aria-selected', k === i ? 'true' : 'false'); t.setAttribute('tabindex', k === i ? '0' : '-1'); });
+    panels.forEach(function (p, k) { p.classList.toggle('is-on', k === i); });
+  }
+  function arm() { clearTimeout(timer); if (reduce || !visible || wrap.classList.contains('is-paused')) return; timer = setTimeout(function () { show((cur + 1) % tabs.length); arm(); }, 6500); }
+  tabs.forEach(function (t, k) {
+    t.addEventListener('click', function () { show(k); arm(); });
+    t.addEventListener('keydown', function (ev) {
+      if (ev.key === 'ArrowDown' || ev.key === 'ArrowRight') { ev.preventDefault(); show((cur + 1) % tabs.length); tabs[cur].focus(); arm(); }
+      if (ev.key === 'ArrowUp' || ev.key === 'ArrowLeft') { ev.preventDefault(); show((cur + tabs.length - 1) % tabs.length); tabs[cur].focus(); arm(); }
+    });
+  });
+  wrap.addEventListener('mouseenter', function () { wrap.classList.add('is-paused'); clearTimeout(timer); });
+  wrap.addEventListener('mouseleave', function () { wrap.classList.remove('is-paused'); show(cur); arm(); });
+  new IntersectionObserver(function (en) { visible = en[0].isIntersecting; if (visible) { show(cur); arm(); } else clearTimeout(timer); }, { threshold: 0.3 }).observe(wrap);
+  show(0);
+})();
