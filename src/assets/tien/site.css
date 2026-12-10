@@ -360,3 +360,7 @@ body:has(.gp-home) #main-content .gp.gp-home>section:first-child{padding-top:130
   .th .menu-btn i::after{top:6px}
 }
 @media (max-width:380px){.th .th-bar-cta{padding:0 12px;font-size:12px}}
+/* Nut Lien he tren thanh menu: kieu nut mau (trang, vien den, bong cung, cham xanh) */
+.th .nav a.nav-cta{background:#fff;color:var(--ink);border:1.5px solid var(--ink);box-shadow:3px 4px 0 var(--ink);text-transform:uppercase;font-weight:800;font-size:13.5px;letter-spacing:.03em;gap:9px;transition:transform .18s,box-shadow .18s}
+.th .nav a.nav-cta::before{content:"";width:8px;height:8px;border-radius:50%;background:#34d399}
+.th .nav a.nav-cta:hover,.th .nav a.nav-cta:focus-visible{background:#fff;color:var(--ink);transform:translate(3px,4px);box-shadow:0 0 0 var(--ink)}
