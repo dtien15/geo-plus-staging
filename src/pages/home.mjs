@@ -146,7 +146,6 @@ function renderReport() {
 
   return `<section class="gp-section gx-report-section" aria-labelledby="home-report"><div class="gp-shell">
     <div class="gx-bento-head">
-      <span class="gx-report-eyebrow"><i aria-hidden="true"></i>Giá trị cho doanh nghiệp</span>
       <h2 id="home-report">Làm GEO giúp doanh nghiệp <em>tăng trưởng gì?</em></h2>
       <p>GEO biến website thành nguồn thông tin đáng tin cậy để AI giới thiệu thương hiệu tới đúng người đang tìm mua — mở rộng lượt biết đến tự nhiên, đón khách có nhu cầu thật và đóng góp doanh thu dài hạn.</p>
     </div>
@@ -249,7 +248,6 @@ function renderLearn() {
   return `<section class="gp-section gx-learn" aria-labelledby="home-learn"><div class="gp-shell">
   <div class="gx-learn-head">
     <div class="gx-learn-heading">
-      <span class="gx-learn-eyebrow"><i aria-hidden="true"></i>Thư viện Kiến thức GEO</span>
       <h2 id="home-learn">Muốn tự tìm hiểu <em>GEO trước?</em></h2>
       <p>Hướng dẫn thực tế dành cho lãnh đạo và đội ngũ marketing trước khi triển khai tối ưu thương hiệu trên AI.</p>
     </div>
@@ -274,10 +272,8 @@ function renderLearn() {
     </div>
   </a></li>`).join('')}</ul>
   <nav class="gx-learn-pager" aria-label="Phân trang bài viết Kiến thức GEO" data-learn-pager hidden>
-    <span class="gx-learn-status" data-learn-status></span>
     <div class="gx-pager-btns">
       <button type="button" class="gx-pager-btn is-prev" data-learn-prev aria-label="Trang trước"><span aria-hidden="true">←</span> Trước</button>
-      <div class="gx-pager-pages" data-learn-pages></div>
       <button type="button" class="gx-pager-btn is-next" data-learn-next aria-label="Trang sau">Sau <span aria-hidden="true">→</span></button>
     </div>
   </nav>

@@ -2986,7 +2986,7 @@
 .gp.gp-home .gx-learn-pager {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   flex-wrap: wrap;
   gap: 14px;
   margin-top: 26px;
