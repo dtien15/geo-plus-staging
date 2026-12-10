@@ -112,3 +112,18 @@
 #main-content .gp.gp-home .gx-industries a.gx-link{background:#fff!important;color:#102333!important}
 #main-content .gp.gp-home .hv-form{padding-right:6px}
 #main-content .gp.gp-home .hv-form button.tbtn{min-height:44px!important;padding:0 22px!important;box-shadow:2px 3px 0 #102333!important}
+
+/* Bang mau section: moi section mot sac pastel nhe, ke nhau khac nhau ro hon */
+.gp.gp-home>:nth-child(1){--paper:#f3f2ea;--next:#fffdf5}
+.gp.gp-home>:nth-child(2){--paper:#fffdf5;--next:#e6f1fb}
+.gp.gp-home>:nth-child(3){--paper:#e6f1fb;--next:#fff3d1}
+.gp.gp-home>:nth-child(4){--paper:#fff3d1;--next:#f0e9fb}
+.gp.gp-home>:nth-child(5){--paper:#f0e9fb;--next:#e5f5ec}
+.gp.gp-home>:nth-child(6){--paper:#e5f5ec;--next:#fcf0f3}
+.gp.gp-home>:nth-child(7){--paper:#fcf0f3;--next:#0b57d0}
+.gp.gp-home>:nth-child(8){--paper:#0b57d0;--next:#fffdf5}
+.gp.gp-home>:nth-child(9){--paper:#fffdf5;--next:#f0e9fb}
+.gp.gp-home>:nth-child(10){--paper:#f0e9fb;--next:#fff3d1}
+.gp.gp-home>:nth-child(11){--paper:#fff3d1;--next:#e6f1fb}
+.gp.gp-home>:nth-child(12){--paper:#e6f1fb;--next:#d6e9fb}
+.gp.gp-home>:nth-child(13){--paper:#d6e9fb;--next:#0f2335}
