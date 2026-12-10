@@ -36,15 +36,15 @@ export function renderClients() {
   const logos = CLIENTS.map((c) => `<li class="pf-logo"><svg viewBox="0 0 44 44" aria-hidden="true" focusable="false">${c.shape}</svg><b>${e(c.name)}</b></li>`).join('');
   const proofs = PROOFS.map((p) => `<li class="pf-proof"><div class="pf-art" aria-hidden="true">${p.art}</div><b data-count="${p.value}" data-suffix="${p.suffix}">${p.value.toLocaleString('vi-VN')}${p.suffix}</b><span>${e(p.label)}</span></li>`).join('');
   return `<section class="gp-section pf-clients" aria-labelledby="home-clients"><div class="gp-shell">
-    <div class="gx-cmp-head"><h2 id="home-clients">Khách hàng và bằng chứng năng lực</h2><p>Logo và số liệu ở đây là dữ liệu minh họa để dàn trang, chưa phải khách hàng hay kết quả thật. Sẽ thay bằng dữ liệu đã xác nhận khi có.</p><span class="pf-tag">MẪU · dữ liệu minh họa</span></div>
-    <ul class="pf-logos" aria-label="Vị trí logo khách hàng (mẫu)">${logos}</ul>
+    <div class="gx-cmp-head"><h2 id="home-clients">Khách hàng và bằng chứng năng lực</h2><p>Logo và số liệu ở đây là dữ liệu minh họa để dàn trang, chưa phải khách hàng hay kết quả thật. Sẽ thay bằng dữ liệu đã xác nhận khi có.</p></div>
+    <div class="pf-marquee" aria-label="Logo khách hàng (minh họa)"><div class="pf-track"><ul class="pf-logos">${logos}${logos}</ul><ul class="pf-logos" aria-hidden="true">${logos}${logos}</ul></div></div>
     <ul class="pf-proofs">${proofs}</ul>
   </div></section>`;
 }
 
 export function renderCaseStudy() {
   const live = LIVE_ROUTES.includes('/case-study/');
-  const card = (c, big) => `<article class="pf-case ${c.tone}${big ? ' is-big' : ''}"><div class="pf-case-art" aria-hidden="true">${c.art}<span class="pf-tag">MẪU</span></div><div class="pf-case-body"><small>${e(c.industry)}</small><h3>${e(c.title)}</h3><p>${e(c.text)}</p><dl><div><dt>Trước</dt><dd>${c.m[0]}</dd></div><div><dt>Sau</dt><dd>${c.m[1]}</dd></div><div><dt>Thời gian</dt><dd>${c.m[2]}</dd></div></dl></div></article>`;
+  const card = (c, big) => `<article class="pf-case ${c.tone}${big ? ' is-big' : ''}"><div class="pf-case-art" aria-hidden="true">${c.art}</div><div class="pf-case-body"><small>${e(c.industry)}</small><h3>${e(c.title)}</h3><p>${e(c.text)}</p><dl><div><dt>Trước</dt><dd>${c.m[0]}</dd></div><div><dt>Sau</dt><dd>${c.m[1]}</dd></div><div><dt>Thời gian</dt><dd>${c.m[2]}</dd></div></dl></div></article>`;
   return `<section class="gp-section pf-cases" aria-labelledby="home-cases"><div class="gp-shell">
     <div class="gx-cmp-head"><h2 id="home-cases">Case study và kết quả</h2><p>Mỗi case study sẽ nêu bối cảnh, việc đã làm và kết quả đo bằng cùng một bộ câu hỏi theo kỳ. Ba thẻ dưới đây là dữ liệu minh họa, chưa phải kết quả thật.</p></div>
     <div class="pf-case-grid">${card(CASES[0], true)}<div class="pf-case-side">${card(CASES[1])}${card(CASES[2])}</div></div>

@@ -375,3 +375,11 @@
 .gp.gp-home .pf-logo b{font:800 15px/1.2 "Bricolage Grotesque","Be Vietnam Pro",sans-serif;color:#102333;letter-spacing:-.01em;white-space:nowrap}
 .gp.gp-home .pf-case-body dl+small,.gp.gp-home .pf-case-body dd small{display:none}
 @media(max-width:600px){.gp.gp-home .pf-logo{padding:16px 8px;gap:8px}.gp.gp-home .pf-logo b{font-size:13px}.gp.gp-home .pf-logo svg{width:30px;height:30px}}
+/* Logo khach hang: bang chuyen chay lien tuc */
+.gp.gp-home .pf-marquee{overflow:hidden;margin:0 0 44px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.gp.gp-home .pf-track{display:flex;width:max-content;animation:pfdrift 38s linear infinite}
+.gp.gp-home .pf-marquee:hover .pf-track{animation-play-state:paused}
+.gp.gp-home .pf-marquee .pf-logos{display:flex;grid-template-columns:none;margin:0;gap:16px;padding-right:16px;flex:none}
+.gp.gp-home .pf-marquee .pf-logo{flex:none;min-width:190px}
+@keyframes pfdrift{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.gp.gp-home .pf-track{animation:none}.gp.gp-home .pf-marquee{overflow-x:auto}}
