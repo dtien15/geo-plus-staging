@@ -192,14 +192,14 @@ export function renderHeader(currentPath = '/') {
         <nav class="nav" id="site-nav" aria-label="Menu chính">
         <div class="nav-head"><span>Menu</span><button class="nav-close" type="button" aria-label="Đóng menu"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
         <a class="nav-home" href="/"${currentPath === '/' ? ' aria-current="page"' : ''}>Trang chủ</a>${groupsHtml}${toolsHtml}
-        <a class="nav-cta" href="${CONTACT_HREF}"${currentPath === CONTACT_HREF ? ' aria-current="page"' : ''}>Liên hệ</a>
+        <a class="nav-cta" href="${CONTACT_HREF}"${currentPath === CONTACT_HREF ? ' aria-current="page"' : ''}>Nhận tư vấn GEO</a>
         </nav>
         <div class="nav-scrim" aria-hidden="true"></div>
-        <a class="th-bar-cta" href="${CONTACT_HREF}"><i aria-hidden="true"></i>Liên hệ</a>
+        <a class="th-bar-cta" href="${CONTACT_HREF}"><i aria-hidden="true"></i>Tư vấn GEO</a>
         <button class="menu-btn" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="site-nav"><i aria-hidden="true"></i></button>
       </div>
     </header>
-    <div class="th-float"><a class="th-float-cta" href="${CONTACT_HREF}"><i aria-hidden="true"></i>Liên hệ</a><button class="th-float-menu" type="button" aria-label="Hiện menu"><i aria-hidden="true"></i></button></div>
+    <div class="th-float"><a class="th-float-cta" href="${CONTACT_HREF}"><i aria-hidden="true"></i>Nhận tư vấn GEO</a><button class="th-float-menu" type="button" aria-label="Hiện menu"><i aria-hidden="true"></i></button></div>
   `;
 }
 

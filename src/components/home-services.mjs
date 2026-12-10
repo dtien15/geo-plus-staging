@@ -33,7 +33,7 @@ export function renderHomeServices() {
     const name = svc ? svc.name : c.name;
     const live = svc && LIVE_ROUTES.includes(svc.href);
     const title = live ? `<a href="${svc.href}">${e(name)}</a>` : e(name);
-    const foot = `<a class="gx-link gx-plain sv-btn" href="${live ? svc.href : '#'}">Xem dịch vụ</a>`;
+    const foot = `<a class="gx-link gx-plain sv-btn" href="${live ? svc.href : '#'}">Xem giải pháp cho doanh nghiệp</a>`;
     return `<li class="sv-card"><div class="sv-tile is-${c.tone}" aria-hidden="true" data-cur="${CURS[ci]}">${c.mock}${CUR}</div><h3><span class="sv-ico" aria-hidden="true">${pxGlyph(c.icon)}</span>${title}</h3><p>${e(c.text)}</p>${foot}</li>`;
   }).join('');
   return `<section class="gp-section gx-svc-section sv-section" id="dich-vu" aria-labelledby="home-services"><div class="gp-shell sv-layout">

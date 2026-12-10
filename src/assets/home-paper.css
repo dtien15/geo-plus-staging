@@ -271,3 +271,10 @@
 #main-content .gp.gp-home .pc-line::before{left:50%}
 #main-content .gp.gp-home .gp-shell.sv-layout{width:min(1360px,100%)!important;max-width:1360px!important;margin-inline:auto}
 #main-content .gp.gp-home .gx-cta-card{max-width:none!important;width:100%}
+/* Hero mobile: o nhap tren, nut kiem tra duoi (nut moi dai hon) */
+@media(max-width:600px){
+  #main-content .gp.gp-home .hv-form{flex-direction:column!important;align-items:stretch!important;border-radius:26px!important;padding:12px!important;gap:10px!important}
+  #main-content .gp.gp-home .hv-form input{width:100%!important;min-height:44px;text-align:center}
+  #main-content .gp.gp-home .hv-form button.tbtn{width:100%!important;justify-content:center}
+}
+.th .th-bar-cta{white-space:nowrap}
