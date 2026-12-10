@@ -278,3 +278,10 @@
   #main-content .gp.gp-home .hv-form button.tbtn{width:100%!important;justify-content:center}
 }
 .th .th-bar-cta{white-space:nowrap}
+/* Hero: dong "ho tro danh gia" + logo cac nen tang AI */
+.gp.gp-home .hv-engines{margin-top:26px;padding-top:18px;border-top:1.5px dashed rgba(16,35,51,.22)}
+.gp.gp-home .hv-engines p{margin:0 0 12px;font-size:13.5px;color:#4d6478}
+.gp.gp-home .hv-engines ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px 22px}
+.gp.gp-home .hv-engines li{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:#102333}
+.gp.gp-home .hv-engines .ai-logo{width:22px;height:22px;flex:none}
+@media(max-width:760px){.gp.gp-home .hv-engines ul{justify-content:center}.gp.gp-home .hv-engines p{text-align:center}}
