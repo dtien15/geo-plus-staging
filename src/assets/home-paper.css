@@ -185,3 +185,19 @@
 /* Dai rach cuoi trang phai trung dung mau footer (#0f2230), khong phu hat giay */
 .gp.gp-home>:nth-child(13){--next:#0f2230}
 .gp.gp-home>:nth-child(13)::after{background-image:none!important;background-color:#0f2230!important}
+
+/* Thu tu moi: moi section khac mau section ke ben */
+.gp.gp-home>:nth-child(1){--paper:#f3f2ea;--next:#e6f1fb}
+.gp.gp-home>:nth-child(2){--paper:#e6f1fb;--next:#f3f2ea}
+.gp.gp-home>:nth-child(3){--paper:#f3f2ea;--next:#e6f1fb}
+.gp.gp-home>:nth-child(4){--paper:#e6f1fb;--next:#f3f2ea}
+.gp.gp-home>:nth-child(5){--paper:#f3f2ea;--next:#fff3d1}
+.gp.gp-home>:nth-child(6){--paper:#fff3d1;--next:#e6f1fb}
+.gp.gp-home>:nth-child(7){--paper:#e6f1fb;--next:#f3f2ea}
+.gp.gp-home>:nth-child(8){--paper:#f3f2ea;--next:#0b57d0}
+.gp.gp-home>:nth-child(9){--paper:#0b57d0;--next:#f3f2ea}
+.gp.gp-home>:nth-child(10){--paper:#f3f2ea;--next:#e6f1fb}
+.gp.gp-home>:nth-child(11){--paper:#e6f1fb;--next:#fff3d1}
+.gp.gp-home>:nth-child(12){--paper:#fff3d1;--next:#e6f1fb}
+.gp.gp-home>:nth-child(13){--paper:#e6f1fb;--next:#0f2230}
+.gp.gp-home>:nth-child(13)::after{background-image:none!important;background-color:#0f2230!important}
