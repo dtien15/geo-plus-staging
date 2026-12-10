@@ -129,3 +129,39 @@
 .gp.gp-home .wy-col p{font-size:15px;line-height:1.7;margin:0 0 12px;max-width:310px}
 @media(max-width:860px){.gp.gp-home .wy-grid{grid-template-columns:1fr;gap:44px}}
 @media(prefers-reduced-motion:reduce){.gp.gp-home .wy-svg{transition:none}}
+
+/* ---- Minh hoa dich vu chuyen dong: con tro thao tac, cac buoc hien lan luot, lap lai (JS them .is-anim) ---- */
+.gp.gp-home .sv-cur{position:absolute;left:0;top:0;width:26px;height:26px;z-index:4;pointer-events:none;opacity:0;filter:drop-shadow(0 4px 5px rgba(16,35,51,.35));transition:left .9s cubic-bezier(.45,.05,.25,1),top .9s cubic-bezier(.45,.05,.25,1),opacity .3s,transform .15s}
+.gp.gp-home .sv-tile.is-anim .sv-cur{opacity:1}
+.gp.gp-home .sv-tile.is-click .sv-cur{transform:scale(.8)}
+.gp.gp-home .sv-tile.is-anim [data-s],.gp.gp-home .sv-tile.is-anim [data-c]{transition:opacity .45s ease,transform .45s cubic-bezier(.22,1,.36,1)}
+.gp.gp-home .sv-tile.is-anim [data-s]{opacity:0;transform:translateY(10px)}
+.gp.gp-home .sv-tile.is-anim [data-c]{transform:scale(0);transition-delay:.25s}
+.gp.gp-home .sv-tile.is-anim [data-g]{transition:transform .8s ease,stroke-dashoffset 1.1s ease}
+.gp.gp-home .sv-tile.is-anim .sv-ans s[data-g]{transform:scaleX(0);transform-origin:left}
+.gp.gp-home .sv-tile.is-anim .sv-m-track path[data-g]{stroke-dasharray:1;stroke-dashoffset:1}
+.gp.gp-home .sv-tile.is-anim .sv-bar i{transition:width .9s cubic-bezier(.22,1,.36,1);width:0}
+.gp.gp-home .sv-tile.is-anim .sv-row.is-hit{background:#f1f0ea;outline-color:transparent;transition:background .4s,outline-color .4s}
+.gp.gp-home .sv-tile.is-anim .sv-row.is-hit b{transition:font-weight .3s}
+.gp.gp-home .sv-tile.st-1 [data-s="1"]{opacity:1!important;transform:none!important}
+.gp.gp-home .sv-tile.st-1 [data-c="1"]{transform:scale(1)!important}
+.gp.gp-home .sv-tile.st-1 [data-g="1"]{transform:scaleX(1)!important;stroke-dashoffset:0!important}
+.gp.gp-home .sv-tile.st-2 [data-s="2"]{opacity:1!important;transform:none!important}
+.gp.gp-home .sv-tile.st-2 [data-c="2"]{transform:scale(1)!important}
+.gp.gp-home .sv-tile.st-2 [data-g="2"]{transform:scaleX(1)!important;stroke-dashoffset:0!important}
+.gp.gp-home .sv-tile.st-3 [data-s="3"]{opacity:1!important;transform:none!important}
+.gp.gp-home .sv-tile.st-3 [data-c="3"]{transform:scale(1)!important}
+.gp.gp-home .sv-tile.st-3 [data-g="3"]{transform:scaleX(1)!important;stroke-dashoffset:0!important}
+.gp.gp-home .sv-tile.st-4 [data-s="4"]{opacity:1!important;transform:none!important}
+.gp.gp-home .sv-tile.st-4 [data-c="4"]{transform:scale(1)!important}
+.gp.gp-home .sv-tile.st-4 [data-g="4"]{transform:scaleX(1)!important;stroke-dashoffset:0!important}
+.gp.gp-home .sv-tile.st-5 [data-s="5"]{opacity:1!important;transform:none!important}
+.gp.gp-home .sv-tile.st-5 [data-c="5"]{transform:scale(1)!important}
+.gp.gp-home .sv-tile.st-5 [data-g="5"]{transform:scaleX(1)!important;stroke-dashoffset:0!important}
+.gp.gp-home .sv-tile.st-6 [data-s="6"]{opacity:1!important;transform:none!important}
+.gp.gp-home .sv-tile.st-6 [data-c="6"]{transform:scale(1)!important}
+.gp.gp-home .sv-tile.st-6 [data-g="6"]{transform:scaleX(1)!important;stroke-dashoffset:0!important}
+.gp.gp-home .sv-tile.st-3 .sv-row.is-hit{background:#dbe8ff;outline-color:#3b7be8}
+.gp.gp-home .sv-tile.st-1 .sv-bar:nth-of-type(1) i,.gp.gp-home .sv-tile.st-2 .sv-bar:nth-of-type(2) i,.gp.gp-home .sv-tile.st-3 .sv-bar:nth-of-type(3) i,.gp.gp-home .sv-tile.st-4 .sv-bar:nth-of-type(4) i{width:var(--w)}
+.gp.gp-home .sv-tile.st-4 .sv-m-pack .sv-one{background:#0b57d0}
+@media(prefers-reduced-motion:reduce){.gp.gp-home .sv-cur{display:none}}

@@ -152,3 +152,35 @@
   });
   update();
 })();
+
+/* Minh hoa dich vu o Trang chu: chay vong lap con tro + cac buoc, chi khi dang trong man hinh; reduced-motion thi de nguyen ban tinh. */
+(function () {
+  var tiles = document.querySelectorAll('.sv-tile[data-cur]');
+  if (!tiles.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var T = [800, 1700, 2600, 3500, 4400, 5300];
+  tiles.forEach(function (tile, idx) {
+    var pts = tile.getAttribute('data-cur').split('|').map(function (p) { return p.split(','); });
+    var cur = tile.querySelector('.sv-cur'), timers = [], running = false;
+    function put(i) { var p = pts[i] || pts[pts.length - 1]; cur.style.left = p[0] + '%'; cur.style.top = p[1] + '%'; }
+    function clear() { timers.forEach(clearTimeout); timers = []; }
+    function at(ms, fn) { timers.push(setTimeout(fn, ms)); }
+    function cycle() {
+      if (!running) return;
+      tile.classList.add('is-anim');
+      for (var k = 1; k <= 6; k++) tile.classList.remove('st-' + k);
+      put(0);
+      T.forEach(function (ms, i) {
+        at(ms - 650, function () { put(i + 1); });
+        at(ms, function () { tile.classList.add('st-' + (i + 1)); tile.classList.add('is-click'); });
+        at(ms + 160, function () { tile.classList.remove('is-click'); });
+      });
+      at(8200, function () { for (var k = 1; k <= 6; k++) tile.classList.remove('st-' + k); put(0); });
+      at(9000, cycle);
+    }
+    new IntersectionObserver(function (en) {
+      var on = en[0].isIntersecting;
+      if (on && !running) { running = true; at(idx * 250, cycle); }
+      else if (!on && running) { running = false; clear(); tile.classList.remove('is-anim', 'is-click'); for (var k = 1; k <= 6; k++) tile.classList.remove('st-' + k); }
+    }, { threshold: 0.25 }).observe(tile);
+  });
+})();
