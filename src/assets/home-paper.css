@@ -43,3 +43,5 @@
 @media(max-width:760px){.gp.gp-home>section.gp-section::before{left:12px;top:16px;width:20px;height:20px}.gp.gp-home .gx-use-card,.gp.gp-home .gx-use-card:nth-child(2),.gp.gp-home .gx-use-card:nth-child(3){transform:rotate(-1deg)}.gp.gp-home .gx-use-card:nth-child(2){transform:rotate(1deg)}}
 @media(prefers-reduced-motion:reduce){.gp.gp-home .gx-use-card,.gp.gp-home .gx-how-card{transition:none}}
 .gp.gp-home .gx-use-card,.gp.gp-home .gx-use-card:after,.gp.gp-home .gx-how-card{border-radius:5px!important}
+/* Tieu de section: khong to mau nhan (hero giu nguyen) */
+.gp.gp-home h2 em,.gp.gp-home h3 em{font-style:normal;color:inherit!important;background:none!important;-webkit-text-fill-color:currentColor!important;-webkit-background-clip:border-box!important;background-clip:border-box!important}
