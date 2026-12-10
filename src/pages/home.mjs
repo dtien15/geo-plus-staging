@@ -181,27 +181,21 @@ const REASONS = [
 function renderReasons() {
   const orbitNodes = REASONS.map((item, i) => `
     <li class="gx-orbit-node is-n${i + 1} is-${item.badgePos}" style="--step-i:${i}">
-      <a class="gx-orbit-card" href="#reason-card-${i + 1}" aria-describedby="reason-title-${i + 1}">
+      <a class="gx-orbit-card" href="${item.href}" aria-describedby="reason-title-${i + 1}">
         <span class="gx-orbit-icon" aria-hidden="true">${pxGlyph(item.icon)}</span>
         <span class="gx-orbit-sparks" aria-hidden="true"><i></i><i></i><i></i></span>
         <span class="gx-orbit-step">Bước 0${i + 1}</span>
         <strong class="gx-orbit-title">${e(item.shortTitle)}</strong>
       </a>
-    </li>`).join('');
-
-  const detailCards = REASONS.map((item, i) => `
-    <li class="gx-reason-card" id="reason-card-${i + 1}" style="--step-i:${i}">
-      <span class="gx-reason-cutout" aria-hidden="true"></span>
-      <span class="gx-reason-badge" aria-hidden="true"><span class="gx-reason-ring"></span>${pxGlyph(item.icon)}</span>
-      <span class="gx-reason-step">Bước 0${i + 1}</span>
-      <h3 id="reason-title-${i + 1}">${e(item.title)}</h3>
-      <p>${e(item.text)}</p>
-      <a href="${item.href}">${e(item.label)}</a>
+      <div class="gx-orbit-pop" id="reason-title-${i + 1}">
+        <h3>${e(item.title)}</h3>
+        <p>${e(item.text)}</p>
+        <a href="${item.href}">${e(item.label)} <span aria-hidden="true">→</span></a>
+      </div>
     </li>`).join('');
 
   return `<section class="gp-section gx-reasons" aria-labelledby="home-reasons"><div class="gp-shell">
     <div class="gx-reasons-head">
-      <span class="gx-reasons-eyebrow"><i aria-hidden="true"></i>Cách GEO PLUS làm việc</span>
       <h2 id="home-reasons">Vì sao chọn <em>GEO PLUS?</em></h2>
       <p class="gx-reasons-lead">Bạn cần biết mình đang thuê làm gì, nhận lại gì và sẽ kiểm tra thay đổi ra sao. Quy trình 6 cam kết dưới đây đi từ lúc khảo sát đến khi phối hợp triển khai.</p>
     </div>
@@ -235,10 +229,6 @@ function renderReasons() {
       <ol class="gx-orbit-list">${orbitNodes}</ol>
     </div>
 
-    <div class="gx-reasons-detail-head">
-      <span>Chi tiết từng bước</span>
-    </div>
-    <ol class="gx-reasons-grid">${detailCards}</ol>
   </div></section>`;
 }
 

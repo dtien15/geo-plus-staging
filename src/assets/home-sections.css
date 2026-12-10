@@ -3365,3 +3365,55 @@
       animation: none
     }
   }
+/* So do 6 buoc: chi tiet hien khi re chuot / focus vao tung buoc (noi dung van nam trong HTML). */
+.gp.gp-home .gx-reasons-orbit { margin-bottom: 0 }
+.gp.gp-home .gx-orbit-node:hover,
+.gp.gp-home .gx-orbit-node:focus-within { z-index: 6 }
+.gp.gp-home .gx-orbit-pop {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 268px;
+  margin-top: 6px;
+  padding: 16px 18px 15px;
+  border-radius: 16px;
+  background: #fff;
+  border: 1px solid #cfe0f6;
+  box-shadow: 0 22px 44px -18px rgba(11, 87, 208, .35);
+  text-align: left;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 8px);
+  transition: opacity .22s ease, transform .22s ease, visibility .22s;
+  z-index: 7
+}
+.gp.gp-home .gx-orbit-pop::before { content: ""; position: absolute; left: 0; right: 0; top: -10px; height: 10px }
+.gp.gp-home .gx-orbit-node.is-n4 .gx-orbit-pop,
+.gp.gp-home .gx-orbit-node.is-n5 .gx-orbit-pop { top: auto; bottom: 100%; margin: 0 0 6px }
+.gp.gp-home .gx-orbit-node.is-n4 .gx-orbit-pop::before,
+.gp.gp-home .gx-orbit-node.is-n5 .gx-orbit-pop::before { top: auto; bottom: -10px }
+.gp.gp-home .gx-orbit-node:hover .gx-orbit-pop,
+.gp.gp-home .gx-orbit-node:focus-within .gx-orbit-pop { opacity: 1; visibility: visible; transform: translate(-50%, 0) }
+.gp.gp-home .gx-orbit-pop h3 { font-size: 15px; line-height: 1.35; margin: 0 0 6px; color: var(--hs-ink) }
+.gp.gp-home .gx-orbit-pop p { font-size: 13px; line-height: 1.6; margin: 0 0 10px }
+.gp.gp-home .gx-orbit-pop a { font-size: 13px; font-weight: 650; color: var(--hs-blue); text-decoration: none }
+.gp.gp-home .gx-orbit-pop a:hover { text-decoration: underline; text-underline-offset: 3px }
+@media(max-width:1100px) {
+  .gp.gp-home .gx-orbit-pop {
+    position: static;
+    width: auto;
+    margin: 10px 0 0;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    box-shadow: none
+  }
+  .gp.gp-home .gx-orbit-pop::before { display: none }
+  .gp.gp-home .gx-orbit-node.is-n4 .gx-orbit-pop,
+  .gp.gp-home .gx-orbit-node.is-n5 .gx-orbit-pop { bottom: auto; margin: 10px 0 0 }
+  .gp.gp-home .gx-orbit-node:hover .gx-orbit-pop,
+  .gp.gp-home .gx-orbit-node:focus-within .gx-orbit-pop { transform: none }
+}
+@media(max-width:700px) {
+  .gp.gp-home .gx-orbit-list { grid-template-columns: 1fr 1fr }
+}
