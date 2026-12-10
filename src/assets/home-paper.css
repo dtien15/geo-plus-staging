@@ -294,3 +294,6 @@
   #main-content .gp.gp-home .gx-cta-actions{gap:10px!important}
   #main-content .gp.gp-home .gx-cmp-more,#main-content .gp.gp-home .gs-foot{text-align:center}
 }
+/* 3 icon tinh huong: sticker net dam vien trang, khong con o vuông */
+#main-content .gp.gp-home .gx-use-icon{width:68px!important;height:68px!important;background:none!important;box-shadow:none!important;border-radius:0!important;margin-bottom:6px}
+.gp.gp-home .gx-use-icon .us-svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 0 #fff) drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 8px 8px rgba(16,35,51,.22))}
