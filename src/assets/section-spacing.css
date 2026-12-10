@@ -37,3 +37,22 @@
 :root{--site-frame:1360px;--container-max:1360px}
 .tp .wrap,.gp .gp-shell:not(.gx-industry-heading),.px .px-shell,.breadcrumb .container{width:100%;max-width:var(--site-frame);margin-inline:auto;padding-inline:32px;box-sizing:border-box}
 @media(max-width:760px){.tp .wrap,.gp .gp-shell:not(.gx-industry-heading),.px .px-shell,.breadcrumb .container{padding-inline:20px}}
+
+/* Trang chu: khoang cach 70px giua cac section (tru hero), nen xen ke de hai section lien nhau khong cung mau. */
+#main-content .gp-section.gx-problems,
+#main-content .gp-section.gs-section,
+#main-content .gp-section.gx-brand-foundation,
+#main-content .gp-section.gx-svc-section,
+#main-content .gp-section.gx-reasons,
+#main-content .gp-section.gx-industries,
+#main-content .gp-section.gx-process-standalone,
+#main-content .gp-section.gx-report-section,
+#main-content .gp-section.gx-learn{padding-block:70px}
+#main-content .gp-section.gx-problems{background:#fff !important}
+#main-content .gp-section.gs-section{background:#eaf2fd !important}
+#main-content .gp-section.gx-brand-foundation{background:#fff !important}
+#main-content .gp-section.gx-svc-section{background:#f1f6fd !important}
+#main-content .gp-section.gx-reasons{background:#fff !important}
+#main-content .gp-section.gx-process-standalone{background:#eaf2fd !important}
+#main-content .gp-section.gx-report-section{background:#fff !important}
+#main-content .gp-section.gx-learn{background:#f1f6fd !important}
