@@ -181,12 +181,12 @@ const REASONS = [
 function renderReasons() {
   const orbitNodes = REASONS.map((item, i) => `
     <li class="gx-orbit-node is-n${i + 1} is-${item.badgePos}" style="--step-i:${i}">
-      <a class="gx-orbit-card" href="${item.href}" aria-describedby="reason-title-${i + 1}">
+      <div class="gx-orbit-card" tabindex="0" aria-describedby="reason-title-${i + 1}">
         <span class="gx-orbit-icon" aria-hidden="true">${pxGlyph(item.icon)}</span>
         <span class="gx-orbit-sparks" aria-hidden="true"><i></i><i></i><i></i></span>
         <span class="gx-orbit-step">Bước 0${i + 1}</span>
         <strong class="gx-orbit-title">${e(item.shortTitle)}</strong>
-      </a>
+      </div>
       <div class="gx-orbit-pop" id="reason-title-${i + 1}">
         <span class="gx-orbit-pop-step">Bước 0${i + 1}</span>
         <h3>${e(item.title)}</h3>

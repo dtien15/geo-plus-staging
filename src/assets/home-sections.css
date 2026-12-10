@@ -3484,3 +3484,4 @@
   .gp.gp-home .gx-orbit-node:hover .gx-orbit-pop,
   .gp.gp-home .gx-orbit-node:focus-within .gx-orbit-pop { transform: none }
 }
+.gp.gp-home .gx-orbit-card { cursor: default }
