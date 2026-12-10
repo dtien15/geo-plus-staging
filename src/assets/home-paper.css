@@ -142,3 +142,7 @@
 .gp.gp-home>:nth-child(11){--paper:#f3f2ea;--next:#fff3d1}
 .gp.gp-home>:nth-child(12){--paper:#fff3d1;--next:#e6f1fb}
 .gp.gp-home>:nth-child(13){--paper:#e6f1fb;--next:#0f2335}
+/* Khoang dem tren/duoi moi section deu 50px */
+#main-content .gp.gp-home>section.gp-section.gp-section,#main-content .gp.gp-home>section.gx-cta.gx-cta{padding-top:50px!important;padding-bottom:50px!important;margin-block:0!important}
+#main-content .gp.gp-home>.px-embed{padding-block:0!important;margin-block:0!important}
+#main-content .gp.gp-home>.px-embed .px-sec{padding-block:50px!important;margin-block:0!important}
