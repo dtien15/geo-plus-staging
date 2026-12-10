@@ -384,3 +384,34 @@
 @keyframes pfdrift{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.gp.gp-home .pf-track{animation:none}.gp.gp-home .pf-marquee{overflow-x:auto}}
 .gp.gp-home .gx-cmp-head .pf-note{font-size:13px!important;line-height:1.4!important;color:#6a7d90!important;margin-top:8px!important}
+
+/* ---- Case study: bang giay (tam giay lon + 2 note dan), so lon Truoc -> Sau ---- */
+.gp.gp-home .cs-board{display:grid;grid-template-columns:1.35fr 1fr;gap:44px;align-items:center;padding:10px 0}
+.gp.gp-home .cs-main{position:relative;padding:44px 44px 36px;background:#fffefa;border:1px solid rgba(16,35,51,.1);border-radius:26px;box-shadow:14px 16px 0 #ffe8a8,0 30px 40px -30px rgba(16,35,51,.5);transform:rotate(-1deg)}
+.gp.gp-home .cs-tape{position:absolute;left:50%;top:-14px;width:120px;height:28px;transform:translateX(-50%) rotate(-2deg);background:rgba(207,224,250,.85);border:1px solid rgba(16,35,51,.08)}
+.gp.gp-home .cs-st{pointer-events:none;filter:drop-shadow(0 0 0 #fff) drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 8px 8px rgba(16,35,51,.2))}
+.gp.gp-home .cs-st-big{position:absolute;right:-26px;top:-34px;width:190px;transform:rotate(6deg)}
+.gp.gp-home .cs-main small,.gp.gp-home .cs-note small{display:inline-block;font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#0b57d0}
+.gp.gp-home .cs-main h3{font-size:24px;line-height:1.3;margin:10px 0 22px;max-width:440px;color:var(--hs-ink)}
+.gp.gp-home .cs-nums{display:flex;align-items:center;gap:16px;font:800 64px/1 "Bricolage Grotesque","Be Vietnam Pro",sans-serif;letter-spacing:-.03em;color:#9aa9b8}
+.gp.gp-home .cs-nums b{font-weight:800}
+.gp.gp-home .cs-nums .is-after{color:#0b57d0}
+.gp.gp-home .cs-arrow{flex:none;position:relative;width:38px;height:38px;border-radius:50%;background:#102333}
+.gp.gp-home .cs-arrow::before{content:"";position:absolute;left:10px;top:18px;width:16px;height:2px;background:#fff}
+.gp.gp-home .cs-arrow::after{content:"";position:absolute;left:19px;top:14px;width:8px;height:8px;border-top:2px solid #fff;border-right:2px solid #fff;transform:rotate(45deg)}
+.gp.gp-home .cs-cap{display:block;margin-top:10px;font-size:13px;color:#5f7587}
+.gp.gp-home .cs-main p{margin:20px 0 18px;font-size:15px;line-height:1.75;max-width:480px}
+.gp.gp-home .cs-time{display:inline-block;padding:7px 14px;border-radius:99px;background:#dbe8ff;color:#0b3d91;font-weight:800;font-size:13px}
+.gp.gp-home .cs-side{display:grid;gap:34px}
+.gp.gp-home .cs-note{position:relative;padding:26px 26px 22px;border-radius:6px 6px 22px 6px;box-shadow:0 24px 34px -24px rgba(16,35,51,.5);transform:rotate(1.6deg)}
+.gp.gp-home .cs-note.is-pink{background:#f6d4ea;transform:rotate(-1.4deg)}
+.gp.gp-home .cs-note.is-yellow{background:#ffe08a}
+.gp.gp-home .cs-note .cs-st{position:absolute;right:14px;top:-26px;width:84px;transform:rotate(8deg)}
+.gp.gp-home .cs-note h3{font-size:16.5px;line-height:1.4;margin:8px 0 14px;max-width:78%;color:var(--hs-ink)}
+.gp.gp-home .cs-note .cs-nums{font-size:40px;gap:12px;color:#7a6d52}
+.gp.gp-home .cs-note.is-pink .cs-nums{color:#8a5f78}
+.gp.gp-home .cs-note .cs-arrow{width:28px;height:28px}
+.gp.gp-home .cs-note .cs-arrow::before{left:7px;top:13px;width:12px}
+.gp.gp-home .cs-note .cs-arrow::after{left:14px;top:10px;width:6px;height:6px}
+@media(max-width:980px){.gp.gp-home .cs-board{grid-template-columns:1fr;gap:40px}.gp.gp-home .cs-st-big{width:130px;right:-8px}}
+@media(max-width:600px){.gp.gp-home .cs-main{padding:30px 22px 26px;box-shadow:8px 10px 0 #ffe8a8}.gp.gp-home .cs-main h3{font-size:19px;max-width:70%}.gp.gp-home .cs-nums{font-size:42px;gap:10px}.gp.gp-home .cs-note .cs-nums{font-size:32px}.gp.gp-home .cs-st-big{width:96px;top:-26px}}

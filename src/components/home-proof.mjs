@@ -44,10 +44,18 @@ export function renderClients() {
 
 export function renderCaseStudy() {
   const live = LIVE_ROUTES.includes('/case-study/');
-  const card = (c, big) => `<article class="pf-case ${c.tone}${big ? ' is-big' : ''}"><div class="pf-case-art" aria-hidden="true">${c.art}</div><div class="pf-case-body"><small>${e(c.industry)}</small><h3>${e(c.title)}</h3><p>${e(c.text)}</p><dl><div><dt>Trước</dt><dd>${c.m[0]}</dd></div><div><dt>Sau</dt><dd>${c.m[1]}</dd></div><div><dt>Thời gian</dt><dd>${c.m[2]}</dd></div></dl></div></article>`;
+  const nums = (c) => `<div class="cs-nums"><b>${c.m[0]}</b><i class="cs-arrow" aria-hidden="true"></i><b class="is-after">${c.m[1]}</b></div>`;
+  const big = CASES[0];
+  const note = (c, k) => `<article class="cs-note ${c.tone}"><div class="cs-st" aria-hidden="true">${c.art}</div><small>${e(c.industry)}</small><h3>${e(c.title)}</h3>${nums(c)}<span class="cs-cap">Câu hỏi được AI nhắc tên · ${e(c.m[2])}</span></article>`;
   return `<section class="gp-section pf-cases" aria-labelledby="home-cases"><div class="gp-shell">
-    <div class="gx-cmp-head"><h2 id="home-cases">Case study và kết quả</h2><p>Mỗi case study sẽ nêu bối cảnh, việc đã làm và kết quả đo bằng cùng một bộ câu hỏi theo kỳ. Ba thẻ dưới đây là dữ liệu minh họa, chưa phải kết quả thật.</p></div>
-    <div class="pf-case-grid">${card(CASES[0], true)}<div class="pf-case-side">${card(CASES[1])}${card(CASES[2])}</div></div>
+    <div class="gx-cmp-head"><h2 id="home-cases">Case study và kết quả</h2><p>Mỗi case study nêu bối cảnh, việc đã làm và kết quả đo bằng cùng một bộ câu hỏi theo kỳ. Ba thẻ dưới đây là dữ liệu minh họa.</p></div>
+    <div class="cs-board">
+      <article class="cs-main"><i class="cs-tape" aria-hidden="true"></i><div class="cs-st cs-st-big" aria-hidden="true">${big.art}</div>
+        <small>${e(big.industry)}</small><h3>${e(big.title)}</h3>
+        ${nums(big)}<span class="cs-cap">Câu hỏi được AI nhắc tên, đo cùng một bộ câu hỏi</span>
+        <p>${e(big.text)}</p><span class="cs-time">Trong ${e(big.m[2])}</span></article>
+      <div class="cs-side">${note(CASES[1])}${note(CASES[2])}</div>
+    </div>
     ${live ? '<p class="pf-more"><a class="gx-link" href="/case-study/">Xem trang case study</a></p>' : ''}
   </div></section>`;
 }
