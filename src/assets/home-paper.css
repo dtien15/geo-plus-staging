@@ -127,3 +127,18 @@
 .gp.gp-home>:nth-child(11){--paper:#fff3d1;--next:#e6f1fb}
 .gp.gp-home>:nth-child(12){--paper:#e6f1fb;--next:#d6e9fb}
 .gp.gp-home>:nth-child(13){--paper:#d6e9fb;--next:#0f2335}
+
+/* Chi 3 mau nen: kem, xanh troi nhat, vang bo nhat (+ khoi xanh dam o muc Nganh) */
+.gp.gp-home>:nth-child(1){--paper:#f3f2ea;--next:#e6f1fb}
+.gp.gp-home>:nth-child(2){--paper:#e6f1fb;--next:#f3f2ea}
+.gp.gp-home>:nth-child(3){--paper:#f3f2ea;--next:#fff3d1}
+.gp.gp-home>:nth-child(4){--paper:#fff3d1;--next:#f3f2ea}
+.gp.gp-home>:nth-child(5){--paper:#f3f2ea;--next:#e6f1fb}
+.gp.gp-home>:nth-child(6){--paper:#e6f1fb;--next:#f3f2ea}
+.gp.gp-home>:nth-child(7){--paper:#f3f2ea;--next:#0b57d0}
+.gp.gp-home>:nth-child(8){--paper:#0b57d0;--next:#f3f2ea}
+.gp.gp-home>:nth-child(9){--paper:#f3f2ea;--next:#e6f1fb}
+.gp.gp-home>:nth-child(10){--paper:#e6f1fb;--next:#f3f2ea}
+.gp.gp-home>:nth-child(11){--paper:#f3f2ea;--next:#fff3d1}
+.gp.gp-home>:nth-child(12){--paper:#fff3d1;--next:#e6f1fb}
+.gp.gp-home>:nth-child(13){--paper:#e6f1fb;--next:#0f2335}
