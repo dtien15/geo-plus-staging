@@ -332,7 +332,7 @@ html.hdr-hidden .pxf-side,html.hdr-hidden .tp .dlist,html.hdr-hidden .tp .faq-si
 html.hdr-hidden .th-float{opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .3s var(--ease)}
 .th-float-cta,.th-float-menu{display:inline-flex;align-items:center;justify-content:center;height:44px;background:#fff;color:var(--ink);border:1.5px solid var(--ink);border-radius:99px;box-shadow:0 3px 0 rgba(15,34,48,.85);font:800 14px/1 var(--f-body);text-decoration:none;cursor:pointer;transition:transform .15s,box-shadow .15s}
 .th-float-cta{gap:9px;padding:0 20px;letter-spacing:.02em;text-transform:uppercase}
-.th-float-cta i{width:8px;height:8px;border-radius:50%;background:#34d399}
+.th-float-cta i{width:8px;height:8px;border-radius:50%;background:#0b57d0}
 .th-float-menu{width:44px;padding:0}
 .th-float-menu i{position:relative;width:18px;height:2px;background:currentColor;border-radius:2px}
 .th-float-menu i::before,.th-float-menu i::after{content:"";position:absolute;left:3px;width:12px;height:2px;background:currentColor;border-radius:2px}
@@ -352,7 +352,7 @@ body:has(.gp-home) #main-content .gp.gp-home>section:first-child{padding-top:130
   .th-float{display:none!important}
   .th .wrap{gap:10px}
   .th .th-bar-cta{display:inline-flex;align-items:center;gap:8px;margin-left:auto;height:44px;padding:0 18px;background:#fff;color:var(--ink);border:1.5px solid var(--ink);border-radius:99px;box-shadow:0 3px 0 rgba(15,34,48,.85);font:800 13px/1 var(--f-body);letter-spacing:.03em;text-transform:uppercase;text-decoration:none}
-  .th .th-bar-cta i{width:8px;height:8px;border-radius:50%;background:#34d399}
+  .th .th-bar-cta i{width:8px;height:8px;border-radius:50%;background:#0b57d0}
   .th .menu-btn{width:44px;height:44px;padding:0;justify-content:center;gap:0;background:#fff;color:var(--ink);border:1.5px solid var(--ink);border-radius:50%;box-shadow:0 3px 0 rgba(15,34,48,.85);cursor:pointer}
   .th .menu-btn i{width:18px}
   .th .menu-btn i::before,.th .menu-btn i::after{width:18px}
@@ -362,7 +362,7 @@ body:has(.gp-home) #main-content .gp.gp-home>section:first-child{padding-top:130
 @media (max-width:380px){.th .th-bar-cta{padding:0 12px;font-size:12px}}
 /* Nut Lien he tren thanh menu: kieu nut mau (trang, vien den, bong cung, cham xanh) */
 .th .nav a.nav-cta{background:#fff;color:var(--ink);border:1.5px solid var(--ink);box-shadow:3px 4px 0 var(--ink);text-transform:uppercase;font-weight:800;font-size:13.5px;letter-spacing:.03em;gap:9px;transition:transform .18s,box-shadow .18s}
-.th .nav a.nav-cta::before{content:"";width:8px;height:8px;border-radius:50%;background:#34d399}
+.th .nav a.nav-cta::before{content:"";width:8px;height:8px;border-radius:50%;background:#0b57d0}
 .th .nav a.nav-cta:hover,.th .nav a.nav-cta:focus-visible{background:#fff;color:var(--ink);transform:translate(3px,4px);box-shadow:0 0 0 var(--ink)}
 /* Nut Lien he giu nguyen khi cuon: tu vi tri tren thanh truot ra goc phai, nut menu moc ra them ben phai */
 .th-float{gap:0;transform:none!important;transition:opacity .18s,visibility 0s .2s}
@@ -394,11 +394,11 @@ html.hdr-hidden .th-float-menu{width:40px!important}
 .tf .wrap{position:relative;z-index:1}
 .tf .foot-top{position:relative}
 .tf .foot-st{position:absolute;left:46%;top:-18px;width:120px;transform:rotate(4deg);filter:drop-shadow(0 12px 14px rgba(0,0,0,.35));pointer-events:none}
-.tf a.foot-cta{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 24px;background:#fff;color:#0f2230;border:1.5px solid #fff;border-radius:99px;box-shadow:3px 4px 0 #6ee7a8;font:800 13.5px/1 "Be Vietnam Pro",system-ui,sans-serif;letter-spacing:.03em;text-transform:uppercase;text-decoration:none;white-space:nowrap;transition:transform .18s,box-shadow .18s}
-.tf a.foot-cta i{width:8px;height:8px;border-radius:50%;background:#34d399}
-.tf a.foot-cta:hover{color:#0f2230;text-decoration:none;transform:translate(3px,4px);box-shadow:0 0 0 #6ee7a8}
+.tf a.foot-cta{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 24px;background:#fff;color:#0f2230;border:1.5px solid #fff;border-radius:99px;box-shadow:3px 4px 0 #8fa8ff;font:800 13.5px/1 "Be Vietnam Pro",system-ui,sans-serif;letter-spacing:.03em;text-transform:uppercase;text-decoration:none;white-space:nowrap;transition:transform .18s,box-shadow .18s}
+.tf a.foot-cta i{width:8px;height:8px;border-radius:50%;background:#8fa8ff}
+.tf a.foot-cta:hover{color:#0f2230;text-decoration:none;transform:translate(3px,4px);box-shadow:0 0 0 #8fa8ff}
 .tf .fh{display:flex;align-items:center;gap:9px}
-.tf .fh::before{content:"";width:9px;height:9px;border-radius:50%;background:#6ee7a8;flex:none}
+.tf .fh::before{content:"";width:9px;height:9px;border-radius:50%;background:#8fa8ff;flex:none}
 .tf .foot-links>div:nth-child(2) .fh::before{background:#ffd24d}
 .tf .foot-links>div:nth-child(3) .fh::before{background:#f6a6c8}
 .tf .foot-links>div:nth-child(4) .fh::before{background:#a8e0f6}
