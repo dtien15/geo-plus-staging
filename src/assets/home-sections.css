@@ -3593,3 +3593,94 @@
 @media(max-width:600px) {
   .gp.gp-home .gx-orbit-list { grid-template-columns: 1fr }
 }
+
+/* So do 6 buoc, phong cach bien tap: nen luoi cham, the trang vien muc, bong cung lech, mot mau xanh. Khong gradient/phat sang. */
+.gp.gp-home .gx-orbit-node.is-n1,
+.gp.gp-home .gx-orbit-node.is-n2,
+.gp.gp-home .gx-orbit-node.is-n3,
+.gp.gp-home .gx-orbit-node.is-n4,
+.gp.gp-home .gx-orbit-node.is-n5,
+.gp.gp-home .gx-orbit-node.is-n6 { --acc: #0b57d0; --acc-soft: #e8f0fd }
+.gp.gp-home .gx-reasons-orbit {
+  background-color: #f5f8fd;
+  background-image: radial-gradient(#c9d8ee 1px, transparent 1.2px);
+  background-size: 22px 22px;
+  border: 1.5px solid var(--hs-ink);
+  border-radius: 20px;
+  box-shadow: 6px 6px 0 #d6e4fa
+}
+.gp.gp-home .gx-orbit-torus,
+.gp.gp-home .gx-orbit-orb,
+.gp.gp-home .gx-orbit-sparks { display: none }
+.gp.gp-home .gx-orbit-card {
+  animation: none !important;
+  gap: 5px;
+  padding: 18px 18px 16px;
+  border: 1.5px solid var(--hs-ink);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 4px 4px 0 var(--hs-blue);
+  transition: transform .18s ease, box-shadow .18s ease
+}
+.gp.gp-home .gx-orbit-card::after { display: none }
+.gp.gp-home .gx-orbit-step {
+  background: none;
+  padding: 0;
+  color: var(--hs-blue);
+  font-size: 12px;
+  letter-spacing: .14em
+}
+.gp.gp-home .gx-orbit-title { font-size: 16px; font-weight: 800; color: var(--hs-ink) }
+.gp.gp-home .gx-orbit-icon,
+.gp.gp-home .gx-orbit-node.is-tl .gx-orbit-icon,
+.gp.gp-home .gx-orbit-node.is-tr .gx-orbit-icon {
+  top: -17px;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: var(--hs-ink);
+  color: #fff;
+  border: 0;
+  box-shadow: none;
+  transform: none
+}
+.gp.gp-home .gx-orbit-node.is-tl .gx-orbit-icon { left: 14px }
+.gp.gp-home .gx-orbit-node.is-tr .gx-orbit-icon { right: 14px }
+.gp.gp-home .gx-orbit-icon .px-glyph { width: 18px; height: 18px }
+.gp.gp-home .gx-orbit-card:hover,
+.gp.gp-home .gx-orbit-card:focus-visible {
+  background: #fff;
+  border-color: var(--hs-ink);
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 var(--hs-blue)
+}
+.gp.gp-home .gx-orbit-card:hover .gx-orbit-icon { background: var(--hs-blue); transform: none }
+.gp.gp-home .gx-orbit-seg { stroke: var(--hs-ink); stroke-width: 1.4; stroke-dasharray: 5 6; opacity: .75; animation: none }
+.gp.gp-home .gx-orbit-pulse,
+.gp.gp-home .gx-orbit-pulse.is-mint { fill: var(--hs-blue); filter: none; stroke: #fff; stroke-width: 2 }
+.gp.gp-home .gx-orbit-node .gx-orbit-pop {
+  background: #fff;
+  border: 1.5px solid var(--hs-ink);
+  border-radius: 12px;
+  box-shadow: 5px 5px 0 var(--hs-blue)
+}
+.gp.gp-home .gx-orbit-pop::after,
+.gp.gp-home .gx-orbit-node.is-n4 .gx-orbit-pop::after,
+.gp.gp-home .gx-orbit-node.is-n5 .gx-orbit-pop::after { background: #fff; border-color: var(--hs-ink) }
+.gp.gp-home .gx-orbit-pop-step { background: none; color: var(--hs-blue); padding: 0; font-size: 12px; letter-spacing: .14em }
+@media(max-width:1100px) {
+  .gp.gp-home .gx-orbit-node,
+  .gp.gp-home .gx-orbit-node.is-n2,
+  .gp.gp-home .gx-orbit-node.is-n5 {
+    background: #fff;
+    border: 1.5px solid var(--hs-ink);
+    border-top: 1.5px solid var(--hs-ink);
+    border-radius: 12px;
+    box-shadow: 4px 4px 0 var(--hs-blue)
+  }
+  .gp.gp-home .gx-orbit-card,
+  .gp.gp-home .gx-orbit-card:hover { border: 0; box-shadow: none; background: none; transform: none }
+  .gp.gp-home .gx-orbit-icon,
+  .gp.gp-home .gx-orbit-node.is-tl .gx-orbit-icon,
+  .gp.gp-home .gx-orbit-node.is-tr .gx-orbit-icon { border: 0 }
+}
