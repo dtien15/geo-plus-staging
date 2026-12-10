@@ -121,7 +121,7 @@
     ticking = false;
     var y = Math.max(0, window.scrollY);
     header.classList.toggle('is-scrolled', y > 8);
-    if (y < TOP_ZONE || busy()) { setHidden(false); lastY = y; return; }
+    if (y < TOP_ZONE || busy() || window.matchMedia('(max-width: 1180px)').matches) { setHidden(false); lastY = y; return; }
     var dy = y - lastY;
     if (Math.abs(dy) < DELTA) return; // gom cac lan cuon nho, tranh giat
     setHidden(dy > 0);

@@ -346,3 +346,17 @@ html.hdr-hidden .th-float{opacity:1;visibility:visible;transform:none;transition
 body:has(.gp-home) .tp.th{margin-bottom:-80px}
 body:has(.gp-home) #main-content .gp.gp-home>section:first-child{padding-top:130px!important}
 @media(max-width:760px){body:has(.gp-home) #main-content .gp.gp-home>section:first-child{padding-top:104px!important}}
+/* Man hinh nho: logo + Lien he + nut menu tron trong thanh, khong dung nut noi */
+.th .th-bar-cta{display:none}
+@media (max-width:1180px){
+  .th-float{display:none!important}
+  .th .wrap{gap:10px}
+  .th .th-bar-cta{display:inline-flex;align-items:center;gap:8px;margin-left:auto;height:44px;padding:0 18px;background:#fff;color:var(--ink);border:1.5px solid var(--ink);border-radius:99px;box-shadow:0 3px 0 rgba(15,34,48,.85);font:800 13px/1 var(--f-body);letter-spacing:.03em;text-transform:uppercase;text-decoration:none}
+  .th .th-bar-cta i{width:8px;height:8px;border-radius:50%;background:#34d399}
+  .th .menu-btn{width:44px;height:44px;padding:0;justify-content:center;gap:0;background:#fff;color:var(--ink);border:1.5px solid var(--ink);border-radius:50%;box-shadow:0 3px 0 rgba(15,34,48,.85);cursor:pointer}
+  .th .menu-btn i{width:18px}
+  .th .menu-btn i::before,.th .menu-btn i::after{width:18px}
+  .th .menu-btn i::before{top:-6px}
+  .th .menu-btn i::after{top:6px}
+}
+@media (max-width:380px){.th .th-bar-cta{padding:0 12px;font-size:12px}}
