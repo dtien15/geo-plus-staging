@@ -1,12 +1,13 @@
 import { SITE } from '../data/site.mjs';
 import { renderLayout, escapeHtml, absoluteUrl, buildFaqSchema } from '../components/layout.mjs';
 import { pxSection, pxFaq } from '../components/px.mjs';
+import { LEAD_ENDPOINT } from '../data/deployment.mjs';
 
 /* Trang /lien-he/ (phan cua Tien): form tu van lay ten, SDT, email (can mot trong hai), website tuy chon.
    Ban demo: chi kiem tra phia trinh duyet, chua gui du lieu di dau.
    Moi cau chu tren trang phai noi dung su that do (khong noi "da nhan yeu cau").
    Khi co backend that: dat FORM_LIVE = true va sua lai cac cau co nhanh FORM_LIVE. */
-const FORM_LIVE = false;
+const FORM_LIVE = Boolean(LEAD_ENDPOINT); // tu bat khi build co LEAD_ENDPOINT
 
 const brand = SITE.brandName;
 
@@ -67,7 +68,7 @@ export function renderContactPage() {
           </div>
         </div>
 
-        <form class="lead-form" id="lead-form" novalidate aria-labelledby="h-form">
+        <form class="lead-form" id="lead-form" novalidate${FORM_LIVE ? ` data-endpoint="${escapeHtml(LEAD_ENDPOINT)}"` : ''} aria-labelledby="h-form">
           <div class="form-head">
             <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg></i>
             <h2 id="h-form">Thông tin để trao đổi tư vấn</h2>
@@ -112,8 +113,14 @@ export function renderContactPage() {
             <div class="error" id="website-err">Địa chỉ website chưa đúng, ví dụ vidu.com. Chưa có website thì để trống.</div>
           </div>
 
+          <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">
+            <label for="company-url">Để trống ô này</label>
+            <input id="company-url" name="company_url" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
           <button class="tbtn block" type="submit">${FORM_LIVE ? 'Gửi yêu cầu tư vấn' : 'Kiểm tra thông tin'} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
 
+          <p class="formsub" id="send-err" role="alert" hidden style="color:#b3261e;margin:12px 0 0">Chưa gửi được yêu cầu. Vui lòng thử lại sau ít phút hoặc liên hệ qua email trên trang.</p>
           <div class="form-ok" id="form-ok" role="status">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg>
             <div>${FORM_LIVE

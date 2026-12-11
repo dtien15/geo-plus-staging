@@ -1,4 +1,4 @@
-// Form tư vấn (demo): chỉ kiểm tra dữ liệu phía trình duyệt, chưa kết nối database/backend.
+// Form tư vấn: kiểm tra dữ liệu ở trình duyệt. Có data-endpoint (API CRM) thì gửi POST JSON; không có thì chỉ là bản thử nghiệm.
 (function () {
   var form = document.getElementById('lead-form');
   if (!form) return;
@@ -39,7 +39,7 @@
     }
   } catch (err) { /* trình duyệt cũ: bỏ qua */ }
 
-  Array.prototype.forEach.call(form.querySelectorAll('input'), function (input) {
+  Array.prototype.forEach.call(form.querySelectorAll('input:not([name=company_url])'), function (input) {
     input.addEventListener('blur', function () { check(input); });
     input.addEventListener('input', function () {
       if (hasContact()) either.hidden = true;
@@ -50,13 +50,42 @@
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     ok.classList.remove('show');
-    var inputs = Array.prototype.slice.call(form.querySelectorAll('input'));
+    var inputs = Array.prototype.slice.call(form.querySelectorAll('input:not([name=company_url])'));
     var bad = inputs.filter(function (i) { return !check(i); });
     var missing = !hasContact();
     either.hidden = !missing;
     if (bad.length) { bad[0].focus(); return; }
     if (missing) { form.elements.phone.focus(); return; }
-    form.reset();
-    ok.classList.add('show');
+
+    var endpoint = form.getAttribute('data-endpoint');
+    if (!endpoint) { form.reset(); ok.classList.add('show'); return; } // bản thử nghiệm
+
+    // Ô bẫy bot: người thật không điền. Giả vờ thành công, không gửi.
+    if (form.elements.company_url.value) { form.reset(); ok.classList.add('show'); return; }
+
+    var btn = form.querySelector('button[type=submit]');
+    var sendErr = document.getElementById('send-err');
+    sendErr.hidden = true;
+    btn.disabled = true;
+    var payload = {
+      name: form.elements.name.value.trim(),
+      phone: form.elements.phone.value.trim(),
+      email: form.elements.email.value.trim(),
+      website: form.elements.website.value.trim(),
+      source: 'website-lien-he',
+      page_url: location.href,
+      submitted_at: new Date().toISOString()
+    };
+    fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      form.reset();
+      ok.classList.add('show');
+    }).catch(function () {
+      sendErr.hidden = false;
+    }).then(function () { btn.disabled = false; });
   });
 })();

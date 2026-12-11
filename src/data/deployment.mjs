@@ -26,3 +26,7 @@ export function prepareHtml(html) {
       `srcset="${candidates.replace(/(^|,\s*)(\/(?!\/)[^\s,]+)/g,
         (_, separator, href) => `${separator}${publicPath(href)}`)}"`);
 }
+
+/* Dia chi API nhan lead cua CRM (POST JSON, xem docs/LEAD-API.md).
+   De trong = form van la ban thu nghiem (khong gui di dau). Dat khi build: LEAD_ENDPOINT=https://... */
+export const LEAD_ENDPOINT = (process.env.LEAD_ENDPOINT || '').trim();
