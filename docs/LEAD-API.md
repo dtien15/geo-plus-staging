@@ -29,3 +29,11 @@ LEAD_ENDPOINT=https://crm.example.com/api/leads npm run build
 2. **Xác thực lại phía server:** có `name`, và ít nhất `phone` hoặc `email`; giới hạn độ dài; không tin dữ liệu trình duyệt.
 3. **Chống spam:** giới hạn tần suất theo IP. Form đã có ô bẫy bot `company_url` ở trình duyệt (không gửi lên API).
 4. Không đặt khóa bí mật trong request: đây là endpoint công khai, chỉ nhận lead.
+
+## Đã triển khai ở CRM
+Dự án `Công cụ đánh giá domain GEO` (CRM) đã có endpoint này: `POST /api/intake/lead` (`server/crm/controllers/intake.ts`, có test `server/intake.test.ts`).
+- Bật bằng biến môi trường của CRM: `INTAKE_ORIGINS=https://dtien15.github.io` (nhiều origin cách nhau dấu phẩy; trống = tắt).
+- Thành công trả `201`; lead vào bảng Khách tiềm năng với nguồn "Website GEO PLUS", tự chấm điểm, chia người phụ trách, tạo việc gọi lại.
+- Giới hạn 10 lần/giờ/IP. Dữ liệu được kiểm tra lại ở server.
+- CRM phải có địa chỉ **HTTPS công khai** thì website trên GitHub Pages mới gọi được (không gọi được `127.0.0.1`).
+- Phía website: đặt `LEAD_ENDPOINT` = `https://<tên-miền-crm>/api/intake/lead` trong GitHub → Settings → Secrets and variables → Actions → Variables.

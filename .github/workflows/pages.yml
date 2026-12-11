@@ -27,6 +27,8 @@ jobs:
         env:
           SITE_URL: ${{ steps.pages.outputs.base_url }}
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          # Địa chỉ API nhận lead của CRM (Settings > Variables > Actions > LEAD_ENDPOINT). Trống = form chỉ là bản thử nghiệm.
+          LEAD_ENDPOINT: ${{ vars.LEAD_ENDPOINT }}
         run: |
           npm run build
           npm test
