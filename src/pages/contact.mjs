@@ -2,7 +2,7 @@ import { SITE } from '../data/site.mjs';
 import { renderLayout, escapeHtml, absoluteUrl, buildFaqSchema } from '../components/layout.mjs';
 import { pxSection, pxFaq } from '../components/px.mjs';
 
-/* Trang /lien-he/ (phan cua Tien): form tu van lay ten, website, email.
+/* Trang /lien-he/ (phan cua Tien): form tu van lay ten, SDT, email (can mot trong hai), website tuy chon.
    Ban demo: chi kiem tra phia trinh duyet, chua gui du lieu di dau.
    Moi cau chu tren trang phai noi dung su that do (khong noi "da nhan yeu cau").
    Khi co backend that: dat FORM_LIVE = true va sua lai cac cau co nhanh FORM_LIVE. */
@@ -72,7 +72,7 @@ export function renderContactPage() {
             <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg></i>
             <h2 id="h-form">Thông tin để trao đổi tư vấn</h2>
           </div>
-          <p class="formsub">${FORM_LIVE ? 'Ba ô dưới đây, mất chưa đến một phút.' : 'Bản thử nghiệm: thông tin chỉ được kiểm tra trên trình duyệt của bạn, chưa được gửi hay lưu lại.'}</p>
+          <p class="formsub">${FORM_LIVE ? 'Mất chưa đến một phút, chưa có website cũng không sao.' : 'Bản thử nghiệm: thông tin chỉ được kiểm tra trên trình duyệt của bạn, chưa được gửi hay lưu lại.'}</p>
 
           <div class="field">
             <label for="name">Họ và tên <em aria-hidden="true">*</em></label>
@@ -84,21 +84,32 @@ export function renderContactPage() {
           </div>
 
           <div class="field">
-            <label for="website">Website <em aria-hidden="true">*</em></label>
+            <label for="phone">Số điện thoại</label>
             <div class="inp">
-              <input id="website" name="website" type="text" inputmode="url" autocomplete="url" placeholder="vidu.com" required aria-describedby="website-err">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+              <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0901 234 567" aria-describedby="phone-err">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
             </div>
-            <div class="error" id="website-err">Vui lòng nhập địa chỉ website hợp lệ, ví dụ vidu.com.</div>
+            <div class="error" id="phone-err">Vui lòng nhập số điện thoại hợp lệ, ví dụ 0901234567.</div>
           </div>
 
           <div class="field">
-            <label for="contact">Email <em aria-hidden="true">*</em></label>
+            <label for="contact">Email</label>
             <div class="inp">
-              <input id="contact" name="email" type="email" inputmode="email" autocomplete="email" placeholder="ban@congty.com" required aria-describedby="contact-err">
+              <input id="contact" name="email" type="email" inputmode="email" autocomplete="email" placeholder="ban@congty.com" aria-describedby="contact-err">
               <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
             </div>
             <div class="error" id="contact-err">Vui lòng nhập email hợp lệ.</div>
+          </div>
+          <p class="formsub" id="either-err" role="alert" hidden style="color:#b3261e;margin:-6px 0 14px">Vui lòng nhập ít nhất số điện thoại hoặc email để chúng tôi liên hệ lại.</p>
+          <p class="formsub" style="margin:-6px 0 14px">Chỉ cần điền một trong hai: số điện thoại hoặc email.</p>
+
+          <div class="field">
+            <label for="website">Website <span style="font-weight:400;opacity:.7">(nếu có)</span></label>
+            <div class="inp">
+              <input id="website" name="website" type="text" inputmode="url" autocomplete="url" placeholder="vidu.com" aria-describedby="website-err">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+            </div>
+            <div class="error" id="website-err">Địa chỉ website chưa đúng, ví dụ vidu.com. Chưa có website thì để trống.</div>
           </div>
 
           <button class="tbtn block" type="submit">${FORM_LIVE ? 'Gửi yêu cầu tư vấn' : 'Kiểm tra thông tin'} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
