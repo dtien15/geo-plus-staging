@@ -13,7 +13,7 @@ const CASE_PATTERNS = [
     serviceName: 'Tối ưu kỹ thuật GEO',
   },
   {
-    sector: 'Thương mại điện tử',
+    sector: 'Thương\u00A0mại điện tử',
     href: '/giai-phap-theo-nganh/thuong-mai-dien-tu/',
     situation: 'Danh mục sản phẩm thiếu đoạn tư vấn chọn mua, thông số rời rạc nên khó tổng hợp.',
     action: 'Thêm đoạn hướng dẫn chọn mua ngắn gọn, đủ ý ở đầu danh mục, đồng bộ schema Product/Offer và bài hướng dẫn liên quan.',
@@ -84,6 +84,7 @@ export function renderCaseStudyHubPage() {
 
   const content = `<div class="px">
     ${pxHero({
+      techHero: true,
       eyebrow: 'Case study GEO',
       title: 'Case study GEO: <em>vấn đề và cách xử lý</em>',
       lead: 'Các tình huống điển hình theo ngành và thị trường, trình bày rõ hiện trạng, hạng mục xử lý và cách kiểm chứng. Kết quả khách hàng thật sẽ chỉ được công bố khi có số liệu đo và sự đồng ý.',

@@ -1,6 +1,7 @@
 import { SITE, GEO_SERVICES, LIVE_ROUTES } from '../data/site.mjs';
 import { PRICING_PACKAGES, SPECIALIZED_SERVICE_PRICING, PRICING_APPROVED, pending, priceOf, unitOf } from '../data/pricing.mjs';
 import { SERVICE_CONTENT, SERVICE_FIT } from '../data/page-content.mjs';
+import { ARTICLES } from '../data/articles.mjs';
 import { renderLayout, escapeHtml, absoluteUrl, buildFaqSchema } from '../components/layout.mjs';
 import { hasServiceHeroVisual, renderServiceHeroVisual } from '../components/service-hero-visuals.mjs';
 import {
@@ -17,6 +18,8 @@ import {
   pxCta,
   pxProse,
   pxFit,
+  pxLearnArticles,
+  pickServiceLearnArticles,
 } from '../components/px.mjs';
 
 const UPDATED = '2026-12-08';
@@ -44,16 +47,7 @@ export function renderServiceDetailPage(service) {
   const priceHref = isFullPackage ? '/bang-gia-geo/goi-geo-tron-goi/' : '#bang-gia';
   const siblings = GEO_SERVICES.filter((s) => s.slug !== service.slug && s.slug !== 'audit-ai-visibility').slice(0, 3);
 
-  const liveClusters = (service.clusters || []).filter((cl) => isLive(cl.href));
-  const learnMore = [
-    ...liveClusters.map((cl) => ({ icon: 'doc', tag: 'Bài hướng dẫn', title: cl.title, text: 'Bài viết giải thích chi tiết, có ví dụ và các bước làm được ngay.', href: cl.href, more: `Đọc: ${cl.title}` })),
-  ];
-  if (!liveClusters.some((cl) => cl.href === '/kien-thuc/geo-co-ban/geo-la-gi/')) {
-    learnMore.push({ icon: 'spark', tag: 'Kiến thức nền', title: 'GEO là gì?', text: 'Định nghĩa Generative Engine Optimization, khác gì SEO và vì sao doanh nghiệp cần quan tâm.', href: '/kien-thuc/geo-co-ban/geo-la-gi/', more: 'Đọc: GEO là gì' });
-  }
-  if (learnMore.length < 3) {
-    learnMore.push({ icon: 'chart', tag: 'Bước đầu tiên', title: 'Audit AI Visibility', text: 'Đo hiện trạng thương hiệu trên AI trước khi quyết định đầu tư vào hạng mục nào.', href: '/dich-vu-geo/audit-ai-visibility/', more: 'Xem dịch vụ Audit' });
-  }
+  const learnArticles = pickServiceLearnArticles(service, ARTICLES, isLive);
 
   const faqs = c.faqs;
 
@@ -108,8 +102,8 @@ export function renderServiceDetailPage(service) {
         ],
       });
 
-  const content = `<div class="px">
-    ${hero}
+  const content = `<div class="px gp-service-sub">
+    ${hero.replace('<section class="pxh">', '<section class="pxh"><canvas class="hv-canvas" aria-hidden="true"></canvas>')}
     ${pxAnswer({ question: c.question, answer: c.answer, facts: c.facts })}
 
     ${pxSection({
@@ -145,12 +139,12 @@ export function renderServiceDetailPage(service) {
 
     ${pxSection({ inner: price })}
 
-    ${pxSection({
+    ${learnArticles.length ? pxSection({
       id: 'tim-hieu-them',
       tone: 'soft',
       inner: `${pxHead({ eyebrow: 'Tìm hiểu thêm', title: 'Đọc thêm <em>trước khi quyết định</em>', lead: 'Hiểu rõ vấn đề trước, buổi trao đổi với đội ngũ sẽ đi thẳng vào việc của bạn.' })}
-      ${pxCards(learnMore.slice(0, 3), { cols: Math.max(1, Math.min(3, learnMore.length)) })}`,
-    })}
+      ${pxLearnArticles(learnArticles, { label: `Phân trang bài viết ${service.name}` })}`,
+    }) : ''}
 
     ${pxSection({ id: 'cau-hoi', inner: pxFaq(faqs, { lead: `Những câu khách hàng hay hỏi về ${service.name}.` }) })}
 
@@ -177,7 +171,8 @@ export function renderServiceDetailPage(service) {
     title: `${service.name} | Dịch vụ GEO - ${SITE.brandName}`,
     description: service.shortDesc,
     canonicalPath: service.href,
-    ...(hasServiceHeroVisual(service.slug) ? { head: '<link rel="stylesheet" href="/assets/service-hero.css">', scripts: '<script src="/assets/service-hero.js" defer></script>' } : {}),
+    head: `${hasServiceHeroVisual(service.slug) ? '<link rel="stylesheet" href="/assets/service-hero.css">' : ''}<link rel="stylesheet" href="/assets/service-subpages.css">`,
+    scripts: `${hasServiceHeroVisual(service.slug) ? '<script src="/assets/service-hero.js" defer></script>' : ''}<script src="/assets/home-hero.js" defer></script>`,
     activePath: '/dich-vu-geo/',
     breadcrumbs: [
       { label: 'Trang chủ', href: '/' },

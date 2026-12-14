@@ -283,6 +283,18 @@ export function renderLayout({
   const canonicalUrl = absoluteUrl(canonicalPath);
   // Keep the original homepage and Audit presentation, including their motion layer.
   const originalDesign = canonicalPath === '/' || canonicalPath === '/dich-vu-geo/audit-ai-visibility/';
+  const TECH_HERO_PATHS = new Set([
+    '/dich-vu-geo/',
+    '/bang-gia-geo/',
+    '/giai-phap-theo-nganh/',
+    '/kien-thuc/',
+    '/case-study/',
+    '/lien-he/',
+  ]);
+  const extraScripts =
+    TECH_HERO_PATHS.has(canonicalPath) && !scripts.includes('home-hero.js')
+      ? `${scripts}<script src="/assets/home-hero.js" defer></script>`
+      : scripts;
   const ogImageUrl = absoluteUrl(ogImage);
   const breadcrumbSchema = buildBreadcrumbSchema(breadcrumbs);
   const allSchemas = [
@@ -325,7 +337,7 @@ export function renderLayout({
   <link rel="stylesheet" href="/assets/premium.css">
   <link rel="stylesheet" href="/assets/px.css">
   <link rel="stylesheet" href="/assets/section-spacing.css">
-  ${originalDesign ? '' : '<link rel="stylesheet" href="/assets/taste-design.css">'}
+  ${originalDesign ? '' : '<link rel="stylesheet" href="/assets/taste-design.css"><link rel="stylesheet" href="/assets/site-paper.css">'}
   ${schemaTags}
 </head>
 <body${originalDesign ? '' : ' class="geo-editorial"'} data-page="${canonicalPath === '/' ? 'home' : canonicalPath.split('/').filter(Boolean)[0]}">
@@ -337,7 +349,7 @@ export function renderLayout({
   </main>
   ${renderFooter()}
   <script src="/assets/main.js" defer></script>
-  <script src="/assets/tien/site.js" defer></script>${scripts}
+  <script src="/assets/tien/site.js" defer></script>${extraScripts}
   ${originalDesign ? '<script src="/assets/premium.js" defer></script><script src="/assets/px-motion.js" defer></script>' : '<script src="/assets/taste-design.js" defer></script><script src="/assets/px-motion.js" defer></script>'}
 </body>
 </html>

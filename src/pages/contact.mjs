@@ -32,7 +32,8 @@ const CONTACT_FAQS = [
 
 export function renderContactPage() {
   const content = `<div class="tp">
-<section class="c-hero" aria-labelledby="h1">
+<section class="c-hero gp-tech-hero" aria-labelledby="h1">
+    <canvas class="hv-canvas" aria-hidden="true"></canvas>
     <div class="wrap">
 
       <div class="contact">
