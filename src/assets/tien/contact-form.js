@@ -85,6 +85,9 @@
       form.reset();
       ok.classList.add('show');
     }).catch(function () {
+      if (/^https?:\/\/(localhost|127\.0\.0\.1)([:/]|$)/.test(endpoint) && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+        sendErr.textContent = 'Thông tin chưa được gửi: website đang chạy thử và chưa nối với hệ thống nhận yêu cầu.';
+      }
       sendErr.hidden = false;
     }).then(function () { btn.disabled = false; });
   });

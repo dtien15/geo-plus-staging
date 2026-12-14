@@ -107,7 +107,7 @@ export function renderContactPage() {
 
           <button class="tbtn block" type="submit">${FORM_LIVE ? 'Gửi yêu cầu tư vấn' : 'Kiểm tra thông tin'} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
 
-          <p class="formsub" id="send-err" role="alert" hidden style="color:#b3261e;margin:12px 0 0">Chưa gửi được yêu cầu. Vui lòng thử lại sau ít phút hoặc liên hệ qua email trên trang.</p>
+          <p class="formsub" id="send-err" role="alert" hidden style="color:#b3261e;margin:12px 0 0">Chưa gửi được yêu cầu. Vui lòng thử lại sau ít phút.</p>
           <div class="form-ok" id="form-ok" role="status">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg>
             <div>${FORM_LIVE

@@ -6,7 +6,11 @@
     let visible = false;
     video.muted = true;
     video.controls = false;
+    // Video nang: chi gan nguon sau khi trang tai xong, poster hien san nen khong trong.
+    let ready = false;
+    const attach = () => { ready = true; video.src = video.dataset.src; sync(); };
     const sync = () => {
+      if (!ready) return;
       if (visible && !document.hidden && !reduced.matches) video.play().catch(() => {});
       else video.pause();
     };
@@ -16,6 +20,10 @@
       visible = entries[0].isIntersecting;
       sync();
     }, { threshold: 0.15 }).observe(video);
+    if (!reduced.matches) {
+      if (document.readyState === 'complete') setTimeout(attach, 300);
+      else window.addEventListener('load', () => setTimeout(attach, 300), { once: true });
+    }
   }
 
   /* Animated Technology Canvas: neural constellation nodes, data-packet pulses, HUD rings & scanner */
@@ -209,7 +217,7 @@
   };
 
   const loop = (ts) => {
-    if (!inView || document.hidden || reduced.matches) {
+    if (!inView || document.hidden || still()) {
       rafId = 0;
       return;
     }
@@ -219,8 +227,10 @@
     rafId = requestAnimationFrame(loop);
   };
 
+  // Dien thoai: chi ve mot khung tinh, de danh CPU cho viec cuon va bam.
+  const still = () => reduced.matches || w < 760;
   const syncCanvas = () => {
-    if (reduced.matches) {
+    if (still()) {
       if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
       drawFrame(0, 1);
       return;

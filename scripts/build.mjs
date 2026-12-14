@@ -150,11 +150,11 @@ function buildLlmsTxt() {
   const lines = [
     `# ${SITE.brandName}`,
     '',
-    `> ${SITE.tagline}. Website xây dựng theo cấu trúc 5 nhóm nội dung chuẩn GEO giúp các mô hình ngôn ngữ lớn (ChatGPT, Perplexity, Google AI Overviews, Gemini) đọc hiểu và trích dẫn chính xác dịch vụ, bảng giá và kiến thức.`,
+    `> ${SITE.brandName} cung cấp dịch vụ GEO (Generative Engine Optimization) cho doanh nghiệp tại Việt Nam: kiểm tra cách AI nói về thương hiệu, cải thiện nội dung và kỹ thuật website, đo lại theo kỳ.`,
     '',
     '## Trang trọng tâm',
-    `- [GEO PLUS — Trang chủ](${absoluteUrl('/')}): Giới thiệu GEO PLUS, góc nhìn thương hiệu và cách tiếp cận hiện diện trong tìm kiếm AI.`,
-    `- [Dịch vụ GEO (Hub Silo 1)](${absoluteUrl('/dich-vu-geo/')}): Danh mục giải pháp GEO, phạm vi từng hạng mục, cách phối hợp và lối vào Audit AI Visibility.`,
+    `- [GEO PLUS — Trang chủ](${absoluteUrl('/')}): GEO là gì, khác SEO thế nào, các dịch vụ GEO, quy trình làm việc và câu hỏi thường gặp.`,
+    `- [Dịch vụ GEO](${absoluteUrl('/dich-vu-geo/')}): Danh mục giải pháp GEO, phạm vi từng hạng mục, cách phối hợp và lối vào Audit AI Visibility.`,
     `- [Audit AI Visibility](${absoluteUrl('/dich-vu-geo/audit-ai-visibility/')}): Kiểm toán mức độ hiển thị thương hiệu trên AI Search, kiểm tra crawl AI, Schema & Entity.`,
     '',
   ];

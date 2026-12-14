@@ -39,7 +39,10 @@ export function buildOrganizationSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
+    '@id': absoluteUrl('/#organization'),
     name: SITE.brandName,
+    description: 'GEO PLUS cung cấp dịch vụ GEO (Generative Engine Optimization) cho doanh nghiệp: kiểm tra, cải thiện nội dung và kỹ thuật website để các công cụ AI hiểu đúng thương hiệu.',
+    logo: { '@type': 'ImageObject', url: absoluteUrl('/assets/images/logo-geo-plus.png'), width: 512, height: 512 },
     ...(SITE.legalName ? { legalName: SITE.legalName } : {}),
     url: absoluteUrl('/'),
     ...(SITE.email ? { email: SITE.email } : {}),

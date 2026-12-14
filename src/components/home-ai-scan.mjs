@@ -21,6 +21,6 @@ export function renderHomeAiScan() {
 <canvas class="gs-canvas"></canvas>
 <div class="gs-labels"><span>Phần chữ AI đọc được</span><span>Giao diện khách nhìn thấy</span></div>
 </div>
-<div class="gp-shell gs-foot"><a class="gx-link is-pri" href="/dich-vu-geo/audit-ai-visibility/">Kiểm tra website dưới góc nhìn của AI</a></div>
+<div class="gp-shell gs-foot"><a class="gx-link is-pri" href="/dich-vu-geo/audit-ai-visibility/">Xem Audit kiểm tra những gì</a></div>
 </section>`;
 }

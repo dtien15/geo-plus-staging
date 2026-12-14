@@ -1,6 +1,7 @@
 /* Popup tư vấn nhanh GEO PLUS:
  * - Bỏ qua trên /lien-he/ (trang đã có form chính ở đầu trang).
- * - Trang Dịch vụ / Bảng giá / Giải pháp / Trang chủ: hiện sau 5 giây (mobile: 5 giây hoặc cuộn >= 30%).
+ * - Trang chủ: hiện khi khách đã cuộn >= 50% trang hoặc sau 45 giây, để khách đọc trước đã.
+ * - Trang Dịch vụ / Bảng giá / Giải pháp: hiện sau 5 giây (mobile: 5 giây hoặc cuộn >= 30%).
  * - Trang Kiến thức / Case study: hiện sau 12 giây hoặc khi khách cuộn >= 45%.
  * - Tối đa 1 lần trên mỗi trang; sang trang khác hiển thị lại trừ khi khách đã bấm tắt hoặc gửi form.
  * - Nút X / nền mờ / Esc: đóng trên trang này; sang trang khác hiện lại.
@@ -19,6 +20,9 @@
 
   const basePath = (modal.dataset.basePath || '').replace(/\/+$/, '');
   const endpoint = (modal.dataset.leadEndpoint || '').trim();
+  // API đang trỏ về máy nội bộ mà trang chạy trên mạng: khách không gửi được, phải nói thật.
+  const isLocal = (host) => /^(localhost|127\.0\.0\.1|\[::1\])$/.test(host);
+  const isTrialEndpoint = /^https?:\/\/(localhost|127\.0\.0\.1)([:/]|$)/.test(endpoint) && !isLocal(window.location.hostname);
   const isFormLive = modal.dataset.formLive === 'true' && Boolean(endpoint);
 
   const nameInput = form.querySelector('#glp-name');
@@ -279,7 +283,9 @@
       } catch (_err) {
         renderResult(
           false,
-          '<strong>Chưa gửi được thông tin</strong>Vui lòng thử lại sau ít phút hoặc trao đổi trực tiếp qua trang Liên hệ.'
+          isTrialEndpoint
+            ? '<strong>Thông tin chưa được gửi</strong>Website đang chạy thử và chưa nối với hệ thống nhận yêu cầu.'
+            : '<strong>Chưa gửi được thông tin</strong>Vui lòng thử lại sau ít phút.'
         );
       } finally {
         if (submitBtn) submitBtn.disabled = false;
@@ -297,9 +303,10 @@
   if (isSuppressed()) return;
 
   const isEditorialPage = currentRoute.startsWith('/kien-thuc') || currentRoute.startsWith('/case-study');
+  const isHomePage = currentRoute === '/';
   const isMobile = window.innerWidth <= 760;
-  const delayMs = isEditorialPage ? 12000 : 5000;
-  const scrollRatioTrigger = isEditorialPage ? 0.45 : isMobile ? 0.3 : 0;
+  const delayMs = isHomePage ? 45000 : isEditorialPage ? 12000 : 5000;
+  const scrollRatioTrigger = isHomePage ? 0.5 : isEditorialPage ? 0.45 : isMobile ? 0.3 : 0;
 
   function tryOpenWhenVisible() {
     if (shownOnPage || isSuppressed()) {

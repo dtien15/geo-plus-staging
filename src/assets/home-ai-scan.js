@@ -8,6 +8,16 @@
 (() => {
   const stage = document.querySelector('[data-ai-scan]');
   if (!stage) return;
+  stage.hidden = false; // giu san cho, dung the sau khong day noi dung ben duoi
+  // Chi dung 12 the website mau khi khach cuon gan toi, khong lam nang luc mo trang.
+  const near = new IntersectionObserver((entries) => {
+    if (!entries.some((e) => e.isIntersecting)) return;
+    near.disconnect();
+    init();
+  }, { rootMargin: '900px 0px' });
+  near.observe(stage.closest('section') || stage);
+
+  function init() {
   const line = stage.querySelector('.gs-line');
   const canvas = stage.querySelector('.gs-canvas');
   const tpl = stage.querySelector('template[data-ai-scan-imgs]');
@@ -220,4 +230,5 @@
   line.addEventListener('pointerup', release);
   line.addEventListener('pointercancel', release);
   line.addEventListener('dragstart', (e) => e.preventDefault());
+  }
 })();
