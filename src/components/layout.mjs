@@ -118,15 +118,51 @@ function placeBreadcrumbInHero(content, breadcrumbHtml, canonicalPath) {
 }
 
 /**
- * Toan trang dung MOT nen navy lien mach (nen nam o #main-content, xem src/assets/geo-theme.css).
- * Section khong tu to mau: data-tone="dark" chi bat bo mau chu / the cho nen toi.
+ * Nhip mau section dung chung cho moi trang (xem src/assets/geo-theme.css).
+ * Chi co 3 sac: "dark" (nen navy cua hero), "mist" va "light" (xanh lanh nhat).
+ * Section toi lay theo danh sach / class san co, cac section sang tu xen ke mist - light,
+ * nen them hoac bot section thi hai khoi sang ke nhau van khac mau.
  */
 const TONED_SECTION = new Set(['gp-section', 'px-sec', 'gx-cta', 'summary', 'sec', 'section']);
+const DARK_SECTION = new Set([
+  'pf-clients', 'gx-problems', 'gs-section', 'pf-cases', 'gx-process', 'ts-stages-sec',
+  'px-sec--dark', 'dark', 'px-sec--cta', 'gx-cta',
+]);
 
-function applySectionTones(content) {
-  return content.replace(/<section\b([^>]*?)class="([^"]*)"/g, (tag, before, cls) => (
-    cls.split(/\s+/).some((n) => TONED_SECTION.has(n)) ? `<section data-tone="dark"${before}class="${cls}"` : tag
-  ));
+/**
+ * Trang chu chi co HAI tong, di theo cum y nghia chu khong theo tung section:
+ *   trang = phan doc hieu (van de + dich vu / so sanh / vi sao + nganh / bai viet + hoi dap)
+ *   navy  = phan trinh dien va keu goi (hero + khach hang / AI doc website / case study / quy trinh / CTA)
+ * data-edge danh dau dau va cuoi moi cum trang de bo goc (xem muc 15 trong geo-theme.css).
+ */
+const HOME_WHITE = new Set(['gx-problems', 'gx-svc-section', 'gx-cmp-section', 'gx-why-section', 'gx-industries', 'gx-learn', 'px-sec--soft']);
+const isHomeWhite = (cls) => cls.split(/\s+/).some((n) => HOME_WHITE.has(n));
+
+function applyHomeTones(content) {
+  const all = [...content.matchAll(/<section\b[^>]*?class="([^"]*)"/g)].map((m) => isHomeWhite(m[1]));
+  let i = -1;
+  return content.replace(/<section\b([^>]*?)class="([^"]*)"/g, (tag, before, cls) => {
+    i += 1;
+    if (!cls.split(/\s+/).some((n) => TONED_SECTION.has(n))) return tag;
+    if (!all[i]) return `<section data-tone="dark"${before}class="${cls}"`;
+    const edge = [!all[i - 1] && 'start', !all[i + 1] && 'end'].filter(Boolean).join(' ');
+    return `<section data-tone="light"${edge ? ` data-edge="${edge}"` : ''}${before}class="${cls}"`;
+  });
+}
+
+function applySectionTones(content, isHome = false) {
+  if (isHome) return applyHomeTones(content);
+  let light = false;
+  return content.replace(/<section\b([^>]*?)class="([^"]*)"/g, (tag, before, cls) => {
+    const names = cls.split(/\s+/);
+    if (!names.some((n) => TONED_SECTION.has(n))) return tag;
+    let tone = 'dark';
+    if (!names.some((n) => DARK_SECTION.has(n))) {
+      tone = light ? 'light' : 'mist';
+      light = !light;
+    }
+    return `<section data-tone="${tone}"${before}class="${cls}"`;
+  });
 }
 
 /** Gan nhan cot cho tung o cua .px-table: dien thoai xep moi dong thanh mot the, khong phai keo ngang. */
@@ -381,7 +417,7 @@ export function renderLayout({
   <div class="scroll-progress" aria-hidden="true"></div>
   ${renderHeader(canonicalPath)}
   <main id="main-content">
-    ${placeBreadcrumbInHero(labelTableCells(applySectionTones(content)), renderBreadcrumb(breadcrumbs, { showOnHome: showBreadcrumbOnHome }), canonicalPath)}
+    ${placeBreadcrumbInHero(labelTableCells(applySectionTones(content, canonicalPath === '/')), renderBreadcrumb(breadcrumbs, { showOnHome: showBreadcrumbOnHome }), canonicalPath)}
   </main>
   ${renderFooter()}
   ${renderLeadPopup()}
