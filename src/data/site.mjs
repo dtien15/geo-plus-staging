@@ -14,6 +14,7 @@ export const SITE = {
   address: 'TP. Hồ Chí Minh, Việt Nam',
   locale: 'vi_VN',
   language: 'vi',
+  leadWebhook: process.env.LEAD_WEBHOOK_URL || '',
 };
 
 /**

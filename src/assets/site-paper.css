@@ -169,15 +169,23 @@
 /* Trang Lien he (/lien-he/) tren Dark Technology Canvas */
 #main-content .c-hero.gp-tech-hero .c-prev{
   background:#fffefa!important;
+  color:#102333!important;
   border:1.5px solid rgba(255,255,255,.94)!important;
   border-radius:22px!important;
   box-shadow:0 32px 68px -24px rgba(2,8,23,.88),0 0 48px -16px rgba(56,189,248,.28)!important;
 }
 #main-content .c-hero.gp-tech-hero form.lead-form{
   background:#fffefa!important;
+  color:#102333!important;
   border:1.5px solid rgba(255,255,255,.94)!important;
   border-radius:26px!important;
   box-shadow:0 38px 82px -24px rgba(2,8,23,.92),0 0 56px -14px rgba(56,189,248,.34)!important;
+}
+#main-content .c-hero.gp-tech-hero form.lead-form .field label{
+  color:#102333!important;
+}
+#main-content .c-hero.gp-tech-hero form.lead-form h2{
+  color:#102333!important;
 }
 #main-content .c-hero.gp-tech-hero .next{border-top-color:rgba(141,180,245,.24)!important}
 #main-content .c-hero.gp-tech-hero .next li{border-bottom-color:rgba(141,180,245,.22)!important}

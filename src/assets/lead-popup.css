@@ -1,0 +1,383 @@
+/* Popup tu van nhanh GEO PLUS: hien thi sau 5 giay tren moi trang (toi da 1 lan/trang). */
+html.glp-lock,
+html.glp-lock body {
+  overflow: hidden;
+}
+
+.glp-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  font-family: "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
+  color: #102333;
+}
+
+.glp-modal[hidden] {
+  display: none;
+}
+
+.glp-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 26, 44, .56);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  animation: glpFade .26s ease both;
+}
+
+.glp-card {
+  position: relative;
+  z-index: 1;
+  width: min(444px, calc(100vw - 24px));
+  background: #ffffff;
+  border: 1px solid #dce6f4;
+  border-radius: 22px;
+  overflow: hidden;
+  padding: 0;
+  box-shadow: 0 32px 72px -20px rgba(8, 25, 48, .46), 0 0 0 1px rgba(11, 87, 208, .08);
+  animation: glpPop .34s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.glp-scroll {
+  max-height: calc(100vh - 36px);
+  max-height: calc(100dvh - 36px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 22px 24px 18px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.glp-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.glp-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.glp-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #edf4ff;
+  border: 1px solid #d5e4fa;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: #0b57d0;
+}
+
+.glp-kicker i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #0b57d0;
+}
+
+.glp-headline {
+  margin: 9px 0 0;
+  font-family: "Bricolage Grotesque", "Be Vietnam Pro", system-ui, sans-serif;
+  font-size: clamp(20px, 2.4vw, 23px);
+  font-weight: 800;
+  line-height: 1.24;
+  letter-spacing: -.02em;
+  color: #102333;
+}
+
+.glp-headline em {
+  font-style: normal;
+  background: linear-gradient(100deg, #0b57d0 0%, #178a8d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.glp-sub {
+  margin: 6px 0 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #4f667c;
+}
+
+.glp-close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid #e4ecf5;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #102333;
+  box-shadow: 0 8px 20px -10px rgba(15, 39, 56, .28);
+  cursor: pointer;
+  transition: background .2s, border-color .2s, color .2s, transform .2s;
+}
+
+.glp-close:hover {
+  background: #eef4ff;
+  border-color: #b7d0f7;
+  color: #0b57d0;
+  transform: rotate(90deg);
+}
+
+.glp-close:focus-visible {
+  outline: 3px solid #0b57d0;
+  outline-offset: 2px;
+}
+
+.glp-close svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.3;
+  stroke-linecap: round;
+}
+
+.glp-form {
+  display: grid;
+  gap: 11px;
+}
+
+.glp-field {
+  display: grid;
+  gap: 5px;
+}
+
+.glp-field label {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #102333;
+}
+
+.glp-req {
+  color: #c53030;
+}
+
+.glp-field input,
+.glp-field select,
+.glp-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1.5px solid #dbe4f0;
+  border-radius: 13px;
+  background: #ffffff;
+  color: #102333;
+  font: 400 14.5px/1.42 "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
+  padding: 10px 13px;
+  outline: 0;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.glp-field input::placeholder,
+.glp-field textarea::placeholder {
+  color: #7c8e9e;
+  opacity: 1;
+}
+
+.glp-field input:focus,
+.glp-field input:focus-visible,
+.glp-field select:focus,
+.glp-field select:focus-visible,
+.glp-field textarea:focus,
+.glp-field textarea:focus-visible {
+  outline: 0;
+  border-color: #0b57d0;
+  box-shadow: 0 0 0 3px rgba(11, 87, 208, .14);
+}
+
+.glp-field textarea {
+  min-height: 66px;
+  resize: vertical;
+}
+
+.glp-select-wrap {
+  position: relative;
+}
+
+.glp-select-wrap select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 40px;
+  cursor: pointer;
+}
+
+.glp-select-wrap svg {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: #4f667c;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.glp-err {
+  display: none;
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #c53030;
+}
+
+.glp-field.is-invalid input,
+.glp-field.is-invalid select,
+.glp-field.is-invalid textarea {
+  border-color: #dc3545;
+  box-shadow: 0 0 0 3px rgba(220, 53, 69, .12);
+}
+
+.glp-field.is-invalid .glp-err {
+  display: block;
+}
+
+.glp-submit.tbtn {
+  width: 100%;
+  margin-top: 4px;
+}
+
+.glp-result {
+  padding: 13px 14px;
+  border-radius: 14px;
+  border: 1px solid #cfe0f6;
+  background: #f4f8ff;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #1d354d;
+}
+
+.glp-result[hidden] {
+  display: none;
+}
+
+.glp-result strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #0b57d0;
+}
+
+.glp-result code {
+  display: block;
+  margin-top: 6px;
+  padding: 7px 9px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid #d9e5f5;
+  font: 500 11.5px/1.45 ui-monospace, Consolas, monospace;
+  color: #102333;
+  word-break: break-all;
+}
+
+.glp-result.is-error {
+  border-color: #f3c4c8;
+  background: #fff6f7;
+  color: #8b1e28;
+}
+
+.glp-foot-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 2px;
+  padding-top: 10px;
+  border-top: 1px solid #edf3fa;
+}
+
+.glp-snooze {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font: 500 12.5px/1.3 "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
+  letter-spacing: .01em;
+  color: #6b8096;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color .25s, background .25s, border-color .25s;
+}
+
+.glp-snooze svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: .75;
+  transition: opacity .25s;
+}
+
+.glp-snooze:hover {
+  color: #0b57d0;
+  background: #f4f8ff;
+  border-color: #dbe7f8;
+}
+
+.glp-snooze:hover svg {
+  opacity: 1;
+}
+
+.glp-snooze:focus-visible {
+  outline: 2px solid #0b57d0;
+  outline-offset: 2px;
+}
+
+@keyframes glpFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes glpPop {
+  from { opacity: 0; transform: translateY(14px) scale(.97); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 560px) {
+  .glp-modal {
+    padding: 12px;
+  }
+  .glp-card {
+    border-radius: 18px;
+  }
+  .glp-scroll {
+    padding: 18px 18px 16px;
+  }
+  .glp-field input,
+  .glp-field select,
+  .glp-field textarea {
+    font-size: 15px;
+    padding: 10px 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glp-scrim,
+  .glp-card,
+  .glp-close {
+    animation: none;
+    transition: none;
+  }
+}
