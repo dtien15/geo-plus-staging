@@ -118,29 +118,15 @@ function placeBreadcrumbInHero(content, breadcrumbHtml, canonicalPath) {
 }
 
 /**
- * Nhip mau section dung chung cho moi trang (xem src/assets/geo-theme.css).
- * Chi co 3 sac: "dark" (nen navy cua hero), "mist" va "light" (xanh lanh nhat).
- * Section toi lay theo danh sach / class san co, cac section sang tu xen ke mist - light,
- * nen them hoac bot section thi hai khoi sang ke nhau van khac mau.
+ * Toan trang dung MOT nen navy lien mach (nen nam o #main-content, xem src/assets/geo-theme.css).
+ * Section khong tu to mau: data-tone="dark" chi bat bo mau chu / the cho nen toi.
  */
 const TONED_SECTION = new Set(['gp-section', 'px-sec', 'gx-cta', 'summary', 'sec', 'section']);
-const DARK_SECTION = new Set([
-  'pf-clients', 'gx-problems', 'gs-section', 'pf-cases', 'gx-process', 'ts-stages-sec',
-  'px-sec--dark', 'dark', 'px-sec--cta', 'gx-cta',
-]);
 
 function applySectionTones(content) {
-  let light = false;
-  return content.replace(/<section\b([^>]*?)class="([^"]*)"/g, (tag, before, cls) => {
-    const names = cls.split(/\s+/);
-    if (!names.some((n) => TONED_SECTION.has(n))) return tag;
-    let tone = 'dark';
-    if (!names.some((n) => DARK_SECTION.has(n))) {
-      tone = light ? 'light' : 'mist';
-      light = !light;
-    }
-    return `<section data-tone="${tone}"${before}class="${cls}"`;
-  });
+  return content.replace(/<section\b([^>]*?)class="([^"]*)"/g, (tag, before, cls) => (
+    cls.split(/\s+/).some((n) => TONED_SECTION.has(n)) ? `<section data-tone="dark"${before}class="${cls}"` : tag
+  ));
 }
 
 /** Gan nhan cot cho tung o cua .px-table: dien thoai xep moi dong thanh mot the, khong phai keo ngang. */

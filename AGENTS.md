@@ -135,7 +135,7 @@ Quy tắc: dữ liệu trong schema **phải khớp nội dung hiển thị** (g
 
 ## 9. Giao diện — quy ước hiện có
 
-- Nền trắng, chữ xanh/than, một font hiển thị + một font nội dung. Không thêm bảng màu mới.
+- Toàn site dùng **một nền navy liền mạch** theo hero Trang chủ, khai báo ở `src/assets/geo-theme.css` (nạp sau cùng). Section trong suốt: không tô màu riêng, không vạch kẻ; chia khối bằng khoảng cách và khung thẻ. Khung trắng chỉ dùng cho "màn hình minh họa" và form. Một font hiển thị + một font nội dung, không thêm bảng màu mới.
 - Có hai nhóm CSS riêng, **đừng trộn class**: `styles.css` (nền tảng), `geo-pages.css`/`geo-motion.css` (nhóm trang của Hiếu), `tien/audit.css` + `tien/site.css` (nhóm trang `.tp` của Tiến — header, footer, trang Trang chủ/Dịch vụ/Audit/Liên hệ).
 - Header/footer dùng chung từ `layout.mjs` (menu đủ 6 nhóm, trang chưa phát hành hiện "Sắp có", không có link). Sửa menu ở **một** chỗ.
 - Nút dùng chung một kiểu cho toàn site, khai báo ở cuối `px.css` (khối "He nut chung toan site"): mọi nút bo tròn, có vòng tròn mũi tên chéo bên trái; rê chuột thì vòng tròn lan ra phủ kín nút, chừa lại viền dày màu nền cũ, mũi tên xoay ngang. Nút xanh có vòng trắng; nút trắng thì ngược màu (vòng xanh). Thêm loại nút mới thì thêm class vào khối đó, không viết kiểu nút riêng.
