@@ -103,6 +103,20 @@ export function renderBreadcrumb(breadcrumbs = [], { showOnHome = false } = {}) 
   `;
 }
 
+/**
+ * Chen breadcrumb vao dau hero (section dau tien cua trang) de nen hero tran lien len duoi header nhu Trang chu.
+ * Moi trang co breadcrumb phai mo dau bang section .pxh, .thero hoac .c-hero.
+ */
+function placeBreadcrumbInHero(content, breadcrumbHtml, canonicalPath) {
+  if (!breadcrumbHtml) return content;
+  const hero = content.match(/<section\b[^>]*>/);
+  if (!hero || !/class="[^"]*\b(pxh|thero|c-hero)\b/.test(hero[0])) {
+    throw new Error(`${canonicalPath}: section dau tien phai la hero (.pxh, .thero, .c-hero) de dat breadcrumb`);
+  }
+  const at = hero.index + hero[0].length;
+  return content.slice(0, at) + breadcrumbHtml + content.slice(at);
+}
+
 const CONTACT_HREF = '/lien-he/';
 const CHEVRON =
   '<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -345,9 +359,8 @@ export function renderLayout({
 <body${originalDesign ? '' : ' class="geo-editorial"'} data-page="${canonicalPath === '/' ? 'home' : canonicalPath.split('/').filter(Boolean)[0]}">
   <div class="scroll-progress" aria-hidden="true"></div>
   ${renderHeader(canonicalPath)}
-  ${renderBreadcrumb(breadcrumbs, { showOnHome: showBreadcrumbOnHome })}
   <main id="main-content">
-    ${content}
+    ${placeBreadcrumbInHero(content, renderBreadcrumb(breadcrumbs, { showOnHome: showBreadcrumbOnHome }), canonicalPath)}
   </main>
   ${renderFooter()}
   ${renderLeadPopup()}

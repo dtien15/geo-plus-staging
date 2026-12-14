@@ -342,9 +342,20 @@ html.hdr-hidden .th-float{opacity:1;visibility:visible;transform:none;transition
 .th-float-cta:hover,.th-float-menu:hover{transform:translateY(2px);box-shadow:0 1px 0 rgba(15,34,48,.85)}
 @media(prefers-reduced-motion:reduce){.th-float{transition:none}}
 /* Thanh menu luon la the noi bo tron, cung do rong o dau trang va khi cuon */
-.tp.th,.tp.th:not(.is-scrolled){background:transparent;margin-top:12px;margin-bottom:12px}
+.tp.th,.tp.th:not(.is-scrolled){background:transparent;margin-top:12px;margin-bottom:-80px}
 .tp.th:not(.is-scrolled)::before{box-shadow:0 14px 34px -22px rgba(15,34,48,.5);border-color:rgba(219,229,225,.9)}
-body:has(.gp-home) .tp.th{margin-bottom:-80px}
+/* Moi trang: header noi tren hero (margin am o tren). Trang con: breadcrumb nam trong hero, chung nen voi hero. */
+#main-content :is(.pxh,.thero,.c-hero):has(>.breadcrumb){padding-top:0}
+#main-content .breadcrumb{position:relative;z-index:2;padding:108px 0 52px;border:0;background:none!important;backdrop-filter:none;-webkit-backdrop-filter:none}
+#main-content .breadcrumb__list{margin-left:-7px}
+#main-content .breadcrumb__item a{color:#0b57d0}
+#main-content .breadcrumb__item a:hover{color:#0842a0}
+#main-content :is(.gp-tech-hero,.gp-service-sub) .breadcrumb__item{color:rgba(214,229,248,.84)}
+#main-content :is(.gp-tech-hero,.gp-service-sub) .breadcrumb__item+.breadcrumb__item::before{color:rgba(141,180,245,.7)}
+#main-content :is(.gp-tech-hero,.gp-service-sub) .breadcrumb__item a{color:#93c5fd}
+#main-content :is(.gp-tech-hero,.gp-service-sub) .breadcrumb__item a:hover{color:#fff;background:rgba(141,180,245,.18)}
+#main-content :is(.gp-tech-hero,.gp-service-sub) .breadcrumb__item[aria-current="page"] span{color:#fff}
+@media(max-width:760px){#main-content .breadcrumb{padding:90px 0 30px}}
 body:has(.gp-home) #main-content .gp.gp-home>section:first-child{padding-top:130px!important}
 @media(max-width:760px){body:has(.gp-home) #main-content .gp.gp-home>section:first-child{padding-top:104px!important}}
 /* Man hinh nho: logo + Lien he + nut menu tron trong thanh, khong dung nut noi */
