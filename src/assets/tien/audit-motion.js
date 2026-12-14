@@ -254,6 +254,8 @@
       .to(miss, { autoAlpha: 1, scale: 1, duration: 0.5, ease: 'back.out(2)' })
       .to({}, { duration: 3.2 });
 
+    /* Lan dau cuon toi: hien san canh da tra loi xong, roi moi lap lai tu dau (khung khong bi trong) */
+    tl.time(tl.duration() - 2.4, false);
     onVisible(root, function () { tl.play(); }, function () { tl.pause(); });
   })();
 

@@ -1,6 +1,7 @@
-// Muc "Dich vu GEO" tren Trang chu: cot trai dinh (tieu de + CTA), luoi 6 the ben phai,
+// Muc "Dich vu GEO" tren Trang chu: tieu de + CTA o tren, luoi 6 the 3 cot (mobile: vuot ngang),
 // moi the co khung minh hoa giao dien dung bang CSS (aria-hidden, khong phai so lieu that).
-// 4 dich vu da co trang thi co link; 2 dich vu chua co trang chi hien mo ta, khong link.
+// 4 dich vu co trang rieng thi dan ve trang do; 2 hang muc nam trong goi (Digital PR, theo doi
+// trich dan) dan ve trang Goi GEO tron goi, dung voi REDIRECTS trong src/data/site.mjs.
 import { GEO_SERVICES, LIVE_ROUTES } from '../data/site.mjs';
 import { escapeHtml as e } from './layout.mjs';
 import { pxGlyph } from './px.mjs';
@@ -19,13 +20,15 @@ const CUR = '<svg class="sv-cur" viewBox="0 0 24 24" aria-hidden="true" focusabl
 const CURS = ['38,30|50,28|50,50|48,52|50,72|82,72', '40,26|44,26|46,46|50,50|34,72|52,72', '40,28|40,38|40,52|40,66|60,78|60,78', '34,30|44,40|40,52|44,64|44,76|56,78', '30,40|66,40|60,60|52,70|60,80|60,80', '30,36|38,48|36,62|60,78|60,82|60,82'];
 
 const CARDS = [
-  { slug: 'audit-ai-visibility', icon: 'gauge', tone: 'sand', mock: mockAudit, text: 'Hỏi AI bộ câu khách hàng hay hỏi, ghi lại thương hiệu có được nhắc tên, mô tả đúng và dẫn link không, rồi xếp việc cần sửa theo mức ưu tiên.' },
-  { slug: 'toi-uu-noi-dung-cho-ai', icon: 'file-text', tone: 'yellow', mock: mockContent, text: 'Định nghĩa trực diện, bảng so sánh, tình huống sử dụng và FAQ: trang có thể được trích từng đoạn mà không nhồi từ khóa.' },
-  { slug: 'schema-entity', icon: 'braces', tone: 'sand', mock: mockTech, text: 'Truy cập của bot AI, robots.txt, llms.txt, HTML tĩnh và dữ liệu có cấu trúc: nền tảng để AI đọc đúng thông tin doanh nghiệp.' },
-  { name: 'Digital PR và nguồn ngoài', icon: 'link', tone: 'pink', mock: mockPr, text: 'Xác định nguồn AI hay dẫn trong lĩnh vực của bạn (báo ngành, trang so sánh, danh bạ) và xây hiện diện đúng ngữ cảnh ở đó.' },
-  { name: 'Theo dõi trích dẫn AI', icon: 'bar-chart', tone: 'dark', mock: mockTrack, text: 'Đo lại cùng một bộ câu hỏi theo kỳ trên nhiều nền tảng AI: mức nhắc tên, mô tả và nguồn dẫn, để thấy thay đổi thật.' },
-  { slug: 'goi-geo-tron-goi', icon: 'layers', tone: 'blue', mock: mockPack, text: 'Kiểm tra, nội dung, kỹ thuật và báo cáo so sánh giữa các kỳ trong một kế hoạch, một đầu mối phụ trách.' },
+  { slug: 'audit-ai-visibility', icon: 'gauge', tone: 'sand', mock: mockAudit, more: 'Xem Audit AI Visibility', text: 'Hỏi AI những câu khách hay hỏi, ghi lại thương hiệu có được nhắc tên và mô tả đúng không, rồi xếp việc cần sửa theo mức ưu tiên.' },
+  { slug: 'toi-uu-noi-dung-cho-ai', icon: 'file-text', tone: 'yellow', mock: mockContent, more: 'Xem Tối ưu nội dung', text: 'Viết câu trả lời trực diện, bảng so sánh, tình huống sử dụng và FAQ để AI trích được từng đoạn, không nhồi từ khóa.' },
+  { slug: 'schema-entity', icon: 'braces', tone: 'sand', mock: mockTech, more: 'Xem Tối ưu kỹ thuật', text: 'Rà soát quyền truy cập của bot AI, robots.txt, llms.txt, HTML tĩnh và schema để AI đọc đúng thông tin doanh nghiệp.' },
+  { name: 'Digital PR và nguồn ngoài', icon: 'link', tone: 'pink', mock: mockPr, text: 'Tìm nguồn AI hay dẫn trong lĩnh vực của bạn (báo ngành, trang so sánh, danh bạ) và xây hiện diện đúng ngữ cảnh ở đó.' },
+  { name: 'Theo dõi trích dẫn AI', icon: 'bar-chart', tone: 'dark', mock: mockTrack, text: 'Đo lại cùng một bộ câu hỏi theo kỳ trên nhiều nền tảng: mức nhắc tên, cách mô tả và nguồn dẫn, để thấy thay đổi thật.' },
+  { slug: 'goi-geo-tron-goi', icon: 'layers', tone: 'blue', mock: mockPack, more: 'Xem Gói GEO trọn gói', text: 'Gộp kiểm tra, nội dung, kỹ thuật và báo cáo so sánh giữa các kỳ vào một kế hoạch, một đầu mối phụ trách.' },
 ];
+
+const PACKAGE_HREF = '/dich-vu-geo/goi-geo-tron-goi/';
 
 export function renderHomeServices() {
   const cards = CARDS.map((c, ci) => {
@@ -33,13 +36,13 @@ export function renderHomeServices() {
     const name = svc ? svc.name : c.name;
     const live = svc && LIVE_ROUTES.includes(svc.href);
     const title = live ? `<a href="${svc.href}">${e(name)}</a>` : e(name);
-    const foot = `<a class="gx-link gx-plain sv-btn" href="${live ? svc.href : '#'}">Xem giải pháp cho doanh nghiệp</a>`;
+    const foot = `<a class="gx-link gx-plain sv-btn" href="${live ? svc.href : PACKAGE_HREF}">${e(live ? c.more : 'Có trong Gói GEO trọn gói')}</a>`;
     return `<li class="sv-card"><div class="sv-tile is-${c.tone}" aria-hidden="true" data-cur="${CURS[ci]}">${c.mock}${CUR}</div><h3><span class="sv-ico" aria-hidden="true">${pxGlyph(c.icon)}</span>${title}</h3><p>${e(c.text)}</p>${foot}</li>`;
   }).join('');
   return `<section class="gp-section gx-svc-section sv-section" id="dich-vu" aria-labelledby="home-services"><div class="gp-shell sv-layout">
-  <div class="sv-side"><h2 id="home-services">6 dịch vụ GEO, chọn theo mức độ sẵn sàng của bạn</h2>
-    <p>GEO PLUS cung cấp dịch vụ GEO dùng riêng lẻ hoặc kết hợp, đo trên các nền tảng AI như ChatGPT, Google AI Overviews, Perplexity và Gemini. Chưa rõ mình cần gì thì bắt đầu bằng Audit AI Visibility.</p>
-    <div class="sv-cta"><a class="gx-link" href="/dich-vu-geo/audit-ai-visibility/">Bắt đầu bằng Audit AI Visibility</a></div></div>
+  <div class="sv-side"><h2 id="home-services">Dịch vụ GEO, <em>chọn theo việc bạn đang cần</em></h2>
+    <div class="sv-intro"><p>Làm riêng từng hạng mục hoặc kết hợp trong một gói. Kết quả được đo trên ChatGPT, Google AI Overviews, Perplexity và Gemini. Chưa rõ mình cần gì, hãy bắt đầu bằng Audit AI Visibility.</p>
+    <div class="sv-cta"><a class="gx-link is-pri" href="/dich-vu-geo/audit-ai-visibility/">Bắt đầu bằng Audit</a><a class="gx-link" href="/dich-vu-geo/">Xem tất cả dịch vụ</a></div></div></div>
   <div class="sv-main"><ul class="sv-grid">${cards}</ul></div>
 </div></section>`;
 }

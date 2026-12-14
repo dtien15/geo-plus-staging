@@ -47,7 +47,7 @@ export function renderCaseStudy() {
   const big = CASES[0];
   const note = (c, k) => `<article class="cs-note ${c.tone}"><div class="cs-st" aria-hidden="true">${c.art}</div><small>${e(c.industry)}</small><h3>${e(c.title)}</h3>${nums(c)}<span class="cs-cap">Câu hỏi được AI nhắc tên · ${e(c.m[2])}</span></article>`;
   return `<section class="gp-section pf-cases" aria-labelledby="home-cases"><div class="gp-shell">
-    <div class="gx-cmp-head"><h2 id="home-cases">Case study và kết quả</h2><p>Mỗi case study nêu bối cảnh, việc đã làm và kết quả đo bằng cùng một bộ câu hỏi theo kỳ.</p></div>
+    <div class="gx-cmp-head"><h2 id="home-cases">Case study <em>và kết quả</em></h2><p>Mỗi case study nêu bối cảnh, việc đã làm và kết quả đo bằng cùng một bộ câu hỏi theo kỳ.</p></div>
     <div class="cs-board">
       <article class="cs-main"><i class="cs-tape" aria-hidden="true"></i><div class="cs-st cs-st-big" aria-hidden="true">${big.art}</div>
         <small>${e(big.industry)}</small><h3>${e(big.title)}</h3>

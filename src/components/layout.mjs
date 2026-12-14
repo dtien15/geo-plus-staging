@@ -117,6 +117,48 @@ function placeBreadcrumbInHero(content, breadcrumbHtml, canonicalPath) {
   return content.slice(0, at) + breadcrumbHtml + content.slice(at);
 }
 
+/**
+ * Nhip mau section dung chung cho moi trang (xem src/assets/geo-theme.css).
+ * Chi co 3 sac: "dark" (nen navy cua hero), "mist" va "light" (xanh lanh nhat).
+ * Section toi lay theo danh sach / class san co, cac section sang tu xen ke mist - light,
+ * nen them hoac bot section thi hai khoi sang ke nhau van khac mau.
+ */
+const TONED_SECTION = new Set(['gp-section', 'px-sec', 'gx-cta', 'summary', 'sec', 'section']);
+const DARK_SECTION = new Set([
+  'pf-clients', 'gx-problems', 'gs-section', 'pf-cases', 'gx-process', 'ts-stages-sec',
+  'px-sec--dark', 'dark', 'px-sec--cta', 'gx-cta',
+]);
+
+function applySectionTones(content) {
+  let light = false;
+  return content.replace(/<section\b([^>]*?)class="([^"]*)"/g, (tag, before, cls) => {
+    const names = cls.split(/\s+/);
+    if (!names.some((n) => TONED_SECTION.has(n))) return tag;
+    let tone = 'dark';
+    if (!names.some((n) => DARK_SECTION.has(n))) {
+      tone = light ? 'light' : 'mist';
+      light = !light;
+    }
+    return `<section data-tone="${tone}"${before}class="${cls}"`;
+  });
+}
+
+/** Gan nhan cot cho tung o cua .px-table: dien thoai xep moi dong thanh mot the, khong phai keo ngang. */
+function labelTableCells(content) {
+  return content.replace(/<table class="px-table">[\s\S]*?<\/table>/g, (table) => {
+    const head = (table.match(/<thead>[\s\S]*?<\/thead>/) || [''])[0];
+    const labels = [...head.matchAll(/<th\b[^>]*>([\s\S]*?)<\/th>/g)].map((m) => m[1].replace(/<[^>]+>/g, '').trim());
+    if (!labels.length) return table;
+    return table.replace(/(<tbody>)([\s\S]*?)(<\/tbody>)/, (all, open, rows, close) => open + rows.replace(/<tr>([\s\S]*?)<\/tr>/g, (row, cells) => {
+      let i = 0;
+      return `<tr>${cells.replace(/<(th|td)\b/g, (tag, name) => {
+        const label = labels[i++];
+        return name === 'td' && label ? `<td data-label="${label.replace(/"/g, '&quot;')}"` : tag;
+      })}</tr>`;
+    }) + close);
+  });
+}
+
 const CONTACT_HREF = '/lien-he/';
 const CHEVRON =
   '<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -298,16 +340,8 @@ export function renderLayout({
   const canonicalUrl = absoluteUrl(canonicalPath);
   // Keep the original homepage and Audit presentation, including their motion layer.
   const originalDesign = canonicalPath === '/' || canonicalPath === '/dich-vu-geo/audit-ai-visibility/';
-  const TECH_HERO_PATHS = new Set([
-    '/dich-vu-geo/',
-    '/bang-gia-geo/',
-    '/giai-phap-theo-nganh/',
-    '/kien-thuc/',
-    '/case-study/',
-    '/lien-he/',
-  ]);
   const extraScripts =
-    TECH_HERO_PATHS.has(canonicalPath) && !scripts.includes('home-hero.js')
+    content.includes('class="hv-canvas"') && !scripts.includes('home-hero.js')
       ? `${scripts}<script src="/assets/home-hero.js" defer></script>`
       : scripts;
   const ogImageUrl = absoluteUrl(ogImage);
@@ -331,7 +365,7 @@ export function renderLayout({
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="page-type" content="service">
   <meta name="site-kind" content="other">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#071529">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <title>${escapeHtml(title)}</title>
   <meta name="description" content="${escapeHtml(description)}">
@@ -353,6 +387,7 @@ export function renderLayout({
   <link rel="stylesheet" href="/assets/px.css">
   <link rel="stylesheet" href="/assets/section-spacing.css">
   ${originalDesign ? '' : '<link rel="stylesheet" href="/assets/taste-design.css"><link rel="stylesheet" href="/assets/site-paper.css">'}
+  <link rel="stylesheet" href="/assets/geo-theme.css">
   <link rel="stylesheet" href="/assets/lead-popup.css">
   ${schemaTags}
 </head>
@@ -360,7 +395,7 @@ export function renderLayout({
   <div class="scroll-progress" aria-hidden="true"></div>
   ${renderHeader(canonicalPath)}
   <main id="main-content">
-    ${placeBreadcrumbInHero(content, renderBreadcrumb(breadcrumbs, { showOnHome: showBreadcrumbOnHome }), canonicalPath)}
+    ${placeBreadcrumbInHero(labelTableCells(applySectionTones(content)), renderBreadcrumb(breadcrumbs, { showOnHome: showBreadcrumbOnHome }), canonicalPath)}
   </main>
   ${renderFooter()}
   ${renderLeadPopup()}

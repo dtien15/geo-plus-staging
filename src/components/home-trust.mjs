@@ -14,8 +14,8 @@ const WHY = [
 
 export function renderWhyUs() {
   return `<section class="gp-section gx-why-section" id="vi-sao-chon" aria-labelledby="home-why"><div class="gp-shell">
-  <div class="gx-cmp-head"><h2 id="home-why">Vì sao chọn GEO PLUS?</h2></div>
-  <ul class="wy-grid">${WHY.map((w) => `<li class="wy-col"><div class="wy-art" aria-hidden="true">${w.svg}</div><h3>${e(w.title)}</h3><p>${e(w.text)}</p>${w.href ? `<a class="gx-link" href="${w.href}">${e(w.link)}</a>` : ''}</li>`).join('')}</ul>
+  <div class="gx-cmp-head"><h2 id="home-why">Vì sao chọn <em>GEO PLUS?</em></h2><p>Ba nguyên tắc để bạn tự kiểm tra được phần việc và kết quả, không phải tin vào lời hứa.</p></div>
+  <ul class="wy-grid">${WHY.map((w) => `<li class="wy-col"><div class="wy-art" aria-hidden="true">${w.svg}</div><h3>${e(w.title)}</h3><p>${e(w.text)}</p>${w.href ? `<a class="gx-link gx-plain" href="${w.href}">${e(w.link)}</a>` : ''}</li>`).join('')}</ul>
 </div></section>`;
 }
 
@@ -32,7 +32,7 @@ const COMPARE = [
 
 export function renderSeoGeo() {
   return `<section class="gp-section gx-cmp-section" id="seo-va-geo" aria-labelledby="home-cmp"><div class="gp-shell">
-  <div class="gx-cmp-head"><h2 id="home-cmp">SEO và GEO <em>khác nhau thế nào?</em></h2><p>SEO giúp trang web được tìm thấy trong kết quả tìm kiếm. GEO giúp thương hiệu được AI hiểu đúng và nhắc đến trong câu trả lời. Hai việc dùng chung nền tảng nội dung và kỹ thuật, nên doanh nghiệp đã làm SEO không phải bắt đầu lại từ đầu.</p></div>
+  <div class="gx-cmp-head"><h2 id="home-cmp">SEO và GEO <em>khác nhau thế nào?</em></h2><p>SEO giúp trang web được tìm thấy trong kết quả tìm kiếm. GEO giúp thương hiệu được AI hiểu đúng và nhắc đến trong câu trả lời. Hai việc dùng chung nền tảng nội dung và kỹ thuật, nên đã làm SEO thì không phải bắt đầu lại từ đầu.</p></div>
   <div class="gx-cmp-wrap"><table class="gx-cmp"><caption>So sánh SEO và GEO theo bảy tiêu chí</caption><thead><tr><th scope="col">Tiêu chí</th><th scope="col" class="is-seo">SEO</th><th scope="col" class="is-geo">GEO</th></tr></thead><tbody>${COMPARE.map(([k, a, b]) => `<tr><th scope="row">${e(k)}</th><td>${e(a)}</td><td>${e(b)}</td></tr>`).join('')}</tbody></table></div>
   <aside class="gx-cmp-note"><b>Cần biết</b><p>SEO vẫn là nền tảng của GEO: website cấu trúc kém, khó truy cập hoặc thông tin mâu thuẫn thì mọi nền tảng đều khó hiểu. GEO làm thêm phần cách doanh nghiệp được trình bày và liên kết với chuyên môn của mình.</p></aside>
   <p class="gx-cmp-more"><a class="gx-link" href="/kien-thuc/geo-co-ban/geo-la-gi/">Đọc thêm: GEO là gì?</a></p>

@@ -85,9 +85,9 @@ export function renderEcosystemHubPage() {
   const group = SILO_GROUPS.find((g) => g.id === 'giai-phap-theo-nganh');
 
   const table = `<div class="px-table-wrap"><table class="px-table">
-    <thead><tr><th scope="col">Lĩnh vực</th><th scope="col">AI cần thông tin gì</th><th scope="col">Thông tin cần làm rõ</th><th scope="col">Nên bắt đầu từ</th></tr></thead>
+    <thead><tr><th scope="col">Lĩnh vực</th><th scope="col">AI cần thông tin gì</th><th scope="col">Nên bắt đầu từ</th></tr></thead>
     <tbody>${INDUSTRY_MATRIX.map(
-      (i) => `<tr><th scope="row"><a href="${escapeHtml(i.href)}">${escapeHtml(i.name)}</a></th><td>${escapeHtml(i.aiNeed)}</td><td><code>${escapeHtml(i.aiNeed)}</code></td><td><a href="${escapeHtml(i.serviceHref)}">${escapeHtml(i.serviceLabel)}</a></td></tr>`
+      (i) => `<tr><th scope="row"><a href="${escapeHtml(i.href)}">${escapeHtml(i.name)}</a></th><td>${escapeHtml(i.aiNeed)}</td><td><a href="${escapeHtml(i.serviceHref)}">${escapeHtml(i.serviceLabel)}</a></td></tr>`
     ).join('')}</tbody>
   </table></div>`;
 

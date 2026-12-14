@@ -14,13 +14,13 @@ const SCAN_IMAGES = [
 
 export function renderHomeAiScan() {
   return `<section class="gp-section gs-section" aria-labelledby="home-ai-scan">
-<div class="gp-shell"><div class="gx-heading"><h2 id="home-ai-scan"><span class="h-line">Website đẹp với khách,</span> <span class="h-line"><em>AI đọc thấy gì?</em></span></h2><p>Khách nhìn thấy hình ảnh, màu sắc và bố cục. Công cụ AI chủ yếu đọc phần chữ trong HTML: tiêu đề, đoạn văn, bảng và dữ liệu có cấu trúc. Trang thiếu giá, điều kiện hay câu trả lời cụ thể thì AI không có gì để trích dẫn, dù giao diện đẹp đến đâu.</p></div></div>
+<div class="gp-shell"><div class="gx-heading"><h2 id="home-ai-scan"><span class="h-line">Website đẹp với khách,</span> <span class="h-line"><em>AI đọc thấy gì?</em></span></h2><p>Khách nhìn thấy hình ảnh, màu sắc và bố cục. Công cụ AI chủ yếu đọc phần chữ trong HTML: tiêu đề, đoạn văn, bảng và dữ liệu có cấu trúc. Trang thiếu giá, điều kiện hay câu trả lời cụ thể thì AI không có gì để trích, dù giao diện đẹp đến đâu.</p></div></div>
 <div class="gs-stage" data-ai-scan hidden aria-hidden="true">
 <template data-ai-scan-imgs>${SCAN_IMAGES.map(([k, alt]) => `<img data-key="${k}" src="/assets/images/industry-real-${k}.webp" alt="${alt}" width="720" height="480" loading="lazy">`).join('')}</template>
 <div class="gs-line"></div>
 <canvas class="gs-canvas"></canvas>
 <div class="gs-labels"><span>Phần chữ AI đọc được</span><span>Giao diện khách nhìn thấy</span></div>
 </div>
-<div class="gp-shell gs-foot"><a class="gx-link" href="/dich-vu-geo/audit-ai-visibility/">Kiểm tra website dưới góc nhìn của AI</a></div>
+<div class="gp-shell gs-foot"><a class="gx-link is-pri" href="/dich-vu-geo/audit-ai-visibility/">Kiểm tra website dưới góc nhìn của AI</a></div>
 </section>`;
 }

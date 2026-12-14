@@ -42,23 +42,9 @@ export function renderContactPage() {
           <h1 id="h1">Nhận <span>tư vấn</span> và báo giá dịch vụ GEO</h1>
           <p class="intro">${FORM_LIVE
             ? 'Để lại thông tin, chúng tôi sẽ liên hệ lại để trao đổi nhu cầu và gửi báo giá phù hợp với website của bạn.'
-            : 'Chúng tôi tư vấn và gửi báo giá dịch vụ GEO theo đúng website của bạn. Trang này đang là bản thử nghiệm: biểu mẫu bên cạnh mới kiểm tra thông tin bạn nhập, <b>chưa gửi đến đội ngũ</b>.'}</p>
+            : 'Chúng tôi tư vấn và gửi báo giá dịch vụ GEO theo đúng website của bạn. Trang này đang là bản thử nghiệm: biểu mẫu mới chỉ kiểm tra thông tin bạn nhập, <b>chưa gửi đến đội ngũ</b>.'}</p>
 
           <div>
-            <div class="c-prev" aria-hidden="true">
-              <div class="cp-top"><div><b>Báo cáo AI Visibility</b><small>website-cua-ban.vn · 4 nền tảng</small></div><span class="rp-badge">MẪU</span></div>
-              <div class="cp-body">
-                <div class="gauge"><span><i><b>58</b><small>/ 100</small></i></span></div>
-                <div class="cp-eng">
-                  <div>ChatGPT<i class="mk y"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></div>
-                  <div>AI Overviews<i class="mk n"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></i></div>
-                  <div>Perplexity<i class="mk y"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></div>
-                  <div>Gemini<i class="mk n"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></i></div>
-                </div>
-              </div>
-              <div class="cp-note"><i></i>Bạn nhận bản đầy đủ sau buổi audit, kèm danh sách vấn đề và lộ trình.</div>
-            </div>
-
             <h2 class="sr-only">Khi dịch vụ được tiếp nhận chính thức, các bước tiếp theo là gì?</h2>
             <ol class="next">
               <li><div><b>Trao đổi nhu cầu</b><span>Mục tiêu, ngành hàng và đối thủ bạn quan tâm.</span></div></li>

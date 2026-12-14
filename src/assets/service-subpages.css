@@ -476,59 +476,6 @@
 }
 #main-content .gp-service-sub #tim-hieu-them .au-pager-btn:disabled{opacity:.42;cursor:not-allowed}
 @keyframes auLearnIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-#main-content .gp-service-sub .pxc--thumb .pxc-art{
-  background:radial-gradient(240px 120px at 70% 20%,rgba(56,189,248,.16),transparent 70%),linear-gradient(145deg,#071830,#112d54)!important;
-  border-bottom:1px solid rgba(56,189,248,.22)!important;
-  border-radius:0!important;
-}
-#main-content .gp-service-sub .pxc--thumb .pxc-art::after{
-  background-image:linear-gradient(rgba(141,180,245,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(141,180,245,.08) 1px,transparent 1px)!important;
-}
-#main-content .gp-service-sub .pxc--thumb .pxt .t-num{fill:#ffffff!important}
-#main-content .gp-service-sub .pxc--thumb .pxt .t-track{stroke:rgba(255,255,255,.16)!important}
-#main-content .gp-service-sub .pxc--thumb .pxt .t-arc{stroke:#38bdf8!important}
-#main-content .gp-service-sub .pxc--thumb:nth-child(2) .pxt .t-arc{stroke:#fbbf24!important}
-#main-content .gp-service-sub .pxc--thumb:nth-child(3) .pxt .t-arc{stroke:#34d399!important}
-#main-content .gp-service-sub .pxc--thumb .pxt .t-card{fill:rgba(255,255,255,.08)!important;stroke:rgba(125,211,252,.35)!important}
-#main-content .gp-service-sub .pxc--thumb .pxt .t-lines rect,
-#main-content .gp-service-sub .pxc--thumb .pxt .t-code rect{fill:rgba(186,230,253,.45)!important}
-#main-content .gp-service-sub .pxc--thumb .pxt .t-lines rect:first-child,
-#main-content .gp-service-sub .pxc--thumb .pxt .t-code rect:first-child{fill:#38bdf8!important}
-#main-content .gp-service-sub .pxc--thumb .pxt .t-core{fill:#0b57d0!important}
-#main-content .gp-service-sub .pxc--thumb .pxt .t-nodes circle{fill:#071830!important;stroke:#34d399!important}
-#main-content .gp-service-sub .pxc--thumb .pxt .t-nodes circle:nth-child(2n){stroke:#fbbf24!important}
-#main-content .gp-service-sub .pxc--thumb .pxt .t-line{stroke:#34d399!important}
-#main-content .gp-service-sub .pxc--thumb .pxt .t-dots circle{fill:#071830!important;stroke:#fbbf24!important}
-
-/* Audit #quy-trinh tren nen giay vang bo */
-#main-content .tp.gp-service-sub #quy-trinh .sec-head :is(h2,p),
-#main-content .tp.gp-service-sub #quy-trinh .flow h3{color:#102333!important}
-#main-content .tp.gp-service-sub #quy-trinh .flow p{color:#3d5266!important}
-#main-content .tp.gp-service-sub #quy-trinh .flow{gap:20px!important}
-#main-content .tp.gp-service-sub #quy-trinh .flow li{
-  padding:26px 22px!important;
-  border-radius:22px!important;
-  background:#fffefa!important;
-  border:1.5px solid rgba(16,35,51,.12)!important;
-  box-shadow:0 20px 30px -24px rgba(16,35,51,.4)!important;
-}
-#main-content .tp.gp-service-sub #quy-trinh .flow::before,
-#main-content .tp.gp-service-sub #quy-trinh .flow::after,
-#main-content .tp.gp-service-sub #quy-trinh .flow li::before{display:none!important}
-#main-content .tp.gp-service-sub #quy-trinh .flow .fn{
-  color:#0b57d0!important;
-  -webkit-text-stroke:0!important;
-  font-size:44px!important;
-  line-height:1!important;
-  margin-bottom:14px!important;
-}
-#main-content .tp.gp-service-sub #quy-trinh .flow .out{
-  background:#e6f1fb!important;
-  border:1px solid rgba(11,87,208,.18)!important;
-}
-#main-content .tp.gp-service-sub #quy-trinh .flow .out small{color:#0b57d0!important}
-#main-content .tp.gp-service-sub #quy-trinh .flow .out b{color:#102333!important}
-
 /* Audit #pham-vi scope-view + .answer .stats */
 #main-content .tp.gp-service-sub .answer .stats{
   background:#e6f1fb!important;

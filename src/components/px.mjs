@@ -17,7 +17,7 @@ function btn(a, i) {
 
 /* ------------------------------------------------------------------ HERO */
 /* eyebrow khong con hien tren H1 (chi lap lai breadcrumb); giu tham so de cac trang goi khong phai sua. */
-export function pxHero({ eyebrow, title, lead, actions = [], visual = '', meta = '', nav = [], chips = [], techHero = false }) {
+export function pxHero({ eyebrow, title, lead, actions = [], visual = '', meta = '', nav = [], chips = [], techHero = true }) {
   return `
   <section class="pxh${techHero ? ' gp-tech-hero' : ''}">
     ${techHero ? '<canvas class="hv-canvas" aria-hidden="true"></canvas>' : ''}
@@ -197,14 +197,14 @@ export function pxSteps(steps) {
 }
 
 /* -------------------------------------------------- PHAM VI va KET QUA */
-export function pxScope({ doTitle = 'Chúng tôi thực hiện', doItems = [], getTitle = 'Bạn nhận được', getItems = [], note = '' }) {
+export function pxScope({ doTitle = 'Chúng tôi thực hiện', doItems = [], getTitle = 'Bạn nhận được', getItems = [], note = '', negative = false }) {
   return `<div class="pxk">
     <article class="pxk-col">
       <p class="pxk-label">${pxIcon('layers')}${e(doTitle)}</p>
       <ul>${doItems.map((x) => `<li>${e(x)}</li>`).join('')}</ul>
     </article>
-    <article class="pxk-col pxk-col--get">
-      <p class="pxk-label">${pxIcon('spark')}${e(getTitle)}</p>
+    <article class="pxk-col ${negative ? 'pxk-col--no' : 'pxk-col--get'}">
+      <p class="pxk-label">${pxIcon(negative ? 'shield' : 'spark')}${e(getTitle)}</p>
       <ul>${getItems.map((x) => `<li>${e(x)}</li>`).join('')}</ul>
       ${note ? `<p class="pxk-note">${e(note)}</p>` : ''}
     </article>

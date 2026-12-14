@@ -2,6 +2,7 @@ import { SITE, GEO_SERVICES, LIVE_ROUTES } from '../data/site.mjs';
 import { PRICING_PACKAGES, SPECIALIZED_SERVICE_PRICING, PRICING_APPROVED, pending, priceOf, unitOf } from '../data/pricing.mjs';
 import { SERVICE_CONTENT, SERVICE_FIT } from '../data/page-content.mjs';
 import { ARTICLES } from '../data/articles.mjs';
+import { LEAD_ENDPOINT } from '../data/deployment.mjs';
 import { renderLayout, escapeHtml, absoluteUrl, buildFaqSchema } from '../components/layout.mjs';
 import { hasServiceHeroVisual, renderServiceHeroVisual } from '../components/service-hero-visuals.mjs';
 import {
@@ -103,7 +104,7 @@ export function renderServiceDetailPage(service) {
       });
 
   const content = `<div class="px gp-service-sub">
-    ${hero.replace('<section class="pxh">', '<section class="pxh"><canvas class="hv-canvas" aria-hidden="true"></canvas>')}
+    ${hero}
     ${pxAnswer({ question: c.question, answer: c.answer, facts: c.facts })}
 
     ${pxSection({
@@ -210,7 +211,6 @@ export function renderAboutPage() {
     'Không mua bán backlink hay đánh giá',
     'Không viết đánh giá, lời chứng thực giả',
     'Không cam kết "top 1" hay "chắc chắn được AI nhắc tên"',
-    'Bàn giao quyền quản lý tài khoản và dữ liệu theo thỏa thuận',
   ];
   const services = GEO_SERVICES.slice(0, 6).map((s) => ({ thumb: s.slug, tag: s.priorityTag, title: s.name, text: s.shortDesc, href: s.href, more: `Xem ${s.name}` }));
 
@@ -242,16 +242,17 @@ export function renderAboutPage() {
       inner: `${pxHead({ eyebrow: 'Cam kết', title: 'Điều chúng tôi làm và không làm', lead: 'GEO là việc dài hạn. Cách làm minh bạch giúp doanh nghiệp đánh giá đúng hiệu quả.' })}
       ${pxScope({
         doTitle: 'Chúng tôi làm',
-        doItems: ['Đo hiện trạng trước khi đề xuất', 'Ghi rõ phạm vi, thời gian và tài liệu bàn giao', 'Báo cáo bằng cùng một bộ câu hỏi giữa các kỳ', 'Giải thích giới hạn của từng phương pháp'],
+        doItems: ['Đo hiện trạng trước khi đề xuất', 'Ghi rõ phạm vi, thời gian và tài liệu bàn giao', 'Báo cáo bằng cùng một bộ câu hỏi giữa các kỳ', 'Bàn giao quyền quản lý tài khoản và dữ liệu theo thỏa thuận'],
         getTitle: 'Chúng tôi không làm',
         getItems: notDo,
+        negative: true,
       })}`,
     })}
 
     ${pxSection({
       tone: 'soft',
       inner: `${pxHead({ eyebrow: 'Dịch vụ', title: 'GEO PLUS làm <em>những việc gì?</em>', lead: 'Bắt đầu bằng Audit AI Visibility hoặc chọn đúng hạng mục đang là vấn đề cần xử lý.' })}
-      ${pxCards(services, { cols: 3 })}`,
+      ${pxCards(services, { cols: 2 })}`,
     })}
 
     ${pxCta({
@@ -292,7 +293,9 @@ export function renderPolicyPage() {
     ['Bảo mật thông tin và dữ liệu website', 'Thông tin liên hệ, tên miền, dữ liệu kỹ thuật và báo cáo Audit AI Visibility của khách hàng chỉ dùng cho mục đích tư vấn và triển khai dự án, không chia sẻ cho bên thứ ba khi chưa có sự đồng ý bằng văn bản.'],
     ['Quyền sở hữu nội dung và tài sản kỹ thuật', 'Bài viết, tệp llms.txt, mã schema JSON-LD, bộ câu hỏi đo lường và tài liệu hướng dẫn thuộc quyền sở hữu của doanh nghiệp khách hàng sau khi bàn giao.'],
     ['Minh bạch trong báo cáo', 'Câu trả lời của công cụ AI thay đổi theo thời điểm và ngữ cảnh. Chúng tôi báo cáo dựa trên bộ câu hỏi cố định, ghi rõ phương pháp và giới hạn, không dùng số liệu giả lập.'],
-    ['Biểu mẫu trên website', 'Biểu mẫu tư vấn hiện ở chế độ xem trước và chưa gửi dữ liệu đi. Khi biểu mẫu được kết nối chính thức, trang này sẽ cập nhật cách lưu trữ và thời gian giữ dữ liệu.'],
+    ['Biểu mẫu trên website', LEAD_ENDPOINT
+      ? `Thông tin bạn gửi qua biểu mẫu được chuyển đến hệ thống quản lý khách hàng của ${SITE.brandName} để đội ngũ liên hệ tư vấn. Bạn có thể yêu cầu xem, sửa hoặc xóa thông tin đã gửi qua trang liên hệ.`
+      : 'Biểu mẫu tư vấn hiện ở chế độ xem trước và chưa gửi dữ liệu đi. Khi biểu mẫu được kết nối chính thức, trang này sẽ cập nhật cách lưu trữ và thời gian giữ dữ liệu.'],
   ];
 
   const body = sections
@@ -305,10 +308,15 @@ export function renderPolicyPage() {
       title: 'Chính sách bảo mật và <em>nguyên tắc triển khai</em>',
       lead: `Cách ${SITE.brandName} bảo vệ dữ liệu khách hàng, quy định quyền sở hữu tài sản số và tiêu chuẩn báo cáo khi triển khai dịch vụ GEO.`,
       actions: [{ label: 'Liên hệ khi cần giải đáp', href: '/lien-he/' }],
-      nav: sections.map(([t], i) => ({ label: t, href: `#muc-${i + 1}` })),
     })}
     ${pxSection({
-      inner: pxProse(`<p class="px-byline">Cập nhật lần cuối: ${UPDATED_VI}</p>${body}<p>Có câu hỏi về chính sách? <a href="/lien-he/">Liên hệ đội ngũ ${escapeHtml(SITE.brandName)}</a> hoặc xem <a href="/ve-chung-toi/">nguyên tắc làm việc của chúng tôi</a>.</p>`),
+      inner: `<div class="pxart">
+        <aside class="pxart-toc" aria-label="Mục lục chính sách">
+          <p class="pxart-toc__title">Nội dung</p>
+          <ol>${sections.map(([t], i) => `<li><a href="#muc-${i + 1}">${escapeHtml(t)}</a></li>`).join('')}</ol>
+        </aside>
+        <div class="pxart-body">${pxProse(`<p class="px-byline">Cập nhật lần cuối: ${UPDATED_VI}</p>${body}<p>Có câu hỏi về chính sách? <a href="/lien-he/">Liên hệ đội ngũ ${escapeHtml(SITE.brandName)}</a> hoặc xem <a href="/ve-chung-toi/">nguyên tắc làm việc của chúng tôi</a>.</p>`)}</div>
+      </div>`,
     })}
   </div>`;
 
