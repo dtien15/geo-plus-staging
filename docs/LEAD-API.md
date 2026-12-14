@@ -1,7 +1,7 @@
-# API nhận lead cho CRM (hợp đồng với form `/lien-he/`)
+# API nhận lead cho CRM (hợp đồng với form `/lien-he/` và popup tư vấn)
 
 Website (tĩnh, GitHub Pages) gọi trực tiếp API này từ trình duyệt. Bật bằng biến build `LEAD_ENDPOINT`;
-để trống thì form chỉ là bản thử nghiệm và không gửi gì.
+để trống thì form và popup chỉ là bản thử nghiệm và không gửi gì.
 
 ```
 LEAD_ENDPOINT=https://crm.example.com/api/leads npm run build
@@ -16,7 +16,8 @@ LEAD_ENDPOINT=https://crm.example.com/api/leads npm run build
 | `phone` | string | một trong `phone`/`email` | dạng người nhập (`0901 234 567`, `+84…`); CRM tự chuẩn hóa |
 | `email` | string | một trong `phone`/`email` | |
 | `website` | string | không | có thể rỗng (khách chưa có website) |
-| `source` | string | có | hiện là `website-lien-he` |
+| `source` | string | có | `website-lien-he` (form Liên hệ) hoặc `website-popup` (popup tư vấn) |
+| `need` | string | không | chỉ popup gửi: dịch vụ suy ra từ trang khách đang xem; CRM hiện chưa lưu trường này |
 | `page_url` | string | có | URL trang gửi form |
 | `submitted_at` | string | có | ISO 8601, giờ trình duyệt |
 

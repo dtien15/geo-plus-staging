@@ -248,17 +248,15 @@
     }
 
     const ctx = syncPageContext();
+    // Tên trường theo docs/LEAD-API.md (cùng API với form /lien-he/).
     const payload = {
-      brand: 'GEO PLUS',
       name: nameInput.value.trim(),
       website: websiteInput.value.trim(),
       email: emailInput.value.trim(),
+      source: 'website-popup',
       need: ctx.detectedService,
-      pageUrl: ctx.pageUrl,
-      pagePath: ctx.pagePath,
-      pageTitle: ctx.pageTitle,
-      detectedService: ctx.detectedService,
-      submittedAt: new Date().toISOString(),
+      page_url: ctx.pageUrl,
+      submitted_at: new Date().toISOString(),
     };
 
     if (isFormLive) {
@@ -292,7 +290,7 @@
     snoozeAfterSubmit(SEVEN_DAYS_MS);
     renderResult(
       true,
-      `<strong>Thông tin hợp lệ (chế độ thử nghiệm chưa có webhook)</strong>Nhu cầu tại trang này: <b>${escapeText(payload.detectedService)}</b><br>Dữ liệu thông báo Sales sẽ đính kèm đúng link trang khách đứng:<code>${escapeText(payload.pageUrl)}</code>`
+      `<strong>Thông tin hợp lệ (bản thử nghiệm, chưa gửi đi)</strong>Nhu cầu tại trang này: <b>${escapeText(payload.need)}</b><br>Dữ liệu thông báo Sales sẽ đính kèm đúng link trang khách đứng:<code>${escapeText(payload.page_url)}</code>`
     );
   });
 

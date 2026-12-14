@@ -1,5 +1,5 @@
 import { SITE } from '../data/site.mjs';
-import { BASE_PATH } from '../data/deployment.mjs';
+import { BASE_PATH, LEAD_ENDPOINT } from '../data/deployment.mjs';
 
 const escapeAttr = (value = '') =>
   String(value)
@@ -14,7 +14,7 @@ const escapeAttr = (value = '') =>
  * Tự động ghi nhận link trang hiện tại & nhu cầu dịch vụ để gửi kèm về đội Sales khi có endpoint.
  */
 export function renderLeadPopup() {
-  const endpoint = SITE.leadWebhook || '';
+  const endpoint = LEAD_ENDPOINT; // cung API CRM voi form /lien-he/ (docs/LEAD-API.md)
   const isLive = Boolean(endpoint);
   const brand = escapeAttr(SITE.brandName);
 
