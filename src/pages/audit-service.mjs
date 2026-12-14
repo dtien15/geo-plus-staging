@@ -1,8 +1,7 @@
 import { SITE, GEO_SERVICES, isLiveHref } from '../data/site.mjs';
 import { renderLayout, escapeHtml, absoluteUrl, buildFaqSchema } from '../components/layout.mjs';
 import { ARTICLES } from '../data/articles.mjs';
-import { renderArticleCards } from './knowledge.mjs';
-import { pxSection, pxHead, pxFaq, pxCta } from '../components/px.mjs';
+import { pxSection, pxHead, pxFaq, pxCta, pxLearnArticles, pickServiceLearnArticles } from '../components/px.mjs';
 import { TIEN_SPRITE, TIEN_MOTION_SCRIPTS, AUDIT_SCENES, renderEngineDock, renderHeroSim } from './tien-assets.mjs';
 
 /* Trang /dich-vu-geo/audit-ai-visibility/ (phan cua Tien).
@@ -61,15 +60,14 @@ const SCOPE_ITEMS = [
 export function renderAuditServicePage() {
   const auditService = AUDIT_SERVICE;
   const priceLive = isLiveHref(AUDIT_PRICE_HREF);
-  // Phan "Đọc thêm" chi hien khi it nhat mot bai huong dan da co trang
-  // Phan "Đọc thêm": chi bai cluster da phat hanh cua dich vu Audit (dung chung the bai viet)
-  const learnArticles = ARTICLES.filter((a) => (AUDIT_SERVICE.clusters || []).some((cl) => cl.href === a.href) && isLiveHref(a.href));
+  // Phan "Đọc thêm": uu tien bai cluster cua Audit truoc, sau do bo sung cac bai GEO da phat hanh de ho tro phan trang
+  const learnArticles = pickServiceLearnArticles(AUDIT_SERVICE, ARTICLES, isLiveHref);
   const showLearn = learnArticles.length > 0;
   const priceBandText = priceLive
     ? `Phụ thuộc quy mô website và số thị trường cần kiểm tra. Xem <a href="${AUDIT_PRICE_HREF}">bảng giá audit AI visibility</a> hoặc để lại thông tin để nhận báo giá riêng.`
     : 'Phụ thuộc quy mô website và số thị trường cần kiểm tra. Để lại thông tin, chúng tôi gửi báo giá riêng cho website của bạn.';
 
-  const content = `<div class="tp">
+  const content = `<div class="tp gp-service-sub gp-audit-detail">
 ${TIEN_SPRITE}
 
 
@@ -362,7 +360,7 @@ ${TIEN_SPRITE}
   <!-- ============ FAQ, doc them, CTA: khoi dung chung (px) ============ -->
   <div class="px px-embed">
   ${pxSection({ id: 'cau-hoi', inner: `${pxFaq(AUDIT_FAQS, { title: 'Những điều khách hay hỏi trước khi audit', lead: 'Các câu hỏi giúp bạn hiểu phạm vi trước khi yêu cầu tư vấn.', ask: 'Đặt câu hỏi cho đội ngũ' })}<p class="px-byline">Đơn vị chịu trách nhiệm nội dung: đội ngũ ${escapeHtml(brand)} · Cập nhật <time datetime="2026-12-08">08/12/2026</time> · <a href="/dich-vu-geo/">Xem tất cả dịch vụ GEO</a></p>` })}
-  ${showLearn ? pxSection({ id: 'tim-hieu-them', tone: 'soft', inner: `${pxHead({ eyebrow: 'Đọc thêm', title: 'Đọc thêm <em>trước khi audit</em>', lead: 'Các bài viết giúp bạn hiểu rõ hơn trước khi quyết định audit.' })}${renderArticleCards(learnArticles, { cols: learnArticles.length >= 3 ? 3 : 2 })}` }) : ''}
+  ${showLearn ? pxSection({ id: 'tim-hieu-them', tone: 'soft', inner: `${pxHead({ eyebrow: 'Đọc thêm', title: 'Đọc thêm <em>trước khi audit</em>', lead: 'Các bài viết giúp bạn hiểu rõ hơn trước khi quyết định audit.' })}${pxLearnArticles(learnArticles, { label: 'Phân trang bài viết trước khi audit' })}` }) : ''}
   ${pxCta({
     eyebrow: 'Tư vấn và báo giá',
     title: 'Biết thương hiệu của bạn đang đứng ở đâu <em>trong câu trả lời của AI</em>',
@@ -409,6 +407,7 @@ ${TIEN_SPRITE}
       { label: 'Audit AI Visibility', href: '/dich-vu-geo/audit-ai-visibility/' },
     ],
     schemas: [serviceSchema, buildFaqSchema(AUDIT_FAQS)],
+    head: '<link rel="stylesheet" href="/assets/service-subpages.css">',
     scripts: TIEN_MOTION_SCRIPTS,
     content,
   });

@@ -19,7 +19,7 @@
   /* ---------- 1. Nền hero: mạng nút tri thức (canvas 2D, rất nhẹ) ---------- */
   (function network() {
     var cv = $('#hero-canvas'); if (editorial || !cv || !cv.getContext) return;
-    var ctx = cv.getContext('2d'), pts = [], w = 0, h = 0, raf = 0, running = false;
+    var ctx = cv.getContext('2d'), dark = !!$('.gp-audit-detail'), pts = [], w = 0, h = 0, raf = 0, running = false;
     function size() {
       var dpr = Math.min(window.devicePixelRatio || 1, 2), r = cv.getBoundingClientRect();
       w = r.width; h = r.height; cv.width = w * dpr; cv.height = h * dpr;
@@ -28,9 +28,13 @@
       pts = [];
       for (var i = 0; i < n; i++) {
         var hot = i % 9 === 0, blue = !hot && i % 5 === 0;
+        var col = dark
+          ? (hot ? '56,189,248' : blue ? '52,211,153' : '141,180,245')
+          : (hot ? '11,87,208' : blue ? '20,160,130' : '15,34,48');
+        var alpha = dark ? (hot ? 0.95 : 0.45) : (hot ? 0.9 : 0.35);
         pts.push({ x: Math.random() * w, y: Math.random() * h,
           vx: reduce ? 0 : (Math.random() - 0.5) * 0.28, vy: reduce ? 0 : (Math.random() - 0.5) * 0.28,
-          r: hot ? 3.4 : 1.8, c: hot ? '11,87,208' : blue ? '20,160,130' : '15,34,48', a: hot ? 0.9 : 0.35, ph: Math.random() * 6 });
+          r: hot ? 3.4 : 1.8, c: col, a: alpha, ph: Math.random() * 6 });
       }
       draw(0);
     }
@@ -47,7 +51,9 @@
         a = pts[i]; b = pts[j]; dx = a.x - b.x; dy = a.y - b.y; d = Math.sqrt(dx * dx + dy * dy);
         if (d < max) {
           var hot = a.r > 3 || b.r > 3;
-          ctx.strokeStyle = hot ? 'rgba(11,87,208,' + (1 - d / max) * 0.32 + ')' : 'rgba(15,34,48,' + (1 - d / max) * 0.14 + ')';
+          ctx.strokeStyle = dark
+            ? (hot ? 'rgba(56,189,248,' + (1 - d / max) * 0.38 + ')' : 'rgba(141,180,245,' + (1 - d / max) * 0.18 + ')')
+            : (hot ? 'rgba(11,87,208,' + (1 - d / max) * 0.32 + ')' : 'rgba(15,34,48,' + (1 - d / max) * 0.14 + ')');
           ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
         }
       }
@@ -55,7 +61,7 @@
         a = pts[i];
         if (a.r > 3) {
           var pulse = (Math.sin(t / 600 + a.ph) + 1) / 2;
-          ctx.fillStyle = 'rgba(11,87,208,' + 0.14 * pulse + ')';
+          ctx.fillStyle = (dark ? 'rgba(56,189,248,' : 'rgba(11,87,208,') + 0.18 * pulse + ')';
           ctx.beginPath(); ctx.arc(a.x, a.y, a.r + 6 * pulse, 0, 7); ctx.fill();
         }
         ctx.fillStyle = 'rgba(' + a.c + ',' + a.a + ')';

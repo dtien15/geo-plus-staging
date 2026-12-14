@@ -142,6 +142,7 @@ export function renderPricingHubPage() {
 
   const top = `<div class="px">
     ${pxHero({
+      techHero: true,
       eyebrow: 'Bảng giá GEO',
       title: pending('Bảng giá dịch vụ GEO <em>minh bạch</em>', 'Bảng giá dịch vụ GEO <em>theo website</em>'),
       lead: pending(

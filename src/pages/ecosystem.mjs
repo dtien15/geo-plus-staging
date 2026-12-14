@@ -93,6 +93,7 @@ export function renderEcosystemHubPage() {
 
   const content = `<div class="px">
     ${pxHero({
+      techHero: true,
       eyebrow: 'GEO theo ngành',
       title: 'Mỗi ngành, <em>khách hỏi AI một kiểu</em>',
       lead: 'Mỗi ngành có cách khách hàng đặt câu hỏi cho AI và tiêu chuẩn tin cậy khác nhau. Chọn lĩnh vực của bạn để xem AI cần thông tin gì và nên ưu tiên hạng mục nào.',

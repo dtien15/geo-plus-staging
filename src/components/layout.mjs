@@ -1,7 +1,8 @@
 import { SITE, SILO_GROUPS as ALL_SILO_GROUPS, SUPPORT_PAGES as ALL_SUPPORT_PAGES, TOOLS_NAV, isLiveHref } from '../data/site.mjs';
-import { TIEN_HEAD, LOGO_SVG } from '../pages/tien-assets.mjs';
+import { LOGO_SVG, TIEN_HEAD } from '../pages/tien-assets.mjs';
 import { ROBOTS_META } from '../data/deployment.mjs';
 import { ICONS } from '../data/icons.mjs';
+import { renderLeadPopup } from './lead-popup.mjs';
 
 // Menu va footer hien du 6 nhom; trang chua phat hanh hien ten binh thuong, khong dan toi trang 404.
 
@@ -283,6 +284,18 @@ export function renderLayout({
   const canonicalUrl = absoluteUrl(canonicalPath);
   // Keep the original homepage and Audit presentation, including their motion layer.
   const originalDesign = canonicalPath === '/' || canonicalPath === '/dich-vu-geo/audit-ai-visibility/';
+  const TECH_HERO_PATHS = new Set([
+    '/dich-vu-geo/',
+    '/bang-gia-geo/',
+    '/giai-phap-theo-nganh/',
+    '/kien-thuc/',
+    '/case-study/',
+    '/lien-he/',
+  ]);
+  const extraScripts =
+    TECH_HERO_PATHS.has(canonicalPath) && !scripts.includes('home-hero.js')
+      ? `${scripts}<script src="/assets/home-hero.js" defer></script>`
+      : scripts;
   const ogImageUrl = absoluteUrl(ogImage);
   const breadcrumbSchema = buildBreadcrumbSchema(breadcrumbs);
   const allSchemas = [
@@ -325,7 +338,8 @@ export function renderLayout({
   <link rel="stylesheet" href="/assets/premium.css">
   <link rel="stylesheet" href="/assets/px.css">
   <link rel="stylesheet" href="/assets/section-spacing.css">
-  ${originalDesign ? '' : '<link rel="stylesheet" href="/assets/taste-design.css">'}
+  ${originalDesign ? '' : '<link rel="stylesheet" href="/assets/taste-design.css"><link rel="stylesheet" href="/assets/site-paper.css">'}
+  <link rel="stylesheet" href="/assets/lead-popup.css">
   ${schemaTags}
 </head>
 <body${originalDesign ? '' : ' class="geo-editorial"'} data-page="${canonicalPath === '/' ? 'home' : canonicalPath.split('/').filter(Boolean)[0]}">
@@ -336,9 +350,11 @@ export function renderLayout({
     ${content}
   </main>
   ${renderFooter()}
+  ${renderLeadPopup()}
   <script src="/assets/main.js" defer></script>
-  <script src="/assets/tien/site.js" defer></script>${scripts}
+  <script src="/assets/tien/site.js" defer></script>${extraScripts}
   ${originalDesign ? '<script src="/assets/premium.js" defer></script><script src="/assets/px-motion.js" defer></script>' : '<script src="/assets/taste-design.js" defer></script><script src="/assets/px-motion.js" defer></script>'}
+  <script src="/assets/lead-popup.js" defer></script>
 </body>
 </html>
 `;

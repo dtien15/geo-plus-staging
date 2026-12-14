@@ -1,7 +1,7 @@
 import { SITE, SILO_GROUPS } from '../data/site.mjs';
 import { ARTICLES } from '../data/articles.mjs';
 import { renderLayout, escapeHtml, absoluteUrl, buildFaqSchema } from '../components/layout.mjs';
-import { pxHero, pxVisual, pxAnswer, pxHead, pxSection, pxCards, pxFaq, pxCta, PX_ARROW } from '../components/px.mjs';
+import { pxHero, pxVisual, pxAnswer, pxHead, pxSection, pxCards, pxFaq, pxCta, pxLearnArticles } from '../components/px.mjs';
 
 const KNOWLEDGE_CATEGORIES = [
   { href: '/kien-thuc/geo-co-ban/', icon: 'spark', title: 'GEO cơ bản', desc: 'Khái niệm bằng ví dụ: GEO khác gì tối ưu tìm kiếm, khách hàng được lợi gì và nên hỏi nhà cung cấp điều nào.' },
@@ -12,21 +12,9 @@ const KNOWLEDGE_CATEGORIES = [
 
 const STYLE = '';
 
-/* The bai viet co anh (dung chung cho hub va danh muc). */
-export function renderArticleCards(list, { cols = 2 } = {}) {
-  return `<div class="pxc-grid cols-${cols}">${list
-    .map(
-      (a) => `<article class="pxc pxc--media">
-      <a class="pxc-thumb" href="${escapeHtml(a.href)}" tabindex="-1" aria-hidden="true"><img src="${escapeHtml(a.image)}" alt="${escapeHtml(a.imageAlt)}" width="640" height="360" loading="lazy"></a>
-      <div class="pxc-body">
-        <div class="pxc-top"><span class="pxc-tag">${escapeHtml(a.category)}</span><span class="pxc-meta">${escapeHtml(a.readTime)}</span></div>
-        <h3><a href="${escapeHtml(a.href)}">${escapeHtml(a.title)}</a></h3>
-        <p>${escapeHtml(a.excerpt)}</p>
-        <a class="pxc-more" href="${escapeHtml(a.href)}">Đọc: ${escapeHtml(a.title)} ${PX_ARROW}</a>
-      </div>
-    </article>`
-    )
-    .join('')}</div>`;
+/* The bai viet co anh (dung chung cho Kien thuc va bai viet lien quan: 3 cot gon + phan trang). */
+export function renderArticleCards(list, { label = 'Phân trang bài viết Kiến thức GEO' } = {}) {
+  return pxLearnArticles(list, { label });
 }
 
 const CAT_NAV = KNOWLEDGE_CATEGORIES.map((c) => ({ label: c.title, href: c.href }));
@@ -93,6 +81,7 @@ export function renderKnowledgeHubPage() {
 
   const content = `<div class="px">
     ${pxHero({
+      techHero: true,
       eyebrow: 'Kiến thức GEO',
       title: 'Thư viện kiến thức <em>GEO & AI Search</em>',
       lead: 'Giải thích rõ ràng, có ví dụ và các bước làm được ngay: từ GEO là gì, AI chọn nguồn thế nào, đến cách tự kiểm tra website của bạn.',

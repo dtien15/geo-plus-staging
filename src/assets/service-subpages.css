@@ -1,0 +1,750 @@
+/* Styles dong bo cho 4 trang con trong /dich-vu-geo/
+   (audit-ai-visibility, goi-geo-tron-goi, toi-uu-noi-dung-cho-ai, schema-entity).
+   Hero Technology Canvas toi giong Trang chu -> cac section giay xen ke -> icon da sac cong nghe -> FAQ net dut -> CTA the giay. */
+
+.gp-service-sub{
+  --paper:#f3f2ea;
+  --ink:#102333;
+  --hs-ink:#102333;
+  --hs-blue:#0b57d0;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .25  0 0 0 0 .22  0 0 0 0 .15  0 0 0 .17 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url%28%23n%29'/%3E%3C/svg%3E");
+  color:#102333;
+  font-family:"Be Vietnam Pro","Segoe UI",system-ui,sans-serif;
+}
+
+/* =====================================================================
+   1. HERO: DARK TECHNOLOGY CANVAS (giong Trang chu)
+   ===================================================================== */
+#main-content .gp-service-sub :is(section.pxh,section.thero){
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  color:#f1f6fd;
+  background-color:#071529!important;
+  background-image:
+    radial-gradient(ellipse 68% 64% at 78% 34%,rgba(11,87,208,.42),transparent 66%),
+    radial-gradient(ellipse 52% 54% at 14% 82%,rgba(56,189,248,.18),transparent 62%),
+    linear-gradient(to right,rgba(141,180,245,.075) 1px,transparent 1px),
+    linear-gradient(to bottom,rgba(141,180,245,.06) 1px,transparent 1px),
+    linear-gradient(135deg,#051122 0%,#0a1c38 52%,#07162c 100%)!important;
+  background-size:100% 100%,100% 100%,84px 84px,84px 84px,100% 100%!important;
+  border:0!important;
+  border-bottom:1px solid rgba(141,180,245,.22)!important;
+}
+#main-content .gp-service-sub :is(section.pxh,section.thero)::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 720' preserveAspectRatio='xMidYMid slice'%3E%3Cg stroke='%238db4f5' stroke-opacity='.18' stroke-width='1' fill='none'%3E%3Cpath d='M-20 88 L110 42 L240 112 L380 54 L520 132 L110 42 M110 42 L180 198 L240 112 M180 198 L45 230 L-20 88'/%3E%3Cpath d='M920 40 L1080 96 L1220 34 L1380 118 L1460 52 M1080 96 L1160 220 L1220 34'/%3E%3Ccircle cx='780' cy='360' r='260' stroke='%2338bdf8' stroke-opacity='.09' stroke-dasharray='4 8'/%3E%3C/g%3E%3Cg fill='%237dd3fc' fill-opacity='.5'%3E%3Ccircle cx='110' cy='42' r='2.5'/%3E%3Ccircle cx='240' cy='112' r='2'/%3E%3Ccircle cx='380' cy='54' r='2.5'/%3E%3Ccircle cx='1080' cy='96' r='2.5'/%3E%3Ccircle cx='1380' cy='118' r='2.5'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:cover;
+  background-position:center;
+  opacity:.75;
+  -webkit-mask-image:none;
+  mask-image:none;
+}
+#main-content .gp-service-sub :is(section.pxh,section.thero):has(.hv-canvas.is-ready)::before{opacity:.18}
+#main-content .gp-service-sub .hv-canvas,
+#main-content .gp-service-sub .hero-canvas{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:0;
+  pointer-events:none;
+  display:block;
+  -webkit-mask-image:none;
+  mask-image:none;
+}
+#main-content .gp-service-sub :is(.pxh-grid,.pxh-nav,.thero .wrap){position:relative;z-index:2}
+
+/* Chu va nut tren nen Hero toi */
+#main-content .gp-service-sub :is(.pxh h1,.thero h1){color:#ffffff!important}
+#main-content .gp-service-sub :is(.pxh h1 em,.thero h1 .hl){
+  color:#93c5fd!important;
+  -webkit-text-fill-color:#93c5fd!important;
+  background:none!important;
+}
+#main-content .gp-service-sub .thero h1 .hl path{stroke:rgba(56,189,248,.65)}
+#main-content .gp-service-sub :is(.pxh-lead,.thero .sub){color:rgba(226,238,252,.86)!important}
+#main-content .gp-service-sub .pxh-chips li{
+  background:rgba(255,255,255,.09);
+  border:1px solid rgba(141,180,245,.34);
+  color:#f1f6fd;
+  box-shadow:none;
+}
+#main-content .gp-service-sub .pxh-nav{border-top:1px solid rgba(141,180,245,.22)}
+#main-content .gp-service-sub .pxh-nav a{color:#dbeafe}
+#main-content .gp-service-sub .pxh-nav a:hover{color:#7dd3fc}
+#main-content .gp-service-sub .pxh-nav a::after{background:#38bdf8}
+
+/* Engine dock tren Audit Hero */
+#main-content .gp-service-sub .engines .lbl{color:#b4c8e0}
+#main-content .gp-service-sub .engines .pill{
+  background:rgba(255,255,255,.09);
+  border:1px solid rgba(141,180,245,.34);
+  color:#f1f6fd;
+  box-shadow:none;
+}
+#main-content .gp-service-sub .engines .pill.live{
+  background:rgba(255,255,255,.15);
+  border-color:#38bdf8;
+  box-shadow:0 8px 22px -10px rgba(56,189,248,.55);
+}
+#main-content .gp-service-sub .engines .pill .g{
+  background:#071830;
+  border-color:rgba(141,180,245,.3);
+}
+#main-content .gp-service-sub .engines .ai-logo--chatgpt path{fill:#ffffff}
+
+/* Nut tren Hero toi: giong 100% nut mau Trang chu (trang, vien #102333, cham xanh #0b57d0, bong 3px 4px 0) */
+#main-content .gp-service-sub :is(.pxh .pxb--pri,.pxh .pxb--ghost,.thero .tbtn){
+  position:relative!important;
+  overflow:visible!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:10px!important;
+  width:auto!important;
+  height:auto!important;
+  min-height:48px!important;
+  padding:0 26px!important;
+  margin:0!important;
+  border-radius:99px!important;
+  background:#fff!important;
+  color:#102333!important;
+  border:1.5px solid #102333!important;
+  box-shadow:3px 4px 0 #7dd3fc!important;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif!important;
+  font-weight:800!important;
+  font-size:14px!important;
+  line-height:1!important;
+  letter-spacing:.02em!important;
+  text-transform:uppercase!important;
+  text-decoration:none!important;
+  transform:none!important;
+  transition:transform .18s,box-shadow .18s,background .18s!important;
+}
+#main-content .gp-service-sub :is(.pxh .pxb--pri,.pxh .pxb--ghost,.thero .tbtn)::before,
+#main-content .gp-service-sub :is(.pxh .pxb--pri,.pxh .pxb--ghost,.thero .tbtn):is(:hover,:focus-visible)::before{
+  content:""!important;
+  position:static!important;
+  inset:auto!important;
+  top:auto!important;
+  left:auto!important;
+  right:auto!important;
+  bottom:auto!important;
+  z-index:auto!important;
+  display:block!important;
+  width:8px!important;
+  height:8px!important;
+  border-radius:50%!important;
+  background:#0b57d0!important;
+  transform:none!important;
+  translate:none!important;
+  transition:none!important;
+  margin:0!important;
+  flex:none!important;
+}
+#main-content .gp-service-sub :is(.pxh .pxb--pri,.pxh .pxb--ghost,.thero .tbtn)::after,
+#main-content .gp-service-sub :is(.pxh .pxb--pri,.pxh .pxb--ghost,.thero .tbtn):is(:hover,:focus-visible)::after{
+  display:none!important;
+  content:none!important;
+  background:none!important;
+  background-image:none!important;
+}
+#main-content .gp-service-sub :is(.pxh .pxb--pri,.pxh .pxb--ghost,.thero .tbtn) svg{display:none!important}
+#main-content .gp-service-sub :is(.pxh .pxb--pri,.pxh .pxb--ghost,.thero .tbtn):is(:hover,:focus-visible){
+  background:#fff!important;
+  color:#102333!important;
+  transform:translate(3px,4px)!important;
+  box-shadow:0 0 0 #7dd3fc!important;
+}
+#main-content .gp-service-sub :is(.hero-actions,.px-actions,.acts){gap:14px 16px!important;padding-bottom:4px}
+
+/* Khung minh hoa ben phai Hero tren nen toi */
+#main-content .gp-service-sub .svh-back,
+#main-content .gp-service-sub .viz::before{
+  background:linear-gradient(155deg,rgba(13,34,66,.88),rgba(8,24,48,.72))!important;
+  border:1px solid rgba(56,189,248,.28)!important;
+  box-shadow:0 28px 60px -22px rgba(2,8,23,.85)!important;
+}
+#main-content .gp-service-sub :is(.svh-win,.svh-float,.pxv,.sim,.fc){
+  border-color:rgba(141,180,245,.34)!important;
+  box-shadow:0 26px 56px -22px rgba(2,8,23,.85),0 0 36px -14px rgba(11,87,208,.45)!important;
+}
+
+/* =====================================================================
+   2. NEN GIAY XEN KE & DUONG NET THANG (cac section duoi Hero)
+   ===================================================================== */
+#main-content .gp-service-sub>section:not(.pxh):not(.thero),
+#main-content .gp-service-sub>.px-embed>.px-sec:not(.px-sec--cta){
+  position:relative;
+  background-color:var(--paper)!important;
+  background-image:var(--grain)!important;
+  background-size:160px 160px!important;
+  border:0!important;
+  border-bottom:1px solid rgba(16,35,51,.08)!important;
+  padding-block:68px!important;
+}
+#main-content .gp-service-sub>section:not(.pxh):not(.thero)::before,
+#main-content .gp-service-sub>.px-embed>.px-sec:not(.px-sec--cta)::before{
+  content:"";
+  position:absolute;
+  left:max(18px,calc(50% - 600px));
+  top:26px;
+  width:24px;
+  height:24px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cg stroke='%23102333' stroke-width='2.2' stroke-linecap='round' fill='none' opacity='.7'%3E%3Cpath d='M14 4 V11 M14 17 V24 M4 14 H11 M17 14 H24'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;
+  pointer-events:none;
+  opacity:.7;
+  transform:none!important;
+  translate:none!important;
+  display:block!important;
+  mask-image:none!important;
+  -webkit-mask-image:none!important;
+}
+
+/* Xen ke mau giay cho cac section 3 trang .px */
+#main-content .px.gp-service-sub>section.px-sec:nth-of-type(4n+2){--paper:#fffefa}
+#main-content .px.gp-service-sub>section.px-sec:nth-of-type(4n+3){--paper:#f3f2ea}
+#main-content .px.gp-service-sub>section.px-sec:nth-of-type(4n+4){--paper:#e6f1fb}
+#main-content .px.gp-service-sub>section.px-sec:nth-of-type(4n+5){--paper:#fff3d1}
+#main-content .px.gp-service-sub>section.px-sec--cta{--paper:#e6f1fb;padding:72px 0 96px!important;border-bottom:0!important}
+#main-content .px.gp-service-sub>section.px-sec--cta::before{display:none!important}
+
+/* Xen ke mau giay cho trang Audit (.tp.gp-service-sub) */
+#main-content .tp.gp-service-sub>section.summary{--paper:#fffefa}
+#main-content .tp.gp-service-sub>section.sec:nth-of-type(3){--paper:#f3f2ea}
+#main-content .tp.gp-service-sub>section#pham-vi{--paper:#e6f1fb}
+#main-content .tp.gp-service-sub>section#quy-trinh{--paper:#fff3d1;color:#102333}
+#main-content .tp.gp-service-sub>section#ket-qua{--paper:#f3f2ea}
+#main-content .tp.gp-service-sub>.px-embed{padding:0!important;margin:0!important;background:none!important}
+#main-content .tp.gp-service-sub>.px-embed>#cau-hoi{--paper:#fffefa}
+#main-content .tp.gp-service-sub>.px-embed>#tim-hieu-them{--paper:#f3f2ea}
+#main-content .tp.gp-service-sub>.px-embed>.px-sec--cta{--paper:#e6f1fb;padding:72px 0 96px!important;border-bottom:0!important}
+
+/* Chu, tieu de, eyebrow dong bo Trang chu */
+#main-content .gp-service-sub :is(h1,h2,h3){font-family:"Bricolage Grotesque","Be Vietnam Pro",system-ui,sans-serif;color:#102333}
+#main-content .gp-service-sub section:not(.pxh):not(.thero) :is(h2 em,.sec-head h2 em){
+  color:#0b57d0!important;
+  -webkit-text-fill-color:#0b57d0!important;
+}
+#main-content .gp-service-sub .px-eyebrow{
+  background:#e8f0fe!important;
+  border:1px solid rgba(11,87,208,.18)!important;
+  color:#0b57d0!important;
+}
+#main-content .gp-service-sub .px-eyebrow::before{background:#0b57d0!important}
+
+/* Nut chuan Trang chu cho moi section noi dung (ngoai Hero) */
+#main-content .gp-service-sub section:not(.pxh):not(.thero) :is(.pxb,.tbtn,.pxcta .pxb){
+  position:relative!important;
+  overflow:visible!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:10px!important;
+  width:auto!important;
+  height:auto!important;
+  min-height:48px!important;
+  padding:0 26px!important;
+  border-radius:99px!important;
+  background:#fff!important;
+  color:#102333!important;
+  border:1.5px solid #102333!important;
+  box-shadow:3px 4px 0 #102333!important;
+  font-family:"Be Vietnam Pro",system-ui,sans-serif!important;
+  font-weight:800!important;
+  font-size:14px!important;
+  line-height:1!important;
+  letter-spacing:.02em!important;
+  text-transform:uppercase!important;
+  text-decoration:none!important;
+  transform:none!important;
+  transition:transform .18s,box-shadow .18s!important;
+}
+#main-content .gp-service-sub section:not(.pxh):not(.thero) :is(.pxb,.tbtn,.pxcta .pxb)::before,
+#main-content .gp-service-sub section:not(.pxh):not(.thero) :is(.pxb,.tbtn,.pxcta .pxb):is(:hover,:focus-visible)::before{
+  content:""!important;
+  position:static!important;
+  inset:auto!important;
+  top:auto!important;
+  left:auto!important;
+  right:auto!important;
+  bottom:auto!important;
+  z-index:auto!important;
+  display:block!important;
+  width:8px!important;
+  height:8px!important;
+  border-radius:50%!important;
+  background:#0b57d0!important;
+  transform:none!important;
+  translate:none!important;
+  transition:none!important;
+  margin:0!important;
+  flex:none!important;
+}
+#main-content .gp-service-sub section:not(.pxh):not(.thero) :is(.pxb,.tbtn,.pxcta .pxb)::after,
+#main-content .gp-service-sub section:not(.pxh):not(.thero) :is(.pxb,.tbtn,.pxcta .pxb):is(:hover,:focus-visible)::after{
+  display:none!important;
+  content:none!important;
+  background:none!important;
+  background-image:none!important;
+}
+#main-content .gp-service-sub section:not(.pxh):not(.thero) :is(.pxb,.tbtn,.pxcta .pxb) svg{display:none!important}
+#main-content .gp-service-sub section:not(.pxh):not(.thero) :is(.pxb,.tbtn,.pxcta .pxb):is(:hover,:focus-visible){
+  background:#fff!important;
+  color:#102333!important;
+  transform:translate(3px,4px)!important;
+  box-shadow:0 0 0 #102333!important;
+}
+
+/* =====================================================================
+   3. THE NOI DUNG & ICON DA SAC CONG NGHE (giay #fffefa + bong vang/xanh)
+   ===================================================================== */
+#main-content .gp-service-sub :is(.pxa,.pxpr,.pxc,.pxp-step,.pxk-col,.pxfit-col,.answer,.panel,.dlist li.on,.report,.price-band){
+  background:#fffefa!important;
+  border:1.5px solid rgba(16,35,51,.12)!important;
+  border-radius:24px!important;
+  box-shadow:0 22px 34px -26px rgba(16,35,51,.45)!important;
+}
+#main-content .gp-service-sub :is(.pxa,.pxpr,.answer,.price-band,.report){
+  box-shadow:10px 10px 0 #ffe08a,0 24px 36px -26px rgba(16,35,51,.48)!important;
+}
+#main-content .gp-service-sub .pxa{padding:0!important;overflow:hidden;gap:0!important}
+#main-content .gp-service-sub .pxa-main{padding:36px 38px!important;border-left:4px solid #0b57d0!important}
+#main-content .gp-service-sub .pxa-facts{background:#e6f1fb!important;border-left:1px solid rgba(11,87,208,.16)}
+#main-content .gp-service-sub .pxk-col--get{
+  background:linear-gradient(180deg,#fffefa 0%,#eef5ff 100%)!important;
+  border-color:#0b57d0!important;
+  box-shadow:10px 10px 0 #a8e0f6,0 24px 36px -26px rgba(16,35,51,.45)!important;
+}
+#main-content .gp-service-sub .pxfit-col.is-yes{
+  border-color:rgba(16,185,129,.45)!important;
+  box-shadow:8px 8px 0 #d3efe4,0 22px 32px -26px rgba(16,35,51,.42)!important;
+}
+#main-content .gp-service-sub .pxfit-col.is-no{border-color:rgba(16,35,51,.14)!important}
+
+/* Icon cong nghe toi da sac tren the .pxc, .pxk, .pxfit, .pxp, Audit */
+#main-content .gp-service-sub :is(.pxc .px-ico,.pxk .px-ico,.panel-head h3 i){
+  width:46px!important;
+  height:46px!important;
+  padding:10px!important;
+  border-radius:13px!important;
+  background:linear-gradient(145deg,#071830,#112d54)!important;
+  border:1px solid rgba(56,189,248,.45)!important;
+  stroke:#38bdf8!important;
+  color:#38bdf8!important;
+  box-shadow:0 8px 16px -6px rgba(11,87,208,.35),inset 0 1px 0 rgba(255,255,255,.16)!important;
+}
+#main-content .gp-service-sub .pxc:nth-child(2) .px-ico{border-color:rgba(251,191,36,.5)!important;stroke:#fbbf24!important;color:#fbbf24!important}
+#main-content .gp-service-sub .pxc:nth-child(3) .px-ico{border-color:rgba(52,211,153,.5)!important;stroke:#34d399!important;color:#34d399!important}
+#main-content .gp-service-sub .pxc:nth-child(4) .px-ico{border-color:rgba(167,139,250,.5)!important;stroke:#a78bfa!important;color:#a78bfa!important}
+#main-content .gp-service-sub .pxc:nth-child(5) .px-ico{border-color:rgba(251,113,133,.5)!important;stroke:#fb7185!important;color:#fb7185!important}
+#main-content .gp-service-sub .pxk-col--get .px-ico{border-color:rgba(52,211,153,.5)!important;stroke:#34d399!important;color:#34d399!important}
+#main-content .gp-service-sub .panel.ai .panel-head h3 i{border-color:rgba(167,139,250,.5)!important;stroke:#a78bfa!important;color:#a78bfa!important}
+#main-content .gp-service-sub .pxfit-col.is-yes .pxfit-label span{background:#071830;border:1px solid #34d399;color:#34d399}
+#main-content .gp-service-sub .pxfit-col.is-no .pxfit-label span{background:#071830;border:1px solid #fbbf24;color:#fbbf24}
+#main-content .gp-service-sub :is(.pxp-n,.dlist li.on .dn){
+  background:#102333!important;
+  color:#fff!important;
+  border-color:#102333!important;
+  border-radius:50%!important;
+}
+#main-content .gp-service-sub .pxc-tag{background:#e6f1fb;color:#0b57d0;border-radius:99px;font-weight:750}
+
+/* Hinh minh hoa SVG trong the lien quan: nen hologram toi da sac */
+#main-content .gp-service-sub .pxc.pxc--media{padding:0!important;overflow:hidden}
+#main-content .gp-service-sub .pxc--media .pxc-thumb{border-radius:0;overflow:hidden;aspect-ratio:16/10}
+#main-content .gp-service-sub .pxc--media .pxc-thumb img{width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block}
+#main-content .gp-service-sub .pxc--media .pxc-body{padding:22px 24px 24px!important}
+
+/* The bai viet "Doc them truoc khi audit" (3 cot gon, ngan, can doi + phan trang) */
+#main-content .gp-service-sub #tim-hieu-them .pxs-head{margin-bottom:26px}
+#main-content .gp-service-sub #tim-hieu-them .pxc-grid.au-learn-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:20px;
+  align-items:stretch;
+}
+#main-content .gp-service-sub #tim-hieu-them .pxc.pxc--media{
+  display:flex;
+  flex-direction:column;
+  border-radius:18px!important;
+  box-shadow:0 16px 28px -22px rgba(16,35,51,.34)!important;
+}
+#main-content .gp-service-sub #tim-hieu-them .pxc[hidden]{display:none!important}
+#main-content .gp-service-sub #tim-hieu-them .pxc.is-page-in{animation:auLearnIn .28s cubic-bezier(.22,1,.36,1)}
+#main-content .gp-service-sub #tim-hieu-them .pxc.pxc--media:hover{
+  transform:translateY(-3px);
+  border-color:rgba(11,87,208,.35)!important;
+  box-shadow:0 22px 34px -22px rgba(11,87,208,.24)!important;
+}
+#main-content .gp-service-sub #tim-hieu-them .pxc--media .pxc-thumb{
+  aspect-ratio:16/9;
+  max-height:152px;
+  width:100%;
+  border-bottom:1px solid rgba(16,35,51,.08);
+}
+#main-content .gp-service-sub #tim-hieu-them .pxc--media .pxc-body{
+  padding:15px 18px 16px!important;
+  gap:7px;
+  flex:1;
+}
+#main-content .gp-service-sub #tim-hieu-them .pxc--media .pxc-tag{padding:4px 9px;font-size:10.5px}
+#main-content .gp-service-sub #tim-hieu-them .pxc--media .pxc-meta{font-size:12px}
+#main-content .gp-service-sub #tim-hieu-them .pxc--media h3{
+  font-size:16.5px;
+  line-height:1.35;
+  margin:0;
+  min-height:2.7em;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+#main-content .gp-service-sub #tim-hieu-them .pxc--media p{
+  font-size:13px;
+  line-height:1.5;
+  margin:0;
+  color:#465d71;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+#main-content .gp-service-sub #tim-hieu-them .pxc--media .pxc-more{
+  font-size:13px;
+  line-height:1.35;
+  padding-top:4px;
+}
+#main-content .gp-service-sub #tim-hieu-them .pxc--media .pxc-more svg{flex:none}
+#main-content .gp-service-sub #tim-hieu-them .au-learn-pager{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:14px;
+  margin-top:24px;
+  padding-top:18px;
+  border-top:1.5px dashed rgba(16,35,51,.16);
+}
+#main-content .gp-service-sub #tim-hieu-them .au-learn-pager[hidden]{display:none!important}
+#main-content .gp-service-sub #tim-hieu-them .au-learn-status{
+  font-size:13px;
+  font-weight:600;
+  color:#465d71;
+}
+#main-content .gp-service-sub #tim-hieu-them .au-pager-btns,
+#main-content .gp-service-sub #tim-hieu-them .au-pager-pages{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+#main-content .gp-service-sub #tim-hieu-them .au-pager-btn,
+#main-content .gp-service-sub #tim-hieu-them .au-pager-pages button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  min-width:36px;
+  height:36px;
+  padding:0 13px;
+  border-radius:999px;
+  border:1.5px solid rgba(16,35,51,.16);
+  background:#fffefa;
+  color:#102333;
+  font:700 13px/1 "Be Vietnam Pro",system-ui,sans-serif;
+  cursor:pointer;
+  transition:background .2s,color .2s,border-color .2s,box-shadow .2s;
+}
+#main-content .gp-service-sub #tim-hieu-them .au-pager-pages button{width:36px;padding:0}
+#main-content .gp-service-sub #tim-hieu-them .au-pager-btn:hover:not(:disabled),
+#main-content .gp-service-sub #tim-hieu-them .au-pager-pages button:hover:not([aria-current="page"]){
+  border-color:#0b57d0;
+  color:#0b57d0;
+  background:#eef4ff;
+}
+#main-content .gp-service-sub #tim-hieu-them .au-pager-pages button[aria-current="page"]{
+  background:#0b57d0;
+  border-color:#0b57d0;
+  color:#fff;
+  box-shadow:0 8px 18px -8px rgba(11,87,208,.65);
+}
+#main-content .gp-service-sub #tim-hieu-them .au-pager-btn:disabled{opacity:.42;cursor:not-allowed}
+@keyframes auLearnIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#main-content .gp-service-sub .pxc--thumb .pxc-art{
+  background:radial-gradient(240px 120px at 70% 20%,rgba(56,189,248,.16),transparent 70%),linear-gradient(145deg,#071830,#112d54)!important;
+  border-bottom:1px solid rgba(56,189,248,.22)!important;
+  border-radius:0!important;
+}
+#main-content .gp-service-sub .pxc--thumb .pxc-art::after{
+  background-image:linear-gradient(rgba(141,180,245,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(141,180,245,.08) 1px,transparent 1px)!important;
+}
+#main-content .gp-service-sub .pxc--thumb .pxt .t-num{fill:#ffffff!important}
+#main-content .gp-service-sub .pxc--thumb .pxt .t-track{stroke:rgba(255,255,255,.16)!important}
+#main-content .gp-service-sub .pxc--thumb .pxt .t-arc{stroke:#38bdf8!important}
+#main-content .gp-service-sub .pxc--thumb:nth-child(2) .pxt .t-arc{stroke:#fbbf24!important}
+#main-content .gp-service-sub .pxc--thumb:nth-child(3) .pxt .t-arc{stroke:#34d399!important}
+#main-content .gp-service-sub .pxc--thumb .pxt .t-card{fill:rgba(255,255,255,.08)!important;stroke:rgba(125,211,252,.35)!important}
+#main-content .gp-service-sub .pxc--thumb .pxt .t-lines rect,
+#main-content .gp-service-sub .pxc--thumb .pxt .t-code rect{fill:rgba(186,230,253,.45)!important}
+#main-content .gp-service-sub .pxc--thumb .pxt .t-lines rect:first-child,
+#main-content .gp-service-sub .pxc--thumb .pxt .t-code rect:first-child{fill:#38bdf8!important}
+#main-content .gp-service-sub .pxc--thumb .pxt .t-core{fill:#0b57d0!important}
+#main-content .gp-service-sub .pxc--thumb .pxt .t-nodes circle{fill:#071830!important;stroke:#34d399!important}
+#main-content .gp-service-sub .pxc--thumb .pxt .t-nodes circle:nth-child(2n){stroke:#fbbf24!important}
+#main-content .gp-service-sub .pxc--thumb .pxt .t-line{stroke:#34d399!important}
+#main-content .gp-service-sub .pxc--thumb .pxt .t-dots circle{fill:#071830!important;stroke:#fbbf24!important}
+
+/* Audit #quy-trinh tren nen giay vang bo */
+#main-content .tp.gp-service-sub #quy-trinh .sec-head :is(h2,p),
+#main-content .tp.gp-service-sub #quy-trinh .flow h3{color:#102333!important}
+#main-content .tp.gp-service-sub #quy-trinh .flow p{color:#3d5266!important}
+#main-content .tp.gp-service-sub #quy-trinh .flow{gap:20px!important}
+#main-content .tp.gp-service-sub #quy-trinh .flow li{
+  padding:26px 22px!important;
+  border-radius:22px!important;
+  background:#fffefa!important;
+  border:1.5px solid rgba(16,35,51,.12)!important;
+  box-shadow:0 20px 30px -24px rgba(16,35,51,.4)!important;
+}
+#main-content .tp.gp-service-sub #quy-trinh .flow::before,
+#main-content .tp.gp-service-sub #quy-trinh .flow::after,
+#main-content .tp.gp-service-sub #quy-trinh .flow li::before{display:none!important}
+#main-content .tp.gp-service-sub #quy-trinh .flow .fn{
+  color:#0b57d0!important;
+  -webkit-text-stroke:0!important;
+  font-size:44px!important;
+  line-height:1!important;
+  margin-bottom:14px!important;
+}
+#main-content .tp.gp-service-sub #quy-trinh .flow .out{
+  background:#e6f1fb!important;
+  border:1px solid rgba(11,87,208,.18)!important;
+}
+#main-content .tp.gp-service-sub #quy-trinh .flow .out small{color:#0b57d0!important}
+#main-content .tp.gp-service-sub #quy-trinh .flow .out b{color:#102333!important}
+
+/* Audit #pham-vi scope-view + .answer .stats */
+#main-content .tp.gp-service-sub .answer .stats{
+  background:#e6f1fb!important;
+  border-left:1px solid rgba(11,87,208,.16);
+}
+#main-content .tp.gp-service-sub .answer .stats dd b{color:#0b57d0!important}
+#main-content .tp.gp-service-sub .scope-list{border-top:1px solid rgba(16,35,51,.12)!important}
+#main-content .tp.gp-service-sub .scope-list li{
+  border-bottom:1px solid rgba(16,35,51,.12);
+  transition:background .25s,border-color .25s,box-shadow .25s;
+}
+#main-content .tp.gp-service-sub .scope-list button{
+  grid-template-columns:36px minmax(0,1fr) 24px!important;
+  gap:12px!important;
+  padding:20px 22px 8px!important;
+}
+#main-content .tp.gp-service-sub .scope-list button::before{
+  display:inline-grid;
+  place-items:center;
+  width:36px;
+  height:26px;
+  border-radius:8px;
+  background:rgba(16,35,51,.06);
+  color:#465d71;
+  font-size:12.5px;
+  font-weight:700;
+  transition:background .25s,color .25s;
+}
+#main-content .tp.gp-service-sub .scope-list li p{
+  padding:0 58px 20px 70px!important;
+}
+#main-content .tp.gp-service-sub .scope-list li.on{
+  margin-block:4px;
+  background:#fffefa!important;
+  border:1.5px solid #102333!important;
+  border-radius:18px!important;
+  box-shadow:6px 6px 0 #ffe08a!important;
+}
+#main-content .tp.gp-service-sub .scope-list li.on button::before{
+  background:#e8f0fe!important;
+  color:#0b57d0!important;
+}
+#main-content .tp.gp-service-sub .scope-list li .prog{display:none!important}
+#main-content .tp.gp-service-sub .scope-view{
+  border-radius:24px!important;
+  border:1.5px solid rgba(56,189,248,.35)!important;
+  box-shadow:0 30px 60px -24px rgba(2,8,23,.55)!important;
+}
+#main-content .tp.gp-service-sub .rz{background:#f3f7fd!important}
+#main-content .tp.gp-service-sub .rz.lit{background:#fff!important}
+
+/* =====================================================================
+   4. FAQ NET DUT & CTA THE GIAY CUOI TRANG (giong Trang chu)
+   ===================================================================== */
+#main-content .gp-service-sub .pxf{gap:56px}
+#main-content .gp-service-sub .pxf-side h2{font-size:clamp(30px,3.6vw,46px);line-height:1.08;margin:0 0 14px}
+#main-content .gp-service-sub .pxf-list{border-top:1.5px dashed #cfd2cb}
+#main-content .gp-service-sub .pxf-list details{
+  border:0!important;
+  border-bottom:1.5px dashed #cfd2cb!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  padding:0!important;
+  transition:background .25s;
+}
+#main-content .gp-service-sub .pxf-list details[open]{background:rgba(16,35,51,.05)!important}
+#main-content .gp-service-sub .pxf-list summary{
+  display:flex!important;
+  align-items:center;
+  padding:22px!important;
+  font-size:17.5px!important;
+  font-weight:600!important;
+  gap:0!important;
+  color:#102333!important;
+}
+#main-content .gp-service-sub .pxf-n{display:none!important}
+#main-content .gp-service-sub .pxf-list summary::after{
+  content:"+"!important;
+  position:static!important;
+  margin-left:auto;
+  width:auto!important;
+  height:auto!important;
+  background:none!important;
+  border:0!important;
+  box-shadow:none!important;
+  color:#102333!important;
+  font-size:26px!important;
+  font-weight:300!important;
+  line-height:1;
+  transform:none!important;
+  display:block!important;
+}
+#main-content .gp-service-sub .pxf-list details[open] summary::after{content:"\2212"!important}
+#main-content .gp-service-sub .pxf-list details p{padding:0 56px 24px 22px!important;margin:0!important;font-size:15.5px;line-height:1.7}
+
+/* CTA cuoi trang: the giay #fffefa, bong vang #ffe08a, icon cong nghe da sac o 3 goc */
+#main-content .gp-service-sub .pxcta{
+  position:relative!important;
+  overflow:visible!important;
+  background:#fffefa!important;
+  color:#102333!important;
+  border:1.5px solid rgba(16,35,51,.14)!important;
+  border-radius:28px!important;
+  padding:82px 48px 74px!important;
+  text-align:center!important;
+  box-shadow:0 34px 50px -34px rgba(16,35,51,.6),10px 10px 0 -2px #ffe08a!important;
+}
+#main-content .gp-service-sub .pxcta-glow,
+#main-content .gp-service-sub .pxcta-rings,
+#main-content .gp-service-sub .pxcta-chip{display:none!important}
+#main-content .gp-service-sub .pxcta h2{
+  position:relative;
+  z-index:1;
+  color:#102333!important;
+  font-size:clamp(30px,4vw,50px)!important;
+  line-height:1.08!important;
+  max-width:740px!important;
+  margin:0 auto 16px!important;
+}
+#main-content .gp-service-sub .pxcta h2 em{
+  color:#0b57d0!important;
+  -webkit-text-fill-color:#0b57d0!important;
+}
+#main-content .gp-service-sub .pxcta h2 em::after{display:none!important}
+#main-content .gp-service-sub .pxcta>p{
+  position:relative;
+  z-index:1;
+  color:#465d71!important;
+  font-size:17px!important;
+  max-width:540px!important;
+  margin:0 auto 28px!important;
+}
+#main-content .gp-service-sub .pxcta .px-actions{position:relative;z-index:1;justify-content:center;margin-top:0}
+#main-content .gp-service-sub .pxcta-form{position:relative;z-index:1;max-width:600px;margin:0 auto}
+#main-content .gp-service-sub .pxcta-input{
+  background:#fff!important;
+  border:1.5px solid #102333!important;
+  border-radius:99px!important;
+  padding:6px 6px 6px 20px!important;
+  box-shadow:0 12px 24px -18px rgba(16,35,51,.35)!important;
+}
+#main-content .gp-service-sub .pxcta-input .pxb{min-height:44px!important;box-shadow:2px 3px 0 #102333!important}
+#main-content .gp-service-sub .pxcta-form small{color:#465d71!important}
+#main-content .gp-service-sub .pxcta-form small a{color:#0b57d0!important}
+#main-content .gp-service-sub .gx-st{
+  position:absolute;
+  overflow:visible;
+  filter:drop-shadow(0 12px 24px rgba(11,87,208,.2)) drop-shadow(0 3px 6px rgba(16,35,51,.12));
+  pointer-events:none;
+}
+#main-content .gp-service-sub .gx-st-a{width:146px;left:-32px;top:-38px}
+#main-content .gp-service-sub .gx-st-b{width:146px;right:-28px;bottom:-34px}
+#main-content .gp-service-sub .gx-st-c{width:64px;right:78px;top:-26px}
+
+/* Chuyen dong cong nghe cho icon SVG */
+.gp-service-sub .gp-i-spin{transform-box:fill-box;transform-origin:center;animation:gpSubSpin 16s linear infinite}
+.gp-service-sub .gp-i-pulse{transform-box:fill-box;transform-origin:center;animation:gpSubPulse 2.8s ease-in-out infinite}
+.gp-service-sub .gp-i-float{transform-box:fill-box;transform-origin:center;animation:gpSubFloat 3.8s ease-in-out infinite}
+.gp-service-sub .gp-i-flow{stroke-dasharray:6 6;animation:gpSubFlow 2.4s linear infinite}
+@keyframes gpSubSpin{to{transform:rotate(360deg)}}
+@keyframes gpSubPulse{0%,100%{transform:scale(1);opacity:.78}50%{transform:scale(1.16);opacity:1}}
+@keyframes gpSubFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3.5px)}}
+@keyframes gpSubFlow{to{stroke-dashoffset:-24}}
+
+@media(max-width:960px){
+  #main-content .gp-service-sub #tim-hieu-them .pxc-grid.au-learn-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #main-content .gp-service-sub .pxa{grid-template-columns:1fr!important}
+  #main-content .gp-service-sub .pxa-main{border-left:0!important;border-top:4px solid #0b57d0!important;padding:26px 24px!important}
+  #main-content .tp.gp-service-sub #quy-trinh .flow{grid-template-columns:1fr 1fr!important}
+}
+@media(max-width:760px){
+  #main-content .gp-service-sub>section:not(.pxh):not(.thero)::before,
+  #main-content .gp-service-sub>.px-embed>.px-sec:not(.px-sec--cta)::before{left:12px;top:16px;width:20px;height:20px}
+  #main-content .gp-service-sub>section:not(.pxh):not(.thero),
+  #main-content .gp-service-sub>.px-embed>.px-sec:not(.px-sec--cta){padding-block:48px!important}
+  #main-content .gp-service-sub .px-sec--cta{padding:54px 0 70px!important}
+  #main-content .gp-service-sub .gx-st-a{width:96px;left:-12px;top:-30px}
+  #main-content .gp-service-sub .gx-st-b{width:96px;right:-10px;bottom:-28px}
+  #main-content .gp-service-sub .gx-st-c{display:none}
+  #main-content .gp-service-sub .pxcta{padding:60px 20px 52px!important;box-shadow:8px 8px 0 -2px #ffe08a!important}
+  #main-content .tp.gp-service-sub #quy-trinh .flow{grid-template-columns:1fr!important}
+}
+@media(max-width:600px){
+  #main-content .gp-service-sub :is(.hero-actions,.px-actions,.acts){gap:10px!important}
+  #main-content .gp-service-sub :is(.hero-actions,.px-actions,.acts)>:is(a,button){flex:0 0 auto!important;max-width:100%}
+  #main-content .gp-service-sub :is(.pxb,.tbtn){
+    min-height:38px!important;
+    height:auto!important;
+    padding:9px 16px!important;
+    gap:8px!important;
+    font-size:11.5px!important;
+    line-height:1.3!important;
+    box-shadow:2px 3px 0 #102333!important;
+  }
+  #main-content .gp-service-sub :is(.pxb,.tbtn)::before,
+  #main-content .gp-service-sub :is(.pxb,.tbtn):is(:hover,:focus-visible)::before{width:6px!important;height:6px!important}
+  #main-content .gp-service-sub :is(.pxh .pxb,.thero .tbtn){
+    box-shadow:2px 3px 0 #7dd3fc!important;
+  }
+  #main-content .gp-service-sub .pxcta-input{flex-direction:column;border-radius:22px!important;padding:12px!important;gap:10px}
+  #main-content .gp-service-sub .pxcta-input>span{display:none}
+  #main-content .gp-service-sub .pxcta-input input{width:100%;text-align:center}
+  #main-content .gp-service-sub .pxcta-input .pxb{width:100%!important}
+  #main-content .gp-service-sub .pxf-list summary{padding:18px 14px!important;font-size:16px!important}
+  #main-content .gp-service-sub .pxf-list details p{padding:0 18px 20px 14px!important}
+  #main-content .gp-service-sub #tim-hieu-them .pxc-grid.au-learn-grid{grid-template-columns:1fr}
+  #main-content .gp-service-sub #tim-hieu-them .pxc--media .pxc-thumb{max-height:175px}
+  #main-content .gp-service-sub #tim-hieu-them .au-learn-pager{justify-content:center}
+  #main-content .tp.gp-service-sub .scope-list button{
+    grid-template-columns:30px minmax(0,1fr) 22px!important;
+    gap:10px!important;
+    padding:16px 16px 6px!important;
+    font-size:17px!important;
+  }
+  #main-content .tp.gp-service-sub .scope-list button::before{width:30px;height:24px;font-size:11.5px}
+  #main-content .tp.gp-service-sub .scope-list li p{padding:0 18px 16px 56px!important;font-size:14px!important}
+}
+@media(prefers-reduced-motion:reduce){.gp-service-sub :is(.gp-i-spin,.gp-i-pulse,.gp-i-float,.gp-i-flow),.gp-service-sub #tim-hieu-them .pxc.is-page-in{animation:none}}

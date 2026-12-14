@@ -155,4 +155,60 @@
       }, 4000);
     }
   });
+
+  // 5. Article Pagination across Knowledge, Articles, and Service Sub-pages
+  document.querySelectorAll('#main-content :is(.px,.gp-service-sub) [data-learn-grid]').forEach((grid) => {
+    const scope = grid.closest('.px-sec, #tim-hieu-them, section');
+    const pager = scope ? scope.querySelector('[data-learn-pager]') : null;
+    if (!pager || !grid.children.length) return;
+
+    const items = Array.from(grid.children);
+    const pagesBox = pager.querySelector('[data-learn-pages]');
+    const statusEl = pager.querySelector('[data-learn-status]');
+    const prevBtn = pager.querySelector('[data-learn-prev]');
+    const nextBtn = pager.querySelector('[data-learn-next]');
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let currentPage = 1;
+
+    const getPerPage = () => (window.innerWidth <= 960 ? 2 : 3);
+    const renderPage = (next, animate = false) => {
+      const perPage = getPerPage();
+      const totalPages = Math.max(1, Math.ceil(items.length / perPage));
+      currentPage = Math.max(1, Math.min(totalPages, Number(next) || 1));
+      const start = (currentPage - 1) * perPage;
+      const end = start + perPage;
+
+      items.forEach((el, i) => {
+        const visible = i >= start && i < end;
+        el.hidden = !visible;
+        el.classList.remove('is-page-in');
+        if (visible && animate && !reduced) {
+          void el.offsetWidth;
+          el.classList.add('is-page-in');
+        }
+      });
+
+      pager.hidden = totalPages <= 1;
+      if (statusEl) {
+        statusEl.textContent = `Trang ${currentPage}/${totalPages} · Hiển thị ${start + 1}–${Math.min(end, items.length)} / ${items.length} bài viết`;
+      }
+      if (prevBtn) prevBtn.disabled = currentPage <= 1;
+      if (nextBtn) nextBtn.disabled = currentPage >= totalPages;
+      if (pagesBox) {
+        pagesBox.innerHTML = Array.from({ length: totalPages }, (_, idx) => {
+          const p = idx + 1;
+          const active = p === currentPage ? ' aria-current="page"' : '';
+          return `<button type="button" data-page="${p}"${active} aria-label="Trang ${p}">${p}</button>`;
+        }).join('');
+        pagesBox.querySelectorAll('button[data-page]').forEach((btn) =>
+          btn.addEventListener('click', () => renderPage(btn.dataset.page, true))
+        );
+      }
+    };
+
+    if (prevBtn) prevBtn.addEventListener('click', () => renderPage(currentPage - 1, true));
+    if (nextBtn) nextBtn.addEventListener('click', () => renderPage(currentPage + 1, true));
+    window.addEventListener('resize', () => renderPage(currentPage, false), { passive: true });
+    renderPage(1, false);
+  });
 })();
