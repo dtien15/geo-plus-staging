@@ -936,3 +936,7 @@ body:has(.gp-home) .tp.tf.tf{background:linear-gradient(#071630,#040d1e 220px);b
   #main-content#main-content .gp-home .gx-learn-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px}
   #main-content#main-content .gp-home .gx-learn-card h3{font-size:17px!important}
 }
+
+/* Quy trinh: icon o vuong sang mau, moi buoc mot mau, net trang phat sang */
+#main-content#main-content .gp-home .pc-art .pc-svg{filter:none}
+#main-content#main-content .gp-home .pc-step:hover .pc-svg{transform:translateY(-6px) rotate(-2deg)}
