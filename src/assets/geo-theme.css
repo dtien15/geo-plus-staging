@@ -1041,3 +1041,10 @@ html body .tp.th.th :is(.nav a.nav-cta,.th-bar-cta){transition:background-color 
 @media(min-width:761px){#main-content#main-content .gp-home .hv-marquee{margin-left:-28px;max-width:628px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 28px,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent 0,#000 28px,#000 88%,transparent)}}
 #main-content#main-content .gp-home .hv-next{display:block;margin-bottom:4px;color:#9fb6d1}
 #main-content#main-content .gp-home .hv-alt a{white-space:nowrap}
+
+/* The dich vu trang chu: nen minh hoa xanh nhat pastel (bo navy dam + luoi), the trang tach bang bong mem */
+#main-content#main-content .sv-card .sv-tile{
+  background:radial-gradient(ellipse 60% 70% at 85% 10%,rgba(125,211,252,.55),transparent 70%),radial-gradient(ellipse 70% 70% at 10% 100%,rgba(165,180,252,.45),transparent 70%),linear-gradient(140deg,#dbeafe,#e0f2fe)!important;
+  background-size:100% 100%!important;
+}
+#main-content#main-content .sv-mock{box-shadow:0 22px 40px -22px rgba(11,40,90,.45)}
