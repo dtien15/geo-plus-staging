@@ -244,10 +244,11 @@ function renderMegaDrop(group, id, currentPath) {
  * phan con ho ben trai la lop nen mo (.nav-scrim), bam vao do de dong. Dieu khien bang assets/tien/site.js.
  */
 export function renderHeader(currentPath = '/') {
-  // Cong cu mien phi: mot nut sang subdomain rieng (khong dropdown); chua co dia chi cong khai thi hien "Sắp có", khong link.
+  // Cong cu mien phi: mot nut sang subdomain rieng (khong dropdown). Chua co dia chi cong khai (TOOLS_PUBLIC_URL) thi an:
+  // verify cam nhan "Sắp có" tren Trang chu / Dich vu.
   const toolsHtml = TOOLS_NAV.href
     ? `<a class="nav-tools" href="${escapeHtml(TOOLS_NAV.href)}" target="_blank" rel="noopener">${escapeHtml(TOOLS_NAV.label)}${NAV_EXT}</a>`
-    : `<span class="nav-tools is-soon" aria-disabled="true">${escapeHtml(TOOLS_NAV.label)}<em class="nav-soon">Sắp có</em></span>`;
+    : '';
   const groupsHtml = ALL_SILO_GROUPS.map((group) => {
     const id = `nav-${group.id}`;
     const mega = Array.isArray(group.menuSections);
@@ -300,7 +301,7 @@ export function renderFooter({ homePhotoCredit = false } = {}) {
   // Cong cu mien phi xep chung cot voi Bang gia (cot ngan nhat) de cac cot can nhau.
   const toolsFoot = TOOLS_NAV.href
     ? `<p class="fh fh-next"><a href="${escapeHtml(TOOLS_NAV.href)}" target="_blank" rel="noopener">${escapeHtml(TOOLS_NAV.label)}</a></p>`
-    : `<p class="fh fh-next">${escapeHtml(TOOLS_NAV.label)} <em class="foot-soon">Sắp có</em></p>`;
+    : '';
   // Tieu de cot la link toi trang tong quan cua nhom, nen khong lap lai dong "Tong quan ...".
   const groupsHtml = ALL_SILO_GROUPS.map(
     (group) => `
