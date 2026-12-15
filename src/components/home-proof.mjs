@@ -1,3 +1,4 @@
+// HIEN KHONG DUNG: trang chu da bo muc khach hang va case study (12/2026) vi chua co du lieu that. Giu lai de dung khi co khach hang dong y cong bo.
 // Trang chu: muc "Khach hang / Bang chung nang luc" va "Case study & Ket qua".
 // TOAN BO la noi dung MAU (placeholder): chua co khach hang, so lieu hay case study da xac nhan.
 // Khong co ten/logo that, khong co con so. Khi co du lieu that, thay mang CLIENTS / PROOFS / CASES.

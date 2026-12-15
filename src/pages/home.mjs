@@ -5,7 +5,7 @@ import { renderLayout, absoluteUrl, buildOrganizationSchema, buildFaqSchema, esc
 import { renderHomeIndustries } from '../components/home-industries.mjs';
 import { renderHomeHero } from '../components/home-hero.mjs';
 import { renderHomeServices } from '../components/home-services.mjs';
-import { renderClients, renderCaseStudy } from '../components/home-proof.mjs';
+// Muc khach hang va case study (src/components/home-proof.mjs) tam bo khoi trang chu vi chua co du lieu that.
 import { renderHomeAiScan } from '../components/home-ai-scan.mjs';
 import { renderWhyUs, renderSeoGeo } from '../components/home-trust.mjs';
 import { pxSection, pxFaq, pxCta, pxGlyph } from '../components/px.mjs';
@@ -223,12 +223,10 @@ function renderFoundation() {
 export function renderHomePage() {
   const content = `<div class="tp gp gx gp-home">
 ${renderHomeHero()}
-${renderClients()}
 <section class="gp-section gx-problems" aria-labelledby="home-situations"><div class="gp-shell"><div class="gx-heading"><h2 id="home-situations"><span class="h-line">Doanh nghiệp bạn có đang gặp</span> <span class="h-line"><em>những vấn đề này?</em></span></h2><p>Ba tình huống phổ biến khi doanh nghiệp bắt đầu kiểm tra cách AI nói về mình.</p></div><div class="gx-use-grid"><article class="gx-use-card"><span class="gx-use-icon">${geoIcon('unseen', { hue: 'rose', cls: 'us-svg' })}</span><h3>Website đẹp, bài viết nhiều, AI vẫn không nhắc tên</h3><p>Bài đăng đều nhưng có thể vẫn thiếu câu trả lời cụ thể mà khách cần để chọn sản phẩm, dịch vụ.</p><a href="/dich-vu-geo/toi-uu-noi-dung-cho-ai/">Xem cách tối ưu nội dung</a></article><article class="gx-use-card"><span class="gx-use-icon">${geoIcon('wrong-answer', { hue: 'amber', cls: 'us-svg' })}</span><h3>AI mô tả sai doanh nghiệp bạn</h3><p>Sai lĩnh vực, sai địa chỉ hoặc nhầm với công ty trùng tên, thường do mỗi nơi ghi thông tin một kiểu.</p><a href="/dich-vu-geo/schema-entity/">Xem cách đồng bộ thông tin</a></article><article class="gx-use-card"><span class="gx-use-icon">${geoIcon('compass', { hue: 'blue', cls: 'us-svg' })}</span><h3>Muốn làm GEO nhưng chưa biết bắt đầu từ đâu</h3><p>Kiểm tra hiện trạng trước để không tốn tiền vào những việc chưa cần.</p><a href="/dich-vu-geo/audit-ai-visibility/">Xem dịch vụ Audit</a></article></div></div></section>
 ${renderHomeAiScan()}
 ${renderSeoGeo()}
 ${renderHomeServices()}
-${renderCaseStudy()}
 ${renderWhyUs()}
 ${renderHomeIndustries()}
 ${renderProcess()}
