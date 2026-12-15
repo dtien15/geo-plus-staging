@@ -1,14 +1,14 @@
 <template>
   <style>
 #root{position:absolute;inset:0;overflow:hidden;font-family:Inter,sans-serif;color:#fff}
-#s4-stage{position:absolute;inset:0;overflow:hidden;background:#03302c}
+#s4-stage{position:absolute;inset:0;overflow:hidden;background:#061f3a}
 #s4-bg{position:absolute;inset:0}
 #s4-bg .blob{position:absolute;border-radius:50%}
 #s4-grain{position:absolute;inset:0;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");opacity:.16;mix-blend-mode:overlay}
 #s4-shade{position:absolute;inset:0;background:#020817;opacity:0}
 .cur{position:absolute;left:0;top:0;width:68px;height:68px;z-index:20;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
 
-#s4-code{position:absolute;left:780px;top:0;width:660px;height:1080px;background:linear-gradient(90deg,#d9f99d 0%,#f8fafc 14%);overflow:hidden}
+#s4-code{position:absolute;left:780px;top:0;width:660px;height:1080px;background:linear-gradient(90deg,#bae6fd 0%,#f8fafc 14%);overflow:hidden}
 #s4-lines{position:absolute;left:170px;top:60px;font:500 24px/1.6 'JetBrains Mono',monospace;color:#8592a6;white-space:pre}
 #s4-card{position:absolute;left:110px;top:220px;width:800px;height:640px;border-radius:36px;background:#fff;color:#0b2448;padding:40px 44px;box-shadow:0 40px 90px -30px rgba(0,0,0,.55)}
 #s4-ch{font:700 30px/1 Inter,sans-serif;padding-bottom:26px;border-bottom:2px solid #eef2f7;margin-bottom:18px}
@@ -21,7 +21,7 @@
 </style>
   <div id="root" data-composition-id="s4" data-width="1440" data-height="1080">
     <div id="s4-stage" data-layout-allow-overflow data-layout-allow-occlusion>
-      <div id="s4-bg" data-layout-ignore><div id="s4-b0" class="blob" style="left:-250px;top:-150px;width:1000px;height:1000px;background:radial-gradient(circle,#14b8a6 0%,#14b8a600 66%)"></div><div id="s4-b1" class="blob" style="left:300px;top:500px;width:1000px;height:1000px;background:radial-gradient(circle,#22c55e 0%,#22c55e00 66%)"></div><div id="s4-b2" class="blob" style="left:-200px;top:650px;width:800px;height:800px;background:radial-gradient(circle,#0ea5e9 0%,#0ea5e900 66%)"></div><div id="s4-b3" class="blob" style="left:400px;top:-250px;width:800px;height:800px;background:radial-gradient(circle,#5eead4 0%,#5eead400 66%)"></div></div><div id="s4-grain" data-layout-ignore></div><div id="s4-code"><div id="s4-lines" data-layout-allow-overflow>&lt;script type="application/ld+json"&gt;
+      <div id="s4-bg" data-layout-ignore><div id="s4-b0" class="blob" style="left:-250px;top:-150px;width:1000px;height:1000px;background:radial-gradient(circle,#0e7490 0%,#0e749000 66%)"></div><div id="s4-b1" class="blob" style="left:300px;top:500px;width:1000px;height:1000px;background:radial-gradient(circle,#0b57d0 0%,#0b57d000 66%)"></div><div id="s4-b2" class="blob" style="left:-200px;top:650px;width:800px;height:800px;background:radial-gradient(circle,#14b8a6 0%,#14b8a600 66%)"></div><div id="s4-b3" class="blob" style="left:400px;top:-250px;width:800px;height:800px;background:radial-gradient(circle,#38bdf8 0%,#38bdf800 66%)"></div></div><div id="s4-grain" data-layout-ignore></div><div id="s4-code"><div id="s4-lines" data-layout-allow-overflow>&lt;script type="application/ld+json"&gt;
 {
   "@context": "https://schema.org",
   "@type": "Organization",
@@ -64,7 +64,7 @@ và tư vấn tài chính …&lt;/p&gt;
     tl.to("#s4-stage",{x:-380,duration:.7,ease:"power3.inOut"},3.90);
     tl.fromTo("#s4-shade",{opacity:0},{opacity:.55,duration:.7,ease:"power2.in"},3.90);
     tl.fromTo("#s4-lines",{y:0},{y:-420,duration:4.6,ease:"none"},0);
-    tl.fromTo("#s4-card",{opacity:0,x:-40},{opacity:1,x:0,duration:.6,ease:"power3.out"},.35);
+    tl.fromTo("#s4-card",{opacity:1,x:0},{opacity:1,x:0,duration:.01},0);
     tl.fromTo("#s4-m0",{opacity:1,scale:1},{opacity:0,scale:.8,duration:.2},0.90);tl.fromTo("#s4-o0",{opacity:0,scale:.6},{opacity:1,scale:1,duration:.35,ease:"back.out(2.4)"},1.00);
     tl.fromTo("#s4-m1",{opacity:1,scale:1},{opacity:0,scale:.8,duration:.2},1.28);tl.fromTo("#s4-o1",{opacity:0,scale:.6},{opacity:1,scale:1,duration:.35,ease:"back.out(2.4)"},1.38);
     tl.fromTo("#s4-m2",{opacity:1,scale:1},{opacity:0,scale:.8,duration:.2},1.66);tl.fromTo("#s4-o2",{opacity:0,scale:.6},{opacity:1,scale:1,duration:.35,ease:"back.out(2.4)"},1.76);

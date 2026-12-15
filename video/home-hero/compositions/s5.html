@@ -34,7 +34,7 @@
     tl.fromTo("#s5-b3",{x:0,y:0,scale:1},{x:-214,y:65,scale:0.85,duration:4.3,ease:"sine.inOut"},0);
     tl.fromTo("#s5-b4",{x:0,y:0,scale:1},{x:-111,y:136,scale:1.25,duration:4.3,ease:"sine.inOut"},0);
     tl.fromTo("#s5-stage",{x:1440},{x:0,duration:.7,ease:"power3.inOut"},0);
-    tl.fromTo("#s5-pill",{opacity:0,scale:.9},{opacity:1,scale:1,duration:.5,ease:"power3.out"},.5);
+    tl.fromTo("#s5-pill",{opacity:0,scale:.9},{opacity:1,scale:1,duration:.4,ease:"power3.out"},.15);
     tl.fromTo("#s5-barfill",{scaleX:.07},{scaleX:.91,duration:1.3,ease:"power2.inOut"},.9);
     const pv={v:7};tl.to(pv,{v:91,duration:1.3,ease:"power2.inOut",onUpdate:()=>{document.querySelector("#s5-val").textContent=Math.round(pv.v)+"%"}},.9);
     tl.to("#s5-pill",{opacity:0,scale:1.25,duration:.35,ease:"power2.in"},2.3);
