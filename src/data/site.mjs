@@ -174,11 +174,12 @@ export const SILO_GROUPS = [
 /**
 * Cong cu mien phi da tach sang subdomain rieng (khong con la trang trong site nay).
 * Dien dia chi day du (https://...) vao TOOLS_PUBLIC_URL khi subdomain san sang. Dang de rong: ban public
-* an nut o menu va footer (khach khong bam vao 127.0.0.1 cua chinh may ho); chay tren may thi van mo cong 8080.
+* van hien muc o menu va footer nhung link tam la "#" (khach khong bam vao 127.0.0.1 cua chinh may ho);
+* chay tren may thi van mo cong 8080.
 */
 const TOOLS_PUBLIC_URL = '';
 const IS_PUBLIC_BUILD = /^https:\/\//.test(process.env.SITE_URL || '');
-export const TOOLS_URL = TOOLS_PUBLIC_URL || (IS_PUBLIC_BUILD ? '' : 'http://127.0.0.1:8080/');
+export const TOOLS_URL = TOOLS_PUBLIC_URL || (IS_PUBLIC_BUILD ? '#' : 'http://127.0.0.1:8080/');
 export const TOOLS_NAV = { label: 'Công cụ miễn phí', href: TOOLS_URL };
 
 export const GEO_SERVICES = [

@@ -244,10 +244,9 @@ function renderMegaDrop(group, id, currentPath) {
  * phan con ho ben trai la lop nen mo (.nav-scrim), bam vao do de dong. Dieu khien bang assets/tien/site.js.
  */
 export function renderHeader(currentPath = '/') {
-  // Cong cu mien phi: mot nut sang subdomain rieng (khong dropdown). Chua co dia chi cong khai (TOOLS_PUBLIC_URL) thi an:
-  // verify cam nhan "Sắp có" tren Trang chu / Dich vu.
+  // Cong cu mien phi: mot nut sang subdomain rieng (khong dropdown). Chua co dia chi cong khai thi link tam "#" (cung tab, khong icon mo tab moi).
   const toolsHtml = TOOLS_NAV.href
-    ? `<a class="nav-tools" href="${escapeHtml(TOOLS_NAV.href)}" target="_blank" rel="noopener">${escapeHtml(TOOLS_NAV.label)}${NAV_EXT}</a>`
+    ? `<a class="nav-tools" href="${escapeHtml(TOOLS_NAV.href)}"${TOOLS_EXTERNAL}>${escapeHtml(TOOLS_NAV.label)}${TOOLS_NAV.href === '#' ? '' : NAV_EXT}</a>`
     : '';
   const groupsHtml = ALL_SILO_GROUPS.map((group) => {
     const id = `nav-${group.id}`;
@@ -286,6 +285,8 @@ export function renderHeader(currentPath = '/') {
   `;
 }
 
+const TOOLS_EXTERNAL = TOOLS_NAV.href && TOOLS_NAV.href !== '#' ? ' target="_blank" rel="noopener"' : '';
+
 /** Muc trong footer: link neu trang dang co, chu mo neu trang chua co. */
 function renderFootItem(item) {
   if (!isLiveHref(item.href)) {
@@ -300,7 +301,7 @@ function renderFootItem(item) {
 export function renderFooter({ homePhotoCredit = false } = {}) {
   // Cong cu mien phi xep chung cot voi Bang gia (cot ngan nhat) de cac cot can nhau.
   const toolsFoot = TOOLS_NAV.href
-    ? `<p class="fh fh-next"><a href="${escapeHtml(TOOLS_NAV.href)}" target="_blank" rel="noopener">${escapeHtml(TOOLS_NAV.label)}</a></p>`
+    ? `<p class="fh fh-next"><a href="${escapeHtml(TOOLS_NAV.href)}"${TOOLS_EXTERNAL}>${escapeHtml(TOOLS_NAV.label)}</a></p>`
     : '';
   // Tieu de cot la link toi trang tong quan cua nhom, nen khong lap lai dong "Tong quan ...".
   const groupsHtml = ALL_SILO_GROUPS.map(
