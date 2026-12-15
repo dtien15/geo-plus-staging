@@ -1,0 +1,50 @@
+<template>
+  <style>
+#root{position:absolute;inset:0;overflow:hidden;font-family:Inter,sans-serif;color:#fff}
+#s1-stage{position:absolute;inset:0;overflow:hidden;background:#081d4a}
+#s1-bg{position:absolute;inset:0}
+#s1-bg .blob{position:absolute;border-radius:50%}
+#s1-grain{position:absolute;inset:0;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");opacity:.16;mix-blend-mode:overlay}
+#s1-shade{position:absolute;inset:0;background:#020817;opacity:0}
+.cur{position:absolute;left:0;top:0;width:68px;height:68px;z-index:20;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+
+#s1-card{position:absolute;left:290px;top:250px;width:860px;height:580px;border-radius:40px;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.38);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 40px 80px -40px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.35)}
+#s1-title{position:absolute;left:70px;top:70px;font:500 112px/1.02 'EB Garamond',serif;letter-spacing:-.02em;color:#fff}
+#s1-title em{font-style:italic;color:#bae6fd}
+#s1-btn{position:absolute;right:64px;bottom:64px;height:96px;padding:0 46px;border-radius:99px;border:2.5px solid rgba(255,255,255,.75);display:flex;align-items:center;gap:16px;font:600 36px/1 Inter,sans-serif;color:#fff;overflow:hidden}
+#s1-btnfill{position:absolute;inset:0;background:#fff;border-radius:99px;opacity:0}
+#s1-btntxt{position:relative;display:flex;align-items:center;gap:16px}
+#s1-chip{position:absolute;left:70px;bottom:78px;display:flex;align-items:center;gap:12px;font:600 26px/1 Inter,sans-serif;color:rgba(255,255,255,.85)}
+#s1-chip i{width:14px;height:14px;border-radius:50%;background:#38bdf8;box-shadow:0 0 0 6px rgba(56,189,248,.25)}
+</style>
+  <div id="root" data-composition-id="s1" data-width="1440" data-height="1080">
+    <div id="s1-stage" data-layout-allow-overflow data-layout-allow-occlusion>
+      <div id="s1-bg" data-layout-ignore><div id="s1-b0" class="blob" style="left:-200px;top:-150px;width:1100px;height:1100px;background:radial-gradient(circle,#1d4ed8 0%,#1d4ed800 66%)"></div><div id="s1-b1" class="blob" style="left:700px;top:-250px;width:1000px;height:1000px;background:radial-gradient(circle,#0ea5e9 0%,#0ea5e900 66%)"></div><div id="s1-b2" class="blob" style="left:500px;top:500px;width:1000px;height:1000px;background:radial-gradient(circle,#6366f1 0%,#6366f100 66%)"></div><div id="s1-b3" class="blob" style="left:-150px;top:600px;width:800px;height:800px;background:radial-gradient(circle,#22d3ee 0%,#22d3ee00 66%)"></div><div id="s1-b4" class="blob" style="left:1000px;top:700px;width:700px;height:700px;background:radial-gradient(circle,#38bdf8 0%,#38bdf800 66%)"></div></div><div id="s1-grain" data-layout-ignore></div><div id="s1-card"><div id="s1-title">Tương lai của<br><em>tìm kiếm</em> là AI</div>
+<div id="s1-chip"><i></i>GEO PLUS</div>
+<div id="s1-btn"><div id="s1-btnfill"></div><div id="s1-btntxt"><span id="s1-btnlabel">Phân tích</span><span>→</span></div></div></div>
+<svg id="s1-cur" class="cur" viewBox="0 0 32 32"><path d="M5 3l22 13-10 2.2L12 28z" fill="#0b1220" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/></svg>
+      <div id="s1-shade"></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s1-b0",{x:0,y:0,scale:1},{x:-140,y:147,scale:1.25,duration:4.0,ease:"sine.inOut"},0);
+    tl.fromTo("#s1-b1",{x:0,y:0,scale:1},{x:206,y:154,scale:1.15,duration:4.0,ease:"sine.inOut"},0);
+    tl.fromTo("#s1-b2",{x:0,y:0,scale:1},{x:-190,y:-129,scale:0.85,duration:4.0,ease:"sine.inOut"},0);
+    tl.fromTo("#s1-b3",{x:0,y:0,scale:1},{x:161,y:105,scale:1.25,duration:4.0,ease:"sine.inOut"},0);
+    tl.fromTo("#s1-b4",{x:0,y:0,scale:1},{x:-197,y:102,scale:1.25,duration:4.0,ease:"sine.inOut"},0);
+    tl.fromTo("#s1-stage",{x:0},{x:0,duration:.01},0);
+    tl.to("#s1-stage",{x:-380,duration:.7,ease:"power3.inOut"},3.30);
+    tl.fromTo("#s1-shade",{opacity:0},{opacity:.55,duration:.7,ease:"power2.in"},3.30);
+    tl.fromTo("#s1-card",{scale:.96,opacity:.0,y:30},{scale:1,opacity:1,y:0,duration:.8,ease:"power3.out"},0);
+    tl.fromTo("#s1-title",{opacity:0,y:24,filter:"blur(10px)"},{opacity:1,y:0,filter:"blur(0px)",duration:.8,ease:"power3.out"},.2);
+    tl.fromTo("#s1-cur",{x:820,y:980,scale:1},{x:820,y:980,duration:.01},0);
+    tl.to("#s1-cur",{x:760,y:640,duration:1.0,ease:"power2.inOut"},0.3);
+    tl.to("#s1-cur",{x:1010,y:748,duration:0.8,ease:"power2.inOut"},1.5);
+    tl.to("#s1-cur",{scale:.8,duration:.1,ease:"power2.out"},2.35);tl.to("#s1-cur",{scale:1,duration:.16,ease:"back.out(3)"},2.45);
+    tl.fromTo("#s1-btnfill",{opacity:0,scale:.6},{opacity:1,scale:1,duration:.35,ease:"power3.out"},2.38);
+    tl.fromTo("#s1-btntxt",{color:"#ffffff"},{color:"#0b2448",duration:.25},2.42);
+    tl.to("#s1-card",{scale:1.03,duration:.6,ease:"power2.out"},2.5);
+    window.__timelines["s1"] = tl;
+  </script>
+</template>

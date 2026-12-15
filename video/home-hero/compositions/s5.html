@@ -1,0 +1,50 @@
+<template>
+  <style>
+#root{position:absolute;inset:0;overflow:hidden;font-family:Inter,sans-serif;color:#fff}
+#s5-stage{position:absolute;inset:0;overflow:hidden;background:#06204a}
+#s5-bg{position:absolute;inset:0}
+#s5-bg .blob{position:absolute;border-radius:50%}
+#s5-grain{position:absolute;inset:0;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");opacity:.16;mix-blend-mode:overlay}
+#s5-shade{position:absolute;inset:0;background:#020817;opacity:0}
+.cur{position:absolute;left:0;top:0;width:68px;height:68px;z-index:20;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+
+#s5-pill{position:absolute;left:400px;top:490px;width:640px;height:100px;border-radius:99px;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.38);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 40px 80px -40px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.35);overflow:hidden}
+#s5-lab{position:absolute;left:36px;top:0;line-height:100px;font:600 30px/100px Inter,sans-serif;color:#fff}
+#s5-bar{position:absolute;left:330px;top:12px;width:298px;height:76px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}
+#s5-barfill{position:absolute;left:0;top:0;bottom:0;width:298px;border-radius:99px;background:linear-gradient(90deg,#67e8f9,#86efac);transform-origin:left center}
+#s5-val{position:absolute;left:0;right:0;top:0;text-align:center;line-height:76px;font:700 32px/76px Inter,sans-serif;color:#04223f}
+#s5-big{position:absolute;left:290px;top:440px;width:860px;height:200px;border-radius:99px;background:linear-gradient(90deg,#67e8f9,#86efac);display:grid;place-items:center;box-shadow:0 0 0 8px rgba(134,239,172,.18),0 40px 80px -30px rgba(0,0,0,.5)}
+#s5-bt{font:700 84px/1 Inter,sans-serif;letter-spacing:-.03em;color:#04223f}
+#s5-sub{position:absolute;left:0;right:0;top:690px;text-align:center;font:500 32px/1.3 Inter,sans-serif;color:rgba(255,255,255,.9)}
+</style>
+  <div id="root" data-composition-id="s5" data-width="1440" data-height="1080">
+    <div id="s5-stage" data-layout-allow-overflow data-layout-allow-occlusion>
+      <div id="s5-bg" data-layout-ignore><div id="s5-b0" class="blob" style="left:-250px;top:-200px;width:1100px;height:1100px;background:radial-gradient(circle,#2563eb 0%,#2563eb00 66%)"></div><div id="s5-b1" class="blob" style="left:650px;top:-200px;width:1000px;height:1000px;background:radial-gradient(circle,#06b6d4 0%,#06b6d400 66%)"></div><div id="s5-b2" class="blob" style="left:300px;top:500px;width:1000px;height:1000px;background:radial-gradient(circle,#14b8a6 0%,#14b8a600 66%)"></div><div id="s5-b3" class="blob" style="left:950px;top:600px;width:800px;height:800px;background:radial-gradient(circle,#38bdf8 0%,#38bdf800 66%)"></div><div id="s5-b4" class="blob" style="left:-200px;top:650px;width:700px;height:700px;background:radial-gradient(circle,#4f46e5 0%,#4f46e500 66%)"></div></div><div id="s5-grain" data-layout-ignore></div><div id="s5-pill"><div id="s5-lab">Sẵn sàng cho AI</div><div id="s5-bar"><div id="s5-barfill"></div><div id="s5-val">7%</div></div></div>
+<div id="s5-big"><div id="s5-bt">Sẵn sàng.</div></div>
+<div id="s5-sub">AI đã hiểu đúng thương hiệu của bạn</div>
+<svg id="s5-cur" class="cur" viewBox="0 0 32 32"><path d="M5 3l22 13-10 2.2L12 28z" fill="#0b1220" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/></svg>
+      <div id="s5-shade"></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s5-b0",{x:0,y:0,scale:1},{x:-160,y:-76,scale:1.25,duration:4.3,ease:"sine.inOut"},0);
+    tl.fromTo("#s5-b1",{x:0,y:0,scale:1},{x:-129,y:112,scale:0.85,duration:4.3,ease:"sine.inOut"},0);
+    tl.fromTo("#s5-b2",{x:0,y:0,scale:1},{x:205,y:-167,scale:0.85,duration:4.3,ease:"sine.inOut"},0);
+    tl.fromTo("#s5-b3",{x:0,y:0,scale:1},{x:-214,y:65,scale:0.85,duration:4.3,ease:"sine.inOut"},0);
+    tl.fromTo("#s5-b4",{x:0,y:0,scale:1},{x:-111,y:136,scale:1.25,duration:4.3,ease:"sine.inOut"},0);
+    tl.fromTo("#s5-stage",{x:1440},{x:0,duration:.7,ease:"power3.inOut"},0);
+    tl.fromTo("#s5-pill",{opacity:0,scale:.9},{opacity:1,scale:1,duration:.5,ease:"power3.out"},.5);
+    tl.fromTo("#s5-barfill",{scaleX:.07},{scaleX:.91,duration:1.3,ease:"power2.inOut"},.9);
+    const pv={v:7};tl.to(pv,{v:91,duration:1.3,ease:"power2.inOut",onUpdate:()=>{document.querySelector("#s5-val").textContent=Math.round(pv.v)+"%"}},.9);
+    tl.to("#s5-pill",{opacity:0,scale:1.25,duration:.35,ease:"power2.in"},2.3);
+    tl.fromTo("#s5-big",{opacity:0,scale:.55},{opacity:1,scale:1,duration:.6,ease:"back.out(1.7)"},2.45);
+    tl.fromTo("#s5-sub",{opacity:0,y:20},{opacity:1,y:0,duration:.5,ease:"power3.out"},2.9);
+    tl.fromTo("#s5-cur",{x:820,y:1000,scale:1},{x:820,y:1000,duration:.01},0);
+    tl.to("#s5-cur",{x:880,y:640,duration:1.0,ease:"power2.inOut"},0.6);
+    tl.to("#s5-cur",{x:800,y:575,duration:0.6,ease:"power2.inOut"},2.4);
+    tl.to("#s5-cur",{scale:.8,duration:.1,ease:"power2.out"},3.1);tl.to("#s5-cur",{scale:1,duration:.16,ease:"back.out(3)"},3.20);
+    tl.to("#s5-big",{scale:.97,duration:.1},3.1);tl.to("#s5-big",{scale:1,duration:.3,ease:"back.out(3)"},3.2);
+    window.__timelines["s5"] = tl;
+  </script>
+</template>

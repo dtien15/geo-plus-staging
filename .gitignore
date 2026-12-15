@@ -5,3 +5,8 @@ Thumbs.db
 *.log
 
 .taste-skill/
+
+# HyperFrames: chi giu ma nguon video, khong giu ban render va bo nho dem
+video/*/renders/
+video/*/.hyperframes/
+video/*/node_modules/
