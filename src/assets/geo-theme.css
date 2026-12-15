@@ -1048,3 +1048,18 @@ html body .tp.th.th :is(.nav a.nav-cta,.th-bar-cta){transition:background-color 
   background-size:100% 100%!important;
 }
 #main-content#main-content .sv-mock{box-shadow:0 22px 40px -22px rgba(11,40,90,.45)}
+
+/* Trang chu: khach hang gop thanh mot dai gon (nhan trai, logo dung yen ben phai), bo khoi so lieu khi chua co so that */
+#main-content#main-content .gp-home .pf-bar{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:40px;padding:26px 4px;border-block:1px solid rgba(141,180,245,.18)}
+#main-content#main-content .gp-home .pf-clients h2.pf-label{margin:0;font-size:15px!important;line-height:1.4;font-weight:600;color:#b4c8e0;white-space:nowrap;display:flex;align-items:center;gap:10px}
+#main-content#main-content .gp-home .pf-tag{font-size:11px;font-weight:700;letter-spacing:.08em;color:#fde68a;border:1px solid rgba(253,230,138,.45);border-radius:6px;padding:2px 7px}
+#main-content#main-content .gp-home .pf-logos.pf-static{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px 28px;margin:0;padding:0}
+#main-content#main-content .gp-home .pf-static .pf-logo{background:none;border:0;padding:0;justify-content:flex-start;gap:10px;opacity:.72;transition:opacity .25s}
+#main-content#main-content .gp-home .pf-static .pf-logo:hover{opacity:1}
+#main-content#main-content .gp-home .pf-static .pf-logo svg{width:30px;height:30px}
+#main-content#main-content .gp-home .pf-static .pf-logo b{color:#eaf2fd;font-size:15px}
+@media(max-width:980px){#main-content#main-content .gp-home .pf-bar{grid-template-columns:1fr;gap:18px;text-align:center}#main-content#main-content .gp-home .pf-clients h2.pf-label{justify-content:center}
+  #main-content#main-content .gp-home .pf-logos.pf-static{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-around}}
+@media(max-width:600px){#main-content#main-content .gp-home .pf-logos.pf-static{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}#main-content#main-content .gp-home .pf-static .pf-logo{justify-content:center}#main-content#main-content .gp-home .pf-static .pf-logo b{font-size:13.5px}}
+#main-content#main-content .gp-home .pf-clients{padding-bottom:64px!important}
+@media(max-width:1180px) and (min-width:981px){#main-content#main-content .gp-home .pf-bar{grid-template-columns:1fr;gap:18px}#main-content#main-content .gp-home .pf-logos.pf-static{flex-wrap:nowrap}}

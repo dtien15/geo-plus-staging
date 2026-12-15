@@ -19,11 +19,7 @@ const LOGO_SHAPES = [
 const CLIENT_NAMES = ['Nova Mart', 'Lumi Resort', 'EduBright', 'Cloudly', 'Vita Clinic', 'Landmark Home'];
 const CLIENTS = CLIENT_NAMES.map((name, i) => ({ name, shape: LOGO_SHAPES[i] }));
 
-const PROOFS = [
-  { label: 'Doanh nghiệp đã được kiểm tra', value: 128, suffix: '+', art: geoIcon('site-check', { hue: 'blue', cls: 'pf-svg' }) },
-  { label: 'Bộ câu hỏi AI đã chạy', value: 2400, suffix: '+', art: geoIcon('chat-run', { hue: 'violet', cls: 'pf-svg' }) },
-  { label: 'Nhóm ngành đã triển khai', value: 6, suffix: '', art: geoIcon('network', { hue: 'teal', cls: 'pf-svg' }) },
-];
+// Chua co so lieu that nen chua hien khoi so lieu. Khi co so lieu da xac nhan (kem nguon, thoi diem) thi them lai khoi nay.
 
 const CASES = [
   { m: ['12%', '46%', '90 ngày'], tone: 'is-blue', industry: 'Thương mại điện tử', title: 'Tăng khả năng được AI nhắc tên cho cửa hàng trực tuyến', text: 'Khi có khách hàng đồng ý công bố, phần này sẽ nêu bối cảnh, phạm vi việc đã làm và kết quả đo thật.', art: geoIcon('lens-trend', { hue: 'blue', cls: 'pf-svg' }) },
@@ -34,11 +30,9 @@ const CASES = [
 
 export function renderClients() {
   const logos = CLIENTS.map((c) => `<li class="pf-logo"><svg viewBox="0 0 44 44" aria-hidden="true" focusable="false">${c.shape}</svg><b>${e(c.name)}</b></li>`).join('');
-  const proofs = PROOFS.map((p) => `<li class="pf-proof"><div class="pf-art" aria-hidden="true">${p.art}</div><b data-count="${p.value}" data-suffix="${p.suffix}">${p.value.toLocaleString('vi-VN')}${p.suffix}</b><span>${e(p.label)}</span></li>`).join('');
   return `<section class="gp-section pf-clients" aria-labelledby="home-clients"><div class="gp-shell">
-    <div class="gx-cmp-head"><h2 id="home-clients">Khách hàng và kết quả triển khai</h2></div>
-    <div class="pf-marquee" aria-label="Logo khách hàng mẫu"><div class="pf-track"><ul class="pf-logos">${logos}${logos}</ul><ul class="pf-logos" aria-hidden="true">${logos}${logos}</ul></div></div>
-    <ul class="pf-proofs">${proofs}</ul>
+    <div class="pf-bar"><h2 id="home-clients" class="pf-label">Khách hàng tiêu biểu <span class="pf-tag" title="Tên và logo minh họa, chưa phải khách hàng thật">MẪU</span></h2>
+    <ul class="pf-logos pf-static">${logos}</ul></div>
   </div></section>`;
 }
 
