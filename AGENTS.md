@@ -36,6 +36,7 @@ Khi build trên Pages, `BASE_PATH=/geo-plus-staging` và `SITE_URL` được wor
 | Nội dung từng trang | `src/pages/*.mjs` (mỗi file xuất hàm `render…Page()`) |
 | Build, sitemap, llms.txt, robots.txt | `scripts/build.mjs` |
 | Kiểm tra tự động | `scripts/verify.mjs` |
+| Icon minh họa động (ô kính sáng, có chuyển động) | `src/components/geo-icons.mjs` → `geoIcon()`, CSS `src/assets/geo-icons.css`, JS `src/assets/geo-icons.js`. Quy tắc vẽ và danh sách icon: skill `.claude/skills/geo-icon/SKILL.md` |
 | Icon (Lucide gốc, ISC) | `scripts/icons.mjs` → `ICON_MAP`, chạy `npm run icons` để sinh `src/data/icons.mjs` (cần `npm install` một lần; build/CI không cần) |
 | Đường dẫn khi chạy dưới `/geo-plus-staging` | `src/data/deployment.mjs` (`publicPath`, tự gắn `BASE_PATH` cho `href/src/action` bắt đầu bằng `/`) |
 

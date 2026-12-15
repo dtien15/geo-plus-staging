@@ -937,44 +937,6 @@ body:has(.gp-home) .tp.tf.tf{background:linear-gradient(#071630,#040d1e 220px);b
   #main-content#main-content .gp-home .gx-learn-card h3{font-size:17px!important}
 }
 
-/* Quy trinh: icon dong, moi buoc mot mau. Chi chay khi section dang trong man hinh (.is-live, gan trong home-process.js) */
-#main-content#main-content .gp-home .pc-art .pc-svg{width:150px;height:150px;overflow:visible;filter:none}
+/* Quy trinh: icon dong (khuon chung geo-icons.css) */
+#main-content#main-content .gp-home .pc-art .pc-svg{width:150px;height:150px}
 #main-content#main-content .gp-home .pc-step:hover .pc-svg{transform:translateY(-6px)}
-#main-content#main-content .gp-home .gx-process:not(.is-live) .pc-art .pc-svg *{animation-play-state:paused!important}
-#main-content#main-content .gp-home .pc-art .ps-glow{filter:blur(16px);transform-box:fill-box;transform-origin:center;animation:ps-breathe 3.2s ease-in-out infinite}
-#main-content#main-content .gp-home .pc-art .ps-scan{animation:ps-scan 2.6s ease-in-out infinite alternate}
-#main-content#main-content .gp-home .pc-art .ps-hl{animation:ps-hl 2.6s ease-in-out infinite}
-#main-content#main-content .gp-home .pc-art .ps-hl:nth-of-type(2){animation-delay:.45s}
-#main-content#main-content .gp-home .pc-art .ps-hl:nth-of-type(3){animation-delay:.9s}
-#main-content#main-content .gp-home .pc-art .ps-lens{animation:ps-lens 3.4s ease-in-out infinite}
-#main-content#main-content .gp-home .pc-art .ps-gear{transform-box:fill-box;transform-origin:center;animation:ps-spin 6s linear infinite}
-#main-content#main-content .gp-home .pc-art .ps-flow{stroke-dasharray:4 5;animation:ps-flow 1s linear infinite}
-#main-content#main-content .gp-home .pc-art .ps-cur{animation:ps-blink 1s steps(1) infinite}
-#main-content#main-content .gp-home .pc-art .ps-typ{transform-box:fill-box;transform-origin:left;animation:ps-typ 3s ease-in-out infinite}
-#main-content#main-content .gp-home .pc-art .ps-typ.ps-d2{animation-delay:.5s}
-#main-content#main-content .gp-home .pc-art .ps-bar{transform-box:fill-box;transform-origin:50% 100%;animation:ps-grow 3s cubic-bezier(.2,.8,.2,1) infinite}
-#main-content#main-content .gp-home .pc-art .ps-bar:nth-of-type(2){animation-delay:.15s}
-#main-content#main-content .gp-home .pc-art .ps-bar:nth-of-type(3){animation-delay:.3s}
-#main-content#main-content .gp-home .pc-art .ps-bar:nth-of-type(4){animation-delay:.45s}
-#main-content#main-content .gp-home .pc-art .ps-trend{stroke-dasharray:110;animation:ps-draw 3s ease-in-out infinite}
-#main-content#main-content .gp-home .pc-art .ps-ping{transform-box:fill-box;transform-origin:center;animation:ps-ping 1.6s ease-out infinite}
-#main-content#main-content .gp-home .pc-art .ps-bob{animation:ps-bob 2.4s ease-in-out infinite}
-#main-content#main-content .gp-home .pc-art .ps-flame{transform-box:fill-box;transform-origin:50% 0;animation:ps-flick .18s ease-in-out infinite alternate}
-#main-content#main-content .gp-home .pc-art .ps-tw{transform-box:fill-box;transform-origin:center;animation:ps-tw 2s ease-in-out infinite}
-#main-content#main-content .gp-home .pc-art .ps-tw.ps-d2{animation-delay:.7s}
-#main-content#main-content .gp-home .pc-art .ps-tw.ps-d3{animation-delay:1.3s}
-@keyframes ps-breathe{50%{opacity:.75;transform:scale(1.12)}}
-@keyframes ps-scan{from{transform:translateY(0)}to{transform:translateY(66px)}}
-@keyframes ps-hl{0%,100%{stroke:#7dd3fc;opacity:.45}40%{stroke:#ffffff;opacity:1}}
-@keyframes ps-lens{0%,100%{transform:translate(0,0)}33%{transform:translate(-10px,-8px)}66%{transform:translate(-4px,-18px)}}
-@keyframes ps-spin{to{transform:rotate(360deg)}}
-@keyframes ps-flow{to{stroke-dashoffset:-18}}
-@keyframes ps-blink{50%{opacity:0}}
-@keyframes ps-typ{0%{transform:scaleX(.1)}45%,100%{transform:scaleX(1)}}
-@keyframes ps-grow{0%{transform:scaleY(.15)}35%,80%{transform:scaleY(1)}100%{transform:scaleY(.15)}}
-@keyframes ps-draw{0%{stroke-dashoffset:110}40%,80%{stroke-dashoffset:0}100%{stroke-dashoffset:110}}
-@keyframes ps-ping{from{transform:scale(.6);opacity:.9}to{transform:scale(2.6);opacity:0}}
-@keyframes ps-bob{50%{transform:translateY(-6px)}}
-@keyframes ps-flick{to{transform:scaleY(1.35) scaleX(.85)}}
-@keyframes ps-tw{0%,100%{opacity:.25;transform:scale(.6)}50%{opacity:1;transform:scale(1)}}
-@media(prefers-reduced-motion:reduce){#main-content#main-content .gp-home .pc-art .pc-svg *{animation:none!important}}

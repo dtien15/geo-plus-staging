@@ -1,0 +1,57 @@
+/* Bo icon dong GEO PLUS (svg.gi-svg, sinh tu src/components/geo-icons.mjs).
+   Chi chuyen dong khi icon dang trong man hinh (.gi-live, gan boi geo-icons.js). */
+svg.gi-svg.gi-svg{overflow:visible;filter:none!important}
+.gi-svg .gi-glow{filter:blur(16px);transform-box:fill-box;transform-origin:center;animation:gi-breathe 3.2s ease-in-out infinite}
+.gi-svg .gi-scan{animation:gi-scan 2.6s ease-in-out infinite alternate}
+.gi-svg .gi-hl{stroke:var(--gi-line);animation:gi-hl 2.6s ease-in-out infinite}
+.gi-svg .gi-hl-f{animation:gi-hlf 2.6s ease-in-out infinite}
+.gi-svg .gi-lens{animation:gi-lens 3.4s ease-in-out infinite}
+.gi-svg :is(.gi-spin,.gi-spin-slow){transform-box:fill-box;transform-origin:center;animation:gi-spin 6s linear infinite}
+.gi-svg .gi-spin-slow{animation-duration:14s}
+.gi-svg .gi-flow{stroke-dasharray:4 5;animation:gi-flow 1s linear infinite}
+.gi-svg .gi-blink{animation:gi-blink 1s steps(1) infinite}
+.gi-svg .gi-typ{transform-box:fill-box;transform-origin:left;animation:gi-typ 3s ease-in-out infinite}
+.gi-svg .gi-grow{transform-box:fill-box;transform-origin:50% 100%;animation:gi-grow 3s cubic-bezier(.2,.8,.2,1) infinite}
+.gi-svg .gi-draw{stroke-dasharray:110;animation:gi-draw 3s ease-in-out infinite}
+.gi-svg .gi-check{stroke-dasharray:30;animation:gi-check 3s ease-in-out infinite}
+.gi-svg .gi-ping{transform-box:fill-box;transform-origin:center;animation:gi-ping 1.6s ease-out infinite}
+.gi-svg .gi-bob{animation:gi-bob 2.4s ease-in-out infinite}
+.gi-svg .gi-flick{transform-box:fill-box;transform-origin:50% 0;animation:gi-flick .18s ease-in-out infinite alternate}
+.gi-svg .gi-tw{transform-box:fill-box;transform-origin:center;animation:gi-tw 2s ease-in-out infinite}
+.gi-svg .gi-tw-big{transform-box:fill-box;transform-origin:center;animation:gi-twbig 3s ease-in-out infinite}
+.gi-svg .gi-pop{transform-box:fill-box;transform-origin:center;animation:gi-pop 3s cubic-bezier(.3,1.6,.5,1) infinite}
+.gi-svg .gi-dot{animation:gi-dot 1.2s ease-in-out infinite}
+.gi-svg .gi-shake{transform-box:fill-box;transform-origin:center;animation:gi-shake 2.4s ease-in-out infinite}
+.gi-svg .gi-glitch{animation:gi-glitch 2.4s steps(1) infinite}
+.gi-svg .gi-pulse{transform-box:fill-box;transform-origin:50% 80%;animation:gi-pulse 1.8s ease-in-out infinite}
+.gi-svg .gi-wobble{transform-box:view-box;transform-origin:80px 80px;animation:gi-wobble 4s ease-in-out infinite}
+.gi-svg .gi-d1{animation-delay:.15s}.gi-svg .gi-d2{animation-delay:.3s}.gi-svg .gi-d3{animation-delay:.5s}.gi-svg .gi-d4{animation-delay:.7s}.gi-svg .gi-d5{animation-delay:1s}
+.gi-svg:not(.gi-live) *{animation-play-state:paused!important}
+@keyframes gi-breathe{50%{opacity:.6;transform:scale(1.12)}}
+@keyframes gi-scan{from{transform:translateY(0)}to{transform:translateY(66px)}}
+@keyframes gi-hl{0%,100%{stroke:var(--gi-line);opacity:.45}40%{stroke:#fff;opacity:1}}
+@keyframes gi-hlf{0%,100%{opacity:.55}40%{opacity:1}}
+@keyframes gi-lens{0%,100%{transform:translate(0,0)}33%{transform:translate(-10px,-8px)}66%{transform:translate(-4px,-18px)}}
+@keyframes gi-spin{to{transform:rotate(360deg)}}
+@keyframes gi-flow{to{stroke-dashoffset:-18}}
+@keyframes gi-blink{50%{opacity:0}}
+@keyframes gi-typ{0%{transform:scaleX(.1)}45%,100%{transform:scaleX(1)}}
+@keyframes gi-grow{0%{transform:scaleY(.15)}35%,80%{transform:scaleY(1)}100%{transform:scaleY(.15)}}
+@keyframes gi-draw{0%{stroke-dashoffset:110}40%,80%{stroke-dashoffset:0}100%{stroke-dashoffset:110}}
+@keyframes gi-check{0%,10%{stroke-dashoffset:30}35%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:30}}
+@keyframes gi-ping{from{transform:scale(.6);opacity:.9}to{transform:scale(2.6);opacity:0}}
+@keyframes gi-bob{50%{transform:translateY(-6px)}}
+@keyframes gi-flick{to{transform:scaleY(1.35) scaleX(.85)}}
+@keyframes gi-tw{0%,100%{opacity:.25;transform:scale(.6)}50%{opacity:1;transform:scale(1)}}
+@keyframes gi-twbig{0%,100%{transform:scale(.85) rotate(0)}50%{transform:scale(1.08) rotate(45deg)}}
+@keyframes gi-pop{0%,15%{transform:scale(.4);opacity:0}30%,85%{transform:scale(1);opacity:1}100%{transform:scale(.4);opacity:0}}
+@keyframes gi-dot{0%,60%,100%{transform:translateY(0);opacity:.55}30%{transform:translateY(-5px);opacity:1}}
+@keyframes gi-shake{0%,70%,100%{transform:rotate(0)}75%{transform:rotate(-12deg)}80%{transform:rotate(10deg)}85%{transform:rotate(-6deg)}90%{transform:rotate(4deg)}}
+@keyframes gi-glitch{0%,55%,100%{fill:var(--gi-line);transform:translateX(0)}60%{fill:#fb7185;transform:translateX(3px)}68%{fill:#fb7185;transform:translateX(-2px)}76%{fill:#fb7185;transform:translateX(0)}}
+@keyframes gi-pulse{50%{transform:scale(1.1)}}
+@keyframes gi-wobble{0%,100%{transform:rotate(-30deg)}30%{transform:rotate(25deg)}55%{transform:rotate(-10deg)}75%{transform:rotate(40deg)}}
+@media(prefers-reduced-motion:reduce){.gi-svg *{animation:none!important}}
+
+/* Trang chu: o icon the van de lon hon de thay ro chuyen dong */
+#main-content .gp.gp-home .gx-use-icon:has(.gi-svg){width:88px!important;height:88px!important;margin-left:-8px}
+@media(max-width:760px){#main-content .gp.gp-home .gx-use-icon:has(.gi-svg){width:72px!important;height:72px!important;margin-left:-6px}}
