@@ -3,10 +3,11 @@
  * - Trang chủ: hiện khi khách đã cuộn >= 50% trang hoặc sau 45 giây, để khách đọc trước đã.
  * - Trang Dịch vụ / Bảng giá / Giải pháp: hiện sau 5 giây (mobile: 5 giây hoặc cuộn >= 30%).
  * - Trang Kiến thức / Case study: hiện sau 12 giây hoặc khi khách cuộn >= 45%.
- * - Tối đa 1 lần trên mỗi trang; sang trang khác hiển thị lại trừ khi khách đã bấm tắt hoặc gửi form.
- * - Nút X / nền mờ / Esc: đóng trên trang này; sang trang khác hiện lại.
- * - Nút "Tắt trong lần xem này": ẩn trên toàn website trong phiên truy cập hiện tại (sessionStorage);
- *   khi khách đóng tab/thoát web rồi vào lại ở lần xem mới sẽ hiển thị lại. Gửi form xong ẩn 7 ngày.
+ * - Tối đa 1 lần trên mỗi trang và tối đa 3 lần trong một lần truy cập (sessionStorage).
+ * - Nút X / nền mờ / Esc = "để sau": nghỉ 2 trang tiếp theo (hoặc 5 phút) rồi mới được hiện lại.
+ * - Nút "Không hiện lại": ẩn 30 ngày trên toàn website (localStorage), kể cả khi khách đóng tab rồi quay lại.
+ * - Gửi form thành công: ẩn 1 năm (bản chạy thử chưa gửi thật: 7 ngày).
+ * - Điện thoại: không hiện ở trang đầu tiên của lần truy cập (trang khách vừa vào từ Google).
  * - Tự động đính kèm link trang khách đứng + nhu cầu dịch vụ vào payload gửi về đội Sales.
  */
 (() => {
@@ -15,8 +16,15 @@
   if (!modal || !form) return;
 
   const SUBMIT_SNOOZE_KEY = 'geo_lead_popup_submitted_until';
-  const SESSION_DISMISS_KEY = 'geo_lead_popup_session_dismissed';
-  const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
+  const NEVER_KEY = 'geo_lead_popup_never_until';
+  const VISIT_KEY = 'geo_lead_popup_visit';
+  const DAY_MS = 24 * 60 * 60 * 1000;
+  const SEVEN_DAYS_MS = 7 * DAY_MS;
+  const NEVER_MS = 30 * DAY_MS;
+  const SUBMITTED_MS = 365 * DAY_MS;
+  const MAX_SHOWS_PER_VISIT = 3;
+  const REST_PAGES_AFTER_CLOSE = 2;
+  const REST_MS_AFTER_CLOSE = 5 * 60 * 1000;
 
   const basePath = (modal.dataset.basePath || '').replace(/\/+$/, '');
   const endpoint = (modal.dataset.leadEndpoint || '').trim();
@@ -62,14 +70,56 @@
     writeNum(window.localStorage, SUBMIT_SNOOZE_KEY, Date.now() + ms);
   }
 
-  function dismissForSession() {
-    writeNum(window.sessionStorage, SESSION_DISMISS_KEY, 1);
+  function neverShowAgain() {
+    writeNum(window.localStorage, NEVER_KEY, Date.now() + NEVER_MS);
   }
 
+  // Trạng thái trong một lần truy cập: số trang đã xem, số lần popup đã hiện, lần đóng gần nhất.
+  function readVisit() {
+    try {
+      const v = JSON.parse(window.sessionStorage.getItem(VISIT_KEY) || '{}');
+      return { pages: v.pages | 0, shows: v.shows | 0, closePage: v.closePage | 0, closeAt: Number(v.closeAt) || 0 };
+    } catch (_err) {
+      return { pages: 0, shows: 0, closePage: 0, closeAt: 0 };
+    }
+  }
+
+  function writeVisit(v) {
+    try {
+      window.sessionStorage.setItem(VISIT_KEY, JSON.stringify(v));
+    } catch (_err) { /* bỏ qua nếu trình duyệt chặn storage */ }
+  }
+
+  const visit = readVisit();
+  visit.pages += 1;
+  writeVisit(visit);
+  const pageIndex = visit.pages;
+
   function isSuppressed() {
-    if (Date.now() < readNum(window.localStorage, SUBMIT_SNOOZE_KEY)) return true;
-    if (readNum(window.sessionStorage, SESSION_DISMISS_KEY) === 1) return true;
+    const now = Date.now();
+    if (now < readNum(window.localStorage, SUBMIT_SNOOZE_KEY)) return true;
+    if (now < readNum(window.localStorage, NEVER_KEY)) return true;
+    const v = readVisit();
+    if (v.shows >= MAX_SHOWS_PER_VISIT) return true;
+    if (v.closeAt) {
+      const restedPages = pageIndex - v.closePage > REST_PAGES_AFTER_CLOSE;
+      const restedTime = pageIndex > v.closePage && now - v.closeAt >= REST_MS_AFTER_CLOSE;
+      if (!restedPages && !restedTime) return true;
+    }
     return false;
+  }
+
+  function recordShow() {
+    const v = readVisit();
+    v.shows += 1;
+    writeVisit(v);
+  }
+
+  function recordClose() {
+    const v = readVisit();
+    v.closePage = pageIndex;
+    v.closeAt = Date.now();
+    writeVisit(v);
   }
 
   function normalizeRoutePath(pathname) {
@@ -186,6 +236,7 @@
 
     shownOnPage = true;
     clearTriggers();
+    recordShow();
 
     lastFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     syncPageContext();
@@ -201,6 +252,7 @@
 
   function closePopup() {
     if (modal.hidden) return;
+    recordClose();
     modal.hidden = true;
     document.documentElement.classList.remove('glp-lock');
     if (lastFocus && typeof lastFocus.focus === 'function') {
@@ -214,7 +266,7 @@
 
   modal.querySelectorAll('[data-glp-snooze]').forEach((el) => {
     el.addEventListener('click', () => {
-      dismissForSession();
+      neverShowAgain();
       closePopup();
     });
   });
@@ -273,7 +325,7 @@
           body: JSON.stringify(payload),
         });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        snoozeAfterSubmit(SEVEN_DAYS_MS);
+        snoozeAfterSubmit(SUBMITTED_MS);
         renderResult(
           true,
           `<strong>Đã gửi thông tin tư vấn</strong>Thông tin cho website <b>${escapeText(payload.website)}</b> cùng link trang bạn đang xem đã được chuyển tới đội ngũ phụ trách.`
@@ -300,11 +352,13 @@
     );
   });
 
+  const isMobile = window.innerWidth <= 760;
+  // Điện thoại: không chặn màn hình ở trang đầu tiên khách vừa vào.
+  if (isMobile && pageIndex === 1) return;
   if (isSuppressed()) return;
 
   const isEditorialPage = currentRoute.startsWith('/kien-thuc') || currentRoute.startsWith('/case-study');
   const isHomePage = currentRoute === '/';
-  const isMobile = window.innerWidth <= 760;
   const delayMs = isHomePage ? 45000 : isEditorialPage ? 12000 : 5000;
   const scrollRatioTrigger = isHomePage ? 0.5 : isEditorialPage ? 0.45 : isMobile ? 0.3 : 0;
 

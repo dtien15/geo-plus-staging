@@ -65,7 +65,7 @@ export function renderLeadPopup() {
         <div class="glp-foot-actions">
           <button type="button" class="glp-snooze" data-glp-snooze>
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.9 4.2A10.4 10.4 0 0 1 12 4c5.5 0 9.6 4.1 10.9 8-.5 1.5-1.4 2.9-2.5 4.1M14.1 14.1a3 3 0 0 1-4.2-4.2M3 3l18 18M6.6 6.6C4.6 8 3.2 9.9 2.1 12c1.3 3.9 5.4 8 10.9 8 1.9 0 3.7-.5 5.2-1.3"/></svg>
-            <span>Tắt trong lần xem này</span>
+            <span>Không hiện lại</span>
           </button>
         </div>
       </form>
