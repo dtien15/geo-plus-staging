@@ -244,10 +244,10 @@ function renderMegaDrop(group, id, currentPath) {
  * phan con ho ben trai la lop nen mo (.nav-scrim), bam vao do de dong. Dieu khien bang assets/tien/site.js.
  */
 export function renderHeader(currentPath = '/') {
-  // Cong cu mien phi: mot nut sang subdomain rieng (khong dropdown); an khi chua co dia chi.
+  // Cong cu mien phi: mot nut sang subdomain rieng (khong dropdown); chua co dia chi cong khai thi hien "Sắp có", khong link.
   const toolsHtml = TOOLS_NAV.href
     ? `<a class="nav-tools" href="${escapeHtml(TOOLS_NAV.href)}" target="_blank" rel="noopener">${escapeHtml(TOOLS_NAV.label)}${NAV_EXT}</a>`
-    : '';
+    : `<span class="nav-tools is-soon" aria-disabled="true">${escapeHtml(TOOLS_NAV.label)}<em class="nav-soon">Sắp có</em></span>`;
   const groupsHtml = ALL_SILO_GROUPS.map((group) => {
     const id = `nav-${group.id}`;
     const mega = Array.isArray(group.menuSections);
@@ -297,21 +297,18 @@ function renderFootItem(item) {
  * Footer dung chung (giao dien ban Audit): thuong hieu, lien he, du 6 nhom trang va trang ho tro.
  */
 export function renderFooter({ homePhotoCredit = false } = {}) {
+  // Cong cu mien phi xep chung cot voi Bang gia (cot ngan nhat) de cac cot can nhau.
+  const toolsFoot = TOOLS_NAV.href
+    ? `<p class="fh fh-next"><a href="${escapeHtml(TOOLS_NAV.href)}" target="_blank" rel="noopener">${escapeHtml(TOOLS_NAV.label)}</a></p>`
+    : `<p class="fh fh-next">${escapeHtml(TOOLS_NAV.label)} <em class="foot-soon">Sắp có</em></p>`;
+  // Tieu de cot la link toi trang tong quan cua nhom, nen khong lap lai dong "Tong quan ...".
   const groupsHtml = ALL_SILO_GROUPS.map(
     (group) => `
-          <div>
-            <p class="fh">${escapeHtml(group.label)}</p>
-            <ul>${[{ label: `Tổng quan ${group.label}`, href: group.href }, ...group.children].map(renderFootItem).join('')}</ul>
+          <div class="foot-col">
+            <p class="fh">${isLiveHref(group.href) ? `<a href="${escapeHtml(group.href)}">${escapeHtml(group.label)}</a>` : escapeHtml(group.label)}</p>
+            <ul>${group.children.map(renderFootItem).join('')}</ul>${group.href === '/bang-gia-geo/' ? toolsFoot : ''}
           </div>`
   ).join('');
-
-  const toolsFoot = TOOLS_NAV.href
-    ? `
-          <div>
-            <p class="fh">${escapeHtml(TOOLS_NAV.label)}</p>
-            <ul><li><a href="${escapeHtml(TOOLS_NAV.href)}" target="_blank" rel="noopener">Mở công cụ miễn phí</a></li></ul>
-          </div>`
-    : '';
 
   const supportHtml = ALL_SUPPORT_PAGES.map((page) =>
     isLiveHref(page.href)
@@ -322,6 +319,7 @@ export function renderFooter({ homePhotoCredit = false } = {}) {
   return `
     <footer class="tp tf">
       <div class="wrap">
+        <div class="foot-main">
         <div class="foot-top">
           <svg class="foot-st" viewBox="0 0 150 130" aria-hidden="true" focusable="false"><g transform="rotate(-8 75 65)"><path d="M18 18 H132 a10 10 0 0 1 10 10 V82 a10 10 0 0 1 -10 10 H70 L44 114 V92 H18 a10 10 0 0 1 -10 -10 V28 a10 10 0 0 1 10 -10Z" fill="#fff" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/><path d="M30 44 H108 M30 58 H88 M30 72 H100" stroke="#0f2230" stroke-width="3.5" stroke-linecap="round" opacity=".5"/><circle cx="124" cy="24" r="20" fill="#8fa8ff" stroke="#0f2230" stroke-width="3.5"/><path d="M114 24 L121 31 L134 16" fill="none" stroke="#0f2230" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
           <div class="foot-brand">
@@ -337,8 +335,9 @@ export function renderFooter({ homePhotoCredit = false } = {}) {
             <a class="foot-cta" href="${CONTACT_HREF}"><i aria-hidden="true"></i>Nhận tư vấn / báo giá</a>
           </div>
         </div>
-        <nav class="foot-links" aria-label="Danh mục trang">${groupsHtml}${toolsFoot}
+        <nav class="foot-links" aria-label="Danh mục trang">${groupsHtml}
         </nav>
+        </div>
         <div class="foot-bottom">
           <span>© 2026 ${escapeHtml(SITE.brandName)}. Bảo lưu mọi quyền.</span>
           <nav aria-label="Liên kết phụ">${supportHtml}<a href="/llms.txt">llms.txt</a><a href="/sitemap.xml">Sitemap</a></nav>
