@@ -974,15 +974,31 @@ body:has(.gp-home) .tp.tf.tf{background:linear-gradient(#071630,#040d1e 220px);b
   .tp.tf.tf .foot-bottom{flex-direction:column;gap:12px}
 }
 
-/* Hero: khung trinh duyet kinh toi diu mat (khong con khoi trang sang nhat trang), dong cho khach chua co website */
-#main-content#main-content .gp-home .hv-browser{padding:14px;border:1px solid rgba(147,197,253,.32);border-radius:30px;background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.03));box-shadow:0 40px 80px -36px rgba(2,8,23,.95),0 0 60px -24px rgba(56,189,248,.35),inset 0 1px 0 rgba(255,255,255,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-#main-content#main-content .gp-home .hv-browser-bar{height:46px;padding:0 10px 10px}
-#main-content#main-content .gp-home .hv-browser-bar .hv-address{height:32px;background:rgba(255,255,255,.07);border:1px solid rgba(147,197,253,.24);box-shadow:none;color:#cfe0f5;font-size:12px;letter-spacing:.01em}
-#main-content#main-content .gp-home .hv-dots i{background:rgba(203,213,225,.45)}
-#main-content#main-content .gp-home .hv-dots i:nth-child(2){background:rgba(147,197,253,.75)}
-#main-content#main-content .gp-home .hv-media{border:1px solid rgba(147,197,253,.18);border-radius:20px;box-shadow:none}
+/* Hero: nen navy sach (bo luoi, mang chấm noi day), quang sang xanh mem sau video; khung trinh duyet sang nhe, vien manh */
+#main-content#main-content .gp-home section.hx-video{
+  background-image:
+    radial-gradient(ellipse 620px 360px at calc(50% + 330px) 46%,rgba(37,99,235,.36),transparent 70%),
+    radial-gradient(ellipse 900px 360px at 50% -8%,rgba(96,165,250,.16),transparent 70%),
+    radial-gradient(ellipse 480px 260px at calc(50% - 520px) 66%,rgba(14,165,233,.08),transparent 70%)!important;
+}
+#main-content#main-content .gp-home section.hx-video::before{
+  background-image:radial-gradient(rgba(186,214,255,.16) 1px,transparent 1.4px)!important;
+  background-size:26px 26px!important;background-position:50% 0!important;opacity:1!important;
+  -webkit-mask-image:radial-gradient(ellipse 760px 520px at calc(50% + 330px) 50%,#000 0%,transparent 72%);
+  mask-image:radial-gradient(ellipse 760px 520px at calc(50% + 330px) 50%,#000 0%,transparent 72%);
+}
+#main-content#main-content .gp-home section.hx-video::after{content:none}
+#main-content#main-content .gp-home .hv-browser{padding:10px;border:1px solid rgba(255,255,255,.7);border-radius:26px;background:linear-gradient(180deg,#f8fbff,#e9f1fc);box-shadow:0 44px 90px -34px rgba(2,8,23,.9),0 0 0 6px rgba(147,197,253,.10),0 0 80px -20px rgba(59,130,246,.45)}
+#main-content#main-content .gp-home .hv-browser-bar{height:40px;padding:0 8px 8px;gap:16px}
+#main-content#main-content .gp-home .hv-browser-bar .hv-address{height:28px;top:2px;background:#fff;border:1px solid rgba(11,87,208,.12);box-shadow:none;color:#475569;font-size:11.5px;font-weight:600}
+#main-content#main-content .gp-home .hv-dots i{background:#cbd5e1}
+#main-content#main-content .gp-home .hv-dots i:nth-child(2){background:#93c5fd}
+#main-content#main-content .gp-home .hv-dots i:nth-child(3){background:#38bdf8}
+#main-content#main-content .gp-home .hv-media{border:0;border-radius:18px;box-shadow:none}
 #main-content#main-content .gp-home .hv-alt{margin:12px 0 0 6px;font-size:14px;line-height:1.5;color:#b4c8e0}
 #main-content#main-content .gp-home .hv-alt a{color:#7dd3fc;font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(125,211,252,.5)}
 #main-content#main-content .gp-home .hv-alt a:hover{color:#fff;text-decoration-color:#fff}
 #main-content#main-content .gp-home .hx-video .hv-engines p{color:#dbe7f6;font-size:14.5px;font-weight:600}
-@media(max-width:760px){#main-content#main-content .gp-home .hv-alt{margin-left:0;text-align:center}#main-content#main-content .gp-home .hv-browser{padding:10px;border-radius:24px}}
+@media(max-width:760px){#main-content#main-content .gp-home .hv-alt{margin-left:0;text-align:center}#main-content#main-content .gp-home .hv-browser{padding:8px;border-radius:22px}
+  #main-content#main-content .gp-home section.hx-video::before{-webkit-mask-image:radial-gradient(ellipse 360px 300px at 50% 78%,#000,transparent 72%);mask-image:radial-gradient(ellipse 360px 300px at 50% 78%,#000,transparent 72%)}
+  #main-content#main-content .gp-home section.hx-video{background-image:radial-gradient(ellipse 420px 260px at 50% 78%,rgba(37,99,235,.32),transparent 70%),radial-gradient(ellipse 500px 260px at 50% -6%,rgba(96,165,250,.16),transparent 70%)!important}}
