@@ -14,9 +14,10 @@ function card(item) {
 }
 
 export function renderHomeIndustries() {
-  return `<section class="gp-section gx-industries gx-industries--grid" id="geo-theo-nganh" aria-labelledby="home-industries">
+  const second = [industries[3], industries[4], industries[5], industries[0], industries[1], industries[2]];
+  return `<section class="gp-section gx-industries" id="geo-theo-nganh" aria-labelledby="home-industries" data-industries>
     <div class="gp-shell gx-industry-heading"><h2 id="home-industries"><span class="h-line">Khách mỗi ngành hỏi khác nhau,</span> <span class="h-line"><em>cách làm GEO cũng khác</em></span></h2><p>Chọn ngành của bạn để xem khách hay hỏi AI điều gì, website cần làm rõ thông tin nào và nên bắt đầu từ đâu.</p></div>
-    <div class="gp-shell"><ul class="gx-industry-grid">${industries.map(card).join('')}</ul></div>
+    <div class="gx-industry-rails">${[industries, second].map((row, i) => `<div class="gx-industry-row" data-industry-row="${i}" role="region" aria-label="${i ? 'Thêm các lĩnh vực ứng dụng GEO' : 'Các lĩnh vực ứng dụng GEO'}" tabindex="0"><div class="gx-industry-track"><ul class="gx-industry-group">${row.map(card).join('')}</ul></div></div>`).join('')}</div>
     <div class="gp-shell gx-industry-bottom"><div class="gp-actions"><a class="gx-link" href="/giai-phap-theo-nganh/">Xem giải pháp theo ngành</a></div></div>
   </section>`;
 }
