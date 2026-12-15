@@ -42,8 +42,8 @@ geoIcon('audit', { hue: 'blue', cls: 'wy-svg' }) // trả chuỗi <svg class="gi
 | `checklist` | bảng kiểm, dấu tích lần lượt hiện | Vì sao chọn 1 |
 | `files` | chồng tệp, dòng sáng dần, dấu tích | Vì sao chọn 2, case B2B |
 | `report-shield` | biểu đồ cột, khiên bảo chứng lơ lửng | Vì sao chọn 3 |
-| `ai-spark` | bong chat với ngôi sao AI toả sáng | Khung kêu gọi (trên trái) |
-| `lens-trend` | kính lúp chứa đường tăng trưởng tự vẽ | Khung kêu gọi (dưới phải), case TMĐT |
+| `ai-spark` | bong chat với ngôi sao AI toả sáng | (chưa dùng) |
+| `lens-trend` | kính lúp chứa đường tăng trưởng tự vẽ | Case TMĐT |
 
 Dùng lại icon có sẵn trước; chỉ vẽ mới khi không icon nào nói đúng ý.
 
@@ -61,6 +61,7 @@ Dùng lại icon có sẵn trước; chỉ vẽ mới khi không icon nào nói 
 ## Bắt buộc
 
 - **Xem trước rồi mới đưa vào code** khi vẽ icon mới hoặc đổi kiểu: vẽ bản mẫu (widget xem trước trên nền navy giống trang) cho người dùng duyệt trước.
+- Khối HTML động khác (ví dụ thẻ minh họa AI trả lời ở khung kêu gọi trang chủ) gắn `data-gi-live` để `geo-icons.js` dừng nó khi ra khỏi màn hình; CSS dừng bằng `:not(.gi-live) *{animation-play-state:paused}`.
 - Chuyển động chỉ chạy khi icon trong màn hình (`geo-icons.js` gắn `.gi-live`), dừng khi ẩn tab; `prefers-reduced-motion` thì đứng yên — đã có sẵn, đừng gỡ.
 - Icon là trang trí: luôn `aria-hidden="true"`; nội dung quan trọng nằm ở chữ bên cạnh.
 - Không thêm thư viện, không dùng ảnh PNG/GIF cho icon.
