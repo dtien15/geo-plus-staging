@@ -83,13 +83,18 @@ ${Object.entries(ALIASES).map(([a, k]) => `ICONS['${a}'] = ICONS['${k}'];`).join
 fs.writeFileSync(path.join(root, 'src', 'data', 'icons.mjs'), out);
 console.log(`Da ghi ${entries.length} icon (lucide-static v${version}) vao src/data/icons.mjs`);
 
-/* ---------- Logo 4 nen tang AI (lay tu @lobehub/icons-static-svg, MIT) ----------
+/* ---------- Logo nen tang AI (lay tu @lobehub/icons-static-svg, MIT) ----------
    Logo la nhan hieu cua tung cong ty, chi dung de goi ten nen tang. Them nen tang: them dong vao AI_LOGO_MAP. */
 const AI_LOGO_MAP = {
   chatgpt: { name: 'ChatGPT', file: 'openai' },
   aio: { name: 'AI Overviews', file: 'google-color' },
   perplexity: { name: 'Perplexity', file: 'perplexity-color' },
   gemini: { name: 'Gemini', file: 'gemini-color' },
+  claude: { name: 'Claude', file: 'claude-color' },
+  copilot: { name: 'Copilot', file: 'copilot-color' },
+  deepseek: { name: 'DeepSeek', file: 'deepseek-color' },
+  grok: { name: 'Grok', file: 'grok' },
+  metaai: { name: 'Meta AI', file: 'metaai-color' },
 };
 const lobeDir = path.join(root, 'node_modules', '@lobehub', 'icons-static-svg');
 if (!fs.existsSync(lobeDir)) {
@@ -118,7 +123,7 @@ const logoEntries = Object.entries(AI_LOGO_MAP).map(([key, { name, file }]) => {
 fs.writeFileSync(
   path.join(root, 'src', 'data', 'ai-logos.mjs'),
   `/* FILE TU SINH boi scripts/icons.mjs tu @lobehub/icons-static-svg v${lobeVersion} (giay phep MIT). Khong sua tay.
-   Logo la nhan hieu cua OpenAI, Google, Perplexity; chi dung de goi ten nen tang AI. */
+   Logo la nhan hieu cua OpenAI, Google, Perplexity, Anthropic, Microsoft, DeepSeek, xAI, Meta; chi dung de goi ten nen tang AI. */
 export const AI_LOGOS = {
 ${logoEntries.join('\n')}
 };

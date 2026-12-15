@@ -1002,3 +1002,15 @@ body:has(.gp-home) .tp.tf.tf{background:linear-gradient(#071630,#040d1e 220px);b
 @media(max-width:760px){#main-content#main-content .gp-home .hv-alt{margin-left:0;text-align:center}#main-content#main-content .gp-home .hv-browser{padding:8px;border-radius:22px}
   #main-content#main-content .gp-home section.hx-video::before{-webkit-mask-image:radial-gradient(ellipse 360px 300px at 50% 78%,#000,transparent 72%);mask-image:radial-gradient(ellipse 360px 300px at 50% 78%,#000,transparent 72%)}
   #main-content#main-content .gp-home section.hx-video{background-image:radial-gradient(ellipse 420px 260px at 50% 78%,rgba(37,99,235,.32),transparent 70%),radial-gradient(ellipse 500px 260px at 50% -6%,rgba(96,165,250,.16),transparent 70%)!important}}
+
+/* Hero: dai logo nen tang AI chay cham (2 ban sao noi nhau cho lien mach), dung khi re chuot, dung yen khi giam chuyen dong */
+#main-content#main-content .gp-home .hx-video .hv-engines p{color:#9fb6d1;font-size:13px;font-weight:500;letter-spacing:.02em;margin:0 0 12px}
+#main-content#main-content .gp-home .hv-marquee{display:flex;overflow:hidden;max-width:600px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 88%,transparent)}
+#main-content#main-content .gp-home .hv-engines ul.hv-track{flex:none;display:flex;flex-wrap:nowrap;gap:0 30px;padding:2px 30px 2px 0;margin:0;list-style:none;animation:hvMarquee 38s linear infinite}
+#main-content#main-content .gp-home .hv-marquee:hover .hv-track{animation-play-state:paused}
+#main-content#main-content .gp-home .hv-track li{white-space:nowrap}
+#main-content#main-content .gp-home .hx-video .hv-engines .ai-logo--grok{color:#fff}
+#main-content#main-content .gp-home .hx-video .hv-engines .ai-logo--grok path{fill:#fff}
+@keyframes hvMarquee{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+@media(prefers-reduced-motion:reduce){#main-content#main-content .gp-home .hv-engines ul.hv-track{animation:none}#main-content#main-content .gp-home .hv-marquee{flex-wrap:wrap;-webkit-mask-image:none;mask-image:none}#main-content#main-content .gp-home .hv-track[aria-hidden]{display:none}#main-content#main-content .gp-home .hv-engines ul.hv-track{flex-wrap:wrap;gap:10px 22px}}
+@media(max-width:760px){#main-content#main-content .gp-home .hv-marquee{margin-inline:auto}#main-content#main-content .gp-home .hv-engines ul.hv-track{justify-content:flex-start}}
