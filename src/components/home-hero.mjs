@@ -4,7 +4,7 @@ import { aiLogo, aiName } from './ai-logos.mjs';
 const HERO_ENGINES = ['chatgpt', 'gemini', 'perplexity', 'aio'];
 
 export function renderHomeHero() {
- return `<section class="hx hx-video" aria-labelledby="h1"><div class="gp-shell hv-grid">
+ return `<section class="hx hx-video" aria-labelledby="h1"><canvas class="hv-canvas" aria-hidden="true"></canvas><div class="gp-shell hv-grid">
  <div class="hv-copy"><h1 id="h1">Khách đang hỏi AI.<br>Thương hiệu bạn<br><em>có được nhắc tên?</em></h1>
  <p class="hv-lead">GEO PLUS kiểm tra AI đang nói gì về thương hiệu bạn, rồi tối ưu nội dung và kỹ thuật website để AI có cơ sở hiểu đúng.</p>
  <div class="hv-conversion"><form class="hv-form" action="/lien-he/" method="get"><label class="sr-only" for="hero-website">Website của bạn</label><input id="hero-website" name="website" type="text" inputmode="url" autocomplete="url" placeholder="Nhập website của bạn" required><button class="tbtn" type="submit">Kiểm tra website</button></form><p class="hv-alt">Chưa có website? <a href="/lien-he/">Nhận tư vấn GEO</a></p><div class="hv-engines"><p>Đo cách thương hiệu được nhắc trên</p><ul>${HERO_ENGINES.map((k) => `<li>${aiLogo(k)}<span>${aiName(k)}</span></li>`).join('')}</ul></div></div></div>
