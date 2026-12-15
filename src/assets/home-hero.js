@@ -26,6 +26,15 @@
     }
   }
 
+  /* Khi o nhap website o hero con tren man hinh, nut tu van tren menu nhe di (vien trang, nen trong) de khong gianh diem nhan */
+  const heroForm = document.querySelector('.hx-video .hv-form');
+  const header = document.querySelector('.tp.th');
+  if (heroForm && header && 'IntersectionObserver' in window) {
+    new IntersectionObserver((entries) => {
+      header.classList.toggle('th-quiet', entries[0].isIntersecting);
+    }, { threshold: 0 }).observe(heroForm);
+  }
+
   /* Animated Technology Canvas: neural constellation nodes, data-packet pulses, HUD rings & scanner */
   const hero = document.querySelector('.hx-video, .gp-service-sub .pxh, .gp-tech-hero');
   const canvas = hero?.querySelector('.hv-canvas');

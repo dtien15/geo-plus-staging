@@ -8,13 +8,13 @@
 #s1-shade{position:absolute;inset:0;background:#020817;opacity:0}
 .cur{position:absolute;left:0;top:0;width:68px;height:68px;z-index:20;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
 
-#s1-card{position:absolute;left:290px;top:250px;width:860px;height:580px;border-radius:40px;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.38);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 40px 80px -40px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.35)}
-#s1-title{position:absolute;left:70px;top:70px;font:500 112px/1.02 'EB Garamond',serif;letter-spacing:-.02em;color:#fff}
+#s1-card{position:absolute;left:190px;top:185px;width:1060px;height:710px;border-radius:40px;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.38);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 40px 80px -40px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.35)}
+#s1-title{position:absolute;left:84px;top:84px;font:500 138px/1.02 'EB Garamond',serif;letter-spacing:-.02em;color:#fff}
 #s1-title em{font-style:italic;color:#bae6fd}
-#s1-btn{position:absolute;right:64px;bottom:64px;height:96px;padding:0 46px;border-radius:99px;border:2.5px solid rgba(255,255,255,.75);display:flex;align-items:center;gap:16px;font:600 36px/1 Inter,sans-serif;color:#fff;overflow:hidden}
+#s1-btn{position:absolute;right:76px;bottom:76px;height:114px;padding:0 56px;border-radius:99px;border:3px solid rgba(255,255,255,.75);display:flex;align-items:center;gap:18px;font:600 43px/1 Inter,sans-serif;color:#fff;overflow:hidden}
 #s1-btnfill{position:absolute;inset:0;background:#fff;border-radius:99px;opacity:0}
 #s1-btntxt{position:relative;display:flex;align-items:center;gap:16px}
-#s1-chip{position:absolute;left:70px;bottom:78px;display:flex;align-items:center;gap:12px;font:600 26px/1 Inter,sans-serif;color:rgba(255,255,255,.85)}
+#s1-chip{position:absolute;left:84px;bottom:110px;display:flex;align-items:center;gap:14px;font:600 31px/1 Inter,sans-serif;color:rgba(255,255,255,.85)}
 #s1-chip i{width:14px;height:14px;border-radius:50%;background:#38bdf8;box-shadow:0 0 0 6px rgba(56,189,248,.25)}
 </style>
   <div id="root" data-composition-id="s1" data-width="1440" data-height="1080">
@@ -39,8 +39,8 @@
     tl.fromTo("#s1-card",{scale:.96,opacity:.0,y:30},{scale:1,opacity:1,y:0,duration:.8,ease:"power3.out"},0);
     tl.fromTo("#s1-title",{opacity:0,y:24,filter:"blur(10px)"},{opacity:1,y:0,filter:"blur(0px)",duration:.8,ease:"power3.out"},.2);
     tl.fromTo("#s1-cur",{x:820,y:980,scale:1},{x:820,y:980,duration:.01},0);
-    tl.to("#s1-cur",{x:760,y:640,duration:1.0,ease:"power2.inOut"},0.3);
-    tl.to("#s1-cur",{x:1010,y:748,duration:0.8,ease:"power2.inOut"},1.5);
+    tl.to("#s1-cur",{x:800,y:700,duration:1.0,ease:"power2.inOut"},0.3);
+    tl.to("#s1-cur",{x:1075,y:808,duration:0.8,ease:"power2.inOut"},1.5);
     tl.to("#s1-cur",{scale:.8,duration:.1,ease:"power2.out"},2.35);tl.to("#s1-cur",{scale:1,duration:.16,ease:"back.out(3)"},2.45);
     tl.fromTo("#s1-btnfill",{opacity:0,scale:.6},{opacity:1,scale:1,duration:.35,ease:"power3.out"},2.38);
     tl.fromTo("#s1-btntxt",{color:"#ffffff"},{color:"#0b2448",duration:.25},2.42);

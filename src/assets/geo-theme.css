@@ -1030,3 +1030,14 @@ body:has(.gp-home) .tp.tf.tf{background:linear-gradient(#071630,#040d1e 220px);b
 #main-content#main-content .gp-home .hv-mark path{fill:none;stroke:#5eead4;stroke-width:4;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:260;stroke-dashoffset:260;animation:hvMarkDraw 1.1s .7s cubic-bezier(.3,.7,.2,1) forwards}
 @keyframes hvMarkDraw{to{stroke-dashoffset:0}}
 @media(prefers-reduced-motion:reduce){#main-content#main-content .gp-home .hv-mark path{animation:none;stroke-dashoffset:0}}
+
+/* Hero: nut menu nhe di khi o nhap website con tren man hinh (class th-quiet do home-hero.js gan) */
+html body .tp.th.th :is(.nav a.nav-cta,.th-bar-cta){transition:background-color .3s,color .3s,border-color .3s,box-shadow .3s}
+@media(min-width:1181px){html body .tp.th.th.th-quiet .nav a.nav-cta:not(:hover):not(:focus-visible){background:transparent!important;color:#fff!important;border:1.5px solid rgba(255,255,255,.55)!important;box-shadow:none!important}
+  html body .tp.th.th.th-quiet .nav a.nav-cta:not(:hover):not(:focus-visible)::before{background:#7dd3fc}}
+@media(max-width:1180px){html body .tp.th.th.th-quiet .th-bar-cta{background:transparent!important;color:#fff!important;border:1.5px solid rgba(255,255,255,.55)!important;box-shadow:none!important}
+  html body .tp.th.th.th-quiet .th-bar-cta i{background:#7dd3fc}}
+/* Hero: dai logo lan sang trai bang dung phan mo mep, logo dau thang hang le chu */
+@media(min-width:761px){#main-content#main-content .gp-home .hv-marquee{margin-left:-28px;max-width:628px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 28px,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent 0,#000 28px,#000 88%,transparent)}}
+#main-content#main-content .gp-home .hv-next{display:block;margin-bottom:4px;color:#9fb6d1}
+#main-content#main-content .gp-home .hv-alt a{white-space:nowrap}
