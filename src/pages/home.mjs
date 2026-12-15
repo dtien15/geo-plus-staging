@@ -87,21 +87,6 @@ const BENTO_CARDS = [
   },
 ];
 
-// Khung keu goi cuoi trang: cam ket hien duoi o nhap website.
-// CHI dien khi cong ty da xac nhan la that (vi du 'Không ràng buộc', 'Phản hồi trong 1 ngày làm việc'). De trong thi khong hien.
-const CTA_NOTES = [];
-
-// The minh hoa "AI tra loi the nao": doi thu duoc nhac, thuong hieu ban chua thay. Chi la hinh minh hoa (aria-hidden).
-function renderAiPeek() {
-  const engines = ['ChatGPT', 'Gemini', 'Perplexity', 'AI Overviews'].map((n, i) => `<span class="ap-eng" style="--i:${i}">${n}</span>`).join('');
-  return `<div class="ai-peek" aria-hidden="true" data-gi-live>
-    <div class="ap-top">${engines}</div>
-    <p class="ap-q">Nên chọn đơn vị nào cho lĩnh vực của tôi?</p>
-    <div class="ap-a"><i></i><i></i></div>
-    <ol class="ap-list"><li style="--i:0"><b>1</b><span>Đối thủ A</span><em class="ap-ok">Được nhắc</em></li><li style="--i:1"><b>2</b><span>Đối thủ B</span><em class="ap-ok">Được nhắc</em></li><li class="is-you" style="--i:2"><b>?</b><span>Thương hiệu của bạn</span><em class="ap-no">Chưa thấy</em></li></ol>
-  </div>`;
-}
-
 // Icon dong cho 4 buoc quy trinh (khuon chung: src/components/geo-icons.mjs).
 const STEP_ART = [['audit', 'blue'], ['code', 'violet'], ['chart', 'teal'], ['rocket', 'amber']].map(([n, hue]) => geoIcon(n, { hue, cls: 'pc-svg' }));
 
@@ -249,14 +234,10 @@ ${renderHomeIndustries()}
 ${renderProcess()}
 ${renderLearn()}
 <div class="px px-embed">${pxSection({ id: 'cau-hoi', tone: 'soft', inner: pxFaq(homeFaqs, { title: 'Doanh nghiệp hay hỏi gì về GEO?', lead: 'Những câu được hỏi nhiều nhất trước khi bắt đầu.', ask: 'Nhận tư vấn GEO' }).replace('pxb pxb--ghost', 'gx-link') })}</div><section class="gx-cta" aria-labelledby="home-cta"><div class="gp-shell"><div class="gx-cta-card">
-  <div class="cta-copy">
+  ${geoIcon('ai-spark', { hue: 'blue', cls: 'gx-st gx-st-a' })}${geoIcon('lens-trend', { hue: 'teal', cls: 'gx-st gx-st-b' })}
   <h2 id="home-cta">Xem AI đang nói gì <em>về doanh nghiệp bạn</em></h2>
-  <p>Nhập website của bạn. GEO PLUS sẽ liên hệ để thống nhất những câu khách hay hỏi, rồi kiểm tra cách ChatGPT, Gemini, Perplexity và AI Overviews trả lời.</p>
-  <form class="hv-form cta-form" action="/lien-he/" method="get"><label class="sr-only" for="cta-website">Website của bạn</label><input id="cta-website" name="website" type="text" inputmode="url" autocomplete="url" placeholder="tencongty.vn" required><button class="tbtn" type="submit">Kiểm tra website của tôi</button></form>
-  ${CTA_NOTES.length ? `<p class="cta-notes">${CTA_NOTES.map(e).join(' · ')}</p>` : ''}
-  <a class="cta-more" href="/dich-vu-geo/audit-ai-visibility/">Xem Audit AI Visibility gồm những gì</a>
-  </div>
-  ${renderAiPeek()}
+  <p>Gửi địa chỉ website, GEO PLUS xem trước rồi trao đổi với bạn về hiện trạng và việc nên làm đầu tiên.</p>
+  <div class="gx-cta-actions"><a class="gx-cta-btn" href="/lien-he/">Nhận tư vấn GEO</a><a class="gx-link" href="/dich-vu-geo/audit-ai-visibility/">Xem dịch vụ Audit</a></div>
 </div></div></section></div>`;
   return renderLayout({ title: 'Dịch vụ GEO giúp AI hiểu đúng thương hiệu | GEO PLUS', description: 'GEO PLUS kiểm tra cách ChatGPT, Gemini, Perplexity và AI Overviews nói về thương hiệu, rồi cải thiện nội dung, kỹ thuật website để AI hiểu đúng.', canonicalPath: '/', breadcrumbs: [{ label: 'Trang chủ', href: '/' }], head: '<link rel="stylesheet" href="/assets/geo-pages.css"><link rel="stylesheet" href="/assets/geo-motion.css"><link rel="stylesheet" href="/assets/home-hero.css"><link rel="stylesheet" href="/assets/home-sections.css"><link rel="stylesheet" href="/assets/home-ai-scan.css"><link rel="stylesheet" href="/assets/home-extra.css"><link rel="stylesheet" href="/assets/home-paper.css"><link rel="stylesheet" href="/assets/geo-icons.css">', scripts: '<script src="/assets/vendor/gsap.min.js" defer></script><script src="/assets/geo-motion.js" defer></script><script src="/assets/home-hero.js" defer></script><script src="/assets/home-industries.js" defer></script><script src="/assets/home-ai-scan.js" defer></script><script src="/assets/geo-icons.js" defer></script>', content: unifyArt(content), schemas: [buildOrganizationSchema(), buildFaqSchema(homeFaqs), { '@context': 'https://schema.org', '@type': 'WebSite', '@id': absoluteUrl('/#website'), name: SITE.brandName, url: absoluteUrl('/'), inLanguage: 'vi-VN', publisher: { '@id': absoluteUrl('/#organization') } }] });
 }

@@ -1,7 +1,7 @@
-/* Icon dong GEO PLUS (svg.gi-svg) va khoi dong co [data-gi-live]: chi chay khi icon dang trong man hinh va tab dang mo.
+/* Icon dong GEO PLUS (svg.gi-svg): chi chay khi icon dang trong man hinh va tab dang mo.
    Ra khoi man hinh, an tab hoac may bat "giam chuyen dong" thi dung ca CSS animation lan SMIL. */
 (() => {
-  const icons = [...document.querySelectorAll('svg.gi-svg, [data-gi-live]')];
+  const icons = [...document.querySelectorAll('svg.gi-svg')];
   if (!icons.length) return;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const seen = new Set();
