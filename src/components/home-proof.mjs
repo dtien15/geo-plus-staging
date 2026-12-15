@@ -31,7 +31,6 @@ const CASES = [
   { m: ['5%', '31%', '75 ngày'], tone: 'is-pink', industry: 'B2B & phần mềm', title: 'Nội dung trả lời trực diện cho trang giải pháp', text: 'Mô tả việc viết lại trang dịch vụ theo câu hỏi khách hay hỏi.', art: SVG(`<defs><linearGradient id="gp-cs2-doc" x1="44" y1="18" x2="176" y2="136" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#1e1b4b"/></linearGradient><linearGradient id="gp-cs2-mint" x1="138" y1="98" x2="166" y2="126" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#10b981"/><stop offset="100%" stop-color="#34d399"/></linearGradient></defs><rect x="44" y="18" width="132" height="116" rx="16" fill="url(#gp-cs2-doc)" stroke="#a78bfa" stroke-opacity=".55" stroke-width="1.6"/><path d="M62 40 H126" stroke="#fff" stroke-opacity=".9" stroke-width="2.8" stroke-linecap="round"/><rect x="62" y="56" width="96" height="40" rx="10" fill="#6366f1" fill-opacity=".3" stroke="#a78bfa" stroke-width="1.5"/><path d="M74 70 H144 M74 82 H126" stroke="#e9d5ff" stroke-width="2.2" stroke-linecap="round" class="gp-i-flow"/><circle cx="152" cy="112" r="15" fill="url(#gp-cs2-mint)" stroke="#fff" stroke-opacity=".45" stroke-width="1.2" class="gp-i-float"/><path d="M146 112 L150 116 L158 107" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M62 112 H124" stroke="#c4b5fd" stroke-opacity=".5" stroke-width="2.2" stroke-linecap="round"/>`) },
 ];
 
-const MARK = '<b class="gt-mark">MẪU</b>';
 
 export function renderClients() {
   const logos = CLIENTS.map((c) => `<li class="pf-logo"><svg viewBox="0 0 44 44" aria-hidden="true" focusable="false">${c.shape}</svg><b>${e(c.name)}</b></li>`).join('');
@@ -47,12 +46,12 @@ export function renderCaseStudy() {
   const live = LIVE_ROUTES.includes('/case-study/');
   const nums = (c) => `<div class="cs-nums"><b>${c.m[0]}</b><i class="cs-arrow" aria-hidden="true"></i><b class="is-after">${c.m[1]}</b></div>`;
   const big = CASES[0];
-  const note = (c, k) => `<article class="cs-note ${c.tone}"><div class="cs-st" aria-hidden="true">${c.art}</div><small>${MARK}${e(c.industry)}</small><h3>${e(c.title)}</h3>${nums(c)}<span class="cs-cap">Câu hỏi được AI nhắc tên · ${e(c.m[2])}</span></article>`;
+  const note = (c, k) => `<article class="cs-note ${c.tone}"><div class="cs-st" aria-hidden="true">${c.art}</div><small>${e(c.industry)}</small><h3>${e(c.title)}</h3>${nums(c)}<span class="cs-cap">Câu hỏi được AI nhắc tên · ${e(c.m[2])}</span></article>`;
   return `<section class="gp-section pf-cases" aria-labelledby="home-cases"><div class="gp-shell">
     <div class="gx-cmp-head"><h2 id="home-cases"><span class="h-line">Case study GEO</span> <span class="h-line"><em>được trình bày thế nào?</em></span></h2><p>Mỗi case study nêu bối cảnh, việc đã làm và kết quả đo trên cùng một bộ câu hỏi, trước và sau.</p></div>
     <div class="cs-board">
       <article class="cs-main"><i class="cs-tape" aria-hidden="true"></i><div class="cs-st cs-st-big" aria-hidden="true">${big.art}</div>
-        <small>${MARK}${e(big.industry)}</small><h3>${e(big.title)}</h3>
+        <small>${e(big.industry)}</small><h3>${e(big.title)}</h3>
         ${nums(big)}<span class="cs-cap">Câu hỏi được AI nhắc tên, đo cùng một bộ câu hỏi</span>
         <p>${e(big.text)}</p><span class="cs-time">Trong ${e(big.m[2])}</span></article>
       <div class="cs-side">${note(CASES[1])}${note(CASES[2])}</div>

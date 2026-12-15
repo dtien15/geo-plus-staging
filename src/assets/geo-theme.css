@@ -869,13 +869,8 @@ body:has(.gp-home) .tp.tf.tf{background:linear-gradient(#071630,#040d1e 220px);b
    16. TRANG CHU: chi tiet tung section
    ===================================================================== */
 /* Hero */
-#main-content#main-content .gp-home .hv-kicker{display:block;margin:0 0 18px;font:600 15px/1.4 "Be Vietnam Pro",system-ui,sans-serif;letter-spacing:0;color:#93c5fd}
 #main-content#main-content .gp-home .hv-browser{position:relative}
 #main-content#main-content .gp-home .hv-media{position:relative}
-#main-content#main-content .gp-home .hv-tag{position:absolute;right:12px;bottom:12px;padding:4px 10px;border-radius:99px;background:rgba(7,22,48,.78);color:#e2eefc;font-size:12px;line-height:1.5}
-
-/* Nhan MAU cho moi so lieu, logo chua co that */
-#main-content#main-content .gp-home .gt-mark{flex:none;display:inline-block;margin-right:10px;vertical-align:middle;padding:4px 9px 2px;border-radius:99px;background:#fbbf24;color:#0d1f3d;font:700 11.5px/1.5 "Be Vietnam Pro",system-ui,sans-serif;letter-spacing:.04em}
 
 /* Vien so lieu, the van de */
 #main-content#main-content .gp-home .gx-use-card>a::after{content:"→";margin-left:6px}
@@ -907,7 +902,6 @@ body:has(.gp-home) .tp.tf.tf{background:linear-gradient(#071630,#040d1e 220px);b
 #main-content#main-content .gp-home .gx-learn-media img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
 
 @media(max-width:760px){
-  #main-content#main-content .gp-home .hv-kicker{margin-bottom:12px;font-size:14px}
   #main-content#main-content .gp-home .wy-col .wy-art{width:72px;margin:0}
   #main-content#main-content .gp-home .gx-industry-heading{margin-bottom:24px}
   #main-content#main-content .gp-home .cs-main small{max-width:none}
