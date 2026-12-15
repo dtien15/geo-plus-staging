@@ -1014,3 +1014,11 @@ body:has(.gp-home) .tp.tf.tf{background:linear-gradient(#071630,#040d1e 220px);b
 @keyframes hvMarquee{from{transform:translateX(0)}to{transform:translateX(-100%)}}
 @media(prefers-reduced-motion:reduce){#main-content#main-content .gp-home .hv-engines ul.hv-track{animation:none}#main-content#main-content .gp-home .hv-marquee{flex-wrap:wrap;-webkit-mask-image:none;mask-image:none}#main-content#main-content .gp-home .hv-track[aria-hidden]{display:none}#main-content#main-content .gp-home .hv-engines ul.hv-track{flex-wrap:wrap;gap:10px 22px}}
 @media(max-width:760px){#main-content#main-content .gp-home .hv-marquee{margin-inline:auto}#main-content#main-content .gp-home .hv-engines ul.hv-track{justify-content:flex-start}}
+
+/* Thanh menu: kinh mo duc hon (lop trang rat nhe + blur manh), van de chu doc ro tren moi nen */
+.tp.th.th::before{
+  background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.04)),rgba(14,34,66,.66)!important;
+  -webkit-backdrop-filter:saturate(1.5) blur(22px)!important;backdrop-filter:saturate(1.5) blur(22px)!important;
+  border-color:rgba(186,214,255,.26)!important;
+  box-shadow:0 18px 40px -24px rgba(0,6,18,.8),inset 0 1px 0 rgba(255,255,255,.10)!important;
+}
